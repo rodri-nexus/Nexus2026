@@ -577,6 +577,8 @@
       '.nvx-pro .fq summary:after{content:"+";margin-left:auto;font-size:22px;font-weight:300;transition:transform .3s}.nvx-pro .fq details[open] summary:after{transform:rotate(45deg)}.nvx-pro .fq details div{padding:0 0 16px 34px;font-size:14px;line-height:1.55;color:' + T.sub + '}' +
       // Entrada al aparecer en pantalla (E4): sube y aparece con rebote
       '.nvx-pro .rev{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.175,.885,.32,1.275)}.nvx-pro .rev.vis-on{opacity:1;transform:none}' +
+      // Comparativa atada al scroll: la columna de la marca baja a medida que se baja y cada tilde aparece cuando la columna llega a su fila
+      '.nvx-pro .cmp.sc .col{transform-origin:50% 0;transition:transform .12s linear}.nvx-pro .cmp.sc.go .ci{opacity:0;transform:scale(.3)}.nvx-pro .cmp.sc tr.on .ci{opacity:1;transform:none;transition-delay:0s!important}' +
       // Movimiento premium: línea dorada que se dibuja bajo cada título, tarjetas que entran de a una, foto con zoom lento e íconos que se dibujan
       '.nvx-pro h2:after{content:"";display:block;width:0;height:2px;margin:14px auto 0;background:linear-gradient(90deg,transparent,' + (P.dorado || '#c9a227') + ',transparent);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .25s}' +
       '.nvx-pro .pres h2:after{margin-left:0;background:linear-gradient(90deg,' + (P.dorado || '#c9a227') + ',transparent)}.nvx-pro .rev.vis-on h2:after{width:120px}' +
@@ -718,7 +720,24 @@
       var ubicar = function () { col.style.left = th.offsetLeft + 'px'; col.style.width = th.offsetWidth + 'px'; };
       ubicar(); window.addEventListener('resize', ubicar);
     }
-    var mostrar = function (el) { el.classList.add('vis-on'); var c = el.querySelector('.cmp'); if (c) setTimeout(function () { c.classList.add('go'); }, 250); };
+    var cmpSc = cmp && P.comparativaScroll !== false && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+    if (cmpSc) {
+      cmp.classList.add('sc');
+      var filas = [].slice.call(cmp.querySelectorAll('tr')).slice(1), pend = false;
+      var seguir = function () {
+        pend = false;
+        var r = cmp.getBoundingClientRect(), vh = window.innerHeight;
+        // 0 cuando la tabla asoma por abajo de la pantalla, 1 cuando su final llega a unos 3/4 de la pantalla
+        var k = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height * 0.85 + vh * 0.05)));
+        col.style.transform = 'scaleY(' + k.toFixed(3) + ')';
+        cmp.classList.toggle('go', k > 0.02);
+        var base = col.offsetTop, alto = col.offsetHeight || 1;
+        filas.forEach(function (tr) { tr.classList.toggle('on', k * alto >= tr.offsetTop + tr.offsetHeight * 0.6 - base); });
+      };
+      var pedir = function () { if (!pend) { pend = true; requestAnimationFrame(seguir); } };
+      window.addEventListener('scroll', pedir, { passive: true }); window.addEventListener('resize', pedir); seguir();
+    }
+    var mostrar = function (el) { el.classList.add('vis-on'); var c = el.querySelector('.cmp'); if (c && !cmpSc) setTimeout(function () { c.classList.add('go'); }, 250); };
     var revs = box.querySelectorAll('.rev');
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { mostrar(e.target); io.unobserve(e.target); } }); }, { threshold: 0.18 });
