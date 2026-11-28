@@ -5,7 +5,8 @@
     "fondo": "#fbf6ec",
     "borde": "#e4d6bb",
     "texto": "#2a1c10",
-    "secundario": "#7a4d2b"
+    "secundario": "#7a4d2b",
+    "noche": "#1b3112"
   },
   "anuncios": [
     "🚚 Envío gratis a todo el país",
@@ -62,10 +63,10 @@
       "acento": "#3498db",
       "modo": "editorial",
       "cinta": [
-        "Envíos a *todo el país*",
-        "*30 días* de garantía",
+        "Envío *gratis* a todo el país",
+        "*10% OFF* por transferencia",
         "Atención por *WhatsApp*",
-        "Devolución *gratis* por falla"
+        "Equipos *materos*"
       ],
       "portada": {
         "fotos": [
