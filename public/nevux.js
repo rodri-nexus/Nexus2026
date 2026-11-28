@@ -34,6 +34,8 @@
     whatsapp: '',
     // Productos que no se muestran en las grillas de la home ni en "similares" (expresión regular sobre el nombre). '' = ninguno.
     excluirProductos: '',
+    // Tienda de un solo producto (landing): la home lleva directo a esta ficha. Ej: '/productos/equipo-matero-completo/'. '' = no.
+    inicioAProducto: '',
     // Efecto 3D en las fotos de producto: se inclinan siguiendo el mouse o el dedo, con un brillo encima.
     // true = tarjetas de la home, grillas de productos y foto principal de la ficha. En celular las tarjetas flotan suaves.
     // O { selectores: ['...'], flotar: false } para elegir dónde.
@@ -113,6 +115,11 @@
   // Tipografía de la tienda (se toma del <body> al arrancar)
   var FONT = 'system-ui,-apple-system,sans-serif';
   Object.keys(CFG).forEach(function (k) { NEVUX[k] = CFG[k]; });
+
+  // Landing de un solo producto: quien entra al inicio va directo a la ficha (se conserva ?query, ej. utm de anuncios)
+  if (NEVUX.inicioAProducto && /^\/?$/.test(location.pathname)) {
+    try { location.replace(NEVUX.inicioAProducto + location.search); return; } catch (e) {}
+  }
 
   // Evento con fecha: según el momento, cambia la cuenta regresiva, la cinta y los packs (ver "evento" arriba)
   var EVENTO = null; // 'antes' | 'durante' | null
@@ -421,13 +428,15 @@
       tx: osc ? '#ffffff' : '#141414', sub: osc ? '#a3a3a3' : '#5f6368',
       card: osc ? '#151515' : '#ffffff', borde: osc ? 'rgba(255,255,255,.12)' : '#e7e2de',
       suave: osc ? '#1d1d1d' : '#f6f3f1', verde: '#15803d',
-      tit: osc ? "Anton,'Archivo Black',sans-serif" : "'Archivo',Inter,sans-serif"
+      tit: P.fuenteTitulo ? "'" + P.fuenteTitulo + "',Georgia,serif" : (osc ? "Anton,'Archivo Black',sans-serif" : "'Archivo',Inter,sans-serif"),
+      pesoTit: P.fuenteTitulo ? (P.pesoTitulo || 700) : (osc ? 400 : 800)
     };
   }
   function proFuentes() {
     if (document.querySelector('#nvx-pro-f')) return;
     var lk = document.createElement('link'); lk.id = 'nvx-pro-f'; lk.rel = 'stylesheet';
-    lk.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap';
+    var P = NEVUX.pro || {}, extra = P.fuenteTitulo ? '&family=' + encodeURIComponent(P.fuenteTitulo).replace(/%20/g, '+') + ':wght@500;600;700' : '';
+    lk.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800' + extra + '&display=swap';
     document.head.appendChild(lk);
   }
   var PRO_IC = {
@@ -450,7 +459,7 @@
     var P = NEVUX.pro || {}, T = proTema(), C = T.C, money = d.money, esc = hEsc;
     proFuentes();
     hCss('nvx-pa-css',
-      '#single-product .js-product-name,#single-product h1{font-family:' + T.tit + '!important;font-weight:' + (T.osc ? 400 : 800) + '!important;' + (T.osc ? 'text-transform:uppercase;' : '') + 'letter-spacing:' + (T.osc ? '.01em' : '-.01em') + '!important;line-height:1.05!important}' +
+      '#single-product .js-product-name,#single-product h1{font-family:' + T.tit + '!important;font-weight:' + T.pesoTit + '!important;' + (T.osc ? 'text-transform:uppercase;' : '') + 'letter-spacing:' + (T.osc ? '.01em' : '-.01em') + '!important;line-height:1.05!important}' +
       '.nvx-ps0{text-align:left;font:600 10.5px/1.3 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;margin:6px 0 0}.nvx-ps0 b{color:#b08d3c}.nvx-ps0 i{font-style:normal;display:block;color:#c9a227;letter-spacing:.2em;font-size:15px;margin-top:4px}' +
       '.nvx-esc{margin:14px 0 16px;font-family:Inter,sans-serif;text-align:left;color:#141414}' +
       '.nvx-esc .lp{display:flex;align-items:center;gap:12px;padding:2px 4px}.nvx-esc .lp i{width:22px;height:22px;color:#141414}.nvx-esc .lp svg{width:22px;height:22px}' +
@@ -515,7 +524,7 @@
       '.nvx-pro *{box-sizing:border-box}.nvx-pro-in{max-width:720px;margin:0 auto;padding:46px 16px 60px}' +
       '.nvx-pro section{margin:0 0 58px}.nvx-pro section:last-child{margin-bottom:0}' +
       '.nvx-pro .eb{font:700 10.5px/1 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:' + (T.osc ? '#bdbdbd' : C) + ';margin:0 0 12px;text-align:center}' +
-      '.nvx-pro h2{margin:0 0 10px;font:clamp(30px,8.4vw,46px)/1 ' + T.tit + ';' + tc + 'text-align:center;color:' + T.tx + '}' +
+      '.nvx-pro h2{margin:0 0 10px;font:' + (P.fuenteTitulo ? T.pesoTit + ' ' : '') + 'clamp(30px,8.4vw,46px)/1 ' + T.tit + ';' + tc + 'text-align:center;color:' + T.tx + '}' +
       '.nvx-pro p.bj{margin:0 auto 22px;max-width:520px;text-align:center;font-size:14.5px;line-height:1.55;color:' + T.sub + '}' +
       '.nvx-pro .bt{position:relative;overflow:hidden;display:block;width:100%;background:' + C + ';color:' + CT + '!important;border:0;border-radius:' + (T.osc ? '10px' : '12px') + ';padding:17px 20px;font:800 14px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:center;cursor:pointer;text-decoration:none!important}' +
       '.nvx-pro .pls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.nvx-pro .pls span{display:inline-flex;align-items:center;gap:6px;border:1px solid ' + T.borde + ';border-radius:999px;padding:7px 12px;font:700 12px/1 Inter,sans-serif;color:' + T.tx + '}.nvx-pro .pls span.ac{background:' + C + ';border-color:' + C + ';color:' + CT + '}' +
