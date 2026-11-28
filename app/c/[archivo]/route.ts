@@ -37,7 +37,7 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
   var fondo = (CFG.marca && CFG.marca.fondo) || '#ffffff';
 
   /* Tienda de un solo producto: el inicio va directo a la ficha, sin esperar a cargar el motor */
-  if (CFG.inicioAProducto && /^\/?$/.test(location.pathname)) {
+  if (CFG.inicioAProducto && /^\\/?$/.test(location.pathname)) {
     var cubre = document.createElement('style');
     cubre.textContent = 'html,body{background:' + fondo + '!important}body>*{visibility:hidden!important}';
     (document.head || document.documentElement).appendChild(cubre);
@@ -69,7 +69,7 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
   /* Está lista cuando ya se transformó lo que se ve primero: la cabecera (si tiene) y la ficha Pro (en productos) */
   var completo = function () {
     var cab = !CFG.premium || CFG.premium.tema !== 'destino' || !document.querySelector('header[data-store="head"], header.js-head-main, header.js-header') || document.documentElement.classList.contains('nvx-dh-on');
-    var fic = CFG.estiloFicha !== 'pro' || !/\/productos\/[^/]+/.test(location.pathname) || !!document.querySelector('.nvx-esc, .nvx-pro');
+    var fic = CFG.estiloFicha !== 'pro' || !/\\/productos\\/[^/]+/.test(location.pathname) || !!document.querySelector('.nvx-esc, .nvx-pro');
     return cab && fic;
   };
 
