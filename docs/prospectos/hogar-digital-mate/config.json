@@ -6,7 +6,8 @@
     "borde": "#e4d6bb",
     "texto": "#2a1c10",
     "secundario": "#7a4d2b",
-    "noche": "#1b3112"
+    "noche": "#1b3112",
+    "pie": "#1b3112"
   },
   "anuncios": [
     "🚚 Envío gratis a todo el país",
@@ -56,17 +57,17 @@
   "ventas": true,
   "carrito": {
     "estilo": "hogar",
-    "acento": "#3498db"
+    "acento": "#7a4d2b"
   },
   "home": {
     "destino": {
       "acento": "#2f5122",
       "modo": "editorial",
       "cinta": [
+        "🎄 *Navidad* matera",
         "Envío *gratis* a todo el país",
         "*10% OFF* por transferencia",
-        "Atención por *WhatsApp*",
-        "Equipos *materos*"
+        "Atención por *WhatsApp*"
       ],
       "portada": {
         "fotos": [
@@ -459,7 +460,56 @@
           "texto": "Forradas en eco cuero, con pico vertedor. 14 y 9,5 cm."
         }
       ]
-    }
+    },
+    "dorado": "#c9a227",
+    "galeria": {
+      "etiqueta": "Miralo de cerca",
+      "titulo": "Cada pieza, en detalle",
+      "bajada": "Tocá para ver cada parte del equipo.",
+      "items": [
+        {
+          "tab": "Todo",
+          "titulo": "El equipo completo",
+          "texto": "Bolso, termo, mate, bombilla, yerbera y azucarera, todo en el mismo estilo."
+        },
+        {
+          "tab": "Qué trae",
+          "titulo": "Seis piezas",
+          "texto": "Todo lo que necesitás para matear, sin comprar nada aparte (salvo la yerba)."
+        },
+        {
+          "tab": "Bolso",
+          "titulo": "Bolso matero",
+          "texto": "Cordura resistente al agua, acolchado y con correa ajustable."
+        },
+        {
+          "tab": "Por dentro",
+          "titulo": "Todo en su lugar",
+          "texto": "Compartimentos para el termo, el mate y la bombilla."
+        },
+        {
+          "tab": "Termo",
+          "titulo": "Termo de 1 litro",
+          "texto": "Acero inoxidable con pico cebador."
+        },
+        {
+          "tab": "Mate",
+          "titulo": "Mate de calabaza",
+          "texto": "Interior de calabaza natural y virola cincelada."
+        }
+      ]
+    },
+    "oferta": {
+      "etiqueta": "Último paso",
+      "titulo": "Tu próxima ronda empieza acá",
+      "boton": "Agregar al carrito",
+      "garantias": [
+        "Envío gratis a todo el país",
+        "Compra protegida",
+        "10 días para arrepentirte"
+      ]
+    },
+    "envios": "Envío gratis a todo el país"
   },
   "comparativa": {
     "etiqueta": "Comparativa",
@@ -506,5 +556,20 @@
     }
   ],
   "inicioAProducto": "/productos/equipo-matero-completo/",
-  "css": ":root{--main-background:#fbf6ec!important;--main-foreground:#2a1c10!important;--accent-color:#2f5122!important;--button-background:#2f5122!important;--button-foreground:#fbf6ec!important;--label-background:#7a4d2b!important;--label-foreground:#fbf6ec!important;--label-shipping-background:#2f5122!important;--label-shipping-foreground:#fbf6ec!important;--stock-color:#2f5122!important;--header-background:#fbf6ec!important;--header-foreground:#2f5122!important;--header-badge-background:#7a4d2b!important;--header-badge-foreground:#fbf6ec!important;--header-search-btn-background:#2f5122!important;--header-search-btn-foreground:#fbf6ec!important;--header-desktop-utilities-background:#7a4d2b!important;--header-desktop-utilities-foreground:#fbf6ec!important;--header-desktop-nav-background:#2f5122!important;--header-desktop-nav-foreground:#fbf6ec!important;--header-featured-link-foreground:#7a4d2b!important;--primary-adbar-background:#2f5122!important;--primary-adbar-foreground:#fbf6ec!important;--secondary-adbar-background:#fbf6ec!important;--secondary-adbar-foreground:#2f5122!important;--footer-background:#1b3112!important;--footer-foreground:#f1e4c8!important;--banner-services-background:#2f5122!important;--banner-services-foreground:#fbf6ec!important;--institutional-background:#1b3112!important;--institutional-foreground:#f1e4c8!important;--newsletter-background:#7a4d2b!important;--newsletter-foreground:#fbf6ec!important;--label-shipping-background-80:#2f5122CC!important;--footer-foreground-opacity-40:#f1e4c866!important;--footer-foreground-opacity-60:#f1e4c899!important;--header-foreground-opacity-10:#2f51221A!important;--header-foreground-opacity-20:#2f512233!important;--header-foreground-opacity-30:#2f51224D!important;--header-foreground-opacity-50:#2f512280!important;--main-foreground-opacity-03:#2a1c1008!important;--main-foreground-opacity-05:#2a1c100D!important;--main-foreground-opacity-10:#2a1c101A!important;--main-foreground-opacity-20:#2a1c1033!important;--main-foreground-opacity-30:#2a1c104D!important;--main-foreground-opacity-40:#2a1c1066!important;--main-foreground-opacity-50:#2a1c1080!important;--main-foreground-opacity-60:#2a1c1099!important}a{color:#2f5122}.text-accent,.btn-link{color:#2f5122!important}body{background:#fbf6ec!important}"
+  "css": ":root{--main-background:#fbf6ec!important;--main-foreground:#2a1c10!important;--accent-color:#2f5122!important;--button-background:#2f5122!important;--button-foreground:#fbf6ec!important;--label-background:#7a4d2b!important;--label-foreground:#fbf6ec!important;--label-shipping-background:#2f5122!important;--label-shipping-foreground:#fbf6ec!important;--stock-color:#2f5122!important;--header-background:#fbf6ec!important;--header-foreground:#2f5122!important;--header-badge-background:#7a4d2b!important;--header-badge-foreground:#fbf6ec!important;--header-search-btn-background:#2f5122!important;--header-search-btn-foreground:#fbf6ec!important;--header-desktop-utilities-background:#7a4d2b!important;--header-desktop-utilities-foreground:#fbf6ec!important;--header-desktop-nav-background:#2f5122!important;--header-desktop-nav-foreground:#fbf6ec!important;--header-featured-link-foreground:#7a4d2b!important;--primary-adbar-background:#2f5122!important;--primary-adbar-foreground:#fbf6ec!important;--secondary-adbar-background:#fbf6ec!important;--secondary-adbar-foreground:#2f5122!important;--footer-background:#1b3112!important;--footer-foreground:#f1e4c8!important;--banner-services-background:#2f5122!important;--banner-services-foreground:#fbf6ec!important;--institutional-background:#1b3112!important;--institutional-foreground:#f1e4c8!important;--newsletter-background:#7a4d2b!important;--newsletter-foreground:#fbf6ec!important;--label-shipping-background-80:#2f5122CC!important;--footer-foreground-opacity-40:#f1e4c866!important;--footer-foreground-opacity-60:#f1e4c899!important;--header-foreground-opacity-10:#2f51221A!important;--header-foreground-opacity-20:#2f512233!important;--header-foreground-opacity-30:#2f51224D!important;--header-foreground-opacity-50:#2f512280!important;--main-foreground-opacity-03:#2a1c1008!important;--main-foreground-opacity-05:#2a1c100D!important;--main-foreground-opacity-10:#2a1c101A!important;--main-foreground-opacity-20:#2a1c1033!important;--main-foreground-opacity-30:#2a1c104D!important;--main-foreground-opacity-40:#2a1c1066!important;--main-foreground-opacity-50:#2a1c1080!important;--main-foreground-opacity-60:#2a1c1099!important}a{color:#2f5122}.text-accent,.btn-link{color:#2f5122!important}body{background:#fbf6ec!important}footer,footer .container-fluid,.js-footer,.footer{background:#1b3112!important;color:#f1e4c8!important}footer a,footer h4,footer .h6{color:#f1e4c8!important}",
+  "festivo": {
+    "desde": "2026-11-28T00:00:00-03:00",
+    "hasta": "2026-12-25T23:59:59-03:00",
+    "fecha": "2026-12-24T00:00:00-03:00",
+    "nieve": true,
+    "guirnalda": true,
+    "sello": "Regalo ideal para Navidad",
+    "seccion": {
+      "etiqueta": "Navidad 2026",
+      "titulo": "Este año, regalá un equipo matero",
+      "texto": "Un regalo que se usa todos los días y que se comparte en cada ronda. Llega en su bolso, listo para usar.",
+      "boton": "Quiero regalarlo",
+      "cuentaTexto": "Faltan para Nochebuena"
+    }
+  }
 }
