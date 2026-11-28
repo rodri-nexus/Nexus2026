@@ -36,6 +36,8 @@
     excluirProductos: '',
     // Tienda de un solo producto (landing): la home lleva directo a esta ficha. Ej: '/productos/equipo-matero-completo/'. '' = no.
     inicioAProducto: '',
+    // CSS propio de la tienda (por ejemplo, pasar a los colores de la marca los botones y links de la plantilla). '' = nada.
+    css: '',
     // Efecto 3D en las fotos de producto: se inclinan siguiendo el mouse o el dedo, con un brillo encima.
     // true = tarjetas de la home, grillas de productos y foto principal de la ficha. En celular las tarjetas flotan suaves.
     // O { selectores: ['...'], flotar: false } para elegir dónde.
@@ -119,6 +121,12 @@
   // Landing de un solo producto: quien entra al inicio va directo a la ficha (se conserva ?query, ej. utm de anuncios)
   if (NEVUX.inicioAProducto && /^\/?$/.test(location.pathname)) {
     try { location.replace(NEVUX.inicioAProducto + location.search); return; } catch (e) {}
+  }
+
+  // CSS propio de la tienda (colores de la plantilla que no maneja Nevux)
+  if (NEVUX.css) {
+    var cssP = document.createElement('style'); cssP.id = 'nvx-css-propio'; cssP.textContent = NEVUX.css;
+    (document.head || document.documentElement).appendChild(cssP);
   }
 
   // Evento con fecha: según el momento, cambia la cuenta regresiva, la cinta y los packs (ver "evento" arriba)
