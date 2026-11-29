@@ -112,6 +112,14 @@
   .testi .quien img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.18); }
   .testi .quien b { display: block; font-size: 46px; }
   .testi .quien span { font-size: 34px; color: #a1a1aa; font-weight: 600; }
+  /* Navidad (P.navidad, diciembre): guirnalda de luces arriba, nieve, brillos rojo y verde y acentos dorados */
+  body.nav .glow { background: radial-gradient(circle, rgba(16,185,129,.38), rgba(16,185,129,0) 62%); }
+  body.nav .glow2 { width: 1100px; height: 1100px; left: -560px; bottom: auto; top: 380px; background: radial-gradient(circle, rgba(190,18,60,.32), rgba(190,18,60,0) 64%); }
+  body.nav .eyebrow { color: #f5c542; }
+  body.nav .oro { background: linear-gradient(90deg, #f5c542, #fde68a); -webkit-background-clip: text; color: transparent; }
+  .deco { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .deco svg { position: absolute; left: 0; top: 0; }
+  body.historia.nav .top { top: 150px; }
 </style>
 </head>
 <body>
@@ -171,6 +179,20 @@
       break;
   }
   if (P.responde && !["ab"].includes(P.tipo)) html = html.replace(/<\/div>$/, `<div><span class="responde">${P.responde}</span></div></div>`);
+  if (P.navidad) {
+    document.body.classList.add("nav");
+    const W = 1080, H = P.formato === "historia" ? 1920 : 1350;
+    const yc = (x) => 34 + 38 * Math.sin(Math.PI * ((x % 270) / 270));
+    let g = `<polyline fill="none" stroke="#3f463d" stroke-width="5" points="${Array.from({ length: 181 }, (_, i) => `${i * 6},${yc(i * 6).toFixed(1)}`).join(" ")}"/>`;
+    const cols = ["#e11d48", "#f5c542", "#34d399", "#60a5fa"];
+    let k = 0;
+    for (let x = 30; x < W; x += 68, k++) { const y = yc(x) + 16, c = cols[k % 4], on = k % 3 !== 0;
+      if (on) g += `<circle cx="${x}" cy="${y}" r="24" fill="${c}" opacity=".4" filter="url(#bl)"/>`;
+      g += `<rect x="${x - 6}" y="${y - 17}" width="12" height="9" fill="#5b6258"/><ellipse cx="${x}" cy="${y + 2}" rx="11" ry="14" fill="${c}" opacity="${on ? 1 : .4}"/>`; }
+    let n = ""; const r = (i) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+    for (let i = 0; i < 60; i++) n += `<circle cx="${(r(i) * W).toFixed(0)}" cy="${(r(i + 50) * H).toFixed(0)}" r="${(2 + r(i + 9) * 5).toFixed(1)}" fill="#fff" opacity="${(.25 + r(i + 3) * .45).toFixed(2)}"/>`;
+    document.body.insertAdjacentHTML("afterbegin", `<div class="deco"><svg width="${W}" height="${H}"><defs><filter id="bl"><feGaussianBlur stdDeviation="8"/></filter></defs>${n}${g}</svg></div>`);
+  }
   document.getElementById("placa").innerHTML = arriba + html + pie;
 </script>
 </body>
