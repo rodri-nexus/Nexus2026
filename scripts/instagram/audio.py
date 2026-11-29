@@ -21,6 +21,20 @@ def tts(texto, archivo, rate="+6%"):
     asyncio.run(edge_tts.Communicate(texto, VOZ, rate=rate).save(archivo))
 
 
+def tts_palabras(texto, archivo, rate="+6%"):
+    """Como tts(), pero devuelve cada palabra con su tiempo: [(inicio_s, fin_s, palabra), ...] (para subtítulos palabra por palabra)."""
+    async def _go():
+        com = edge_tts.Communicate(texto, VOZ, rate=rate, boundary="WordBoundary")
+        pal = []
+        with open(archivo, "wb") as f:
+            async for c in com.stream():
+                if c["type"] == "audio": f.write(c["data"])
+                elif c["type"] == "WordBoundary":
+                    pal.append((c["offset"] / 1e7, (c["offset"] + c["duration"]) / 1e7, c["text"]))
+        return pal
+    return asyncio.run(_go())
+
+
 def dur(archivo):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", archivo]).decode())
 
