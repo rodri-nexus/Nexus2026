@@ -120,6 +120,9 @@
   .deco { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
   .deco svg { position: absolute; left: 0; top: 0; }
   body.historia.nav .top { top: 150px; }
+  body.nav:not(.historia):not(.destacada):not(.perfil) .top { top: 112px; }
+  body.nav:not(.historia) .rotulo { top: 205px; }
+  body.nav:not(.historia) .cuerpo { top: 230px; }
   /* Destacadas y perfil navideños: aro de luces alrededor del círculo, nieve y gorrito */
   .navi { position: relative; width: 760px; height: 760px; display: grid; place-items: center; z-index: 2; }
   .navi svg.aro { position: absolute; inset: 0; width: 760px; height: 760px; }

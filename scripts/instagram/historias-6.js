@@ -14,5 +14,16 @@ module.exports = {
       sub: "Elegí en el quiz 👇 La respuesta, hoy a las 19:30." },
     { ...N, archivo: "1130-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
       titulo: '¿Por qué tu tienda <span class="oro">no vende</span>?', img: "capturas/reel-piezas-0ventas.jpg", pie: "Comentá TIENDA 👇" },
+
+    // Mar 1/12 · carrusel: checklist navideño (las 6 piezas en Hogar Digital)
+    { ...N, archivo: "1201-1", tipo: "portada", eyebrow: "Pregunta rápida 🎄",
+      titulo: '¿Ya preparaste <span class="oro">tu tienda</span> para las fiestas?',
+      sub: "Contestame con la encuesta 👇 A las 19:30 te paso el checklist para revisarla." },
+    { ...N, archivo: "1201-2", tipo: "punto", num: "PSICOLOGÍA DE VENTA",
+      titulo: 'La urgencia <span class="oro">tiene que ser real</span>',
+      texto: "Una cuenta regresiva a Nochebuena es real: el 24 llega igual.<br><br>Un “¡quedan 2!” que nunca se termina <b>se nota, y espanta</b>.",
+      pie: "🎄 Urgencia real" },
+    { ...N, archivo: "1201-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO POST 🎄",
+      titulo: 'Checklist <span class="oro">navideño</span>', img: "capturas/matero/regalo.jpg", pie: "Guardalo 📌" },
   ],
 };
