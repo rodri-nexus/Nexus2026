@@ -1,0 +1,160 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Reel animado "Tienda novata vs. tienda pro" (@nevux.app). Estructura del Reel viral de 201 mil que mandó Rodrigo (01/12):
+     dos competidores que arrancan igual, rondas que alternan novato (gris) y pro (verde), una carrera abajo que muestra quién va ganando,
+     llegada y "Comentá TIENDA". Es una ilustración: los precios son de ejemplo y no muestra datos de ningún cliente. -->
+<style>
+@font-face { font-family: M; src: url(../hd/fuentes/mont900.ttf); }
+@font-face { font-family: I; src: url(../hd/fuentes/inter800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #111; }
+svg { display: block; }
+</style></head>
+<body><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="comun.js"></script>
+<script>
+const GRIS = { a: "#3a3a40", b: "#141417", txt: "#a1a1aa", chip: "#52525b" };
+const PRO = { a: "#0d4a35", b: "#03140e", txt: "#6ee7b7", chip: C.verde };
+const nov = (id) => /^r\da$/.test(id), pro = (id) => /^r\db$/.test(id);
+
+function ciudad(T, y0, tema, vel) {
+  // edificios que pasan (la carrera), con ventanas: prendidas y navideñas en la pro, apagadas en la novata
+  let o = "";
+  const off = (T * vel) % 1300;
+  for (let i = 0; i < 16; i++) {
+    const w = 90 + rng(i) * 70, h = 160 + rng(i + 30) * 260, x = ((i * 95 - off) % 1300 + 1300) % 1300 - 120;
+    o += `<rect x="${x}" y="${y0 - h}" width="${w}" height="${h}" fill="${tema === "pro" ? "#0a3326" : "#2a2a2f"}"/>`;
+    for (let r = 0; r < Math.floor(h / 46); r++) for (let c = 0; c < Math.floor(w / 30); c++) {
+      const on = rng(i * 50 + r * 7 + c) > (tema === "pro" ? .35 : .8);
+      if (on) o += `<rect x="${x + 10 + c * 28}" y="${y0 - h + 14 + r * 44}" width="14" height="18" fill="${tema === "pro" ? ["#fde68a", "#fca5a5", "#86efac"][(r + c + i) % 3] : "#52525b"}" opacity="${tema === "pro" ? .9 : .6}"/>`;
+    }
+  }
+  return o;
+}
+function carril(T, y, tema, x, corre, etiqueta, extra = {}) {
+  const t = tema === "pro" ? PRO : GRIS;
+  let o = `<rect y="${y - 340}" width="1080" height="420" fill="${t.b}"/>`;
+  o += ciudad(T, y, tema, corre ? 260 : 0);
+  o += `<rect y="${y}" width="1080" height="80" fill="${tema === "pro" ? "#065f46" : "#3f3f46"}"/>`;
+  for (let i = 0; i < 9; i++) o += `<rect x="${((i * 140 - (corre ? T * 520 : 0)) % 1260 + 1260) % 1260 - 120}" y="${y + 36}" width="70" height="8" rx="4" fill="#fff" opacity=".5"/>`;
+  if (extra.meta) o += `<g transform="translate(${extra.meta} ${y - 200})">${Array.from({ length: 16 }, (_, k) => `<rect x="${(k % 2) * 22}" y="${Math.floor(k / 2) * 22}" width="22" height="22" fill="${(k + Math.floor(k / 2)) % 2 ? "#fff" : "#18181b"}"/>`).join("")}<rect x="-6" y="0" width="6" height="280" fill="#d4d4d8"/></g>`;
+  o += persona(x, tema === "pro" ? "#22c55e" : "#f97316", corre ? T * 16 : 0, { y: y + 6, zancada: 26, esc: 1.5, piel: tema === "pro" ? "#d9a37a" : "#f2c9a0", gorro: tema === "pro", bolsas: extra.bolsas || 0, globo: extra.globo, globoA: extra.globoA ?? 1, globoColor: extra.globoColor });
+  o += `<g transform="translate(60 ${y - 300})"><rect width="${etiqueta.length * 26 + 50}" height="60" rx="14" fill="${t.chip}"/><text x="25" y="42" font-family="M" font-size="34" fill="#fff">${etiqueta}</text></g>`;
+  return o;
+}
+function fondo(tema) {
+  const t = tema === "pro" ? PRO : GRIS;
+  return `<defs><linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${t.a}"/><stop offset="1" stop-color="${t.b}"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="8"/></filter></defs><rect width="1080" height="1920" fill="url(#f)"/>`;
+}
+// celular con la pantalla de cada ronda
+function celular(contenido, a = 1) {
+  const s = pop(cl(a / .5));
+  return `<g transform="translate(540 870) scale(${s.toFixed(3)}) translate(-540 -870)">
+    <rect x="270" y="380" width="540" height="980" rx="70" fill="#0b0b0d"/><rect x="290" y="400" width="500" height="940" rx="54" fill="#fafaf9"/>
+    <rect x="470" y="418" width="140" height="28" rx="14" fill="#0b0b0d"/>${contenido}</g>`;
+}
+const T_ = (x, y, t, s = 30, c = "#18181b", f = "I", a = "start") => `<text x="${x}" y="${y}" font-family="${f}" font-size="${s}" fill="${c}" text-anchor="${a}">${esc(t)}</text>`;
+function prod(y = 480) { return `<rect x="320" y="${y}" width="440" height="300" rx="24" fill="#e7e5e4"/><g transform="translate(540 ${y + 160})"><rect x="-60" y="-70" width="120" height="150" rx="14" fill="#f97316"/><path d="M-60 -70 l-36 40 24 22 12 -14z M60 -70 l36 40 -24 22 -12 -14z" fill="#f97316"/><circle cy="-70" r="20" fill="#e7e5e4"/></g>`; }
+
+function ronda(e, lt, T) {
+  const n = +e.id[1], esNov = nov(e.id);
+  let c = "";
+  const k = cl((lt - .6) / .6);
+  if (n === 1) {
+    c += prod() + T_(320, 840, "Remera oversize", 40, "#18181b", "M");
+    if (esNov) {
+      c += T_(320, 900, "Producto de excelente", 30, "#71717a") + T_(320, 940, "calidad.", 30, "#71717a");
+      for (let i = 0; i < 3; i++) { const a = cl(lt * 2 - .8 - i * .4); if (a > 0) c += `<g transform="translate(${360 + i * 150} ${1080 + (i % 2) * 70}) scale(${pop(a).toFixed(2)})"><circle r="46" fill="#fff" stroke="#18181b" stroke-width="4"/>${T_(0, 18, "?", 54, "#18181b", "M", "middle")}</g>`; }
+    } else {
+      ["Qué trae", "Medidas y talles", "Cuándo llega"].forEach((t, i) => { const a = cl(lt * 2.2 - .6 - i * .45); c += `<g opacity="${cl(a * 2).toFixed(2)}"><rect x="320" y="${880 + i * 100}" width="440" height="80" rx="18" fill="#ecfdf5"/>${T_(350, 932 + i * 100, t, 32, "#065f46")}<circle cx="720" cy="${920 + i * 100}" r="${22 * pop(a)}" fill="${C.verde}"/><path d="M709 ${920 + i * 100} l8 9 15 -17" fill="none" stroke="#fff" stroke-width="5"/></g>`; });
+    }
+  } else if (n === 2) {
+    c += prod();
+    if (esNov) { c += T_(320, 860, "$25.000", 64, "#18181b", "M") + T_(320, 905, "10% off con transferencia (ver condiciones)", 17, "#a1a1aa"); c += `<g transform="translate(560 905)" opacity="${cl(lt - .8).toFixed(2)}"><circle r="70" fill="none" stroke="#e11d48" stroke-width="6"/><line x1="50" y1="50" x2="110" y2="110" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/></g>`; }
+    else { c += T_(320, 845, "$25.000", 34, "#a1a1aa", "M"); c += `<g transform="translate(540 960) scale(${pop(k).toFixed(2)})"><rect x="-220" y="-90" width="440" height="180" rx="26" fill="#ecfdf5" stroke="${C.verde}" stroke-width="5"/>${T_(-190, -36, "MEJOR PRECIO", 26, "#047857")}${T_(-190, 38, "$22.500", 76, "#065f46", "M")}${T_(-190, 74, "con transferencia", 24, "#047857")}</g>`; }
+  } else if (n === 3) {
+    if (!esNov) c += `<rect x="290" y="460" width="500" height="64" fill="#18181b"/>${T_(540, 503, "ENVÍO A TODO EL PAÍS", 28, C.oro, "I", "middle")}`;
+    c += `<g transform="translate(540 820)"><rect x="-210" y="-200" width="420" height="400" rx="28" fill="#fff" stroke="#e4e4e7" stroke-width="4"/>${T_(-180, -140, "Tu compra", 38, "#18181b", "M")}
+      ${T_(-180, -70, "Producto", 30, "#52525b")}${T_(180, -70, "$25.000", 30, "#18181b", "I", "end")}
+      ${T_(-180, -10, "Envío", 30, esNov ? C.rojo : C.verde)}${T_(180, -10, esNov ? "+$6.500" : "ya lo sabía ✓", 30, esNov ? C.rojo : C.verde, "I", "end")}
+      <rect x="-180" y="40" width="360" height="80" rx="18" fill="#18181b"/>${T_(0, 92, "Pagar", 32, "#fff", "I", "middle")}</g>`;
+    if (esNov && lt > 1.6) c += `<g transform="translate(540 1180) scale(${pop(cl((lt - 1.6) * 2)).toFixed(2)})"><rect x="-200" y="-44" width="400" height="88" rx="44" fill="${C.rojo}"/>${T_(0, 14, "Carrito abandonado", 34, "#fff", "M", "middle")}</g>`;
+    if (!esNov && lt > 1.4) c += `<g transform="translate(540 1180) scale(${pop(cl((lt - 1.4) * 2)).toFixed(2)})"><rect x="-150" y="-44" width="300" height="88" rx="44" fill="${C.verde}"/>${T_(0, 14, "¡Compró!", 38, "#fff", "M", "middle")}</g>`;
+  } else if (n === 4) {
+    c += T_(330, 520, "Este mes", 36, "#18181b", "M");
+    const crece = cl(lt / 2.5);
+    [["Visitas", 1, "#60a5fa"], ["Ventas", esNov ? 0.03 : 0.62, C.verde]].forEach(([t, v, col], i) => {
+      c += T_(330, 610 + i * 260, t, 32, "#52525b") + `<rect x="330" y="${640 + i * 260}" width="420" height="70" rx="16" fill="#f4f4f5"/><rect x="330" y="${640 + i * 260}" width="${(420 * v * ease(crece)).toFixed(0)}" height="70" rx="16" fill="${col}"/>`;
+    });
+    if (esNov) for (let i = 0; i < 6; i++) { const a = cl((lt - .4 - i * .25) / 1.2); if (a > 0 && a < 1) c += `<g transform="translate(${400 + i * 60} ${1250 - a * 700})" opacity="${(1 - a).toFixed(2)}"><circle r="30" fill="${C.oro}"/>${T_(0, 12, "$", 34, "#92400e", "M", "middle")}</g>`; }
+    c += T_(540, 1230, esNov ? "+ anuncios = + gasto" : "Mismas visitas, más ventas", 32, esNov ? C.rojo : "#047857", "M", "middle");
+  } else if (n === 5) {
+    c += prod();
+    if (esNov) { c += `<g transform="translate(540 940) rotate(-6)"><rect x="-200" y="-70" width="400" height="140" rx="20" fill="${C.rojo}"/>${T_(0, 22, "¡QUEDAN 2!", 64, "#fff", "M", "middle")}</g>`; c += T_(540, 1110, "(desde hace 30 días)", 32, "#71717a", "I", "middle"); }
+    else { const seg = 59 - Math.floor(lt) % 60; c += `<g transform="translate(540 980)"><rect x="-230" y="-130" width="460" height="260" rx="28" fill="#0d3d2c"/>${T_(0, -70, "FALTAN PARA NOCHEBUENA", 24, C.oro, "I", "middle")}
+      ${["22", "04", "59", String(seg).padStart(2, "0")].map((v, i) => `<rect x="${-200 + i * 102}" y="-40" width="90" height="110" rx="16" fill="#145a41"/>${T_(-155 + i * 102, 38, v, 54, "#fff", "M", "middle")}`).join("")}</g>`; }
+  }
+  return celular(c, lt);
+}
+
+// avance de la carrera (abajo): 0 a 1 por corredor
+function avance(T) {
+  let pn = 0, pp = 0;
+  for (const e of G.escenas) {
+    if (T < e.ini) break;
+    const k = cl((T - e.ini) / (e.fin - e.ini));
+    if (nov(e.id)) pn += .06 * k;
+    if (pro(e.id)) pp += .15 * k;
+  }
+  return [pn, pp];
+}
+function pista(T) {
+  const [pn, pp] = avance(T), y = 1440;
+  let o = `<rect x="60" y="${y - 50}" width="960" height="150" rx="24" fill="#000" opacity=".35"/>`;
+  o += `<line x1="90" y1="${y}" x2="990" y2="${y}" stroke="#71717a" stroke-width="6" stroke-dasharray="14 12"/><line x1="90" y1="${y + 60}" x2="990" y2="${y + 60}" stroke="#34d399" stroke-width="6" stroke-dasharray="14 12"/>`;
+  o += `<g transform="translate(980 ${y - 30})">${Array.from({ length: 8 }, (_, k) => `<rect x="${(k % 2) * 14}" y="${Math.floor(k / 2) * 30}" width="14" height="30" fill="${(k + Math.floor(k / 2)) % 2 ? "#fff" : "#18181b"}"/>`).join("")}</g>`;
+  o += `<g transform="translate(${100 + pn * 860} ${y})"><circle r="24" fill="#f97316"/>${T_(0, -36, "NOVATA", 20, "#d4d4d8", "I", "middle")}</g>`;
+  o += `<g transform="translate(${100 + pp * 860} ${y + 60})"><circle r="24" fill="#22c55e"/>${T_(0, 52, "PRO", 20, "#6ee7b7", "I", "middle")}</g>`;
+  return o;
+}
+
+function render(T, portada) {
+  const e = G.escenas.find((x) => T >= x.ini && T < x.fin) || G.escenas[G.escenas.length - 1];
+  const lt = T - e.ini, id = e.id;
+  const tema = nov(id) ? "nov" : "pro";
+  let o = "";
+  // rondas terminadas = escenas "b" ya pasadas
+  const hechas = G.escenas.filter((x) => pro(x.id) && T >= x.fin).length + (id === "final" || id === "cierre" ? 0 : 0);
+  const actual = /^r\d/.test(id) ? +id[1] - 1 : -1;
+  if (id === "gancho" || id === "final") {
+    o += `<rect width="1080" height="1920" fill="#0b0b0d"/>`;
+    const fin = id === "final";
+    const xp = fin ? 300 + cl(lt / 2.2) * 600 : 540, xn = fin ? 300 - cl(lt / 3) * 60 : 540;
+    o += carril(T, 860, "nov", xn, !fin || lt < 1.5, "TIENDA NOVATA", { globo: fin && lt > 1.5 ? "¿Y las ventas?" : null, globoA: cl((lt - 1.5) * 3) });
+    o += carril(T, 1340, "pro", xp, !fin || lt < 2.4, "TIENDA PRO", { meta: fin ? 960 - cl(lt / 2.2) * 80 : null, bolsas: fin && lt > 2.2 ? 2 : 0 });
+    if (!fin) { const a = cl((lt - .4) / .4); o += `<g transform="translate(540 1000) scale(${pop(a).toFixed(2)})"><text text-anchor="middle" y="40" font-family="M" font-size="150" fill="#fff" stroke="#60a5fa" stroke-width="6" paint-order="stroke">VS</text></g>`; }
+    else o += `<g>${confeti(lt).replace(/<rect x="(\d+)/g, '<rect x="$1')}</g>`;
+    o += nieve(T) + guirnalda(T) + bolitas(T, fin ? G.piezas : 0, -1);
+    o += pill(fin ? "GANÓ LA PRO" : "MISMA TIENDANUBE · MISMAS VISITAS", fin ? C.verde : C.oscuro, cl(lt / .3), 260);
+  } else if (id === "cierre") {
+    const c = G.cierre, letras = c.palabra.slice(0, cl(Math.floor((lt - .9) / .14), 0, c.palabra.length));
+    o += fondo("pro") + nieve(T) + guirnalda(T) + bolitas(T, G.piezas, -1);
+    o += `<text x="540" y="620" text-anchor="middle" font-family="M" font-size="104" fill="#fff">¿Tu tienda es</text><text x="540" y="740" text-anchor="middle" font-family="M" font-size="104" fill="${C.oro}">novata o pro?</text>`;
+    o += `<g transform="translate(540 960)"><rect x="-430" y="-62" width="860" height="124" rx="62" fill="#fff"/>
+      <text x="-380" y="18" font-family="I" font-size="48" fill="${letras ? "#18181b" : "#a1a1aa"}">${letras || "Agregá un comentario…"}${letras && Math.floor(lt * 3) % 2 ? "|" : ""}</text>
+      <rect x="160" y="-40" width="240" height="80" rx="40" fill="${letras === c.palabra ? "#0095f6" : "#b2dffc"}"/><text x="280" y="14" text-anchor="middle" font-family="I" font-size="36" fill="#fff">Publicar</text></g>`;
+    o += `<text x="540" y="1130" text-anchor="middle" font-family="I" font-size="46" fill="#e4e4e7">Comentá <tspan fill="${C.oro}">${c.palabra}</tspan> ${esc(c.resto)}</text>`;
+    o += persona(540, "#22c55e", 0, { y: 1500, gorro: true, piel: "#d9a37a", bolsas: 2, esc: 1.5 });
+    o += `<text x="540" y="1830" text-anchor="middle" font-family="I" font-size="38" fill="#6ee7b7">@nevux.app · nevux.ar</text>`;
+  } else {
+    o += fondo(tema);
+    if (tema === "pro") o += nieve(T);
+    o += guirnalda(T) + bolitas(T, hechas, actual);
+    o += pill(tema === "nov" ? `RONDA ${id[1]} · NOVATA` : `RONDA ${id[1]} · PRO`, tema === "nov" ? GRIS.chip : C.verde, cl(lt / .3), 270);
+    o += ronda(e, lt, T) + pista(T);
+  }
+  if (portada) o += `<g transform="translate(540 1650)"><rect x="-480" y="-130" width="960" height="260" rx="36" fill="#18181b" stroke="${C.oro}" stroke-width="4"/><text y="-20" text-anchor="middle" font-family="M" font-size="80" fill="#fff">${esc(portada[0])}</text><text y="80" text-anchor="middle" font-family="M" font-size="80" fill="${C.oro}">${esc(portada[1])}</text></g>`;
+  else if (id !== "cierre") o += subtitulo(T);
+  document.getElementById("s").innerHTML = o;
+}
+function cargar(g) { G = g; G.hechas = () => 0; }
+</script></body></html>

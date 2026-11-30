@@ -5,8 +5,8 @@ const [gj, out, fps, total] = process.argv.slice(2);
 (async () => {
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await p.goto("file://" + path.join(__dirname, "escena.html"));
   const g = JSON.parse(fs.readFileSync(gj, "utf8"));
+  await p.goto("file://" + path.join(__dirname, g.html || "escena.html"));
   await p.evaluate((g) => cargar(g), g);
   await p.evaluate(() => document.fonts.ready);
   await p.evaluate(() => render(0)); await p.waitForTimeout(500);

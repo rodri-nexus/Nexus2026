@@ -25,5 +25,16 @@ module.exports = {
       pie: "🎄 Urgencia real" },
     { ...N, archivo: "1201-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO POST 🎄",
       titulo: 'Checklist <span class="oro">navideño</span>', img: "capturas/matero/regalo.jpg", pie: "Guardalo 📌" },
+
+    // Mié 2/12 · reel animado: tienda novata vs. tienda pro
+    { ...N, archivo: "1202-1", tipo: "portada", eyebrow: "Sé sincero 🎄",
+      titulo: '¿Tu tienda es <span class="oro">novata o pro</span>?',
+      sub: "Contestame con la encuesta 👇 A las 19:30 te muestro las 5 rondas que las separan." },
+    { ...N, archivo: "1202-2", tipo: "punto", num: "LO QUE PASA DESPUÉS DEL CLIC",
+      titulo: 'Más anuncios <span class="oro">no arreglan</span> una ficha que no convence',
+      texto: "Si de 100 visitas no compra nadie, con 200 visitas pagás el doble… y el problema sigue.<br><br>Primero, <b>que la ficha convenza</b>. Después, más tráfico.",
+      pie: "🎄 Antes de pagar más anuncios" },
+    { ...N, archivo: "1202-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
+      titulo: 'Novata <span class="oro">vs. pro</span>', img: "capturas/reel-novata-vs.jpg", pie: "Comentá TIENDA 👇" },
   ],
 };

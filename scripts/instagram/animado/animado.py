@@ -26,6 +26,27 @@ GUIONES = {
       dict(id="final", voz="Con las seis piezas, la misma gente… ahora compra."),
       dict(id="cierre", voz="¿Y tu tienda? Comentá tienda, y te digo qué le falta."),
     ]),
+  # Estructura del Reel viral de 201 mil (01/12, búsqueda "vender más online"): novato vs. pro en rondas, con una carrera abajo.
+  "novata": dict(
+    html="versus.html", piezas=5,
+    portada=["Tienda novata", "vs. tienda pro"],
+    cierre=dict(palabra="TIENDA", resto="y te digo qué le falta"),
+    claves=["novata", "pro", "navidad", "vender", "anuncios", "clic", "real", "nochebuena", "mostrar", "ventas"],
+    escenas=[
+      dict(id="gancho", voz="Dos tiendas en Tiendanube. Mismos productos, mismas visitas. Pero solo una va a vender en Navidad."),
+      dict(id="r1a", voz="La novata escribe: producto de excelente calidad."),
+      dict(id="r1b", voz="La pro responde lo que le preguntan: qué trae, medidas, cuándo llega."),
+      dict(id="r2a", voz="La novata esconde el descuento por transferencia, en letra chica."),
+      dict(id="r2b", voz="La pro lo pone en grande: el mejor precio, a la vista."),
+      dict(id="r3a", voz="En la novata, el envío aparece recién al pagar. Y el cliente se va."),
+      dict(id="r3b", voz="En la pro, el envío está arriba, antes de pagar. Y compra."),
+      dict(id="r4a", voz="¿No vende? La novata paga más anuncios."),
+      dict(id="r4b", voz="La pro arregla lo que pasa después del clic. Mismas visitas, más ventas."),
+      dict(id="r5a", voz="Para Navidad, la novata pone: ¡quedan dos! Hace un mes."),
+      dict(id="r5b", voz="La pro pone una cuenta regresiva real, a Nochebuena."),
+      dict(id="final", voz="Las dos tenían la misma Tiendanube. La pro sabía qué mostrar."),
+      dict(id="cierre", voz="¿Tu tienda es novata o pro? Comentá tienda, y te digo qué le falta."),
+    ]),
 }
 
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())
@@ -56,8 +77,8 @@ def main():
     voz = os.path.join(tmp, "voz.m4a")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista, "-af", f"apad=whole_dur={total}", "-c:a", "aac", "-b:a", "192k", voz], check=True)
     gan = escenas[0]
-    guion = dict(escenas=escenas, palabras=palabras, piezas=sum(1 for e in escenas if re.match(r"p\d$", e["id"])),
-                 cierre=g["cierre"], portada=g["portada"], portadaT=gan["ini"] + gan["marcas"].get("nadie", 3) + 0.6)
+    guion = dict(escenas=escenas, palabras=palabras, piezas=g.get("piezas") or sum(1 for e in escenas if re.match(r"p\d$", e["id"])), html=g.get("html", "escena.html"),
+                 cierre=g["cierre"], portada=g["portada"], portadaT=gan["ini"] + gan["marcas"].get("nadie", gan["fin"] - gan["ini"] - 1.0) + 0.6)
     gj = os.path.join(tmp, "guion.json"); json.dump(guion, open(gj, "w"))
     if os.environ.get("PRUEBA"):  # solo unos cuadros sueltos (2 por escena), para revisar el dibujo
         json.dump(guion, open(os.environ["PRUEBA"] + "/guion.json", "w")); print("guion listo", total); return
