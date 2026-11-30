@@ -36,5 +36,17 @@ module.exports = {
       pie: "🎄 Antes de pagar más anuncios" },
     { ...N, archivo: "1202-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
       titulo: 'Novata <span class="oro">vs. pro</span>', img: "capturas/reel-novata-vs.jpg", pie: "Comentá TIENDA 👇" },
+
+    // Jue 3/12 · carrusel: 5 frases de la ficha que espantan compras
+    { ...N, archivo: "1203-1", tipo: "portada", eyebrow: "Confesá 🎄",
+      titulo: '¿Tu ficha dice <span class="oro">“Consultar envío”</span>?',
+      sub: "Contestame con la encuesta 👇 A las 19:30 te paso 5 frases para cambiar hoy." },
+    { ...N, archivo: "1203-2", tipo: "punto", num: "PSICOLOGÍA DE VENTA",
+      titulo: 'Si tiene que preguntar, <span class="oro">ya dudó</span>',
+      texto: "Cada pregunta que responde tu ficha es un mensaje menos… y una duda menos.<br><br>La claridad <b>también vende</b>.",
+      pie: "🎄 Claridad" },
+    { ...N, archivo: "1203-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
+      titulo: '5 frases de tu ficha que <span class="oro">espantan compras</span>',
+      texto: "Y cómo cambiarlas hoy mismo. Guardalo para revisar la tuya 📌", boton: "Miralo en el perfil", pie: "Comentá TIENDA 👇" },
   ],
 };
