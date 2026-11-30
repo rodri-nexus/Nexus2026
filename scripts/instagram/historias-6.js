@@ -48,5 +48,16 @@ module.exports = {
     { ...N, archivo: "1203-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
       titulo: '5 frases de tu ficha que <span class="oro">espantan compras</span>',
       texto: "Y cómo cambiarlas hoy mismo. Guardalo para revisar la tuya 📌", boton: "Miralo en el perfil", pie: "Comentá TIENDA 👇" },
+
+    // Vie 4/12 · reel animado: así arma su tienda el que no vende vs. el que sí (orden contrario)
+    { ...N, archivo: "1204-1", tipo: "portada", eyebrow: "Pregunta rápida 🎄",
+      titulo: '¿Qué hiciste primero: <span class="oro">anuncios o la ficha</span>?',
+      sub: "Contestame con la encuesta 👇 A las 19:30 te muestro por qué el orden importa." },
+    { ...N, archivo: "1204-2", tipo: "punto", num: "LO QUE PASA DESPUÉS DEL CLIC",
+      titulo: 'Primero la ficha, <span class="oro">después el tráfico</span>',
+      texto: "Un anuncio trae gente. La ficha es la que vende.<br><br>Si la ficha no convence, cada visita que pagás <b>se va igual</b>.",
+      pie: "🎄 El orden importa" },
+    { ...N, archivo: "1204-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
+      titulo: '¿Vos <span class="oro">cuál sos</span>?', img: "capturas/reel-orden.jpg", pie: "Comentá TIENDA 👇" },
   ],
 };

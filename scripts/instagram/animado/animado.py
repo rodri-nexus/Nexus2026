@@ -47,6 +47,26 @@ GUIONES = {
       dict(id="final", voz="Las dos tenían la misma Tiendanube. La pro sabía qué mostrar."),
       dict(id="cierre", voz="¿Tu tienda es novata o pro? Comentá tienda, y te digo qué le falta."),
     ]),
+  # Estructura del Reel viral de 1 millón (03/12, búsqueda "emprendimiento sin ventas"): mismo punto de partida, uno lo hace al revés,
+  # el otro hace lo contrario en 3 pasos, "mismas cosas, orden contrario" y "¿vos cuál sos?".
+  "orden": dict(
+    html="orden.html", piezas=0,
+    portada=["Así arma su tienda", "el que no vende"],
+    cierre=dict(palabra="TIENDA", resto="y te digo qué te falta"),
+    claves=[],
+    escenas=[
+      dict(id="gancho", voz="Así arma su tienda online alguien que no vende. Y así la arma alguien que sí."),
+      dict(id="igual", voz="Misma Tiendanube. Mismos productos. Misma plata."),
+      dict(id="r1", voz="El que no vende arranca por afuera: pone toda la plata en anuncios."),
+      dict(id="r2", voz="Entran visitas… ven una ficha que no dice nada, y se van."),
+      dict(id="r3", voz="¿Y qué hace? Más anuncios. Y la plata se va igual, todos los meses."),
+      dict(id="contrario", voz="El que vende hace lo contrario."),
+      dict(id="v1", voz="Uno: primero arma la ficha. Precio, envío y dudas, a la vista."),
+      dict(id="v2", voz="Dos: usa lo que ya tiene. Su misma Tiendanube, sin apps y sin cambiar de plantilla."),
+      dict(id="v3", voz="Tres: recién ahí pone anuncios. Y las mismas visitas, ahora compran."),
+      dict(id="orden", voz="Mismas cosas, orden contrario. Uno paga anuncios y reza para vender. El otro arma la tienda que vende, y después trae gente."),
+      dict(id="cierre", voz="¿Vos cuál de los dos sos? Comentá tienda, y te digo qué te falta."),
+    ]),
 }
 
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())
