@@ -12,10 +12,6 @@
 - **Diseños para clientes (pedido de Rodrigo, 01/11):** Rodrigo manda videos de tiendas de a uno. Cada uno se estudia cuadro por cuadro, se le pasa el desglose y, con su ok, se replica igual con código propio en el motor. Se guardan **también los efectos** (`docs/efectos.md`, medidos con exactitud), porque son los que generan el "wow". Cada diseño queda guardado en `docs/disenos.md`: **cuando se edite una tienda, preguntarle al cliente qué diseño quiere** mostrándole ese catálogo.
 - **Mensajes a clientes (pedido de Rodrigo, 20/11):** cada vez que se nombre Nevux, aclarar que es su marca (por ejemplo: "Soy Rodrigo y Nevux es mi marca").
 - **Cliente nuevo:** mostrarle **https://nevux.ar/disenos** (diseños en celulares 3D + planes Básico y Premium) y que elija. Ver `docs/disenos.md`.
-- **Límites que ya se hablaron:**
-  - Nada de datos inventados: ni reseñas, ni números de ventas, ni descuentos que no existan.
-  - **Nunca réplicas de marcas** (Rolex, Omega, Patek, G-Shock, etc.).
-  - De otras tiendas se replica la idea y el diseño, no el código.
 - **Permisos:** `.claude/settings.json` (lo creó Rodrigo) permite usar Windsor (publicar en Instagram y leer métricas) sin pedir confirmación.
 
 ## Para retomar en un chat nuevo (actualizado 03/11/2026, noche) ← LEER ESTO PRIMERO

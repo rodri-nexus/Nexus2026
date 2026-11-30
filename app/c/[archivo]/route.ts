@@ -33,11 +33,29 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
   var permitido = dominios.some(function (d) { return host === d || host.slice(-(d.length + 1)) === '.' + d; });
   if (!permitido) return;
   
-  /* Anti-flash: oculta el contenido original hasta que Nevux transforme el DOM */
+  var CFG = ${JSON.stringify(cliente.config)};
+  var fondo = (CFG.marca && CFG.marca.fondo) || '#ffffff';
+
+  /* Tienda de un solo producto: el inicio va directo a la ficha, sin esperar a cargar el motor */
+  if (CFG.inicioAProducto && /^\\/?$/.test(location.pathname)) {
+    var cubre = document.createElement('style');
+    cubre.textContent = 'html,body{background:' + fondo + '!important}body>*{visibility:hidden!important}';
+    (document.head || document.documentElement).appendChild(cubre);
+    location.replace(CFG.inicioAProducto + location.search);
+    return;
+  }
+
+  /* Anti-flash: oculta el contenido original (con el fondo de la marca) hasta que Nevux transforme el DOM */
   var style = document.createElement('style');
   style.id = 'nvx-preload';
-  style.textContent = 'body{opacity:0 !important;transition:opacity 0.15s ease-out;}body.nvx-ready{opacity:1 !important;}';
+  style.textContent = 'html{background:' + fondo + '!important}body{opacity:0 !important;transition:opacity 0.2s ease-out;}body.nvx-ready{opacity:1 !important;}';
   (document.head || document.documentElement).appendChild(style);
+
+  /* Los colores propios de la tienda se aplican ya, antes de que cargue el motor */
+  if (CFG.css) {
+    var cssP = document.createElement('style'); cssP.id = 'nvx-css-propio'; cssP.textContent = CFG.css;
+    (document.head || document.documentElement).appendChild(cssP);
+  }
   
   /* Marca como listo cuando Nevux haya transformado el DOM */
   var marcarListo = function() {
@@ -48,6 +66,13 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
     }, 200);
   };
   
+  /* Está lista cuando ya se transformó lo que se ve primero: la cabecera (si tiene) y la ficha Pro (en productos) */
+  var completo = function () {
+    var cab = !CFG.premium || CFG.premium.tema !== 'destino' || !document.querySelector('header[data-store="head"], header.js-head-main, header.js-header') || document.documentElement.classList.contains('nvx-dh-on');
+    var fic = CFG.estiloFicha !== 'pro' || !/\\/productos\\/[^/]+/.test(location.pathname) || !!document.querySelector('.nvx-esc, .nvx-pro');
+    return cab && fic;
+  };
+
   /* Timeout de seguridad: si Nevux no transforma en 2.5s, mostrar la tienda original */
   var timeout = setTimeout(marcarListo, 2500);
   
@@ -63,9 +88,9 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
         var added = mutations[i].addedNodes;
         for (var j = 0; j < added.length; j++) {
           var node = added[j];
-          if (node.nodeType === 1 && (node.className || '').indexOf('nvx-') >= 0) {
+          if (node.nodeType === 1 && (node.className || '').indexOf('nvx-') >= 0 && completo()) {
             clearTimeout(timeout);
-            marcarListo();
+            setTimeout(marcarListo, 120);
             obs.disconnect();
             return;
           }
@@ -83,7 +108,7 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
     iniciarObserver();
   }
   
-  window.NEVUX_CFG = ${JSON.stringify(cliente.config)};
+  window.NEVUX_CFG = CFG;
   
   var s = document.createElement('script');
   s.src = 'https://nevux.ar/nevux.js';

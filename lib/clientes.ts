@@ -36,13 +36,19 @@ export const CLIENTES: Record<string, Cliente> = {
     dominios: ['hogardigital.com.ar'],
     plan: 'premium',
     config: {
-      "color": "#3498db",
+      "color": "#2f5122",
       "marca": {
-        "oscuro": "#0b0f17"
+        "oscuro": "#1b3112",
+        "fondo": "#fbf6ec",
+        "borde": "#e4d6bb",
+        "texto": "#2a1c10",
+        "secundario": "#7a4d2b",
+        "noche": "#1b3112",
+        "pie": "#1b3112"
       },
       "anuncios": [
-        "🚚 Envíos a todo el país",
-        "🛡️ 30 días de garantía",
+        "🚚 Envío gratis a todo el país",
+        "💸 10% OFF pagando por transferencia",
         "💬 Atención personalizada por WhatsApp"
       ],
       "mediosDePago": [
@@ -51,7 +57,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "Débito",
         "Mercado Pago"
       ],
-      "estiloFicha": "destino",
+      "estiloFicha": "pro",
       "envio": {
         "corte": 18,
         "dias": [
@@ -68,19 +74,6 @@ export const CLIENTES: Record<string, Cliente> = {
       "envioGratisDesde": 0,
       "transferencia": 10,
       "whatsapp": "5493489520436",
-      "evento": {
-        "nombre": "La Semana Cyber",
-        "desde": "2026-11-02T00:00:00-03:00",
-        "hasta": "2026-11-04T23:59:59-03:00",
-        "anticipo": 3,
-        "barraAntes": "⚡ Se viene la Semana Cyber · Lunes 2 al miércoles 4 de noviembre",
-        "barra": "🔥 Semana Cyber en Hogar Digital · Hasta el miércoles 4 de noviembre",
-        "cinta": [
-          "Semana Cyber",
-          "Del 2 al 4 de noviembre",
-          "Hasta 12 cuotas"
-        ]
-      },
       "tarjetas": {
         "quedan": 5,
         "estilo": "destacado"
@@ -93,25 +86,25 @@ export const CLIENTES: Record<string, Cliente> = {
         "[data-store=\"home-products-sale\"]",
         "[data-store=\"home-banner-promotional\"]",
         "[data-store=\"home-products-new\"]",
-        "[data-store=\"banner-services\"]"
+        "[data-store=\"banner-services\"]",
+        "[data-store^=\"product-description\"]",
+        "#related-products",
+        "[data-store=\"related-products\"]"
       ],
-      "ventas": {
-        "estilo": "destino",
-        "marca": "Hogar Digital"
-      },
+      "ventas": true,
       "carrito": {
         "estilo": "hogar",
-        "acento": "#3498db"
+        "acento": "#7a4d2b"
       },
       "home": {
         "destino": {
-          "acento": "#3498db",
+          "acento": "#2f5122",
           "modo": "editorial",
           "cinta": [
-            "Envíos a *todo el país*",
-            "*30 días* de garantía",
-            "Atención por *WhatsApp*",
-            "Devolución *gratis* por falla"
+            "🎄 *Navidad* matera",
+            "Envío *gratis* a todo el país",
+            "*10% OFF* por transferencia",
+            "Atención por *WhatsApp*"
           ],
           "portada": {
             "fotos": [
@@ -373,13 +366,13 @@ export const CLIENTES: Record<string, Cliente> = {
         "tema": "destino"
       },
       "cabecera": {
-        "logo": "https://nevux.ar/clientes/hogar-digital/logo-negro.png",
-        "logoBlanco": "https://nevux.ar/clientes/hogar-digital/logo-blanco.png"
+        "logo": "https://nevux.ar/clientes/hogar-digital/logo-mate.png",
+        "logoBlanco": "https://nevux.ar/clientes/hogar-digital/logo-mate-blanco.png"
       },
       "fichaDestino": {
-        "sello": "Hogar Digital · *30 días* de garantía",
+        "sello": "Hogar Digital · *Envío gratis* a todo el país",
         "estilo": "hogar",
-        "chip": "+800 calificaciones en Mercado Libre · +35 años",
+        "chip": "",
         "confianza": [
           {
             "icono": "cambios",
@@ -392,39 +385,230 @@ export const CLIENTES: Record<string, Cliente> = {
             "texto": "Te respondemos por WhatsApp"
           },
           {
-            "icono": "garantia",
-            "titulo": "30 días de garantía",
-            "texto": "Por falla, daño o error"
+            "icono": "camion",
+            "titulo": "Envío gratis",
+            "texto": "A todo el país"
           }
         ],
         "faq": [
           {
+            "p": "¿El envío es gratis?",
+            "r": "Sí, el envío es gratis a todo el país."
+          },
+          {
             "p": "¿Cuánto tarda en llegar?",
-            "r": "Despachamos de lunes a viernes: si comprás antes de las 18 h, sale ese mismo día. Llega en 5 a 6 días hábiles a todo el país."
+            "r": "Llega en 5 a 6 días hábiles."
           },
           {
-            "p": "¿Cuánto cuesta el envío?",
-            "r": "Depende de tu código postal: lo calculás en el carrito antes de pagar. Muchos productos tienen envío gratis."
+            "p": "¿Trae yerba?",
+            "r": "No, el combo no incluye yerba. Trae bolso, termo, mate, bombilla, yerbera y azucarera."
           },
           {
-            "p": "¿Tiene garantía?",
-            "r": "Sí, 30 días desde que lo recibís por falla de fabricación, producto dañado o error en el envío. En esos casos la devolución es gratis y nos encargamos de todo."
+            "p": "¿Hay que curar el mate?",
+            "r": "Sí, por dentro es de calabaza natural. Llenalo con yerba usada y agua caliente (no hirviendo) sin pasar la virola, dejalo 24 horas, raspá suave el interior con una cuchara y repetilo 2 o 3 días."
           },
           {
-            "p": "¿Puedo devolverlo si me arrepiento?",
-            "r": "Sí, dentro de los 10 días corridos desde que lo recibís, sin uso y con su embalaje original."
+            "p": "¿El mate es igual al de la foto?",
+            "r": "Es artesanal: no hay dos iguales y las guardas de la virola pueden variar según disponibilidad."
           },
           {
             "p": "¿Cómo puedo pagar?",
-            "r": "Con tarjeta de crédito o débito y con Mercado Pago, en hasta 12 cuotas."
+            "r": "Con tarjeta, Mercado Pago o transferencia con 10% de descuento."
           },
           {
-            "p": "¿Tengo una duda, a quién le escribo?",
-            "r": "Escribinos por WhatsApp y te atendemos personalmente."
+            "p": "¿Sirve para regalar?",
+            "r": "Sí, es uno de los regalos más elegidos: Navidad, cumpleaños, Día del Padre o egresados."
           }
         ]
       },
-      "packs": []
+      "packs": [],
+      "pro": {
+        "tema": "claro",
+        "fondo": "#fbf6ec",
+        "fuenteTitulo": "Cormorant Garamond",
+        "pesoTitulo": 700,
+        "sello": "Hogar Digital · Equipos materos",
+        "paso1": "Elegí tu equipo",
+        "paso1Icono": "corazon",
+        "presentacion": {
+          "etiqueta": "Equipo matero completo",
+          "titulo": "El mate se comparte. Tu equipo, también.",
+          "resumen": "Bolso · Termo 1 L · Mate · Bombilla · Latas",
+          "texto": "Todo lo que necesitás para matear en casa, en el trabajo o de viaje, guardado en un bolso para llevarlo a donde vayas.",
+          "puntos": [
+            "Termo de acero de 1 litro",
+            "Mate de calabaza natural",
+            "Bolso acolchado con correa",
+            "Envío gratis a todo el país"
+          ],
+          "boton": "Lo quiero"
+        },
+        "problema": {
+          "etiqueta": "Lo que pasa siempre",
+          "titulo": "Armar tu equipo no debería ser un lío",
+          "bajada": "Y por qué con este combo se resuelve.",
+          "items": [
+            {
+              "titulo": "Comprás todo por separado",
+              "texto": "El termo por un lado, el mate por otro, y nada combina."
+            },
+            {
+              "titulo": "Llevar el mate es incómodo",
+              "texto": "El termo, la yerba y el mate sueltos en la mochila."
+            },
+            {
+              "titulo": "No sabés qué regalar",
+              "texto": "Y querés algo que se use todos los días."
+            }
+          ],
+          "solucion": {
+            "etiqueta": "La solución",
+            "titulo": "Con el Equipo Matero Completo",
+            "items": [
+              "Todo combina: el mismo estilo negro en cada pieza.",
+              "Un bolso acolchado con lugar para cada cosa.",
+              "Listo para regalar, con envío gratis a todo el país."
+            ]
+          }
+        },
+        "porque": {
+          "etiqueta": "Qué trae",
+          "titulo": "Seis piezas, un solo equipo",
+          "bajada": "Pensado para matear donde quieras.",
+          "items": [
+            {
+              "titulo": "Bolso matero",
+              "texto": "De cordura, resistente al agua, acolchado y con correa ajustable. 36 × 23 × 13 cm."
+            },
+            {
+              "titulo": "Termo de 1 litro",
+              "texto": "Acero inoxidable, pico cebador y mantiene la temperatura."
+            },
+            {
+              "titulo": "Mate de calabaza",
+              "texto": "Interior de calabaza natural con virola de metal cincelada."
+            },
+            {
+              "titulo": "Bombilla plana",
+              "texto": "Acero inoxidable, 17 cm, fácil de lavar."
+            },
+            {
+              "titulo": "Yerbera y azucarera",
+              "texto": "Forradas en eco cuero, con pico vertedor. 14 y 9,5 cm."
+            }
+          ]
+        },
+        "dorado": "#c9a227",
+        "galeria": {
+          "etiqueta": "Miralo de cerca",
+          "titulo": "Cada pieza, en detalle",
+          "bajada": "Tocá para ver cada parte del equipo.",
+          "items": [
+            {
+              "tab": "Todo",
+              "titulo": "El equipo completo",
+              "texto": "Bolso, termo, mate, bombilla, yerbera y azucarera, todo en el mismo estilo."
+            },
+            {
+              "tab": "Qué trae",
+              "titulo": "Seis piezas",
+              "texto": "Todo lo que necesitás para matear, sin comprar nada aparte (salvo la yerba)."
+            },
+            {
+              "tab": "Bolso",
+              "titulo": "Bolso matero",
+              "texto": "Cordura resistente al agua, acolchado y con correa ajustable."
+            },
+            {
+              "tab": "Por dentro",
+              "titulo": "Todo en su lugar",
+              "texto": "Compartimentos para el termo, el mate y la bombilla."
+            },
+            {
+              "tab": "Termo",
+              "titulo": "Termo de 1 litro",
+              "texto": "Acero inoxidable con pico cebador."
+            },
+            {
+              "tab": "Mate",
+              "titulo": "Mate de calabaza",
+              "texto": "Interior de calabaza natural y virola cincelada."
+            }
+          ]
+        },
+        "oferta": {
+          "etiqueta": "Último paso",
+          "titulo": "Tu próxima ronda empieza acá",
+          "boton": "Agregar al carrito",
+          "garantias": [
+            "Envío gratis a todo el país",
+            "Compra protegida",
+            "10 días para arrepentirte"
+          ]
+        },
+        "envios": "Envío gratis a todo el país"
+      },
+      "comparativa": {
+        "etiqueta": "Comparativa",
+        "titulo": "Este combo vs. armarlo por separado",
+        "bajada": "Lo mismo, sin vueltas.",
+        "marca": "Este combo",
+        "otro": "Por separado",
+        "filas": [
+          "Todo combina en el mismo estilo",
+          "Bolso acolchado para llevarlo",
+          "Envío gratis a todo el país",
+          "Listo para regalar",
+          "Un solo pedido, una sola entrega"
+        ]
+      },
+      "faq": [
+        {
+          "p": "¿El envío es gratis?",
+          "r": "Sí, el envío es gratis a todo el país."
+        },
+        {
+          "p": "¿Cuánto tarda en llegar?",
+          "r": "Llega en 5 a 6 días hábiles."
+        },
+        {
+          "p": "¿Trae yerba?",
+          "r": "No, el combo no incluye yerba. Trae bolso, termo, mate, bombilla, yerbera y azucarera."
+        },
+        {
+          "p": "¿Hay que curar el mate?",
+          "r": "Sí, por dentro es de calabaza natural. Llenalo con yerba usada y agua caliente (no hirviendo) sin pasar la virola, dejalo 24 horas, raspá suave el interior con una cuchara y repetilo 2 o 3 días."
+        },
+        {
+          "p": "¿El mate es igual al de la foto?",
+          "r": "Es artesanal: no hay dos iguales y las guardas de la virola pueden variar según disponibilidad."
+        },
+        {
+          "p": "¿Cómo puedo pagar?",
+          "r": "Con tarjeta, Mercado Pago o transferencia con 10% de descuento."
+        },
+        {
+          "p": "¿Sirve para regalar?",
+          "r": "Sí, es uno de los regalos más elegidos: Navidad, cumpleaños, Día del Padre o egresados."
+        }
+      ],
+      "inicioAProducto": "/productos/equipo-matero-completo/",
+      "css": ":root{--main-background:#fbf6ec!important;--main-foreground:#2a1c10!important;--accent-color:#2f5122!important;--button-background:#2f5122!important;--button-foreground:#fbf6ec!important;--label-background:#7a4d2b!important;--label-foreground:#fbf6ec!important;--label-shipping-background:#2f5122!important;--label-shipping-foreground:#fbf6ec!important;--stock-color:#2f5122!important;--header-background:#fbf6ec!important;--header-foreground:#2f5122!important;--header-badge-background:#7a4d2b!important;--header-badge-foreground:#fbf6ec!important;--header-search-btn-background:#2f5122!important;--header-search-btn-foreground:#fbf6ec!important;--header-desktop-utilities-background:#7a4d2b!important;--header-desktop-utilities-foreground:#fbf6ec!important;--header-desktop-nav-background:#2f5122!important;--header-desktop-nav-foreground:#fbf6ec!important;--header-featured-link-foreground:#7a4d2b!important;--primary-adbar-background:#2f5122!important;--primary-adbar-foreground:#fbf6ec!important;--secondary-adbar-background:#fbf6ec!important;--secondary-adbar-foreground:#2f5122!important;--footer-background:#1b3112!important;--footer-foreground:#f1e4c8!important;--banner-services-background:#2f5122!important;--banner-services-foreground:#fbf6ec!important;--institutional-background:#1b3112!important;--institutional-foreground:#f1e4c8!important;--newsletter-background:#7a4d2b!important;--newsletter-foreground:#fbf6ec!important;--label-shipping-background-80:#2f5122CC!important;--footer-foreground-opacity-40:#f1e4c866!important;--footer-foreground-opacity-60:#f1e4c899!important;--header-foreground-opacity-10:#2f51221A!important;--header-foreground-opacity-20:#2f512233!important;--header-foreground-opacity-30:#2f51224D!important;--header-foreground-opacity-50:#2f512280!important;--main-foreground-opacity-03:#2a1c1008!important;--main-foreground-opacity-05:#2a1c100D!important;--main-foreground-opacity-10:#2a1c101A!important;--main-foreground-opacity-20:#2a1c1033!important;--main-foreground-opacity-30:#2a1c104D!important;--main-foreground-opacity-40:#2a1c1066!important;--main-foreground-opacity-50:#2a1c1080!important;--main-foreground-opacity-60:#2a1c1099!important}a{color:#2f5122}.text-accent,.btn-link{color:#2f5122!important}body{background:#fbf6ec!important}footer,footer .container-fluid,.js-footer,.footer{background:#1b3112!important;color:#f1e4c8!important}footer a,footer h4,footer .h6{color:#f1e4c8!important}",
+      "festivo": {
+        "desde": "2026-11-28T00:00:00-03:00",
+        "hasta": "2026-12-25T23:59:59-03:00",
+        "fecha": "2026-12-24T00:00:00-03:00",
+        "nieve": true,
+        "guirnalda": true,
+        "sello": "Regalo ideal para Navidad",
+        "seccion": {
+          "etiqueta": "Navidad 2026",
+          "titulo": "Este año, regalá un equipo matero",
+          "texto": "Un regalo que se usa todos los días y que se comparte en cada ronda. Llega en su bolso, listo para usar.",
+          "boton": "Quiero regalarlo",
+          "cuentaTexto": "Faltan para Nochebuena"
+        }
+      }
     }
   },
   "perfumez": {

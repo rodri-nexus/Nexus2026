@@ -34,6 +34,10 @@
     whatsapp: '',
     // Productos que no se muestran en las grillas de la home ni en "similares" (expresión regular sobre el nombre). '' = ninguno.
     excluirProductos: '',
+    // Tienda de un solo producto (landing): la home lleva directo a esta ficha. Ej: '/productos/equipo-matero-completo/'. '' = no.
+    inicioAProducto: '',
+    // CSS propio de la tienda (por ejemplo, pasar a los colores de la marca los botones y links de la plantilla). '' = nada.
+    css: '',
     // Efecto 3D en las fotos de producto: se inclinan siguiendo el mouse o el dedo, con un brillo encima.
     // true = tarjetas de la home, grillas de productos y foto principal de la ficha. En celular las tarjetas flotan suaves.
     // O { selectores: ['...'], flotar: false } para elegir dónde.
@@ -113,6 +117,17 @@
   // Tipografía de la tienda (se toma del <body> al arrancar)
   var FONT = 'system-ui,-apple-system,sans-serif';
   Object.keys(CFG).forEach(function (k) { NEVUX[k] = CFG[k]; });
+
+  // Landing de un solo producto: quien entra al inicio va directo a la ficha (se conserva ?query, ej. utm de anuncios)
+  if (NEVUX.inicioAProducto && /^\/?$/.test(location.pathname)) {
+    try { location.replace(NEVUX.inicioAProducto + location.search); return; } catch (e) {}
+  }
+
+  // CSS propio de la tienda (colores de la plantilla que no maneja Nevux)
+  if (NEVUX.css) {
+    var cssP = document.createElement('style'); cssP.id = 'nvx-css-propio'; cssP.textContent = NEVUX.css;
+    (document.head || document.documentElement).appendChild(cssP);
+  }
 
   // Evento con fecha: según el momento, cambia la cuenta regresiva, la cinta y los packs (ver "evento" arriba)
   var EVENTO = null; // 'antes' | 'durante' | null
@@ -421,13 +436,15 @@
       tx: osc ? '#ffffff' : '#141414', sub: osc ? '#a3a3a3' : '#5f6368',
       card: osc ? '#151515' : '#ffffff', borde: osc ? 'rgba(255,255,255,.12)' : '#e7e2de',
       suave: osc ? '#1d1d1d' : '#f6f3f1', verde: '#15803d',
-      tit: osc ? "Anton,'Archivo Black',sans-serif" : "'Archivo',Inter,sans-serif"
+      tit: P.fuenteTitulo ? "'" + P.fuenteTitulo + "',Georgia,serif" : (osc ? "Anton,'Archivo Black',sans-serif" : "'Archivo',Inter,sans-serif"),
+      pesoTit: P.fuenteTitulo ? (P.pesoTitulo || 700) : (osc ? 400 : 800)
     };
   }
   function proFuentes() {
     if (document.querySelector('#nvx-pro-f')) return;
     var lk = document.createElement('link'); lk.id = 'nvx-pro-f'; lk.rel = 'stylesheet';
-    lk.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap';
+    var P = NEVUX.pro || {}, extra = P.fuenteTitulo ? '&family=' + encodeURIComponent(P.fuenteTitulo).replace(/%20/g, '+') + ':wght@500;600;700' : '';
+    lk.href = 'https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800' + extra + '&display=swap';
     document.head.appendChild(lk);
   }
   var PRO_IC = {
@@ -450,7 +467,7 @@
     var P = NEVUX.pro || {}, T = proTema(), C = T.C, money = d.money, esc = hEsc;
     proFuentes();
     hCss('nvx-pa-css',
-      '#single-product .js-product-name,#single-product h1{font-family:' + T.tit + '!important;font-weight:' + (T.osc ? 400 : 800) + '!important;' + (T.osc ? 'text-transform:uppercase;' : '') + 'letter-spacing:' + (T.osc ? '.01em' : '-.01em') + '!important;line-height:1.05!important}' +
+      '#single-product .js-product-name,#single-product h1{font-family:' + T.tit + '!important;font-weight:' + T.pesoTit + '!important;' + (T.osc ? 'text-transform:uppercase;' : '') + 'letter-spacing:' + (T.osc ? '.01em' : '-.01em') + '!important;line-height:1.05!important}' +
       '.nvx-ps0{text-align:left;font:600 10.5px/1.3 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a;margin:6px 0 0}.nvx-ps0 b{color:#b08d3c}.nvx-ps0 i{font-style:normal;display:block;color:#c9a227;letter-spacing:.2em;font-size:15px;margin-top:4px}' +
       '.nvx-esc{margin:14px 0 16px;font-family:Inter,sans-serif;text-align:left;color:#141414}' +
       '.nvx-esc .lp{display:flex;align-items:center;gap:12px;padding:2px 4px}.nvx-esc .lp i{width:22px;height:22px;color:#141414}.nvx-esc .lp svg{width:22px;height:22px}' +
@@ -498,7 +515,7 @@
       }
       if (d.cuotasSin > 1) h += '<span class="fl">⌄</span><div class="cq"><i>' + PRO_IC.tarjeta + '</i><div>' + d.cuotasSin + ' cuotas<br>sin interés<span>con débito / medios disponibles</span></div><strong>' + money(precio / d.cuotasSin) + '<small>por cuota</small></strong></div>';
       pb.insertAdjacentHTML('afterend', '<div class="nvx-esc">' + h + '</div><div class="nvx-3p">' +
-        [[PRO_IC.remera, (P.paso1 || 'Elegí color y talle')], [PRO_IC.carrito, 'Agregá al carrito'], [PRO_IC.camion, 'Recibí en tu casa']].map(function (x, i) {
+        [[PRO_IC[P.paso1Icono] || PRO_IC.remera, (P.paso1 || 'Elegí color y talle')], [PRO_IC.carrito, 'Agregá al carrito'], [PRO_IC.camion, 'Recibí en tu casa']].map(function (x, i) {
           return '<div><em>' + (i + 1) + '</em><i>' + x[0] + '</i>' + esc(x[1]) + '</div>';
         }).join('') + '</div>');
       pb.style.display = 'none';
@@ -515,7 +532,7 @@
       '.nvx-pro *{box-sizing:border-box}.nvx-pro-in{max-width:720px;margin:0 auto;padding:46px 16px 60px}' +
       '.nvx-pro section{margin:0 0 58px}.nvx-pro section:last-child{margin-bottom:0}' +
       '.nvx-pro .eb{font:700 10.5px/1 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:' + (T.osc ? '#bdbdbd' : C) + ';margin:0 0 12px;text-align:center}' +
-      '.nvx-pro h2{margin:0 0 10px;font:clamp(30px,8.4vw,46px)/1 ' + T.tit + ';' + tc + 'text-align:center;color:' + T.tx + '}' +
+      '.nvx-pro h2{margin:0 0 10px;font:' + (P.fuenteTitulo ? T.pesoTit + ' ' : '') + 'clamp(30px,8.4vw,46px)/1 ' + T.tit + ';' + tc + 'text-align:center;color:' + T.tx + '}' +
       '.nvx-pro p.bj{margin:0 auto 22px;max-width:520px;text-align:center;font-size:14.5px;line-height:1.55;color:' + T.sub + '}' +
       '.nvx-pro .bt{position:relative;overflow:hidden;display:block;width:100%;background:' + C + ';color:' + CT + '!important;border:0;border-radius:' + (T.osc ? '10px' : '12px') + ';padding:17px 20px;font:800 14px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:center;cursor:pointer;text-decoration:none!important}' +
       '.nvx-pro .pls{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}.nvx-pro .pls span{display:inline-flex;align-items:center;gap:6px;border:1px solid ' + T.borde + ';border-radius:999px;padding:7px 12px;font:700 12px/1 Inter,sans-serif;color:' + T.tx + '}.nvx-pro .pls span.ac{background:' + C + ';border-color:' + C + ';color:' + CT + '}' +
@@ -560,7 +577,16 @@
       '.nvx-pro .fq summary:after{content:"+";margin-left:auto;font-size:22px;font-weight:300;transition:transform .3s}.nvx-pro .fq details[open] summary:after{transform:rotate(45deg)}.nvx-pro .fq details div{padding:0 0 16px 34px;font-size:14px;line-height:1.55;color:' + T.sub + '}' +
       // Entrada al aparecer en pantalla (E4): sube y aparece con rebote
       '.nvx-pro .rev{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s cubic-bezier(.175,.885,.32,1.275)}.nvx-pro .rev.vis-on{opacity:1;transform:none}' +
-      '@media (prefers-reduced-motion:reduce){.nvx-pro .rev,.nvx-pro .cmp .col,.nvx-pro .cmp .ci{transition:none;opacity:1;transform:none}.nvx-brillo:after{animation:none}}');
+      // Comparativa atada al scroll: la columna de la marca baja a medida que se baja y cada tilde aparece cuando la columna llega a su fila
+      '.nvx-pro .cmp.sc .col{transform-origin:50% 0;transition:transform .12s linear}.nvx-pro .cmp.sc.go .ci{opacity:0;transform:scale(.3)}.nvx-pro .cmp.sc tr.on .ci{opacity:1;transform:none;transition-delay:0s!important}' +
+      // Movimiento premium: línea dorada que se dibuja bajo cada título, tarjetas que entran de a una, foto con zoom lento e íconos que se dibujan
+      '.nvx-pro h2:after{content:"";display:block;width:0;height:2px;margin:14px auto 0;background:linear-gradient(90deg,transparent,' + (P.dorado || '#c9a227') + ',transparent);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .25s}' +
+      '.nvx-pro .pres h2:after{margin-left:0;background:linear-gradient(90deg,' + (P.dorado || '#c9a227') + ',transparent)}.nvx-pro .rev.vis-on h2:after{width:120px}' +
+      '.nvx-pro .rev .g2>*{opacity:0;transform:translateY(18px) scale(.97);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}.nvx-pro .rev.vis-on .g2>*{opacity:1;transform:none}' +
+      '.nvx-pro .rev.vis-on .g2>*:nth-child(2){transition-delay:.12s}.nvx-pro .rev.vis-on .g2>*:nth-child(3){transition-delay:.24s}.nvx-pro .rev.vis-on .g2>*:nth-child(4){transition-delay:.36s}.nvx-pro .rev.vis-on .g2>*:nth-child(5){transition-delay:.48s}' +
+      '.nvx-pro .ft img{transform:scale(1.12);transition:transform 6s cubic-bezier(.2,.7,.2,1)}.nvx-pro .rev.vis-on .ft img{transform:scale(1)}' +
+      '.nvx-pro .pq i svg{stroke-dasharray:80;stroke-dashoffset:80}.nvx-pro .rev.vis-on .pq i svg{animation:nvxDib 1.6s linear forwards}@keyframes nvxDib{to{stroke-dashoffset:0}}' +
+      '@media (prefers-reduced-motion:reduce){.nvx-pro .rev,.nvx-pro .cmp .col,.nvx-pro .cmp .ci,.nvx-pro .rev .g2>*,.nvx-pro .ft img{transition:none;opacity:1;transform:none}.nvx-pro .pq i svg{stroke-dashoffset:0;animation:none}.nvx-brillo:after{animation:none}}');
     // Fotos reales del producto
     var fotos = [];
     [].forEach.call(root.querySelectorAll('.js-product-slide img, .js-swiper-product img, img[data-srcset*="/products/"], img[src*="/products/"], .gal img'), function (im) {
@@ -594,11 +620,21 @@
         (PR.puntos && PR.puntos.length ? '<div class="g2">' + PR.puntos.slice(0, 4).map(function (t) { return '<div class="ck"><i>' + PRO_IC.check + '</i>' + esc(t) + '</div>'; }).join('') + '</div>' : '') +
         '<button type="button" class="bt nvx-brillo nvx-pro-go">' + esc(PR.boton || 'Comprar ahora') + '</button>' + pastillas(true) + '</section>';
     }
+    // 1b) Modo festivo (Navidad): sección de regalo con cuenta regresiva real hasta la fecha
+    var FE = festivoActivo();
+    if (FE && FE.seccion) {
+      var FS = FE.seccion;
+      html += '<section class="rev nvx-fe-s"><div class="nvx-fe-c"><div class="nvx-fe-reg">' + FE_REGALO + '</div>' +
+        '<div class="eb">' + esc(FS.etiqueta || 'Navidad') + '</div><h2>' + esc(FS.titulo || 'Este año, regalá algo que se use todos los días') + '</h2>' +
+        (FS.texto ? '<p class="bj">' + esc(FS.texto) + '</p>' : '') +
+        (FE.fecha ? '<div class="nvx-fe-cr" data-h="' + esc(FE.fecha) + '"><small>' + esc(FS.cuentaTexto || 'Faltan para Nochebuena') + '</small><div><span><b>0</b>días</span><span><b>0</b>hs</span><span><b>0</b>min</span><span><b>0</b>seg</span></div></div>' : '') +
+        '<button type="button" class="bt nvx-brillo nvx-pro-go">' + esc(FS.boton || 'Quiero regalarlo') + '</button></div></section>';
+    }
     // 2) Foto del producto con el recuadro de transferencia
     if (fotos[0] && (d.transf > 0 || d.cuotasSin > 1)) {
       html += '<section class="rev"><div class="ft"><img src="' + esc(fotos[0]) + '" alt="" loading="lazy"><div>' +
         (d.transf > 0 ? d.transf + '% OFF pagando por transferencia' : d.cuotasSin + ' cuotas sin interés') +
-        '<small>' + (d.transf > 0 && d.cuotasSin > 1 ? 'O con tarjeta, en ' + d.cuotasSin + ' cuotas sin interés.' : 'Precio final ' + money(d.precio)) + '</small></div></div></section>';
+        '<small>' + (d.transf > 0 && d.cuotasSin > 1 ? 'O con tarjeta, en ' + d.cuotasSin + ' cuotas sin interés.' : d.transf > 0 ? 'Te queda en ' + money(d.precio * (1 - d.transf / 100)) : 'Precio final ' + money(d.precio)) + '</small></div></div></section>';
     }
     // 3) Confianza en 2×2
     var CF = P.confianza || [
@@ -684,7 +720,24 @@
       var ubicar = function () { col.style.left = th.offsetLeft + 'px'; col.style.width = th.offsetWidth + 'px'; };
       ubicar(); window.addEventListener('resize', ubicar);
     }
-    var mostrar = function (el) { el.classList.add('vis-on'); var c = el.querySelector('.cmp'); if (c) setTimeout(function () { c.classList.add('go'); }, 250); };
+    var cmpSc = cmp && P.comparativaScroll !== false && !(window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches);
+    if (cmpSc) {
+      cmp.classList.add('sc');
+      var filas = [].slice.call(cmp.querySelectorAll('tr')).slice(1), pend = false;
+      var seguir = function () {
+        pend = false;
+        var r = cmp.getBoundingClientRect(), vh = window.innerHeight;
+        // 0 cuando la tabla asoma por abajo de la pantalla, 1 cuando su final llega a unos 3/4 de la pantalla
+        var k = Math.min(1, Math.max(0, (vh * 0.8 - r.top) / (r.height * 0.85 + vh * 0.05)));
+        col.style.transform = 'scaleY(' + k.toFixed(3) + ')';
+        cmp.classList.toggle('go', k > 0.02);
+        var base = col.offsetTop, alto = col.offsetHeight || 1;
+        filas.forEach(function (tr) { tr.classList.toggle('on', k * alto >= tr.offsetTop + tr.offsetHeight * 0.6 - base); });
+      };
+      var pedir = function () { if (!pend) { pend = true; requestAnimationFrame(seguir); } };
+      window.addEventListener('scroll', pedir, { passive: true }); window.addEventListener('resize', pedir); seguir();
+    }
+    var mostrar = function (el) { el.classList.add('vis-on'); var c = el.querySelector('.cmp'); if (c && !cmpSc) setTimeout(function () { c.classList.add('go'); }, 250); };
     var revs = box.querySelectorAll('.rev');
     if ('IntersectionObserver' in window) {
       var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { mostrar(e.target); io.unobserve(e.target); } }); }, { threshold: 0.18 });
@@ -702,6 +755,7 @@
         box.querySelector('.vtx span').textContent = it.texto || '';
       });
     });
+    if (FE) festivoArrancar(box, FE, T);
     // Botones que llevan a la compra
     [].forEach.call(box.querySelectorAll('.nvx-pro-go'), function (b) {
       b.addEventListener('click', function () {
@@ -709,6 +763,78 @@
         window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
       });
     });
+  }
+
+  // ===== MODO FESTIVO (NEVUX.festivo) =====
+  // { desde, hasta, fecha (cuenta regresiva), nieve: true, guirnalda: true, sello: 'texto', seccion: { etiqueta, titulo, texto, boton, cuentaTexto } }
+  // Solo se muestra entre "desde" y "hasta". La cuenta regresiva es hasta una fecha real (Nochebuena), no una promo inventada.
+  var FE_REGALO = '<svg viewBox="0 0 120 120" aria-hidden="true"><g class="tp"><rect x="18" y="38" width="84" height="20" rx="4" fill="#b3261e"/><rect x="54" y="38" width="12" height="20" fill="#d4a017"/>' +
+    '<path d="M60 38c-10-16-30-18-30-6 0 8 16 8 30 6zm0 0c10-16 30-18 30-6 0 8-16 8-30 6z" fill="none" stroke="#d4a017" stroke-width="5" stroke-linejoin="round"/></g>' +
+    '<rect x="24" y="58" width="72" height="48" rx="4" fill="#c8102e"/><rect x="54" y="58" width="12" height="48" fill="#d4a017"/><rect x="24" y="58" width="72" height="6" fill="rgba(0,0,0,.15)"/></svg>';
+  function festivoActivo() {
+    var F = NEVUX.festivo; if (!F) return null;
+    var t = Date.now();
+    if (F.desde && t < new Date(F.desde).getTime()) return null;
+    if (F.hasta && t > new Date(F.hasta).getTime()) return null;
+    return F;
+  }
+  function festivoArrancar(box, F, T) {
+    var DO = (NEVUX.pro && NEVUX.pro.dorado) || '#c9a227';
+    hCss('nvx-fe-css',
+      '.nvx-fe-s .nvx-fe-c{position:relative;overflow:hidden;border-radius:24px;padding:34px 18px 26px;text-align:center;color:#fbf6ec;background:radial-gradient(circle at 50% 0%,' + T.C + ' 0%,#14260d 75%);box-shadow:0 0 0 1px ' + DO + '55,0 24px 60px rgba(0,0,0,.25)}' +
+      '.nvx-fe-s .nvx-fe-c:before{content:"";position:absolute;inset:10px;border:1px dashed ' + DO + '88;border-radius:18px;pointer-events:none}' +
+      '.nvx-fe-s .eb{color:' + DO + '!important}.nvx-fe-s h2{color:#fbf6ec!important}.nvx-fe-s p.bj{color:rgba(251,246,236,.8)!important}' +
+      '.nvx-fe-reg{width:96px;height:96px;margin:0 auto 10px;animation:nvxFlo 3.2s ease-in-out infinite}.nvx-fe-reg svg{width:100%;height:100%;overflow:visible}.nvx-fe-reg .tp{transform-origin:60px 58px;animation:nvxTapa 3.2s ease-in-out infinite}' +
+      '@keyframes nvxFlo{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes nvxTapa{0%,70%,100%{transform:none}80%{transform:translateY(-7px) rotate(-6deg)}90%{transform:translateY(-3px) rotate(3deg)}}' +
+      '.nvx-fe-cr{margin:6px 0 20px}.nvx-fe-cr small{display:block;font:700 10px/1 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:' + DO + ';margin-bottom:10px}' +
+      '.nvx-fe-cr div{display:flex;justify-content:center;gap:8px}.nvx-fe-cr span{min-width:62px;background:rgba(251,246,236,.1);border:1px solid rgba(251,246,236,.22);border-radius:12px;padding:10px 6px 8px;font:600 9.5px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:rgba(251,246,236,.7)}' +
+      '.nvx-fe-cr b{display:block;font:800 26px/1 Inter,sans-serif;color:#fbf6ec;margin-bottom:6px;font-variant-numeric:tabular-nums}' +
+      '.nvx-fe-s .bt{background:' + DO + '!important;color:#14260d!important;font-weight:800}' +
+      // Guirnalda de luces arriba de la landing
+      '.nvx-fe-g{position:absolute;left:0;right:0;top:0;height:34px;pointer-events:none;overflow:hidden}.nvx-fe-g svg{position:absolute;inset:0;width:100%;height:100%}' +
+      '.nvx-fe-g i{position:absolute;width:8px;height:11px;margin-left:-4px;border-radius:50% 50% 45% 45%;animation:nvxLuz 1.6s ease-in-out infinite}.nvx-fe-g i:nth-of-type(3n+2){animation-delay:.5s}.nvx-fe-g i:nth-of-type(3n){animation-delay:1s}' +
+      '@keyframes nvxLuz{0%,100%{opacity:1;box-shadow:0 0 8px 2px currentColor}50%{opacity:.35;box-shadow:none}}' +
+      // Sello sobre la foto principal
+      '.nvx-fe-sello{position:absolute;z-index:5;left:10px;top:10px;display:flex;align-items:center;gap:6px;background:#b3261e;color:#fff;border-radius:999px;padding:8px 13px;font:800 11px/1 Inter,sans-serif;letter-spacing:.06em;box-shadow:0 8px 18px rgba(0,0,0,.25);animation:nvxSel 2.8s ease-in-out infinite}' +
+      '@keyframes nvxSel{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scale(1.04)}}' +
+      '.nvx-fe-cv{position:fixed;inset:0;z-index:2;pointer-events:none}' +
+      '@media (prefers-reduced-motion:reduce){.nvx-fe-reg,.nvx-fe-reg .tp,.nvx-fe-g i,.nvx-fe-sello{animation:none}.nvx-fe-cv{display:none}}');
+    // Guirnalda
+    if (F.guirnalda !== false && !box.querySelector('.nvx-fe-g')) {
+      var cols = ['#c8102e', DO, '#3f7d2c'], luces = '', cable = 'M0 6';
+      for (var i = 0; i < 22; i++) { var x = 2.3 + i * 4.55, y = 8 + Math.abs(Math.sin(i * 0.72)) * 10; cable += ' L' + x.toFixed(1) + ' ' + y.toFixed(1); luces += '<i style="left:' + x.toFixed(1) + '%;top:' + (y + 2).toFixed(1) + 'px;background:' + cols[i % 3] + ';color:' + cols[i % 3] + '"></i>'; }
+      box.insertAdjacentHTML('afterbegin', '<div class="nvx-fe-g"><svg viewBox="0 0 100 34" preserveAspectRatio="none"><path d="' + cable + ' L100 6" stroke="#3a2a1a" stroke-width="1.2" fill="none" vector-effect="non-scaling-stroke"/></svg>' + luces + '</div>');
+      box.style.paddingTop = '24px';
+    }
+    // Sello en la foto principal
+    if (F.sello) {
+      var gal = document.querySelector('[data-store^="product-image"], .js-swiper-product, .product-slider, .js-product-slide');
+      if (gal && !document.querySelector('.nvx-fe-sello')) { var gp = gal.closest('[data-store^="product-image"]') || gal; if (getComputedStyle(gp).position === 'static') gp.style.position = 'relative'; gp.insertAdjacentHTML('afterbegin', '<div class="nvx-fe-sello">🎁 ' + hEsc(F.sello) + '</div>'); }
+    }
+    // Cuenta regresiva hasta la fecha real
+    var cr = box.querySelector('.nvx-fe-cr');
+    if (cr) {
+      var fin = new Date(cr.getAttribute('data-h')).getTime(), bs = cr.querySelectorAll('b');
+      var tic = function () { var r = Math.max(0, fin - Date.now()) / 1000; [Math.floor(r / 86400), Math.floor(r % 86400 / 3600), Math.floor(r % 3600 / 60), Math.floor(r % 60)].forEach(function (v, k) { bs[k].textContent = v; }); };
+      tic(); setInterval(tic, 1000);
+    }
+    // Copos y destellos dorados que caen suaves (pocos, livianos, se frenan si la pestaña no se ve)
+    if (F.nieve !== false && window.matchMedia && !matchMedia('(prefers-reduced-motion:reduce)').matches && !document.querySelector('.nvx-fe-cv')) {
+      var cv = document.createElement('canvas'); cv.className = 'nvx-fe-cv'; document.body.appendChild(cv);
+      var cx = cv.getContext('2d'), W, H, dpr = Math.min(2, window.devicePixelRatio || 1), ps = [];
+      var tam = function () { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+      tam(); addEventListener('resize', tam);
+      for (var k = 0; k < (W < 600 ? 26 : 44); k++) ps.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.4, v: .25 + Math.random() * .55, o: Math.random() * 6.28, d: Math.random() < .45 });
+      var paso = function () {
+        if (!document.hidden) {
+          cx.clearRect(0, 0, W, H);
+          ps.forEach(function (q) { q.y += q.v; q.o += .012; q.x += Math.sin(q.o) * .35; if (q.y > H + 6) { q.y = -6; q.x = Math.random() * W; }
+            cx.beginPath(); cx.arc(q.x, q.y, q.r, 0, 6.283); cx.fillStyle = q.d ? 'rgba(201,162,39,.55)' : 'rgba(160,170,150,.35)'; cx.fill(); });
+        }
+        requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    }
   }
 
   // Botón de compra: brillo que lo cruza, onda donde se toca y "Agregado ✓" (E5 y E10). No frena el envío del formulario.
@@ -2570,13 +2696,13 @@
       });
     };
     var conProductos = function (cb) {
-      try { var c = JSON.parse(sessionStorage.getItem('nvx-prods') || 'null'); if (c && c.length >= 3) return cb(c); } catch (e) {}
+      try { var c = JSON.parse(sessionStorage.getItem('nvx-prods2') || 'null'); if (c && c.t > Date.now() - 1800000 && c.l && c.l.length) return cb(c.l); } catch (e) {}
       var aca = leer(document);
       if (aca.length >= 6) return cb(aca);
       fetch('/productos/').then(function (r) { return r.text(); }).then(function (h) {
         var lista = leer(new DOMParser().parseFromString(h, 'text/html'));
         if (lista.length < 3) lista = aca;
-        try { sessionStorage.setItem('nvx-prods', JSON.stringify(lista.slice(0, 40))); } catch (e) {}
+        try { sessionStorage.removeItem('nvx-prods'); sessionStorage.setItem('nvx-prods2', JSON.stringify({ t: Date.now(), l: lista.slice(0, 40) })); } catch (e) {}
         cb(lista);
       }).catch(function () { cb(aca); });
     };
@@ -3791,9 +3917,9 @@
     var ft = document.querySelector('footer[data-store="footer"], footer.js-footer, [data-store="footer"]');
     if (!ft || ft.classList.contains('nvx-df')) return;
     ft.classList.add('nvx-df');
-    var F = '.nvx-df';
+    var F = '.nvx-df', PF = (NEVUX.marca && NEVUX.marca.pie) || '#0B0B0B';
     hCss('nvx-df-css',
-      F + ',' + F + ' .footer-colors,' + F + ' [class*="footer-"]:not(.footer-legal):not(.js-footer-legal){background:#0B0B0B!important;background-color:#0B0B0B!important;border-color:rgba(255,255,255,.12)!important}' +
+      F + ',' + F + ' .footer-colors,' + F + ' [class*="footer-"]:not(.footer-legal):not(.js-footer-legal){background:' + PF + '!important;background-color:' + PF + '!important;border-color:rgba(255,255,255,.12)!important}' +
       F + '{margin-top:0!important;border-top:0!important;box-shadow:none!important;color:#fff}' + F + ' *{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}' +
       F + ' h2,' + F + ' h3,' + F + ' h4,' + F + ' .h1,' + F + ' .h2,' + F + ' .h3,' + F + ' .h4,' + F + ' .h5,' + F + ' .h6,' + F + ' .footer-title,' + F + ' .font-big{font-family:"Dela Gothic One","Archivo Black",sans-serif!important;font-weight:400!important;letter-spacing:.02em!important;color:#fff!important;text-transform:uppercase}' +
       F + ' a,' + F + ' p,' + F + ' span,' + F + ' li,' + F + ' small{color:rgba(255,255,255,.78)!important;text-transform:uppercase;letter-spacing:.08em;font-size:12px}' + F + ' a:hover{color:#fff!important}' +
@@ -3816,10 +3942,10 @@
     if (!CG) return;
     CG = CG === true ? {} : CG;
     // Sugeridos: si todavía no hay productos guardados, se traen del catálogo una sola vez
-    if (CG.sugeridos) { try { if (!(JSON.parse(sessionStorage.getItem('nvx-prods') || '[]') || []).length) fetch('/productos/').then(function (r) { return r.text(); }).then(function (h) {
+    if (CG.sugeridos) { try { var c2 = JSON.parse(sessionStorage.getItem('nvx-prods2') || 'null'); if (!(c2 && c2.t > Date.now() - 1800000 && c2.l && c2.l.length)) fetch('/productos/').then(function (r) { return r.text(); }).then(function (h) {
       var d = new DOMParser().parseFromString(h, 'text/html'), vistos = {};
       var l = [].slice.call(d.querySelectorAll('.js-item-product, .js-product-container')).map(productoDeTarjeta).filter(function (x) { if (!x || !x.nombre || vistos[x.url]) return false; vistos[x.url] = 1; return true; });
-      if (l.length) sessionStorage.setItem('nvx-prods', JSON.stringify(l.slice(0, 40)));
+      if (l.length) { sessionStorage.removeItem('nvx-prods'); sessionStorage.setItem('nvx-prods2', JSON.stringify({ t: Date.now(), l: l.slice(0, 40) })); }
     }).catch(function () {}); } catch (e) {} }
     var monto = CG.envioGratis || NEVUX.envioGratisDesde || 0, A = CG.acento || (NEVUX.home && NEVUX.home.destino && NEVUX.home.destino.acento) || '#e3262f';
     var RS = (CG.resenas || (NEVUX.home && NEVUX.home.destino && NEVUX.home.destino.resenas && NEVUX.home.destino.resenas.items) || NEVUX.resenas || []).filter(function (r) { return r && r.texto; });
@@ -3931,7 +4057,7 @@
       }
       // Sugeridos: "Sumá y llegá al envío gratis" con productos reales de la tienda (carrito.sugeridos)
       if (CG.sugeridos && !box.querySelector('.nvx-cg-sg')) {
-        var SP = []; try { SP = JSON.parse(sessionStorage.getItem('nvx-prods') || '[]') || []; } catch (e) {}
+        var SP = []; try { SP = (JSON.parse(sessionStorage.getItem('nvx-prods2') || 'null') || {}).l || []; } catch (e) {}
         var EXc = NEVUX.excluirProductos ? new RegExp(NEVUX.excluirProductos, 'i') : null;
         var enCarro = [].map.call(lista.querySelectorAll('.cart-item-name'), function (x) { return x.textContent.trim().toLowerCase(); });
         SP = SP.filter(function (x) { return x && x.nombre && x.url && x.foto && !(EXc && EXc.test(x.nombre)) && enCarro.indexOf(x.nombre.trim().toLowerCase()) < 0; }).slice(0, 8);
