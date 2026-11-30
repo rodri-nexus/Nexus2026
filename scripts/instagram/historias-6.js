@@ -71,5 +71,16 @@ module.exports = {
     { ...N, archivo: "1205-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
       titulo: '¿Tienda online o <span class="oro">página web</span>?',
       texto: "Cuál necesita tu negocio, según cómo vendés. Con los precios de Nevux 📌", boton: "Miralo en el perfil", pie: "Comentá WEB o TIENDA 👇" },
+
+    // Dom 6/12 · reel animado: el portero de Google (sitios web)
+    { ...N, archivo: "1206-1", tipo: "portada", eyebrow: "Probá esto 🎄",
+      titulo: 'Buscá tu negocio <span class="oro">en Google</span>. ¿Aparece?',
+      sub: "Contestame con la encuesta 👇 A las 19:30 te muestro las 6 preguntas que te hace Google." },
+    { ...N, archivo: "1206-2", tipo: "punto", num: "UN DATO PARA TU NEGOCIO",
+      titulo: 'Tu ficha de Google <span class="oro">es gratis</span>',
+      texto: "Con fotos, horario, dirección y WhatsApp, te encuentran cuando te buscan cerca.<br><br>Si todavía no la reclamaste, <b>es lo primero</b>.",
+      pie: "🎄 Perfil de empresa en Google" },
+    { ...N, archivo: "1206-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
+      titulo: '¿Cuántas <span class="oro">pasás vos</span>?', img: "capturas/reel-portero.jpg", pie: "Comentá WEB 👇" },
   ],
 };

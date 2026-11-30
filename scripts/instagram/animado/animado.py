@@ -67,6 +67,24 @@ GUIONES = {
       dict(id="orden", voz="Mismas cosas, orden contrario. Uno paga anuncios y reza para vender. El otro arma la tienda que vende, y después trae gente."),
       dict(id="cierre", voz="¿Vos cuál de los dos sos? Comentá tienda, y te digo qué te falta."),
     ]),
+  # Estructura del Reel de 58 mil (05/12, sitios web): el portero de Google te hace 6 preguntas, cada "no" es una cruz, repaso y "Comentá WEB".
+  "portero": dict(
+    html="portero.html", piezas=0,
+    portada=["¿Por qué tu negocio", "no aparece en Google?"],
+    cierre=dict(palabra="WEB", resto="y te armo una muestra gratis"),
+    claves=[],
+    escenas=[
+      dict(id="gancho", voz="Querés que tu negocio aparezca en Google. Pero en la puerta hay un portero… y te hace seis preguntas."),
+      dict(id="q1", no="No", voz="Uno: ¿tenés tu ficha de Google, con fotos y horarios? No."),
+      dict(id="q2", no="Solo", voz="Dos: ¿tenés página propia, o solo Instagram? Solo Instagram."),
+      dict(id="q3", no="Tampoco", voz="Tres: ¿le pediste a Google que la encuentre? Tampoco."),
+      dict(id="q4", no="Inicio", voz="Cuatro: ¿el título dice qué hacés y dónde? Dice: Inicio."),
+      dict(id="q5", no="eternidad", voz="Cinco: ¿carga rápido en el celular? Tarda una eternidad."),
+      dict(id="q6", no="No", voz="Seis: ¿tiene tu dirección, tu horario y tu WhatsApp? No."),
+      dict(id="repaso", voz="Seis preguntas, seis no. ¿Y te quejás de que no aparecés?"),
+      dict(id="giro", voz="Una página bien hecha ya viene con las seis. Y el portero, te deja pasar."),
+      dict(id="cierre", voz="¿Tu negocio no aparece en Google? Comentá web, y te armo una muestra gratis."),
+    ]),
 }
 
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())
@@ -90,6 +108,7 @@ def main():
                 marcas.setdefault(norm(w), a)
                 palabras.append([t + a, t + b, w, norm(w) in claves])
             if e.get("fix"): marcas["__fix"] = marcas[norm(e["fix"])]
+            if e.get("no"): marcas["__no"] = [a for a, b, w in pal if norm(w) == norm(e["no"])][-1]  # última vez que dice esa palabra (la respuesta)
             escenas.append(dict(id=e["id"], ini=t, fin=t + d, marcas=marcas))
             fl.write(f"file '{wav}'\n")
             t += d
