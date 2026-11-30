@@ -77,7 +77,8 @@ def main():
     voz = os.path.join(tmp, "voz.m4a")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista, "-af", f"apad=whole_dur={total}", "-c:a", "aac", "-b:a", "192k", voz], check=True)
     gan = escenas[0]
-    guion = dict(escenas=escenas, palabras=palabras, piezas=g.get("piezas") or sum(1 for e in escenas if re.match(r"p\d$", e["id"])), html=g.get("html", "escena.html"),
+    guion = dict(escenas=escenas, palabras=palabras, piezas=g.get("piezas") or sum(1 for e in escenas if re.match(r"p\d$", e["id"])), html=g.get("html", "escena.html"), subtitulos=bool(os.environ.get("SUBTITULOS")),  # sin subtítulos por defecto (pedido de Rodrigo, 02/12)
+                
                  cierre=g["cierre"], portada=g["portada"], portadaT=gan["ini"] + gan["marcas"].get("nadie", gan["fin"] - gan["ini"] - 1.0) + 0.6)
     gj = os.path.join(tmp, "guion.json"); json.dump(guion, open(gj, "w"))
     if os.environ.get("PRUEBA"):  # solo unos cuadros sueltos (2 por escena), para revisar el dibujo

@@ -272,7 +272,7 @@ function render(T, portada) {
   o += e.id === "cierre" ? cierre(e, lt, T) : escena(e, lt, T);
   o += nieve(T) + guirnalda(T) + bolitas(T, e.id === "final" || e.id === "cierre" ? G.piezas : hechas, actual);
   if (portada) o += `<g transform="translate(540 1590)"><rect x="-470" y="-120" width="940" height="240" rx="36" fill="#18181b"/><text y="-18" text-anchor="middle" font-family="M" font-size="84" fill="#fff">${esc(portada[0])}</text><text y="78" text-anchor="middle" font-family="M" font-size="84" fill="${C.oro}">${esc(portada[1])}</text></g>`;
-  else if (e.id !== "cierre") o += subtitulo(T) + `<text x="540" y="1860" text-anchor="middle" font-family="I" font-size="34" fill="#a1a1aa">@nevux.app</text>`;
+  else if (e.id !== "cierre") o += (G.subtitulos ? subtitulo(T) : "") + `<text x="540" y="1860" text-anchor="middle" font-family="I" font-size="34" fill="#a1a1aa">@nevux.app</text>`;
   document.getElementById("s").innerHTML = o;
 }
 function cargar(g) {

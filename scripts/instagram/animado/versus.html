@@ -153,7 +153,7 @@ function render(T, portada) {
     o += ronda(e, lt, T) + pista(T);
   }
   if (portada) o += `<g transform="translate(540 1650)"><rect x="-480" y="-130" width="960" height="260" rx="36" fill="#18181b" stroke="${C.oro}" stroke-width="4"/><text y="-20" text-anchor="middle" font-family="M" font-size="80" fill="#fff">${esc(portada[0])}</text><text y="80" text-anchor="middle" font-family="M" font-size="80" fill="${C.oro}">${esc(portada[1])}</text></g>`;
-  else if (id !== "cierre") o += subtitulo(T);
+  else if (id !== "cierre" && G.subtitulos) o += subtitulo(T);
   document.getElementById("s").innerHTML = o;
 }
 function cargar(g) { G = g; G.hechas = () => 0; }
