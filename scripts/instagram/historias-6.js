@@ -59,5 +59,17 @@ module.exports = {
       pie: "🎄 El orden importa" },
     { ...N, archivo: "1204-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
       titulo: '¿Vos <span class="oro">cuál sos</span>?', img: "capturas/reel-orden.jpg", pie: "Comentá TIENDA 👇" },
+
+    // Sáb 5/12 · carrusel: ¿tienda online o página web?
+    { ...N, archivo: "1205-1", tipo: "portada", eyebrow: "Pregunta rápida 🎄",
+      titulo: '¿Tu negocio tiene <span class="oro">página web</span>?',
+      sub: "Contestame con la encuesta 👇 A las 19:30 te muestro cuál te conviene: tienda o web." },
+    { ...N, archivo: "1205-2", tipo: "punto", num: "PSICOLOGÍA DE VENTA",
+      titulo: 'Un link prolijo <span class="oro">da confianza</span>',
+      texto: "“Pasame precio por privado” hace esperar.<br><br>Un link con tus productos, precios y horarios <b>responde antes de que pregunten</b>.",
+      pie: "🎄 Confianza" },
+    { ...N, archivo: "1205-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
+      titulo: '¿Tienda online o <span class="oro">página web</span>?',
+      texto: "Cuál necesita tu negocio, según cómo vendés. Con los precios de Nevux 📌", boton: "Miralo en el perfil", pie: "Comentá WEB o TIENDA 👇" },
   ],
 };
