@@ -21,6 +21,20 @@ def tts(texto, archivo, rate="+6%"):
     asyncio.run(edge_tts.Communicate(texto, VOZ, rate=rate).save(archivo))
 
 
+def tts_palabras(texto, archivo, rate="+6%"):
+    """Como tts(), pero devuelve cada palabra con su tiempo: [(inicio_s, fin_s, palabra), ...] (para subtítulos palabra por palabra)."""
+    async def _go():
+        com = edge_tts.Communicate(texto, VOZ, rate=rate, boundary="WordBoundary")
+        pal = []
+        with open(archivo, "wb") as f:
+            async for c in com.stream():
+                if c["type"] == "audio": f.write(c["data"])
+                elif c["type"] == "WordBoundary":
+                    pal.append((c["offset"] / 1e7, (c["offset"] + c["duration"]) / 1e7, c["text"]))
+        return pal
+    return asyncio.run(_go())
+
+
 def dur(archivo):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", archivo]).decode())
 
@@ -71,12 +85,38 @@ def musica(segundos, archivo, bpm=84):
         out[i0:fin] += seg[:fin - i0]
         t0 += compas
         k += 1
+    # MUSICA=navidad: cascabeles suaves en cada corchea y una celesta con el arpegio (diciembre)
+    if os.environ.get("MUSICA") == "navidad":
+        cas = np.zeros(n)
+        largo_c = int(0.12 * SR)
+        k2 = 0; tc = 0.0
+        while tc < segundos + 1:
+            i0 = int(tc * SR)
+            if i0 + largo_c >= n: break
+            ruido = rng.standard_normal(largo_c)
+            ruido = np.diff(ruido, prepend=0)  # se queda con lo agudo
+            env = np.exp(-np.arange(largo_c) / SR / (0.05 if k2 % 2 else 0.03))
+            cas[i0:i0 + largo_c] += ruido * env * (0.010 if k2 % 2 else 0.016)
+            tc += negra / 2; k2 += 1
+        cel = np.zeros(n)
+        melodia = [74, 78, 81, 78, 76, 79, 83, 79, 74, 78, 81, 85, 76, 81, 79, 76]
+        tc = 0.0; j = 0
+        while tc < segundos + 1:
+            i0 = int(tc * SR); ln = int(1.2 * SR)
+            if i0 + ln >= n: break
+            tt = np.arange(ln) / SR; f = _nota(melodia[j % len(melodia)])
+            cel[i0:i0 + ln] += (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2.76 * tt)) * np.exp(-tt / 0.45) * 0.03
+            tc += negra; j += 1
+        out_c = cas + cel
+    else:
+        out_c = None
     # Calidez: filtro pasa bajos simple y un eco corto
     a = 0.18
     for i in range(1, n):
         out[i] = out[i - 1] + a * (out[i] - out[i - 1])
     eco = int(0.28 * SR)
     out[eco:] += 0.25 * out[:-eco]
+    if out_c is not None: out += out_c  # los cascabeles van después del filtro, para que brillen
     out = out[: int(segundos * SR)]
     out /= max(1e-9, np.abs(out).max())
     out *= 0.8

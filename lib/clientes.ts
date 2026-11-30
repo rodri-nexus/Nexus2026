@@ -417,7 +417,7 @@ export const CLIENTES: Record<string, Cliente> = {
           },
           {
             "p": "¿Sirve para regalar?",
-            "r": "Sí, es uno de los regalos más elegidos: Navidad, cumpleaños, Día del Padre o egresados."
+            "r": "Sí: llega en su bolso, listo para usar. Para Navidad, cumpleaños, Día del Padre o egresados."
           }
         ]
       },
@@ -589,7 +589,7 @@ export const CLIENTES: Record<string, Cliente> = {
         },
         {
           "p": "¿Sirve para regalar?",
-          "r": "Sí, es uno de los regalos más elegidos: Navidad, cumpleaños, Día del Padre o egresados."
+          "r": "Sí: llega en su bolso, listo para usar. Para Navidad, cumpleaños, Día del Padre o egresados."
         }
       ],
       "inicioAProducto": "/productos/equipo-matero-completo/",

@@ -112,6 +112,27 @@
   .testi .quien img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,.18); }
   .testi .quien b { display: block; font-size: 46px; }
   .testi .quien span { font-size: 34px; color: #a1a1aa; font-weight: 600; }
+  /* Navidad (P.navidad, diciembre): guirnalda de luces arriba, nieve, brillos rojo y verde y acentos dorados */
+  body.nav .glow { background: radial-gradient(circle, rgba(16,185,129,.38), rgba(16,185,129,0) 62%); }
+  body.nav .glow2 { width: 1100px; height: 1100px; left: -560px; bottom: auto; top: 380px; background: radial-gradient(circle, rgba(190,18,60,.32), rgba(190,18,60,0) 64%); }
+  body.nav .eyebrow { color: #f5c542; }
+  body.nav .oro { background: linear-gradient(90deg, #f5c542, #fde68a); -webkit-background-clip: text; color: transparent; }
+  .deco { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+  .deco svg { position: absolute; left: 0; top: 0; }
+  body.historia.nav .top { top: 150px; }
+  body.nav:not(.historia):not(.destacada):not(.perfil) .top { top: 112px; }
+  body.nav:not(.historia) .rotulo { top: 205px; }
+  body.nav:not(.historia) .cuerpo { top: 230px; }
+  /* Destacadas y perfil navideños: aro de luces alrededor del círculo, nieve y gorrito */
+  .navi { position: relative; width: 760px; height: 760px; display: grid; place-items: center; z-index: 2; }
+  .navi svg.aro { position: absolute; inset: 0; width: 760px; height: 760px; }
+  .navi .icono { border-color: rgba(245,197,66,.7); box-shadow: 0 0 160px -30px rgba(52,211,153,.7), inset 0 0 90px -40px rgba(225,29,72,.5); }
+  .navi .gorro { position: absolute; width: 300px; height: 300px; left: 62px; top: -16px; transform: rotate(-32deg); z-index: 4; }
+  .g { width: 100%; height: 100%; }
+  body.perfil { --h: 1080px; background: #000; display: grid; place-items: center; }
+  body.perfil .glow, body.perfil .glow2, body.perfil .grid { display: none; }
+  body.perfil #placa { position: relative; width: 1080px; height: 1080px; }
+  .gorro-perfil { position: absolute; width: 340px; height: 340px; left: 262px; top: 52px; transform: rotate(-14deg); }
 </style>
 </head>
 <body>
@@ -129,11 +150,16 @@
     pregunta: `<svg viewBox="0 0 24 24" fill="none" stroke="#6ee7b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>`,
   };
 
+  const GORRO = (cls) => `<svg class="${cls}" viewBox="0 0 200 200"><defs><linearGradient id="gz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset="1" stop-color="#9f1239"/></linearGradient></defs>
+    <path d="M28 150 C 40 84, 96 30, 164 50 C 172 54, 172 62, 162 66 C 128 82, 122 116, 124 150 Z" fill="url(#gz)"/>
+    <path d="M60 140 C 70 100, 100 72, 140 62" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="8" stroke-linecap="round"/>
+    <path d="M14 146 q10 -12 22 -4 q12 -10 24 -2 q12 -10 24 -2 q12 -10 24 -2 q12 -8 22 4 q8 12 -2 22 q-10 10 -22 4 q-12 10 -24 2 q-12 10 -24 2 q-12 10 -24 2 q-12 6 -20 -6 q-8 -12 0 -20z" fill="#f4f4f5"/>
+    <circle cx="170" cy="62" r="20" fill="#f4f4f5"/><circle cx="164" cy="56" r="7" fill="#fff"/></svg>`;
   const P = window.PLACA;
   document.body.className = P.formato || "";
-  const arriba = P.formato === "destacada" ? "" :
+  const arriba = ["destacada", "perfil"].includes(P.formato) ? "" :
     `<div class="top"><div class="marca">${LOGO}Nevux<small>@nevux.app</small></div>${P.pag ? `<div class="pag">${P.pag}</div>` : ""}</div>`;
-  const pie = P.formato === "destacada" ? "" : P.formato === "historia" ? `<div class="pie"><span class="web">nevux.ar</span><span class="desliza">${P.pie || ""}</span></div>` :
+  const pie = ["destacada", "perfil"].includes(P.formato) ? "" : P.formato === "historia" ? `<div class="pie"><span class="web">nevux.ar</span><span class="desliza">${P.pie || ""}</span></div>` :
     `<div class="pie">${P.ultima ? `<span class="web">nevux.ar</span><span class="web">Guardalo para después</span>` : `<span class="web">nevux.ar</span><span class="desliza">Deslizá ${FLECHA}</span>`}</div>`;
   const lista = (items) => `<div class="lista">${items.map((t) => `<div>${CHECK}<span>${t}</span></div>`).join("")}</div>`;
 
@@ -168,9 +194,44 @@
       break;
     case "destacada":
       html = `<div class="icono">${ICONOS[P.icono]}</div>`;
+      if (P.navidad) {
+        const cols = ["#e11d48", "#f5c542", "#34d399", "#60a5fa"]; let a = "";
+        for (let i = 0; i < 28; i++) { const t = i / 28 * Math.PI * 2, x = 380 + 330 * Math.cos(t), y = 380 + 330 * Math.sin(t), c = cols[i % 4];
+          a += `<circle cx="${x}" cy="${y}" r="26" fill="${c}" opacity=".35" filter="url(#b2)"/><circle cx="${x}" cy="${y}" r="13" fill="${c}"/>`; }
+        let n = ""; for (let i = 0; i < 14; i++) { const t = i * 2.4, r = 120 + (i * 37) % 130; n += `<circle cx="${380 + r * Math.cos(t)}" cy="${380 + r * Math.sin(t)}" r="${3 + i % 3}" fill="#fff" opacity=".45"/>`; }
+        html = `<div class="navi"><svg class="aro" viewBox="0 0 760 760"><defs><filter id="b2"><feGaussianBlur stdDeviation="9"/></filter></defs><circle cx="380" cy="380" r="330" fill="none" stroke="#3f463d" stroke-width="5"/>${a}</svg>${html.replace("</div>", `<svg style="position:absolute;width:560px;height:560px" viewBox="0 0 760 760">${n}</svg></div>`)}${P.gorro ? GORRO("gorro") : ""}</div>`;
+      }
       break;
+    case "perfil": {
+      let n = ""; const r = (i) => { const v = Math.sin(i * 91.7 + 13.3) * 43758.5453; return v - Math.floor(v); };
+      for (let i = 0; i < 46; i++) n += `<circle cx="${(r(i) * 1080).toFixed(0)}" cy="${(r(i + 40) * 1080).toFixed(0)}" r="${(2 + r(i + 7) * 5).toFixed(1)}" fill="#fff" opacity="${(.12 + r(i + 2) * .3).toFixed(2)}"/>`;
+      // la N del logo (las mismas proporciones que el SVG de la marca), grande y un poco más abajo para que entre el gorrito
+      const k = 37, ox = 540 - 21 * k, oy = 610 - 21 * k, X = (v) => (ox + v * k).toFixed(0), Y = (v) => (oy + v * k).toFixed(0);
+      html = `<svg width="1080" height="1080" viewBox="0 0 1080 1080"><defs>
+        <linearGradient id="gd" x1="${X(13.5)}" y1="${Y(11.5)}" x2="${X(28.5)}" y2="${Y(30.5)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="gr" x1="0" y1="${Y(11.5)}" x2="0" y2="${Y(20.5)}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient></defs>
+        <rect width="1080" height="1080" fill="#000"/>${n}
+        <rect x="${X(13.5)}" y="${Y(11.5)}" width="${3.5 * k}" height="${17 * k}" fill="#fff"/><rect x="${X(23)}" y="${Y(11.5)}" width="${3.5 * k}" height="${9 * k}" fill="url(#gr)"/>
+        <polygon points="${X(13.5)},${Y(11.5)} ${X(17)},${Y(11.5)} ${X(28.5)},${Y(30.5)} ${X(25)},${Y(30.5)}" fill="url(#gd)"/></svg>
+        <div style="position:absolute;left:${ox + 15.25 * k - 150}px;top:${oy + 11.5 * k - 292}px;width:360px;height:360px;transform:rotate(-14deg)">${GORRO("g")}</div>`;
+      break;
+    }
   }
   if (P.responde && !["ab"].includes(P.tipo)) html = html.replace(/<\/div>$/, `<div><span class="responde">${P.responde}</span></div></div>`);
+  if (P.navidad && !["destacada", "perfil"].includes(P.formato)) {
+    document.body.classList.add("nav");
+    const W = 1080, H = P.formato === "historia" ? 1920 : 1350;
+    const yc = (x) => 34 + 38 * Math.sin(Math.PI * ((x % 270) / 270));
+    let g = `<polyline fill="none" stroke="#3f463d" stroke-width="5" points="${Array.from({ length: 181 }, (_, i) => `${i * 6},${yc(i * 6).toFixed(1)}`).join(" ")}"/>`;
+    const cols = ["#e11d48", "#f5c542", "#34d399", "#60a5fa"];
+    let k = 0;
+    for (let x = 30; x < W; x += 68, k++) { const y = yc(x) + 16, c = cols[k % 4], on = k % 3 !== 0;
+      if (on) g += `<circle cx="${x}" cy="${y}" r="24" fill="${c}" opacity=".4" filter="url(#bl)"/>`;
+      g += `<rect x="${x - 6}" y="${y - 17}" width="12" height="9" fill="#5b6258"/><ellipse cx="${x}" cy="${y + 2}" rx="11" ry="14" fill="${c}" opacity="${on ? 1 : .4}"/>`; }
+    let n = ""; const r = (i) => { const v = Math.sin(i * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+    for (let i = 0; i < 60; i++) n += `<circle cx="${(r(i) * W).toFixed(0)}" cy="${(r(i + 50) * H).toFixed(0)}" r="${(2 + r(i + 9) * 5).toFixed(1)}" fill="#fff" opacity="${(.25 + r(i + 3) * .45).toFixed(2)}"/>`;
+    document.body.insertAdjacentHTML("afterbegin", `<div class="deco"><svg width="${W}" height="${H}"><defs><filter id="bl"><feGaussianBlur stdDeviation="8"/></filter></defs>${n}${g}</svg></div>`);
+  }
   document.getElementById("placa").innerHTML = arriba + html + pie;
 </script>
 </body>
