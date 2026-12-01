@@ -443,6 +443,21 @@
       "texto": "Lo que viste es una parte. En el catálogo completo están todos los mates, termos, sets y accesorios.",
       "boton": "Ver el catálogo completo",
       "url": "/productos/"
+    },
+    "ubicacion": {
+      "etiqueta": "Ubicación",
+      "titulo": "Vení a conocernos",
+      "texto": "Nuestro local en Av. Ricardo Balbín 2817, CABA. Vení a ver los productos en persona.",
+      "puntos": [
+        "Av. Ricardo Balbín 2817, CABA",
+        "Lunes a viernes de 9 a 17 h",
+        "Consultas por WhatsApp al +54 11 6021-1747"
+      ],
+      "video": "https://nevux.ar/media/globalross/local.mp4",
+      "poster": "https://nevux.ar/media/globalross/local.jpg",
+      "sello": "Nuestro local",
+      "boton": "Cómo llegar",
+      "url": "https://www.google.com/maps/search/?api=1&query=GlobalRoss+Av.+Ricardo+Balb%C3%ADn+2817+CABA"
     }
   },
   "evento": {
