@@ -257,7 +257,7 @@
       '.nvx-wd h2 em{font:inherit;font-size:1em;font-style:normal;color:' + C + ';display:block}' +
       '.nvx-wd p.tx{margin:0 0 16px;font-size:15px;line-height:1.55;color:#d4d4d4}' +
       '.nvx-wd .bt{display:inline-block;background:' + C + ';color:' + CT + '!important;border:0;border-radius:8px;padding:15px 22px;font:400 18px/1 Anton,Oswald,sans-serif;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;text-decoration:none!important}' +
-      '.nvx-wd-cards{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;margin:0 -16px;padding:0 16px}.nvx-wd-cards::-webkit-scrollbar{display:none}' +
+      '.nvx-wd-cards{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,380px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;margin:0 -16px;padding:0 16px}.nvx-wd-cards::-webkit-scrollbar{display:none}' +
       '@media(min-width:768px){.nvx-wd-cards{grid-auto-columns:40%}}' +
       '.nvx-wd-cd{position:relative;scroll-snap-align:start;border-radius:16px;overflow:hidden;aspect-ratio:4/5;background:#1a1816}' +
       '.nvx-wd-cd img,.nvx-wd-cd video{width:100%;height:100%;object-fit:cover;display:block}.nvx-wd-cd.nvx-wd-v{aspect-ratio:9/16;background:#000}' +
@@ -1691,12 +1691,16 @@
     NARANJA: '<svg viewBox="0 0 64 20"><circle cx="9" cy="10" r="7.5" fill="#fe5000"/><path d="M9 2.5c2 1 3 3 3 4" stroke="#3a9b35" stroke-width="2" fill="none"/><text x="38" y="14" text-anchor="middle" font-family="Arial" font-weight="800" font-size="11" fill="#fe5000">naranja</text></svg>',
     CABAL: '<svg viewBox="0 0 56 20"><rect width="56" height="20" rx="3" fill="#00589c"/><text x="28" y="14.5" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="11" fill="#fff">cabal</text></svg>',
     MP: '<svg viewBox="0 0 30 20"><ellipse cx="15" cy="10" rx="14" ry="9.5" fill="#00b1ea"/><path d="M5 10.5c3-3 5-3 7.5-1s4 2 6 0 3.5-2 6.5 1" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="15" cy="10" rx="14" ry="9.5" fill="none" stroke="#0a0080" stroke-width="1"/></svg>'
+    ,DINERS: '<svg viewBox="0 0 30 20"><circle cx="15" cy="10" r="9" fill="#0079be"/><circle cx="15" cy="10" r="6" fill="#fff"/><path d="M13 6.2v7.6M17 6.2v7.6" stroke="#0079be" stroke-width="1.6"/></svg>',
+    NATIVA: '<svg viewBox="0 0 56 20"><rect width="56" height="20" rx="3" fill="#7a2c8e"/><text x="28" y="14" text-anchor="middle" font-family="Arial" font-weight="800" font-size="10.5" fill="#fff">nativa</text></svg>',
+    PAGOFACIL: '<svg viewBox="0 0 60 20"><rect width="60" height="20" rx="3" fill="#ffd200"/><text x="30" y="14" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="9" fill="#1d3f8f">PAGO FÁCIL</text></svg>',
+    RAPIPAGO: '<svg viewBox="0 0 60 20"><rect width="60" height="20" rx="3" fill="#e30613"/><text x="30" y="14" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="9.5" fill="#fff">rapipago</text></svg>'
   };
   LOGOS_PAGO.MASTERCARD = LOGOS_PAGO.MASTER; LOGOS_PAGO.MERCADOPAGO = LOGOS_PAGO.MP; LOGOS_PAGO.AMERICANEXPRESS = LOGOS_PAGO.AMEX;
   // Tarjeta en cajas (referencia: tarjetas de Wess): precio de lista con "QUEDAN N", transferencia (verde) y cuotas (roja) con
   // los logos de pago, y "VER MÁS →". Todo con datos reales del producto: si la tienda no tiene descuento o cuotas, esa caja no va.
   function tarjetaCajas(card, precio, T) {
-    var C = NEVUX.color, F = "'Space Grotesk',Inter," + FONT, OS = (NEVUX.marca && NEVUX.marca.oscuro) || '#111111';
+    var C = NEVUX.color, F = "'Space Grotesk',Inter," + FONT, OS = (NEVUX.marca && NEVUX.marca.oscuro) || '#111111', CL = luz(C) > 0.45;
     hCss('nvx-tcj-css',
       '.nvx-tcj{margin-top:12px;display:flex;flex-direction:column;gap:8px;font-family:' + F + ';text-align:left}' +
       '.nvx-tcj .bx{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 11px;border:1px solid #ececec;background:linear-gradient(180deg,#fff,#f7f7f8);box-shadow:0 1px 0 #fff inset,0 6px 16px -10px rgba(0,0,0,.25);opacity:0;transform:translateY(12px) scale(.98);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}' +
@@ -1712,6 +1716,8 @@
       '.nvx-tcj .tr{border-color:#bbf7d0;background:linear-gradient(180deg,#f0fdf4,#dcfce7)}.nvx-tcj .tr .ic{background:#16a34a}.nvx-tcj .tr small{color:#15803d}.nvx-tcj .tr b{color:#14532d}' +
       '.nvx-tcj .cu{flex-direction:column;align-items:stretch;gap:0;border:0;color:#fff;background:linear-gradient(135deg,' + C + ',' + C + 'cc 55%,' + OS + ');box-shadow:0 10px 22px -12px ' + C + '}' +
       '.nvx-tcj .cu .r{display:flex;align-items:center;gap:10px}.nvx-tcj .cu .ic{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35)}.nvx-tcj .cu small{color:rgba(255,255,255,.8)}.nvx-tcj .cu b{color:#fff;font-size:clamp(14px,4vw,17px);line-height:1.1}' +
+      // Color de marca claro (amarillo, dorado): la caja va en el color plano y el texto oscuro, para que se lea
+      (CL ? '.nvx-tcj .cu{background:linear-gradient(135deg,' + C + ',' + C + 'dd)}.nvx-tcj .cu small{color:rgba(0,0,0,.6)}.nvx-tcj .cu b{color:#111}.nvx-tcj .cu .ic{background:#111;border:0;color:' + C + '}' : '') +
       '.nvx-tcj .lg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:9px}' +
       '.nvx-tcj .lg span{display:grid;place-items:center;height:22px;background:#fff;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.15)}.nvx-tcj .lg svg{height:13px;width:auto;max-width:90%}' +
       '.nvx-tcj .ver{position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center;gap:8px;margin-top:2px;background:#0c0b0a;color:#fff!important;border-radius:12px;padding:13px;font:800 12px/1 ' + F + ';letter-spacing:.14em;text-transform:uppercase;text-decoration:none!important;opacity:0;transform:translateY(12px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1),background .25s}' +
@@ -2202,7 +2208,9 @@
       '.nvx-ft .footer-menu-link{display:flex!important;justify-content:space-between;padding:15px 2px;color:#fff!important;font:500 16px/1 Inter,sans-serif!important}.nvx-ft .footer-menu-link:after{content:"→";color:' + C + '}' +
       '.nvx-ft-rs{display:flex;gap:12px;padding:20px 0 26px}.nvx-ft-rs a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.2);color:#fff!important}.nvx-ft-rs svg{width:19px;height:19px}.nvx-ft-rs svg *{fill:none!important}' +
       '.nvx-ft-lg{background:#1b1a18;margin:0 -15px;padding:22px 16px 26px;text-align:center;font-size:12px;color:#a3a3a3}.nvx-ft-lg a{color:#d4d4d4!important}' +
-      '.nvx-ft .powered-by-logo svg{fill:#d4d4d4}');
+      '.nvx-ft .powered-by-logo svg{fill:#d4d4d4}' +
+      // Plantillas con el pie en otro contenedor de color (Linkedman): queda en el oscuro de la marca
+      '.nvx-ft>.footer{background:transparent!important;color:#d4d4d4!important}.nvx-ft>.footer h3,.nvx-ft>.footer h4,.nvx-ft>.footer .h5,.nvx-ft>.footer .title{color:#fff!important;font-family:Inter,sans-serif!important}.nvx-ft>.footer a,.nvx-ft>.footer p,.nvx-ft>.footer li,.nvx-ft>.footer span{color:#d4d4d4!important;font-family:Inter,sans-serif!important}.nvx-ft>.footer svg{fill:#d4d4d4!important}');
     var menuEl = ft.querySelector('.list');
     var cont = (menuEl && menuEl.closest('.container')) || ft.querySelector('.container') || ft;
     hCss('nvx-ft2-css',
@@ -2276,7 +2284,10 @@
       // Una sola fila como Wess: menú, logo al medio y carrito
       '@media(max-width:767px){.nvx-hd .head-logo-row>.row{flex-wrap:nowrap!important}.nvx-hd .js-logo-container{order:0!important;flex:1 1 auto!important;max-width:none!important;width:auto!important;padding:6px 0!important}' +
       '.nvx-hd .js-utility-col{flex:0 0 52px!important;max-width:52px!important}.nvx-hd .js-utility-col:last-child{order:1!important}}' +
-      '.nvx-hd #no-logo .logo-text,.nvx-hd #logo img,.nvx-hd #logo>a:not(.nvx-lg){display:none!important}' +
+      '.nvx-hd #no-logo .logo-text,.nvx-hd #logo img:not(.nvx-lg img),.nvx-hd #logo>a:not(.nvx-lg),.nvx-hd .logo-img-container>a:not(.nvx-lg),.nvx-hd .logo-img-container>img{display:none!important}' +
+      // Plantillas con la fila de buscador y menú aparte (Linkedman): va adentro de la cabecera, en oscuro
+      '.nvx-hd .js-mobile-head-second-row,.nvx-hd .mobile-nav-second-row{background:rgba(255,255,255,.04)!important;border-top:1px solid rgba(255,255,255,.08)}.nvx-hd .mobile-nav-second-row *{color:#f4efe6!important;border-color:rgba(255,255,255,.12)!important}' +
+      '.nvx-hd .mobile-nav-second-row input{background:rgba(255,255,255,.06)!important;color:#fff!important}.nvx-hd .mobile-nav-second-row input::placeholder{color:rgba(255,255,255,.5)!important}.nvx-hd .mobile-nav-second-row select,.nvx-hd .mobile-nav-second-row .btn{background:transparent!important}' +
       '.nvx-hd .js-logo-container{text-align:center!important}' +
       '.nvx-hd .js-search-input{background:transparent!important;border-color:transparent!important;color:#fff!important;box-shadow:none!important}.nvx-hd .js-search-input::placeholder{color:transparent}' +
       '@media(max-width:767px){.nvx-hd .col-utility{flex:0 0 52px!important;max-width:52px!important}.nvx-hd .js-logo-container{margin:0!important}}' +
@@ -2304,6 +2315,8 @@
       (K.nombre && !K.imagen ? '<span class="n">' + hEsc(K.nombre) + '</span>' : '') + '</span>' + (K.nombre && K.imagen ? '<span class="n">' + hEsc(K.nombre) + '</span>' : '') + '</a>';
     var cont = hd.querySelector('#no-logo, #logo, .js-logo-container');
     if (cont) cont.insertAdjacentHTML('afterbegin', html);
+    var sr2 = document.querySelector('.js-mobile-head-second-row');
+    if (sr2 && !hd.contains(sr2)) hd.appendChild(sr2);
   }
 
   // Secciones de la home
