@@ -1571,14 +1571,16 @@
       if (!pr) return;
       var precio = hNum(pr.textContent);
       var html = '';
-      if (T.estilo === 'wess') {
+      if (T.estilo === 'cajas') {
+        html += tarjetaCajas(card, precio, T);
+      } else if (T.estilo === 'wess') {
         html += tarjetaWess(card, precio, T);
       } else if (T.estilo === 'destacado') {
         html += tarjetaDestacada(card, precio, T);
       } else if (T.transferencia > 0 && precio) {
         html += '<div class="nvx-tc"><span>MEJOR PRECIO</span><b>' + hMoney(precio * (1 - T.transferencia / 100)) + '</b><small>pagando por transferencia</small></div>';
       }
-      if (T.quedan) {
+      if (T.quedan && T.estilo !== 'cajas') {
         try {
           var dvEl = card.hasAttribute('data-variants') ? card : card.querySelector('[data-variants]');
           var vs = dvEl ? JSON.parse(dvEl.getAttribute('data-variants')) : null;
@@ -1676,6 +1678,53 @@
     var a = card.querySelector('a[href*="/productos/"]');
     if (a) out += '<a class="ver" href="' + a.getAttribute('href') + '">Ver →</a>';
     return '<div class="nvx-tw2">' + out + '</div>';
+  }
+
+  // Tarjeta en cajas (referencia: tarjetas de Wess): precio de lista con "QUEDAN N", transferencia (verde) y cuotas (roja) con
+  // los logos de pago, y "VER MÁS →". Todo con datos reales del producto: si la tienda no tiene descuento o cuotas, esa caja no va.
+  function tarjetaCajas(card, precio, T) {
+    var C = NEVUX.color, F = "'Space Grotesk',Inter," + FONT;
+    hCss('nvx-tcj-css',
+      '.nvx-tcj{margin-top:10px;display:flex;flex-direction:column;gap:7px;font-family:' + F + ';text-align:left}' +
+      '.nvx-tcj .bx{display:flex;align-items:center;gap:10px;border-radius:12px;padding:9px 11px;border:1.5px solid #e7e7e7;background:#fafafa;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1)}' +
+      '.nvx-tcj.on .bx{opacity:1;transform:none}.nvx-tcj.on .bx:nth-child(2){transition-delay:.08s}.nvx-tcj.on .bx:nth-child(3){transition-delay:.16s}.nvx-tcj.on .ver{transition-delay:.24s}' +
+      '.nvx-tcj .bx svg{flex:none;width:20px;height:20px}.nvx-tcj .bx div{min-width:0}' +
+      '.nvx-tcj small{display:block;font:600 9.5px/1.25 ' + F + ';letter-spacing:.1em;text-transform:uppercase;color:#8a8a8a}' +
+      '.nvx-tcj b{display:block;font:800 17px/1.15 ' + F + ';color:#111;font-variant-numeric:tabular-nums}.nvx-tcj s{color:#9a9a9a;font-weight:600;font-size:13px;margin-left:6px}' +
+      '.nvx-tcj .ls b{color:#6b6b6b}.nvx-tcj .q{display:inline-block;margin:3px 0 1px;background:#fde8ec;color:#d0021b;border-radius:5px;padding:2px 7px;font:800 9.5px/1.3 ' + F + ';letter-spacing:.1em;animation:nvxTq 1.6s ease-in-out infinite}@keyframes nvxTq{50%{opacity:.55}}' +
+      '.nvx-tcj .tr{border-color:#22c55e;background:#f0fdf4}.nvx-tcj .tr svg,.nvx-tcj .tr small{color:#15803d}.nvx-tcj .tr b{color:#14532d}' +
+      '.nvx-tcj .cu{flex-direction:column;align-items:stretch;border-color:' + C + ';background:' + C + '0d}.nvx-tcj .cu .r{display:flex;align-items:center;gap:10px}.nvx-tcj .cu svg,.nvx-tcj .cu small{color:' + C + '}.nvx-tcj .cu b{color:' + C + '}' +
+      '.nvx-tcj .lg{display:flex;flex-wrap:wrap;gap:4px;border-top:1px solid ' + C + '33;margin-top:7px;padding-top:7px}.nvx-tcj .lg i{font:800 8px/1 ' + F + ';font-style:normal;letter-spacing:.04em;background:#fff;border:1px solid #e5e5e5;border-radius:4px;padding:3px 5px;color:#333}' +
+      '.nvx-tcj .ver{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:3px;background:#0c0b0a;color:#fff!important;border-radius:10px;padding:12px;font:800 12px/1 ' + F + ';letter-spacing:.14em;text-transform:uppercase;text-decoration:none!important;opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s cubic-bezier(.2,.8,.2,1),background .25s}' +
+      '.nvx-tcj.on .ver{opacity:1;transform:none}.nvx-tcj .ver.urg{background:' + C + '}.nvx-tcj .ver:hover{filter:brightness(1.15)}' +
+      '.js-item-product:has(.nvx-tcj) .js-price-display,.js-item-product:has(.nvx-tcj) .item-price-container,.js-item-product:has(.nvx-tcj) .js-compare-price-display{display:none!important}' +
+      '@media (prefers-reduced-motion:reduce){.nvx-tcj .bx,.nvx-tcj .ver{opacity:1;transform:none;transition:none}.nvx-tcj .q{animation:none}}');
+    var v = null;
+    try { var dv = card.hasAttribute('data-variants') ? card : card.querySelector('[data-variants]'); v = dv ? JSON.parse(dv.getAttribute('data-variants'))[0] : null; } catch (e) {}
+    precio = (v && v.price_number) || precio;
+    if (!precio) return '';
+    var IC_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4"/></svg>';
+    var IC_T = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>';
+    var IC_C = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>';
+    var stock = null;
+    try { var vs = JSON.parse((card.hasAttribute('data-variants') ? card : card.querySelector('[data-variants]')).getAttribute('data-variants')); if (vs.every(function (x) { return x.stock != null; })) stock = vs.reduce(function (a, x) { return a + (+x.stock || 0); }, 0); } catch (e) {}
+    var q = T.quedan && stock > 0 && stock <= T.quedan ? '<span class="q">QUEDAN ' + stock + '</span>' : '';
+    var antes = v && v.compare_at_price_number > precio ? '<s>' + hMoney(v.compare_at_price_number) + '</s>' : '';
+    var out = '<div class="bx ls">' + IC_L + '<div><small>' + hEsc(T.etiquetaPrecio || 'Precio de lista') + '</small>' + q + '<b>' + hMoney(precio) + antes + '</b></div></div>';
+    var transf = T.transferencia || 0;
+    if (!transf && v && v.price_with_payment_discount_short) { var pd = hNum(v.price_with_payment_discount_short); if (pd && pd < precio) transf = Math.round((1 - pd / precio) * 100); }
+    if (transf > 0) out += '<div class="bx tr">' + IC_T + '<div><small>Transferencia · ' + transf + '% OFF</small><b>' + hMoney(precio * (1 - transf / 100)) + '</b></div></div>';
+    var sin = 0;
+    try { var inst = JSON.parse(v.installments_data); Object.keys(inst).forEach(function (g) { Object.keys(inst[g]).forEach(function (n) { if (inst[g][n].without_interests && +n > sin) sin = +n; }); }); } catch (e) {}
+    var MP = NEVUX.mediosDePago || [];
+    var logos = MP.length ? '<div class="lg">' + MP.slice(0, 6).map(function (m) { return '<i>' + hEsc(m) + '</i>'; }).join('') + '</div>' : '';
+    if (sin > 1) out += '<div class="bx cu"><div class="r">' + IC_C + '<div><small>' + sin + ' cuotas sin interés</small><b>' + hMoney(precio / sin) + '</b></div></div>' + logos + '</div>';
+    else if (T.pagoTexto) out += '<div class="bx cu"><div class="r">' + IC_C + '<div><small>' + hEsc(T.pagoEtiqueta || 'Con tarjeta') + '</small><b style="font-size:14px">' + hEsc(T.pagoTexto) + '</b></div></div>' + logos + '</div>';
+    var a = card.querySelector('a[href*="/productos/"]');
+    if (a) out += '<a class="ver' + (q ? ' urg' : '') + '" href="' + a.getAttribute('href') + '">' + hEsc(T.boton || 'Ver más') + ' →</a>';
+    var id = 'nvxtcj' + Math.random().toString(36).slice(2, 8);
+    setTimeout(function () { var el = document.getElementById(id); if (!el) return; if (!('IntersectionObserver' in window)) return el.classList.add('on'); var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { el.classList.add('on'); io.disconnect(); } }, { threshold: .15 }); io.observe(el); }, 0);
+    return '<div class="nvx-tcj" id="' + id + '">' + out + '</div>';
   }
 
   // Comparativa: al bajar, una barra recorre la columna de la marca y cada ✓ se ilumina al pasar
@@ -1821,9 +1870,9 @@
     if (im) { var ss = im.getAttribute('data-srcset') || im.getAttribute('srcset'); src = im.getAttribute('data-src') || (ss ? ss.split(',').pop().trim().split(' ')[0] : im.getAttribute('src') || ''); }
     var nom = ((c.querySelector('.js-item-name, .item-name, [data-store^="product-item-name"]') || a || {}).textContent || '').trim();
     var pr = c.querySelector('.js-price-display');
-    var datos = tarjetaWess(c, pr ? hNum(pr.textContent) : 0, NEVUX.tarjetas || {});
+    var datos = ((NEVUX.tarjetas || {}).estilo === 'cajas' ? tarjetaCajas : tarjetaWess)(c, pr ? hNum(pr.textContent) : 0, NEVUX.tarjetas || {});
     // Sin descuento por transferencia, el precio va solo (la grilla no muestra el de la plantilla)
-    if (pr && datos.indexOf('class="mp"') < 0) {
+    if (pr && datos.indexOf('class="mp"') < 0 && datos.indexOf('nvx-tcj') < 0) {
       var pp = '<b class="pp">' + hEsc(pr.textContent.trim().replace(/,00$/, '')) + '</b>';
       datos = datos ? datos.replace('<div class="nvx-tw2">', '<div class="nvx-tw2">' + pp) : '<div class="nvx-tw2">' + pp + '<a class="ver" href="' + hEsc(href) + '">Ver →</a></div>';
       if (datos.indexOf('</s>') > -1) datos = datos.replace(pp, '').replace('</s>', '</s>' + pp);

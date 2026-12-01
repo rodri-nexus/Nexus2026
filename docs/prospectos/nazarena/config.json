@@ -1,24 +1,32 @@
 {
   "color": "#e6007e",
   "marca": {
-    "oscuro": "#2a0a1f",
+    "oscuro": "#14060f",
     "noche": "#2a0a1f",
-    "pie": "#2a0a1f"
+    "pie": "#14060f"
   },
-  "anuncios": [
-    "🛍️ Compra mínima $20.000",
-    "🚚 Envío gratis a sucursal desde $80.000",
-    "🏠 Envío gratis a domicilio desde $110.000"
-  ],
-  "mediosDePago": [
-    "Visa",
-    "Mastercard",
-    "Débito",
-    "Mercado Pago"
-  ],
-  "estiloFicha": "destino",
+  "premium": {
+    "titulos": "Oswald",
+    "texto": "Inter",
+    "animar": true,
+    "tema": "wess"
+  },
+  "whatsapp": "5491131519834",
+  "pie": {
+    "logo": "https://acdn-us.mitiendanube.com/stores/005/861/943/themes/common/logo-3192528540338304754-1770050021-efc8f2da97fe0ddd021f2aec4a4bcd971770050021-640-0.webp",
+    "titulo": "Nazarena Accesorios",
+    "texto": "Accesorios por mayor para tu emprendimiento",
+    "instagram": "https://www.instagram.com/nazarena.accesorios.mayorista/",
+    "newsletter": "Registrate y enterate primero de los nuevos ingresos."
+  },
+  "credito": {
+    "texto": "Tienda diseñada por",
+    "marca": "Nevux",
+    "url": "https://nevux.ar"
+  },
+  "estiloFicha": "wess",
   "envio": {
-    "corte": 18,
+    "corte": 14,
     "dias": [
       1,
       2,
@@ -26,27 +34,20 @@
       4,
       5
     ],
-    "min": 5,
+    "min": 3,
     "max": 6,
-    "zona": ""
+    "zona": "a todo el país"
   },
-  "envioGratisDesde": 0,
-  "transferencia": 0,
-  "whatsapp": "5491131519834",
+  "precios": true,
   "tarjetas": {
-    "estilo": "destacado"
+    "estilo": "cajas",
+    "quedan": 5,
+    "pagoTexto": "1 pago sin interés",
+    "boton": "Ver más"
   },
-  "ocultar": [
-    "[data-store=\"home-products-featured\"]",
-    "[data-store=\"home-banner-news\"]",
-    "[data-store=\"home-product-main\"]",
-    "[data-store=\"home-banner-categories\"]",
-    "[data-store=\"home-products-sale\"]",
-    "[data-store=\"home-banner-promotional\"]",
-    "[data-store=\"home-products-new\"]",
-    "[data-store=\"banner-services\"]"
-  ],
+  "packs": [],
   "ventas": false,
+  "efecto3d": true,
   "carrito": {
     "estilo": "hogar",
     "acento": "#e6007e",
@@ -75,194 +76,216 @@
     "marcador": "NZ",
     "despacho": false
   },
-  "home": {
-    "destino": {
-      "acento": "#e6007e",
-      "modo": "editorial",
-      "cinta": [
-        "Compra mínima *$20.000*",
-        "Envío gratis a *sucursal* desde $80.000",
-        "Envío gratis a *domicilio* desde $110.000",
-        "Atención por *WhatsApp*",
-        "*Acero quirúrgico*, dorado y blanco"
-      ],
-      "portada": {
-        "fotos": [
-          "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8094-bd0dfab69f8d8c16ec17960028984508-1024-1024.webp",
-          "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8043-5eb6c4cc99748e1ded17960035605759-1024-1024.webp",
-          "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8036-55dce6092daa02e01717960051256595-1024-1024.webp"
-        ],
-        "etiqueta": "Nazarena Accesorios · Mayorista",
-        "titulo": "Accesorios que se venden solos.",
-        "texto": "Acero quirúrgico, dorado y blanco para tu emprendimiento. Por mayor, con envío a todo el país.",
-        "boton": "Ver catálogo",
-        "url": "/bijouterie-y-accesorios/",
-        "boton2": "Lo más vendido",
-        "url2": "/bijouterie-y-accesorios/lo-mas-vendido/",
-        "productosUrl": "/bijouterie-y-accesorios/lo-mas-vendido/"
-      },
-      "beneficios": [
-        {
-          "icono": "chat",
-          "titulo": "Atención personalizada",
-          "texto": "Te asesoramos por WhatsApp"
-        },
-        {
-          "icono": "envio",
-          "titulo": "Envíos a todo el país",
-          "texto": "Por Andreani y Correo Argentino"
-        },
-        {
-          "icono": "cambios",
-          "titulo": "Cambios por falla",
-          "texto": "Nos mandás la foto y listo"
-        },
-        {
-          "icono": "garantia",
-          "titulo": "Compra mínima $20.000",
-          "texto": "Ideal para empezar a revender"
-        }
-      ],
-      "tira": {
-        "items": [
-          {
-            "nombre": "Collares",
-            "url": "/bijouterie-y-accesorios/collares/",
-            "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8028-ff5c7e55384267d63917960027478040-1024-1024.webp"
-          },
-          {
-            "nombre": "Aros",
-            "url": "/bijouterie-y-accesorios/aros/",
-            "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8050-495d0969b1da69c89c17960036375867-1024-1024.webp"
-          },
-          {
-            "nombre": "Pulseras",
-            "url": "/bijouterie-y-accesorios/pulseras/",
-            "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8089-d90b55b61035a0810f17960050495011-1024-1024.webp"
-          },
-          {
-            "nombre": "Tobilleras",
-            "url": "/bijouterie-y-accesorios/pulseras/",
-            "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8087-825c3398945073ef1a17960049738235-1024-1024.webp"
-          },
-          {
-            "nombre": "Brazaletes",
-            "url": "/bijouterie-y-accesorios/pulseras/",
-            "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8115-6853dd2584c45e3ea817960042307594-1024-1024.webp"
-          },
-          {
-            "nombre": "Todo en cerezas",
-            "url": "/bijouterie-y-accesorios/todo-en-cerezas/",
-            "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8127-4004bb250d8865cab317960024521153-1024-1024.webp"
-          }
-        ]
-      },
-      "destacados": [
-        {
-          "etiqueta": "Lo que más sale",
-          "titulo": "Los *más vendidos*",
-          "url": "/bijouterie-y-accesorios/lo-mas-vendido/",
-          "cantidad": 8
-        },
-        {
-          "etiqueta": "Temporada",
-          "titulo": "Verano *2026*",
-          "url": "/bijouterie-y-accesorios/temporada-verano-2026/",
-          "carrusel": true,
-          "cantidad": 10
-        },
-        {
-          "etiqueta": "Todo el catálogo",
-          "titulo": "Encontrá *lo que buscás*",
-          "url": "/bijouterie-y-accesorios/",
-          "cantidad": 60,
-          "paso": 12,
-          "textoMas": "Ver más productos",
-          "filtroTodos": "Todos",
-          "filtros": [
-            {
-              "nombre": "Collares",
-              "url": "/bijouterie-y-accesorios/collares/"
-            },
-            {
-              "nombre": "Aros",
-              "url": "/bijouterie-y-accesorios/aros/"
-            },
-            {
-              "nombre": "Pulseras",
-              "url": "/bijouterie-y-accesorios/pulseras/"
-            },
-            {
-              "nombre": "Anillos",
-              "url": "/bijouterie-y-accesorios/anillos/"
-            },
-            {
-              "nombre": "Combos",
-              "url": "/bijouterie-y-accesorios/paquetes-ofertas/"
-            },
-            {
-              "nombre": "Cerezas",
-              "url": "/bijouterie-y-accesorios/todo-en-cerezas/"
-            },
-            {
-              "nombre": "Relojes",
-              "url": "/bijouterie-y-accesorios/relojes/"
-            },
-            {
-              "nombre": "Packaging",
-              "url": "/bijouterie-y-accesorios/presentacion/"
-            }
-          ]
-        }
-      ],
-      "faqTitulo": "Antes de *comprar*",
-      "faq": [
-        {
-          "p": "¿Cuál es la compra mínima?",
-          "r": "$20.000. Podés combinar los productos que quieras."
-        },
-        {
-          "p": "¿Cuándo es gratis el envío?",
-          "r": "Envío gratis a sucursal desde $80.000 y a domicilio desde $110.000."
-        },
-        {
-          "p": "¿Cómo envían?",
-          "r": "A todo el país por Andreani y Correo Argentino."
-        },
-        {
-          "p": "¿Y si algo llega con falla?",
-          "r": "Nos mandás la foto del producto por WhatsApp y te lo cambiamos."
-        }
-      ]
+  "anuncios": [
+    "🛍️ Compra mínima $20.000",
+    "🚚 Envío gratis a sucursal desde $80.000",
+    "🏠 Envío gratis a domicilio desde $110.000"
+  ],
+  "cinta": [
+    "Compra mínima $20.000",
+    "Envío gratis a sucursal desde $80.000",
+    "Envío gratis a domicilio desde $110.000",
+    "Acero quirúrgico, dorado y blanco",
+    "+2000 revendedoras"
+  ],
+  "ocultar": [
+    "[data-store=\"home-products-featured\"]",
+    "[data-store=\"home-banner-news\"]",
+    "[data-store=\"home-product-main\"]",
+    "[data-store=\"home-banner-categories\"]",
+    "[data-store=\"home-products-sale\"]",
+    "[data-store=\"home-banner-promotional\"]",
+    "[data-store=\"home-products-new\"]",
+    "[data-store=\"banner-services\"]",
+    "[data-store=\"home-categories-featured\"]",
+    "[data-store=\"home-testimonials\"]",
+    "[data-store=\"home-newsletter\"]",
+    "[data-store=\"home-welcome-message\"]",
+    "[data-store=\"home-institutional-message\"]",
+    "[data-store=\"home-instagram-feed\"]",
+    ".js-adbar.section-adbar"
+  ],
+  "faq": [
+    {
+      "p": "¿Cuál es la compra mínima?",
+      "r": "$20.000. Podés combinar los productos que quieras."
+    },
+    {
+      "p": "¿Cuándo es gratis el envío?",
+      "r": "Envío gratis a sucursal desde $80.000 y a domicilio desde $110.000."
+    },
+    {
+      "p": "¿Cómo envían?",
+      "r": "A todo el país por Andreani y Correo Argentino."
+    },
+    {
+      "p": "¿Y si algo llega con falla?",
+      "r": "Nos mandás la foto del producto por WhatsApp y te lo cambiamos."
     }
-  },
-  "premium": {
-    "tema": "destino"
-  },
-  "cabecera": {
-    "logo": "https://acdn-us.mitiendanube.com/stores/005/861/943/themes/common/logo-3192528540338304754-1770050021-efc8f2da97fe0ddd021f2aec4a4bcd971770050021-640-0.webp"
-  },
-  "fichaDestino": {
-    "estilo": "hogar",
-    "sello": "Nazarena Accesorios · *Mayorista*",
-    "chip": "",
-    "confianza": [
+  ],
+  "home": {
+    "portada": {
+      "marca": "Nazarena",
+      "franja": "Accesorios por mayor · Envíos a todo el país",
+      "reloj": false,
+      "etiqueta": "Acero quirúrgico · Dorado · Blanco",
+      "titulo": "Tu brillo,",
+      "titulo2": "por mayor.",
+      "texto": "Collares, aros, pulseras y anillos para tu emprendimiento. Compra mínima $20.000 y envío a todo el país.",
+      "boton": "Ver catálogo",
+      "url": "#nvx-grilla",
+      "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8094-bd0dfab69f8d8c16ec17960028984508-1024-1024.webp",
+      "reemplazarBanner": true
+    },
+    "beneficios": [
       {
-        "icono": "chat",
-        "titulo": "Atención personalizada",
-        "texto": "Por WhatsApp"
+        "icono": "cuotas",
+        "titulo": "Compra mínima $20.000",
+        "texto": "Combiná los productos que quieras."
       },
       {
-        "icono": "camion",
-        "titulo": "Envíos",
-        "texto": "A todo el país"
+        "icono": "envio",
+        "titulo": "Envío a todo el país",
+        "texto": "Gratis a sucursal desde $80.000 y a domicilio desde $110.000."
       },
       {
-        "icono": "cambios",
+        "icono": "original",
         "titulo": "Cambios por falla",
-        "texto": "Con foto del producto"
+        "texto": "Nos mandás la foto y te lo cambiamos."
+      },
+      {
+        "icono": "regalo",
+        "titulo": "+2000 revendedoras",
+        "texto": "Ya emprenden con nosotros."
       }
     ],
+    "categorias": [
+      {
+        "nombre": "Collares",
+        "url": "/bijouterie-y-accesorios/collares/",
+        "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8028-ff5c7e55384267d63917960027478040-1024-1024.webp",
+        "texto": "Acero quirúrgico y dorado"
+      },
+      {
+        "nombre": "Aros",
+        "url": "/bijouterie-y-accesorios/aros/",
+        "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8050-495d0969b1da69c89c17960036375867-1024-1024.webp",
+        "texto": "Colgantes, argollas y más"
+      },
+      {
+        "nombre": "Pulseras",
+        "url": "/bijouterie-y-accesorios/pulseras/",
+        "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8089-d90b55b61035a0810f17960050495011-1024-1024.webp",
+        "texto": "Tobilleras y brazaletes"
+      },
+      {
+        "nombre": "Todo en cerezas",
+        "url": "/bijouterie-y-accesorios/todo-en-cerezas/",
+        "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8127-4004bb250d8865cab317960024521153-1024-1024.webp",
+        "texto": "La tendencia del verano"
+      }
+    ],
+    "categoriasEtiqueta": "Elegí por categoría",
+    "categoriasTitulo": "Encontrá lo que más se vende",
+    "categoriasEstilo": "tarjetas",
+    "categoriasArriba": true,
+    "vitrinas": [
+      {
+        "estilo": "wess",
+        "etiqueta": "Selección Nazarena",
+        "titulo": "Lo más vendido",
+        "pill": "Mayorista",
+        "url": "/bijouterie-y-accesorios/lo-mas-vendido/",
+        "boton": "Ver lo más vendido"
+      }
+    ],
+    "grilla": [
+      {
+        "titulo": "Temporada Verano 2026",
+        "url": "/bijouterie-y-accesorios/temporada-verano-2026/",
+        "cantidad": 8,
+        "pill": "Nuevo",
+        "quedan": 5,
+        "boton": "Ver toda la temporada"
+      },
+      {
+        "titulo": "Collares",
+        "url": "/bijouterie-y-accesorios/collares/",
+        "cantidad": 8,
+        "pill": "Acero",
+        "quedan": 5,
+        "boton": "Ver todos los collares"
+      }
+    ],
+    "puntos": {
+      "estilo": "wess",
+      "titulo": "Cada detalle, pensado para revender.",
+      "url": "/productos/collar-triple-cuadraditos-acero-dorado/",
+      "boton": "Ver el collar triple",
+      "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8028-ff5c7e55384267d63917960027478040-1024-1024.webp",
+      "items": [
+        {
+          "titulo": "Acero dorado",
+          "texto": "No se oxida ni se pone negro.",
+          "x": 48,
+          "y": 32
+        },
+        {
+          "titulo": "Triple cadena",
+          "texto": "Se usa sola o combinada.",
+          "x": 55,
+          "y": 55
+        },
+        {
+          "titulo": "Cierre firme",
+          "texto": "Mosquetón regulable.",
+          "x": 40,
+          "y": 78
+        }
+      ]
+    },
+    "colgado": {
+      "etiqueta": "Ofertas · Stock limitado",
+      "titulo": "Colgado",
+      "titulo2": "por poco tiempo.",
+      "url": "/bijouterie-y-accesorios/ofertas/",
+      "boton": "Ver ofertas"
+    },
+    "porQue": {
+      "etiqueta": "Somos tu mayorista de confianza",
+      "titulo": "Por qué Nazarena",
+      "items": [
+        {
+          "destacado": "+2000",
+          "titulo": "Revendedoras",
+          "texto": "Ya emprenden con nuestros accesorios.",
+          "pie": "Mayorista"
+        },
+        {
+          "destacado": "$20.000",
+          "titulo": "Compra mínima",
+          "texto": "Combinable entre todos los productos.",
+          "pie": "Para empezar"
+        },
+        {
+          "destacado": "Envíos",
+          "titulo": "A todo el país",
+          "texto": "Por Andreani y Correo Argentino.",
+          "pie": "Gratis desde $80.000"
+        },
+        {
+          "destacado": "Cambios",
+          "titulo": "Por falla",
+          "texto": "Nos mandás la foto del producto y listo.",
+          "pie": "Sin vueltas"
+        }
+      ]
+    },
+    "faqTitulo": "Lo que siempre nos preguntan",
+    "faqLink": {
+      "texto": "Consultanos por WhatsApp",
+      "url": "https://wa.me/5491131519834?text=Hola!%20Quiero%20hacer%20una%20consulta"
+    },
     "faq": [
       {
         "p": "¿Cuál es la compra mínima?",
@@ -280,8 +303,23 @@
         "p": "¿Y si algo llega con falla?",
         "r": "Nos mandás la foto del producto por WhatsApp y te lo cambiamos."
       }
-    ]
+    ],
+    "cierre": {
+      "etiqueta": "Nazarena Accesorios",
+      "titulo": "Esto fue una selección",
+      "texto": "Lo que viste es una parte. El catálogo completo tiene todo lo que entró esta temporada.",
+      "boton": "Ver el catálogo completo",
+      "url": "/bijouterie-y-accesorios/"
+    }
   },
-  "packs": [],
+  "mediosDePago": [
+    "VISA",
+    "MASTER",
+    "AMEX",
+    "NARANJA",
+    "CABAL",
+    "MP"
+  ],
+  "transferencia": 0,
   "css": ":root{--main-background:#ffffff!important;--main-foreground:#1a0f16!important;--accent-color:#e6007e!important;--button-background:#e6007e!important;--button-foreground:#ffffff!important;--label-background:#e6007e!important;--label-foreground:#ffffff!important;--header-background:#ffffff!important;--header-foreground:#1a0f16!important;--adbar-background:#2a0a1f!important;--adbar-foreground:#ffffff!important;--footer-background:#2a0a1f!important;--footer-foreground:#ffffff!important;--newsletter-background:#fde7f3!important;--newsletter-foreground:#1a0f16!important;--services-background:#fff5fa!important;--services-foreground:#1a0f16!important}"
 }
