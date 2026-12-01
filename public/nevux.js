@@ -248,7 +248,8 @@
   function fichaWessAbajo(root, d) {
     var C = NEVUX.color, CT = NEVUX.colorTexto, FW = NEVUX.ficha || {}, O = (NEVUX.marca && NEVUX.marca.oscuro) || '#0c0b0a', money = d.money, esc = d.esc;
     // Descripción de la tienda en una tarjeta plegable: título, texto prolijo y "Ver descripción completa"
-    if (FW.descripcion !== false) {
+    // Solo si la tienda lo pide (ficha.descripcion: true): no cambia las fichas que ya están publicadas
+    if (FW.descripcion === true) {
       [].forEach.call(document.querySelectorAll('.product-description, [data-store="product-description"], .js-product-description'), function (ds) {
         if (ds.closest('.nvx-dsc') || getComputedStyle(ds).display === 'none' || ds.textContent.trim().length < 280) return;
         hCss('nvx-dsc-css',
