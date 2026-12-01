@@ -172,6 +172,13 @@
   - **Toda la tienda:** pie estilo Wess (`pie`, con `premium.tema: 'wess'`), secciones de la plantilla ocultas (`ocultar`), barra de anuncios que rota (`anuncios`), modo evento con fechas (`evento`: Cyber, Hot Sale, etc.; se prende y se apaga solo), tarjetas de producto (`tarjetas.estilo`: `'destacado'` o `'wess'`) y plan Premium (`premium`: tipografías, entrada animada y `tema: 'wess'`).
 - **Cobro automático:** `lib/cobros.ts` (Mercado Pago) y el panel en `nevux.ar/panel?clave=<PANEL_CLAVE>`.
 
+## Navidad 2026 (publicado el 01/12, PR #170)
+
+- **Portada navideña** en el inicio (`app/components/navidad/`): pueblo nevado, trineo, Papá Noel por la chimenea, nieve, guirnalda, cuenta regresiva y regalo. Se apaga sola el 7/1/2027 (`FIN_NAVIDAD` en `piezas.tsx`).
+- **Precio Navidad:** Premium de Tiendanube a $54.000 (lista $69.900) hasta el 24/12 23:59 (`PROMO` en `lib/planes.ts`). Quien se suscribe en ese plazo queda con $54.000 para siempre: plan "Nevux Premium · Precio Navidad" en Mercado Pago, creado por `/suscribirme/navidad`. El 25/12 todo vuelve solo a $69.900.
+- **Casos permitidos en nevux.ar:** Power Gym (Leila), Hogar Digital (Marcelo). Cherry (Yari) cuando esté terminada. Miguel (Valmont) y Lorenzo cuando paguen y se rehagan sus tiendas (Lorenzo cambió de dominio). Perfumez no tiene permiso.
+- **Nazarena y Global Ross:** vistas previas en pausa, no publicadas (`docs/prospectos/README-pausados.md`).
+
 ## Estructura de nevux.ar (18/11/2026)
 
 - **`/` (inicio):** presenta los dos servicios con su precio y un botón a cada página, casos reales (Hogar Digital, Power Gym y el estilo de Valmont en la tienda demo), "No te cobro la creación", cómo trabajo, preguntas y cierre con WhatsApp. Código: `app/components/inicio/Inicio.tsx`.
