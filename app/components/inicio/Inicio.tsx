@@ -42,7 +42,7 @@ const CASOS_WEB: Caso[] = [
   { id: "power-gym", etiqueta: "Sitio web · Plan Premium", nombre: "Power Gym · Diamante", texto: "Ficha de cada profe, videos, horarios, planes y reservas por WhatsApp.", url: "https://powergym.net.ar", video: "/casos/power-gym/recorrido.mp4", poster: "/casos/power-gym/recorrido.jpg" },
 ];
 const CASOS_TIENDAS: Caso[] = [
-  { id: "hogar-digital", etiqueta: "Tiendanube · Plan Premium", nombre: "Hogar Digital", texto: "Inicio con video, catálogo completo con filtros, ficha de producto y carrito.", url: "https://hogardigital.com.ar", video: "/casos/hogar-digital/recorrido.mp4", poster: "/casos/hogar-digital/recorrido.jpg" },
+  { id: "hogar-digital", etiqueta: "Tiendanube · Plan Premium", nombre: "Hogar Digital", texto: "Su Equipo Matero en una página que vende: ficha completa, modo Navidad con cuenta regresiva, comparativa y carrito.", url: "https://hogardigital.com.ar", video: "/casos/hogar-digital/recorrido.mp4", poster: "/casos/hogar-digital/recorrido.jpg" },
 ];
 
 function CasoCel({ caso, delay }: { caso: Caso; delay: number }) {
