@@ -3947,7 +3947,9 @@
       var l = [].slice.call(d.querySelectorAll('.js-item-product, .js-product-container')).map(productoDeTarjeta).filter(function (x) { if (!x || !x.nombre || vistos[x.url]) return false; vistos[x.url] = 1; return true; });
       if (l.length) { sessionStorage.removeItem('nvx-prods'); sessionStorage.setItem('nvx-prods2', JSON.stringify({ t: Date.now(), l: l.slice(0, 40) })); }
     }).catch(function () {}); } catch (e) {} }
-    var monto = CG.envioGratis || NEVUX.envioGratisDesde || 0, A = CG.acento || (NEVUX.home && NEVUX.home.destino && NEVUX.home.destino.acento) || '#e3262f';
+    // Niveles (carrito.niveles: [{ monto, texto, corto, listo }]): la barra se llena hasta el último y marca cada meta (compra mínima, envío a sucursal, a domicilio)
+    var NIV = (CG.niveles || []).filter(function (n) { return n && n.monto > 0; }).sort(function (a, b) { return a.monto - b.monto; });
+    var monto = NIV.length ? NIV[NIV.length - 1].monto : (CG.envioGratis || NEVUX.envioGratisDesde || 0), A = CG.acento || (NEVUX.home && NEVUX.home.destino && NEVUX.home.destino.acento) || '#e3262f';
     var RS = (CG.resenas || (NEVUX.home && NEVUX.home.destino && NEVUX.home.destino.resenas && NEVUX.home.destino.resenas.items) || NEVUX.resenas || []).filter(function (r) { return r && r.texto; });
     var M = '#modal-cart.nvx-cart-hogar ', HSG = "'Space Grotesk','Helvetica Neue',Arial,sans-serif", HDG = "'Dela Gothic One','Archivo Black',Impact,sans-serif";
     if (CG.estilo === 'hogar' && !document.querySelector('#nvx-fd-f')) {
@@ -4020,6 +4022,9 @@
       '.nvx-cg{margin:12px 0 4px;font-family:Inter,' + FONT + ';color:#111}' +
       '.nvx-cg-info{display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;padding:11px 12px;border:1px solid #e5e7eb;border-radius:10px;background:#fafafa;font:500 12px/1.35 Inter,' + FONT + ';color:#333}.nvx-cg-info svg{flex:none;width:17px;height:17px;color:' + A + '}.nvx-cg-info b{display:block;color:#111;font-size:12.5px}.nvx-cg-info span{display:block;color:#666;font-weight:400;margin-top:2px}' +
       '.nvx-cg-e{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 13px/1.3 Inter,' + FONT + '}.nvx-cg-e span b{color:' + A + '}.nvx-cg-e.ok span{color:' + A + '}.nvx-cg-e svg{flex:none;width:20px;height:20px;color:' + A + '}' +
+      '.nvx-cg-b s{position:absolute;z-index:2;top:-3px;width:2px;height:10px;margin-left:-1px;background:rgba(0,0,0,.28);border-radius:2px;text-decoration:none}' +
+      '.nvx-cg-nv{display:flex;justify-content:space-between;gap:6px;margin:2px 0}.nvx-cg-nv span{flex:1;font:600 10.5px/1.25 Inter,' + FONT + ';color:#8a8a8a;text-align:center}.nvx-cg-nv span:first-child{text-align:left}.nvx-cg-nv span:last-child{text-align:right}' +
+      '.nvx-cg-nv b{display:block;font-size:12px;color:#555}.nvx-cg-nv span.ok,.nvx-cg-nv span.ok b{color:' + A + '}.nvx-cg-nv span.ok b:before{content:"✓ "}' +
       '.nvx-cg-b{position:relative;height:4px;background:#ececec;border-radius:4px;margin:8px 22px 14px 0}.nvx-cg-b i{position:absolute;left:0;top:0;bottom:0;width:0;background:' + A + ';border-radius:4px;transition:width .7s cubic-bezier(.2,.8,.2,1)}' +
       '.nvx-cg-b em{position:absolute;right:-22px;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:4px;background:#fff;border:1.5px solid #ccc;font-style:normal;display:grid;place-items:center;color:#fff;font-size:11px;transition:background-color .3s,border-color .3s}' +
       '.nvx-cg-b.ok em{background:' + A + ';border-color:' + A + '}' + '.nvx-cg-lb{display:none}' +
@@ -4048,7 +4053,8 @@
       if (!dsp && CG.despacho !== false) { var t = despacho(); if (t) { lista.insertAdjacentHTML('beforebegin', '<div class="nvx-cg-d">' + CAMION + '<span>' + t + '</span></div>'); dsp = modal.querySelector('.nvx-cg-d'); } }
       if (!box) {
         var infoEnvio = !monto ? '<div class="nvx-cg-info">' + CAMION + '<div><b>Calculá el costo de envío</b><span>Ingresá tu código postal y te mostramos las opciones disponibles para tu zona.</span></div></div>' : '';
-        lista.insertAdjacentHTML('afterend', '<div class="nvx-cg">' + infoEnvio + (monto ? '<div class="nvx-cg-eg"><div class="nvx-cg-e"><span></span>' + CAMION + '</div><div class="nvx-cg-b"><i></i><em>✓</em></div><div class="nvx-cg-lb"><span>$0</span><span>Envío gratis · ' + hMoney(monto) + '</span></div></div>' : '') +
+        lista.insertAdjacentHTML('afterend', '<div class="nvx-cg">' + infoEnvio + (monto ? '<div class="nvx-cg-eg"><div class="nvx-cg-e"><span></span>' + CAMION + '</div><div class="nvx-cg-b"><i></i><em>✓</em>' + NIV.slice(0, -1).map(function (n) { return '<s style="left:' + (n.monto / monto * 100).toFixed(1) + '%"></s>'; }).join('') + '</div>' +
+          (NIV.length ? '<div class="nvx-cg-nv">' + NIV.map(function (n) { return '<span data-m="' + n.monto + '"><b>' + hMoney(n.monto) + '</b>' + hEsc(n.corto || n.texto) + '</span>'; }).join('') + '</div>' : '<div class="nvx-cg-lb"><span>$0</span><span>Envío gratis · ' + hMoney(monto) + '</span></div>') + '</div>' : '') +
           (RS.length ? '<div class="nvx-cg-r"><small>' + hEsc(CG.resenasTitulo || 'Ya lo vivieron') + '</small><div class="nvx-cg-rr">' + RS.slice(0, 8).map(function (r) {
             var n = Math.max(1, Math.min(5, r.estrellas || 5));
             return '<div><div class="u"><i>' + hEsc((r.nombre || '?').charAt(0)) + '</i><div><b>' + hEsc(r.nombre) + '</b><small>' + hEsc(r.verificada ? 'Compra verificada' : (r.producto || '')) + '</small></div></div><div class="s">' + '★★★★★'.slice(0, n) + '</div><p>' + hEsc(r.texto) + '</p></div>';
@@ -4082,6 +4088,11 @@
         var falta = monto - total, ok = falta <= 0;
         box.querySelector('.nvx-cg-e').classList.toggle('ok', ok);
         var sgb = box.querySelector('.nvx-cg-sg'); if (sgb) sgb.style.display = ok ? 'none' : '';
+        if (NIV.length) {
+          var sig = NIV.filter(function (n) { return total < n.monto; })[0], hecho = NIV.filter(function (n) { return total >= n.monto; }).pop();
+          box.querySelector('.nvx-cg-e span').innerHTML = sig ? (hecho && hecho.listo ? hEsc(hecho.listo) + ' · ' : '') + 'Te faltan <b>' + hMoney(sig.monto - total) + '</b> para ' + hEsc(sig.texto) : hEsc(NIV[NIV.length - 1].listo || '¡Llegaste!');
+          [].forEach.call(box.querySelectorAll('.nvx-cg-nv span'), function (x) { x.classList.toggle('ok', total >= +x.getAttribute('data-m')); });
+        } else
         box.querySelector('.nvx-cg-e span').innerHTML = ok ? '¡Genial! Tenés envío gratis' : 'Te faltan <b>' + hMoney(falta) + '</b> para el envío gratis';
         box.querySelector('.nvx-cg-b').classList.toggle('ok', ok);
         box.querySelector('.nvx-cg-b i').style.width = Math.min(100, Math.round(total / monto * 100)) + '%';
