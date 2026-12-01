@@ -3,7 +3,8 @@ import { Check, ShieldCheck, MessageCircle, CreditCard, Wrench, Rocket } from "l
 import NevuxLogo from "@/app/components/landing/NevuxLogo";
 import { CLIENTES } from "@/lib/clientes";
 import BotonPago from "./BotonPago";
-import { planDe, precioTexto } from "@/lib/planes";
+import { planDe, precioTexto, PLANES, PROMO, promoActiva } from "@/lib/planes";
+import { CuentaPromo } from "@/app/components/PrecioPremium";
 
 export const dynamic = "force-dynamic";
 
@@ -18,7 +19,10 @@ export function generateMetadata({ searchParams }: { searchParams: { c?: string;
   const tienda = c ? CLIENTES[c].nombre.replace(/\s*\(.*\)\s*$/, "") : undefined;
   const titulo = tienda ? `Activá Nevux en ${tienda}` : "Activá Nevux en tu tienda";
   const plan = planDe(searchParams.plan, c ? CLIENTES[c].plan : undefined);
-  const descripcion = `${plan.nombre} · ${precioTexto(plan.precio)} por mes con cobro automático por Mercado Pago. Cancelás cuando quieras. Garantía de 7 días.`;
+  const promo = !c && plan === PLANES.premium && promoActiva();
+  const descripcion = promo
+    ? `${plan.nombre} · ${PROMO.nombre}: ${precioTexto(PROMO.precio)} por mes (antes ${precioTexto(plan.precio)}), fijo para siempre si te suscribís antes de Navidad. Cobro automático por Mercado Pago.`
+    : `${plan.nombre} · ${precioTexto(plan.precio)} por mes con cobro automático por Mercado Pago. Cancelás cuando quieras. Garantía de 7 días.`;
   const extra = c ? `?c=${c}` : searchParams.plan ? `?plan=${searchParams.plan}` : "";
   const url = c ? `/pagar/${c}` : `/suscribirme${extra}`;
   const imagen = `/og?v=suscripcion${c ? `&c=${c}` : searchParams.plan ? `&plan=${searchParams.plan}` : ""}`;
@@ -52,6 +56,10 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
   // Así la página carga sin esperar a Mercado Pago (WhatsApp arma bien la vista previa).
   const link =
     cliente && searchParams.c && cliente.cobro.tipo === "mercadopago" && cliente.cobro.planPropio ? `/pagar/${searchParams.c}/ir` : plan.link;
+  // Promo de Navidad: el Premium sin cliente va al plan de $54.000 (queda fijo para siempre)
+  const promo = !cliente && plan === PLANES.premium && promoActiva();
+  const linkFinal = promo ? "/suscribirme/navidad" : link;
+  const precio = promo ? PROMO.precio : plan.precio;
   const tienda = cliente?.nombre.replace(/\s*\(.*\)\s*$/, "");
   const whatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
     `Hola! Tengo una consulta sobre la suscripción a Nevux${tienda ? ` para ${tienda}` : ""}.`
@@ -89,10 +97,23 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
           <div className="flex items-baseline justify-between gap-3 mb-1">
             <h2 className="text-lg font-extrabold">{plan.nombre}</h2>
           </div>
-          <div className="flex items-end gap-2 mb-1">
-            <span className="text-5xl font-black tracking-tight">{precioTexto(plan.precio)}</span>
-            <span className="text-neutral-400 text-sm font-semibold mb-2">ARS / mes</span>
+          {promo && (
+            <div className="mb-3">
+              <span className="inline-flex rounded-full bg-[#d62839] px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-white">🎄 {PROMO.nombre}</span>
+            </div>
+          )}
+          <div className="flex flex-wrap items-end gap-x-2 mb-1">
+            {promo && <s className="text-xl font-bold text-neutral-500 mb-2">{precioTexto(plan.precio)}</s>}
+            <span className="text-5xl font-black tracking-tight">{precioTexto(precio)}</span>
+            <span className="text-neutral-400 text-sm font-semibold mb-2 whitespace-nowrap">ARS / mes</span>
           </div>
+          {promo && (
+            <div className="mb-4 rounded-2xl border border-amber-300/25 bg-amber-300/[0.06] p-4">
+              <p className="text-sm font-bold text-amber-200">{PROMO.nota}: pagás {precioTexto(PROMO.precio)} todos los meses, aunque después el precio suba.</p>
+              <p className="mt-3 text-[10.5px] font-bold uppercase tracking-[0.14em] text-neutral-400">La promo termina en</p>
+              <CuentaPromo className="mt-1.5 justify-start text-[15px]" />
+            </div>
+          )}
           <p className="text-xs text-neutral-500 mb-6">Precio final. Se cobra automáticamente cada mes. Cancelás cuando quieras.</p>
 
           <ul className="space-y-2.5 text-sm text-neutral-300 mb-8">
@@ -104,8 +125,8 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
             ))}
           </ul>
 
-          {link ? (
-            <BotonPago url={link} tienda={tienda} plan={plan.nombre} precio={plan.precio} />
+          {linkFinal ? (
+            <BotonPago url={linkFinal} tienda={tienda} plan={promo ? `${plan.nombre} · ${PROMO.nombre}` : plan.nombre} precio={precio} />
           ) : (
             <a
               href={whatsapp}

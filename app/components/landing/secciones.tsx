@@ -1,5 +1,7 @@
 "use client";
 
+import { PrecioPremiumTexto } from "@/app/components/PrecioPremium";
+
 // Secciones 3 a 6 de la landing (docs/landing.md): caso real, el problema, diseños y qué hace.
 // Regla: nada inventado. Hogar Digital es real (con permiso de Marcelo); la demo es una marca de ejemplo y se dice.
 
@@ -183,7 +185,7 @@ export function CasoReal() {
             <WhatsAppCta origen="caso" />
           </div>
           <p className="mt-4 text-xs text-neutral-500">
-            Premium: {ars(PLANES.premium.precio)} por mes · Garantía de 7 días · Cancelás cuando quieras
+            Premium: <PrecioPremiumTexto /> por mes · Garantía de 7 días · Cancelás cuando quieras
           </p>
         </Reveal>
       </div>

@@ -1,5 +1,5 @@
 import type { Cliente } from "./clientes";
-import { planDe } from "./planes";
+import { planDe, PLANES, PROMO } from "./planes";
 
 // Plan propio de Mercado Pago por cliente (cobro.planPropio): cada cliente paga su propio plan
 // ("Nevux Premium · Hogar Digital (hogar-digital)"), así la suscripción se identifica sola y su tienda
@@ -51,6 +51,24 @@ export async function linkPlanPropio(id: string, c: Cliente): Promise<string> {
       auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: plan.precio, currency_id: "ARS" },
       back_url: "https://nevux.ar/gracias",
     }),
+  });
+  if (!nuevo.init_point) throw new Error("Mercado Pago no devolvió el link del plan");
+  return nuevo.init_point;
+}
+
+// Plan general de la promo (sin cliente): "Nevux Premium · Precio Navidad" a $54.000. Se busca o se crea una sola vez.
+export async function linkPlanPromo(): Promise<string> {
+  const nombre = `${PLANES[PROMO.plan].nombre} · ${PROMO.nombre}`;
+  for (let offset = 0; offset < 1000; offset += 100) {
+    const r = await mp<{ results?: PlanMp[] }>(`/preapproval_plan/search?limit=100&offset=${offset}`);
+    const lista = r.results || [];
+    const v = lista.find((p) => p.status === "active" && (p.reason || "").trim() === nombre && p.auto_recurring?.transaction_amount === PROMO.precio && p.init_point);
+    if (v?.init_point) return v.init_point;
+    if (lista.length < 100) break;
+  }
+  const nuevo = await mp<PlanMp>("/preapproval_plan", {
+    method: "POST",
+    body: JSON.stringify({ reason: nombre, auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: PROMO.precio, currency_id: "ARS" }, back_url: "https://nevux.ar/gracias" }),
   });
   if (!nuevo.init_point) throw new Error("Mercado Pago no devolvió el link del plan");
   return nuevo.init_point;

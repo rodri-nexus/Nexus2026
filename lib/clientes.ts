@@ -91,7 +91,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "#related-products",
         "[data-store=\"related-products\"]"
       ],
-      "ventas": true,
+      "ventas": false,
       "carrito": {
         "estilo": "hogar",
         "acento": "#7a4d2b"

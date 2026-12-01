@@ -4,7 +4,7 @@
 // sus precios y su estructura. Casos reales: páginas web (Power Gym) y rediseños de tiendas (Hogar Digital, Perfumez).
 // Regla: nada inventado (ni números de ventas, ni reseñas): solo trabajos y datos reales.
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
 import { ArrowRight, Check, Store, Globe, Sparkles, Wrench, Search, MessageCircle, X, Crown, RotateCw } from "lucide-react";
 import { Glow, Reveal, Tilt } from "@/app/components/landing/fx";
@@ -12,6 +12,8 @@ import { PLANES, precioTexto } from "@/lib/planes";
 import { trackWhatsApp } from "@/app/components/landing/cta";
 import { BotonWA, Cabecera, Celular, PieGeneral, Titulo, WA_GENERAL, WA_TIENDA, WA_WEB, PLANES_WEB, waLink } from "./comun";
 import PlanesFlip from "./PlanesFlip";
+import Escena from "@/app/components/navidad/Escena";
+import { CuentaNavidad, FIN_NAVIDAD, Nieve, Regalo } from "@/app/components/navidad/piezas";
 
 const HERO = { oculto: {}, visible: { transition: { staggerChildren: 0.09, delayChildren: 0.05 } } };
 const ITEM = { oculto: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.16, 1, 0.3, 1] } } };
@@ -41,7 +43,6 @@ const CASOS_WEB: Caso[] = [
 ];
 const CASOS_TIENDAS: Caso[] = [
   { id: "hogar-digital", etiqueta: "Tiendanube · Plan Premium", nombre: "Hogar Digital", texto: "Inicio con video, catálogo completo con filtros, ficha de producto y carrito.", url: "https://hogardigital.com.ar", video: "/casos/hogar-digital/recorrido.mp4", poster: "/casos/hogar-digital/recorrido.jpg" },
-  { id: "perfumez", etiqueta: "Tiendanube · Plan Premium", nombre: "Perfumez · Perfumes árabes", texto: "Estilo negro y dorado con logo en 3D, ficha con notas olfativas y carrito con sugeridos.", video: "/casos/perfumez/recorrido.mp4", poster: "/casos/perfumez/recorrido.jpg" },
 ];
 
 function CasoCel({ caso, delay }: { caso: Caso; delay: number }) {
@@ -71,41 +72,33 @@ function Proximo({ texto, detalle, origen }: { texto: string; detalle: string; o
   );
 }
 
-export default function Inicio() {
+function HeroTexto({ navidad = false }: { navidad?: boolean }) {
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen overflow-x-hidden bg-[#07080a] text-white selection:bg-emerald-400 selection:text-black">
-        <Cabecera activa="inicio" />
-
-        {/* 1. Portada */}
-        <section className="nvx-grain relative overflow-hidden">
-          <div className="nvx-grid-bg pointer-events-none absolute inset-0" />
-          <Glow className="-top-72 left-[30%] h-[900px] w-[1100px] -translate-x-1/2" color="rgba(16,185,129,0.16)" />
-          <Glow className="-top-60 left-[75%] h-[900px] w-[1000px] -translate-x-1/2" color="rgba(16,185,129,0.15)" />
-          <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 md:pb-24 md:pt-24">
-            <motion.div variants={HERO} initial="oculto" animate="visible" className="mx-auto max-w-4xl text-center">
-              <motion.span variants={ITEM} className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-neutral-200">
+            <motion.div variants={HERO} initial="oculto" animate="visible" className={`mx-auto max-w-4xl text-center ${navidad ? "lg:mx-0 lg:max-w-[600px] lg:text-left" : ""}`}>
+              {navidad && <motion.div variants={ITEM} className="mb-5"><CuentaNavidad /></motion.div>}
+              <motion.span variants={ITEM} className={`mb-6 ${navidad ? "hidden" : "inline-flex"} items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-neutral-200`}>
                 <Sparkles className="h-3.5 w-3.5 text-emerald-300" /> Tiendas Tiendanube y sitios web a medida
               </motion.span>
-              <motion.h1 variants={ITEM} className="mb-6 text-[2.7rem] font-extrabold leading-[0.98] tracking-[-0.05em] sm:text-6xl lg:text-[5rem]">
+              <motion.h1 variants={ITEM} className={`mb-5 text-[2.6rem] drop-shadow-[0_4px_30px_rgba(5,8,22,.9)] font-extrabold leading-[0.98] tracking-[-0.05em] sm:text-6xl ${navidad ? "lg:text-[4.3rem]" : "lg:text-[5rem]"}`}>
                 Tu marca,
                 <br />
                 <span className="bg-gradient-to-r from-emerald-300 via-teal-200 to-emerald-300 bg-[length:200%_100%] bg-clip-text text-transparent animate-[nvx-grad_6s_ease-in-out_infinite] motion-reduce:animate-none">
                   a otro nivel.
                 </span>
               </motion.h1>
-              <motion.p variants={ITEM} className="mx-auto mb-8 max-w-2xl text-[15px] leading-relaxed text-neutral-400 sm:text-lg">
+              {navidad && <motion.p variants={ITEM} className="mx-auto mb-6 max-w-xs text-[15px] leading-relaxed text-neutral-300 drop-shadow-[0_2px_14px_rgba(5,8,22,1)] sm:hidden">Rediseño tiendas de <b className="font-semibold text-white">Tiendanube</b> y creo <b className="font-semibold text-white">sitios web a medida</b>. Sin costo de creación.</motion.p>}
+              <motion.p variants={ITEM} className={`mx-auto mb-7 ${navidad ? "hidden sm:block lg:mx-0" : ""} max-w-2xl drop-shadow-[0_2px_14px_rgba(5,8,22,1)] text-[15px] leading-relaxed text-neutral-400 sm:text-lg`}>
                 Rediseño tiendas de <b className="font-semibold text-white">Tiendanube</b> para que vendan más y creo <b className="font-semibold text-white">sitios web a medida</b> para marcas, emprendedores y comercios. Sin costo de creación: un monto mensual y me encargo de todo.
               </motion.p>
-              <motion.div variants={ITEM} className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <a href={WA_TIENDA} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsApp("hero-inicio-analisis")} className="nvx-press nvx-shine inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-400 px-6 py-4 text-[15px] font-extrabold text-black shadow-[0_12px_40px_-10px_rgba(52,211,153,0.7)] hover:bg-emerald-300 sm:w-auto">
+              <motion.div variants={ITEM} className={`flex items-center justify-center gap-3 sm:flex-row ${navidad ? "flex-row lg:justify-start" : "flex-col"}`}>
+                <a href={WA_TIENDA} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsApp("hero-inicio-analisis")} className={`nvx-press nvx-shine inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-emerald-400 ${navidad ? "px-3 py-3.5 text-[13.5px] sm:px-6 sm:py-4 sm:text-[15px]" : "px-6 py-4 text-[15px]"} font-extrabold text-black shadow-[0_12px_40px_-10px_rgba(52,211,153,0.7)] hover:bg-emerald-300 sm:w-auto`}>
                   <Store className="h-5 w-5" /> Analizá mi tienda
                 </a>
-                <a href="/sitios-web" className="nvx-press inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-300/40 bg-emerald-400/[0.08] px-6 py-4 text-[15px] font-extrabold text-emerald-200 hover:bg-emerald-400/[0.15] sm:w-auto">
-                  <Globe className="h-5 w-5" /> Quiero un sitio web
+                <a href="/sitios-web" className={`nvx-press inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-emerald-300/40 bg-emerald-400/[0.08] font-extrabold text-emerald-200 hover:bg-emerald-400/[0.15] sm:w-auto ${navidad ? "px-3 py-3.5 text-[13.5px] sm:px-6 sm:py-4 sm:text-[15px]" : "px-6 py-4 text-[15px]"}`}>
+                  <Globe className="h-5 w-5 shrink-0" /> {navidad ? <><span className="sm:hidden">Quiero mi web</span><span className="hidden sm:inline">Quiero un sitio web</span></> : "Quiero un sitio web"}
                 </a>
               </motion.div>
-              <motion.ul variants={ITEM} className="mt-6 flex flex-wrap justify-center gap-2 text-xs text-neutral-300">
+              <motion.ul variants={ITEM} className={`mt-6 ${navidad ? "hidden" : "flex"} flex-wrap justify-center gap-2 text-xs text-neutral-300`}>
                 {["Muestra gratis antes de pagar", "Sin costo de creación", "Mantenimiento incluido", "Cancelás cuando quieras"].map((t) => (
                   <li key={t} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1.5">
                     <Check className="h-3.5 w-3.5 text-emerald-400" /> {t}
@@ -113,8 +106,34 @@ export default function Inicio() {
                 ))}
               </motion.ul>
             </motion.div>
+  );
+}
+
+export default function Inicio() {
+  // Navidad 2026: escena con Papá Noel, nieve y luces hasta Reyes; después vuelve sola a la portada normal
+  const [navidad, setNavidad] = useState(true);
+  useEffect(() => setNavidad(Date.now() < FIN_NAVIDAD), []);
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className={`min-h-screen overflow-x-clip text-white selection:bg-emerald-400 selection:text-black ${navidad ? "nvx-xmas bg-[#070b18]" : "bg-[#07080a]"}`}>
+        {navidad && <Nieve className="fixed inset-0 z-40 h-full w-full" />}
+        <Cabecera activa="inicio" navidad={navidad} />
+
+        {/* 1. Portada (en Navidad, dentro de la escena del pueblo nevado) */}
+        {navidad ? (
+          <Escena>
+            <div className="mx-auto max-w-6xl px-4 pt-7 sm:px-6 md:pt-12"><HeroTexto navidad /></div>
+          </Escena>
+        ) : (
+        <section className="nvx-grain relative overflow-hidden">
+          <div className="nvx-grid-bg pointer-events-none absolute inset-0" />
+          <Glow className="-top-72 left-[30%] h-[900px] w-[1100px] -translate-x-1/2" color="rgba(16,185,129,0.16)" />
+          <Glow className="-top-60 left-[75%] h-[900px] w-[1000px] -translate-x-1/2" color="rgba(16,185,129,0.15)" />
+          <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-12 sm:px-6 md:pb-24 md:pt-24">
+            <HeroTexto />
           </div>
         </section>
+        )}
 
         {/* 2. Los dos servicios */}
         <section id="servicios" className="scroll-mt-20 py-16 md:py-24">
@@ -129,6 +148,7 @@ export default function Inicio() {
                   premium={PLANES.premium}
                   hrefBasico="/suscribirme?plan=basico"
                   hrefPremium="/suscribirme?plan=premium"
+                  promo
                   nota="Sin apps · Sin cambiar de plantilla · Cancelás cuando quieras"
                   link={{ href: "/tiendanube", texto: "Ver todo sobre el rediseño de tiendas" }}
                 />
@@ -280,13 +300,14 @@ export default function Inicio() {
 
         {/* 7. Cierre */}
         <section className="nvx-grain relative overflow-hidden py-20 md:py-28">
-          <Glow className="-bottom-40 left-1/2 h-[700px] w-[1100px] -translate-x-1/2" color="rgba(16,185,129,0.14)" />
+          <Glow className="-bottom-40 left-1/2 h-[700px] w-[1100px] -translate-x-1/2" color={navidad ? "rgba(214,40,57,0.16)" : "rgba(16,185,129,0.14)"} />
           <div className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
             <Reveal>
+              {navidad && <Regalo className="mx-auto mb-6 h-28 w-28 sm:h-36 sm:w-36" />}
               <h2 className="mb-5 text-[2.2rem] font-extrabold leading-[1.02] tracking-[-0.04em] sm:text-6xl">
                 ¿Arrancamos con <span className="bg-gradient-to-r from-emerald-300 to-teal-200 bg-clip-text text-transparent">tu marca?</span>
               </h2>
-              <p className="mx-auto mb-8 max-w-xl text-[15px] text-neutral-400 sm:text-lg">Contame qué tenés y qué querés lograr. Te armo una muestra sin compromiso.</p>
+              <p className="mx-auto mb-8 max-w-xl text-[15px] text-neutral-400 sm:text-lg">{navidad ? "Este año, el regalo es para tu marca: contame qué tenés y te armo una muestra sin compromiso." : "Contame qué tenés y qué querés lograr. Te armo una muestra sin compromiso."}</p>
               <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <BotonWA href={WA_TIENDA} origen="cierre-inicio-tienda" className="w-full sm:w-auto">Analizá mi tienda</BotonWA>
                 <BotonWA href={WA_WEB} origen="cierre-inicio-web" variante="linea" className="w-full sm:w-auto">Quiero un sitio web</BotonWA>

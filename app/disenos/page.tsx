@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PLANES, precioTexto } from "@/lib/planes";
 import Vitrina from "./Vitrina";
+import { PrecioPremium } from "@/app/components/PrecioPremium";
 import Notebook from "./Notebook";
 import { DISENOS } from "@/lib/disenos";
 
@@ -68,7 +69,7 @@ export default function DisenosPage() {
               <div key={id} className={`rounded-3xl p-6 ${destacado ? "bg-gradient-to-b from-amber-200 to-amber-400 text-black" : "bg-white/[.06] ring-1 ring-white/10"}`}>
                 <p className={`text-[11px] font-bold uppercase tracking-[.2em] ${destacado ? "text-black/70" : "text-sky-300"}`}>{id === "premium" ? "Premium" : "Básico"}</p>
                 <h3 className="mt-1 text-xl font-extrabold">{p.nombre}</h3>
-                <p className="mt-2 text-4xl font-black">{precioTexto(p.precio)}<span className="text-base font-semibold opacity-70">/mes</span></p>
+                {id === "premium" ? <div className="mt-3"><PrecioPremium tono="claro" chico /></div> : <p className="mt-2 text-4xl font-black">{precioTexto(p.precio)}<span className="text-base font-semibold opacity-70">/mes</span></p>}
                 <p className={`mt-2 text-sm ${destacado ? "text-black/75" : "text-slate-300"}`}>{p.bajada}</p>
                 <ul className="mt-4 space-y-2 text-[14px]">
                   {p.incluye.map((x) => (
