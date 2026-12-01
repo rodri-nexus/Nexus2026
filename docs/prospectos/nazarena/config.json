@@ -134,8 +134,9 @@
       "texto": "Collares, aros, pulseras y anillos para tu emprendimiento. Compra mínima $20.000 y envío a todo el país.",
       "boton": "Ver catálogo",
       "url": "#nvx-grilla",
-      "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8094-bd0dfab69f8d8c16ec17960028984508-1024-1024.webp",
-      "reemplazarBanner": true
+      "reemplazarBanner": true,
+      "video": "https://nevux.ar/media/nazarena/portada.mp4",
+      "poster": "https://nevux.ar/media/nazarena/portada.jpg"
     },
     "beneficios": [
       {
@@ -249,7 +250,13 @@
       "titulo": "Colgado",
       "titulo2": "por poco tiempo.",
       "url": "/bijouterie-y-accesorios/ofertas/",
-      "boton": "Ver ofertas"
+      "boton": "Ver ofertas",
+      "mas": [
+        "/bijouterie-y-accesorios/paquetes-ofertas/"
+      ],
+      "completo": true,
+      "cantidad": 8,
+      "botonItem": "Ver"
     },
     "porQue": {
       "etiqueta": "Somos tu mayorista de confianza",
@@ -310,7 +317,33 @@
       "texto": "Lo que viste es una parte. El catálogo completo tiene todo lo que entró esta temporada.",
       "boton": "Ver el catálogo completo",
       "url": "/bijouterie-y-accesorios/"
-    }
+    },
+    "videoSec": {
+      "etiqueta": "Detrás de cada pedido",
+      "titulo": "Lo armamos a mano, uno por uno",
+      "texto": "Así preparamos cada pedido antes de que salga para tu casa.",
+      "puntos": [
+        "Armado y control de cada pedido",
+        "Empaque cuidado y etiqueta de envío",
+        "Reposición y nuevos ingresos cada semana"
+      ],
+      "video": "https://nevux.ar/media/nazarena/pedidos.mp4",
+      "poster": "https://nevux.ar/media/nazarena/pedidos.jpg",
+      "sello": "Así trabajamos",
+      "boton": "Armá tu pedido",
+      "url": "#nvx-grilla"
+    },
+    "numerosTitulo": "Ya emprenden con Nazarena",
+    "numeros": [
+      {
+        "valor": "+8000",
+        "texto": "pedidos entregados"
+      },
+      {
+        "valor": "+38 mil",
+        "texto": "seguidoras en Instagram"
+      }
+    ]
   },
   "mediosDePago": [
     "VISA",
@@ -321,5 +354,26 @@
     "MP"
   ],
   "transferencia": 0,
-  "css": ":root{--main-background:#ffffff!important;--main-foreground:#1a0f16!important;--accent-color:#e6007e!important;--button-background:#e6007e!important;--button-foreground:#ffffff!important;--label-background:#e6007e!important;--label-foreground:#ffffff!important;--header-background:#ffffff!important;--header-foreground:#1a0f16!important;--adbar-background:#2a0a1f!important;--adbar-foreground:#ffffff!important;--footer-background:#2a0a1f!important;--footer-foreground:#ffffff!important;--newsletter-background:#fde7f3!important;--newsletter-foreground:#1a0f16!important;--services-background:#fff5fa!important;--services-foreground:#1a0f16!important}"
+  "css": ":root{--main-background:#ffffff!important;--main-foreground:#1a0f16!important;--accent-color:#e6007e!important;--button-background:#e6007e!important;--button-foreground:#ffffff!important;--label-background:#e6007e!important;--label-foreground:#ffffff!important;--header-background:#ffffff!important;--header-foreground:#1a0f16!important;--adbar-background:#2a0a1f!important;--adbar-foreground:#ffffff!important;--footer-background:#2a0a1f!important;--footer-foreground:#ffffff!important;--newsletter-background:#fde7f3!important;--newsletter-foreground:#1a0f16!important;--services-background:#fff5fa!important;--services-foreground:#1a0f16!important}",
+  "cabecera": {
+    "imagen": "https://acdn-us.mitiendanube.com/stores/005/861/943/themes/common/logo-3192528540338304754-1770050021-efc8f2da97fe0ddd021f2aec4a4bcd971770050021-640-0.webp",
+    "nombre": "NAZARENA",
+    "tamano": 50,
+    "vuelta": 5,
+    "redondeo": 10
+  },
+  "fichaVideos": [
+    {
+      "mp4": "https://nevux.ar/media/nazarena/pedidos.mp4",
+      "poster": "https://nevux.ar/media/nazarena/pedidos.jpg"
+    },
+    {
+      "mp4": "https://nevux.ar/media/nazarena/portada.mp4",
+      "poster": "https://nevux.ar/media/nazarena/portada.jpg"
+    }
+  ],
+  "ficha": {
+    "detallesEtiqueta": "Así trabajamos",
+    "detallesTitulo": "Mirá cómo armamos tu pedido"
+  }
 }
