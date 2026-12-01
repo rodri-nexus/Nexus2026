@@ -378,6 +378,8 @@
         esc(CA.nota || 'Si dudás, la caja más chica queda más clásica y la más grande se nota más. Escribinos y te asesoramos.') + '</p>' +
         (CA.url ? '<p style="margin-top:12px"><a class="bt" href="' + esc(CA.url) + '">' + esc(CA.boton || 'Medí tu muñeca') + ' →</a></p>' : '') + '</div>');
     }
+    // 6b) Clientes: historias reales y reseñas de Google
+    if (NEVUX.clientes && NEVUX.clientes.ficha !== false) html += clientesHtml(NEVUX.clientes, true);
     // 7) Comprá tranquilo
     var TQ = FW.tranquilo;
     if (TQ && TQ.items && TQ.items.length) {
@@ -393,6 +395,7 @@
     if (CT2 && CT2.titulo) html += sec(CT2.etiqueta, titulo(CT2.titulo), '<button type="button" class="bt nvx-wd-go">' + esc(CT2.boton || 'Comprar ahora') + '</button>', 'nvx-wd-cta');
     if (!html) return;
     root.insertAdjacentHTML('afterend', '<div class="nvx-wd"><div class="nvx-wd-in">' + html + '</div></div>');
+    activarClientes();
     // Productos similares como en Wess: tarjetas con foto, precios y "VER →" en carrusel, justo después del bloque negro
     var rel = document.querySelector('[data-store="related-products"]');
     var relCards = rel ? [].slice.call(rel.querySelectorAll('.js-item-product')) : [];
@@ -2130,6 +2133,46 @@
     pintar();
   }
 
+  // Clientes (config.clientes): historias reales de clientes (fotos y videos 9:16 de sus destacadas) y puntaje de Google con sus reseñas.
+  // clientes = { etiqueta, titulo, texto, items: [{ video, poster, foto, pie }], google: { puntaje: '5,0', url, resenas: [{ nombre, texto }] } }
+  function clientesHtml(CL, oscuro) {
+    if (!CL || !((CL.items && CL.items.length) || CL.google)) return '';
+    var C = NEVUX.color, CT = luz(C) > 0.45 ? '#111' : '#fff';
+    hCss('nvx-cli-css',
+      '.nvx-cli{padding:48px 16px;background:#f6f5f3;color:#111;font-family:Inter,sans-serif;text-align:left;overflow:hidden}.nvx-cli.os{background:transparent;color:#fff;padding:0}' +
+      '.nvx-cli .in{max-width:1100px;margin:0 auto}.nvx-cli .eb{display:inline-block;font:800 11px/1 Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:' + (luz(C) > 0.6 ? '#8a6d00' : C) + ';margin:0 0 10px}.nvx-cli.os .eb{color:' + C + '}' +
+      '.nvx-cli h2{margin:0 0 8px;font:400 clamp(30px,8.4vw,48px)/.98 Anton,Oswald,sans-serif;text-transform:uppercase;color:inherit}.nvx-cli p.tx{margin:0 0 20px;font-size:15px;line-height:1.5;opacity:.7}' +
+      '.nvx-cli .gg{display:flex;gap:14px;align-items:center;background:#fff;color:#111;border-radius:18px;padding:16px;box-shadow:0 14px 30px -18px rgba(0,0,0,.35);margin-bottom:12px;text-decoration:none!important}' +
+      '.nvx-cli .gg .n{font:800 40px/1 Inter,sans-serif;letter-spacing:-.03em}.nvx-cli .gg .st{color:#fbbc04;font-size:18px;letter-spacing:2px;line-height:1}.nvx-cli .gg small{display:flex;align-items:center;gap:6px;margin-top:5px;font:600 12px/1 Inter,sans-serif;color:#5f6368}.nvx-cli .gg small svg{width:14px;height:14px}' +
+      '.nvx-cli .rs{display:grid;grid-auto-flow:column;grid-auto-columns:min(72vw,300px);gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 18px;padding:0 16px}.nvx-cli .rs::-webkit-scrollbar{display:none}' +
+      '.nvx-cli .rs div{background:#fff;color:#111;border-radius:16px;padding:14px 16px;border:1px solid rgba(0,0,0,.06)}.nvx-cli .rs b{display:flex;align-items:center;gap:8px;font-size:14px}.nvx-cli .rs b i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:' + C + ';color:' + CT + ';font-style:normal;font-weight:800}' +
+      '.nvx-cli .rs .st{color:#fbbc04;font-size:13px;letter-spacing:1px;margin:8px 0 4px}.nvx-cli .rs p{margin:0;font-size:15px;line-height:1.4}.nvx-cli .rs small{display:block;margin-top:8px;font-size:11px;color:#777}' +
+      '.nvx-cli .hs{display:grid;grid-auto-flow:column;grid-auto-columns:min(46vw,220px);gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px 6px}.nvx-cli .hs::-webkit-scrollbar{display:none}' +
+      '.nvx-cli .hs>div{position:relative;scroll-snap-align:start;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 14px 28px -16px rgba(0,0,0,.5)}' +
+      '.nvx-cli .hs img,.nvx-cli .hs video{width:100%;height:100%;object-fit:cover;display:block}' +
+      '.nvx-cli .hs>div:before{content:"";position:absolute;inset:0;border-radius:18px;padding:2.5px;background:linear-gradient(135deg,' + C + ',#f58529,#dd2a7b);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;z-index:2;pointer-events:none}' +
+      '.nvx-cli .hs span{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);color:#fff;border-radius:10px;padding:7px 9px;font:700 11.5px/1.25 Inter,sans-serif}');
+    var G = CL.google, h = '<section class="nvx-cli' + (oscuro ? ' os' : '') + '"><div class="in">' + (CL.etiqueta ? '<div class="eb">' + hEsc(CL.etiqueta) + '</div>' : '') +
+      '<h2>' + hEsc(CL.titulo || 'Lo que dicen nuestros clientes') + '</h2>' + (CL.texto ? '<p class="tx">' + hEsc(CL.texto) + '</p>' : '');
+    if (G && G.puntaje) {
+      var GL = '<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.6 12.2c0-.8-.1-1.4-.2-2H12v3.9h6c-.1 1-.8 2.5-2.2 3.5v2.9h3.6c2.1-1.9 3.2-4.8 3.2-8.3z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.4-2.7l-3.6-2.8c-1 .7-2.3 1.1-3.8 1.1-2.9 0-5.4-2-6.3-4.6H2v2.9C3.8 20.5 7.6 23 12 23z"/><path fill="#FBBC05" d="M5.7 14c-.2-.7-.4-1.4-.4-2s.1-1.4.4-2V7.1H2C1.4 8.6 1 10.2 1 12s.4 3.4 1 4.9L5.7 14z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.6 1 3.8 3.5 2 7.1L5.7 10c.9-2.6 3.4-4.6 6.3-4.6z"/></svg>';
+      h += '<a class="gg"' + (G.url ? ' href="' + hEsc(G.url) + '" target="_blank" rel="noopener"' : '') + '><span class="n">' + hEsc(G.puntaje) + '</span><div><div class="st">★★★★★</div><small>' + GL + hEsc(G.texto || 'Opiniones en Google') + '</small></div></a>';
+      if (G.resenas && G.resenas.length) h += '<div class="rs">' + G.resenas.map(function (r) { return '<div><b><i>' + hEsc((r.nombre || '?').charAt(0).toUpperCase()) + '</i>' + hEsc(r.nombre) + '</b><div class="st">★★★★★</div><p>“' + hEsc(r.texto) + '”</p><small>Reseña en Google</small></div>'; }).join('') + '</div>';
+    }
+    if (CL.items && CL.items.length) h += '<div class="hs">' + CL.items.map(function (it) {
+      return '<div>' + (it.video ? '<video muted loop playsinline preload="none" poster="' + hEsc(it.poster || '') + '" data-src="' + hEsc(it.video) + '"></video>' : '<img src="' + hEsc(it.foto) + '" alt="" loading="lazy">') + (it.pie ? '<span>' + hEsc(it.pie) + '</span>' : '') + '</div>';
+    }).join('') + '</div>';
+    return h + '</div></section>';
+  }
+  function activarClientes() {
+    [].forEach.call(document.querySelectorAll('.nvx-cli video:not([data-nvx-on])'), function (v) {
+      v.setAttribute('data-nvx-on', '1');
+      var on = function () { if (v.getAttribute('data-src')) { v.src = v.getAttribute('data-src'); v.removeAttribute('data-src'); } var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); };
+      if (!('IntersectionObserver' in window)) return on();
+      new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) on(); else if (!v.paused) v.pause(); }); }, { threshold: .3 }).observe(v);
+    });
+  }
+
   // "Colgado por poco tiempo" estilo Wess: barra curva con productos reales colgados, precios a distintas alturas y flechas
   function colgadoHtml(K) {
     var C = NEVUX.color, O = (NEVUX.marca && NEVUX.marca.oscuro) || '#111';
@@ -2512,6 +2555,7 @@
             (it.texto ? '<p>' + hEsc(it.texto) + '</p>' : '') + (it.pie ? '<small>' + hEsc(it.pie) + '</small>' : '') + '</div></div>';
         }).join('') + '</div>');
     }
+    if (NEVUX.clientes && NEVUX.clientes.home !== false) html += clientesHtml(NEVUX.clientes);
     if (H.colgado && H.colgado.url) html += colgadoHtml(H.colgado);
     if (H.numeros && H.numeros.length) {
       html += sec('nvh-dark', '', H.numerosTitulo || '', '',
@@ -2566,6 +2610,7 @@
     initPuntosWess();
     initMedidor(H.medidor);
     if (H.colgado && H.colgado.url) cargarColgado(H.colgado);
+    activarClientes();
     [].forEach.call(document.querySelectorAll('.nvh-vs'), function (b) {
       var v = b.querySelector('video');
       var on = function () { b.classList.add('on'); if (v && v.getAttribute('data-src')) { v.src = v.getAttribute('data-src'); v.removeAttribute('data-src'); } if (v) { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } };

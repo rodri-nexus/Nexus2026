@@ -48,7 +48,22 @@
     "sugeridos": true,
     "sugeridosTitulo": "Completá tu equipo matero",
     "marcador": "GR",
-    "despacho": false
+    "despacho": false,
+    "resenas": [
+      {
+        "nombre": "Micaela Perez",
+        "texto": "Muy amables",
+        "estrellas": 5,
+        "producto": "Reseña en Google"
+      },
+      {
+        "nombre": "jose alamo",
+        "texto": "Excelente atención",
+        "estrellas": 5,
+        "producto": "Reseña en Google"
+      }
+    ],
+    "resenasTitulo": "5,0 en Google"
   },
   "anuncios": [
     "🚚 Envíos a todo el país",
@@ -444,5 +459,40 @@
     "url": "/set-de-mates/",
     "textoDurante": "🎄 Faltan para Navidad",
     "franjaDurante": "Navidad en"
+  },
+  "clientes": {
+    "etiqueta": "Clientes",
+    "titulo": "Gracias por elegirnos",
+    "texto": "Historias reales de clientes y empresas que ya compraron en Global Ross.",
+    "google": {
+      "puntaje": "5,0",
+      "texto": "Opiniones en Google",
+      "resenas": [
+        {
+          "nombre": "Micaela Perez",
+          "texto": "Muy amables"
+        },
+        {
+          "nombre": "jose alamo",
+          "texto": "Excelente atención"
+        }
+      ]
+    },
+    "items": [
+      {
+        "video": "https://nevux.ar/media/globalross/cliente2.mp4",
+        "poster": "https://nevux.ar/media/globalross/cliente2.jpg",
+        "pie": "“Llegó todo hoy, las botellas quedaron buenísimas”"
+      },
+      {
+        "foto": "https://nevux.ar/media/globalross/cliente-ruiz.jpg",
+        "pie": "Ruiz Propiedades: merch con su logo para sus clientes"
+      },
+      {
+        "video": "https://nevux.ar/media/globalross/cliente4.mp4",
+        "poster": "https://nevux.ar/media/globalross/cliente4.jpg",
+        "pie": "Mates personalizados para un cumpleaños de 60"
+      }
+    ]
   }
 }
