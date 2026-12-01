@@ -2556,6 +2556,8 @@
             (it.texto ? '<p>' + hEsc(it.texto) + '</p>' : '') + (it.pie ? '<small>' + hEsc(it.pie) + '</small>' : '') + '</div></div>';
         }).join('') + '</div>');
     }
+    // Equipo (home.equipo): mismo bloque de video, con la gente detrás de la tienda
+    html += vsHtml(H.equipo);
     if (NEVUX.clientes && NEVUX.clientes.home !== false) html += clientesHtml(NEVUX.clientes);
     if (H.colgado && H.colgado.url) html += colgadoHtml(H.colgado);
     if (H.numeros && H.numeros.length) {

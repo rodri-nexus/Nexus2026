@@ -458,6 +458,21 @@
       "sello": "Nuestro local",
       "boton": "Cómo llegar",
       "url": "https://www.google.com/maps/search/?api=1&query=GlobalRoss+Av.+Ricardo+Balb%C3%ADn+2817+CABA"
+    },
+    "equipo": {
+      "etiqueta": "Equipo",
+      "titulo": "Detrás de Global Ross",
+      "texto": "Un equipo real atrás de cada pedido: diseñamos el merch con el logo de cada marca y te atendemos personalmente.",
+      "puntos": [
+        "Diseño del merch con el logo de tu marca",
+        "Atención por WhatsApp de lunes a viernes de 9 a 17 h",
+        "Ventas por mayor y por menor"
+      ],
+      "video": "https://nevux.ar/media/globalross/equipo.mp4",
+      "poster": "https://nevux.ar/media/globalross/equipo.jpg",
+      "sello": "Nuestro equipo",
+      "boton": "Hablá con nosotros",
+      "url": "https://wa.me/541160211747?text=Hola!%20Quiero%20hacer%20una%20consulta"
     }
   },
   "evento": {
