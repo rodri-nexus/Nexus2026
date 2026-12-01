@@ -23,7 +23,7 @@ async function mp<T>(ruta: string, init?: RequestInit): Promise<T> {
 // Los primeros planes (03/11) llevaban además "(id)" al final: también se reconocen.
 const marca = (id: string) => `(${id})`;
 const tiendaDe = (c: Cliente) => c.nombre.replace(/\s*\(.*\)\s*$/, "");
-const nombrePlan = (c: Cliente) => `${planDe(undefined, c.plan).nombre} · ${tiendaDe(c)}`;
+const nombrePlan = (c: Cliente) => `${planDe(undefined, c.plan).nombreMp} · ${tiendaDe(c)}`;
 
 // Todos los planes propios de un cliente (puede haber más de uno si cambió el precio)
 export async function planesDelCliente(id: string, c?: Cliente): Promise<PlanMp[]> {
@@ -58,7 +58,7 @@ export async function linkPlanPropio(id: string, c: Cliente): Promise<string> {
 
 // Plan general de la promo (sin cliente): "Nevux Premium · Precio Navidad" a $54.000. Se busca o se crea una sola vez.
 export async function linkPlanPromo(): Promise<string> {
-  const nombre = `${PLANES[PROMO.plan].nombre} · ${PROMO.nombre}`;
+  const nombre = `${PLANES[PROMO.plan].nombreMp} · ${PROMO.nombre}`;
   for (let offset = 0; offset < 1000; offset += 100) {
     const r = await mp<{ results?: PlanMp[] }>(`/preapproval_plan/search?limit=100&offset=${offset}`);
     const lista = r.results || [];

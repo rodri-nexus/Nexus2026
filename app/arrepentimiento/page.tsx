@@ -77,8 +77,8 @@ export default function ArrepentimientoPage() {
         </h1>
         <p className="text-neutral-400 text-sm leading-relaxed mb-8">
           {tipo === "baja"
-            ? "Podés dar de baja tu suscripción al Pack Landing Page Pro cuando quieras, sin permanencia mínima ni costo adicional. La baja corre desde el próximo período: no se te cobra el mes siguiente."
-            : "Si contrataste el Pack Landing Page Pro a distancia, tenés 10 días corridos desde la contratación para arrepentirte sin dar explicaciones y sin costo (art. 34 de la Ley 24.240 de Defensa del Consumidor). Te devolvemos el 100% de lo que pagaste."}
+            ? "Podés dar de baja tu suscripción a tu plan de Nevux cuando quieras, sin permanencia mínima ni costo adicional. La baja corre desde el próximo período: no se te cobra el mes siguiente."
+            : "Si contrataste un plan de Nevux a distancia, tenés 10 días corridos desde la contratación para arrepentirte sin dar explicaciones y sin costo (art. 34 de la Ley 24.240 de Defensa del Consumidor). Te devolvemos el 100% de lo que pagaste."}
         </p>
 
         <div className="grid grid-cols-2 gap-2 p-1 bg-white/5 rounded-xl mb-8">

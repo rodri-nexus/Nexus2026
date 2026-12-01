@@ -299,7 +299,7 @@ export function Comparativa() {
                 <th className="text-left font-semibold text-neutral-500 p-4 w-[30%]"></th>
                 <th className="p-4 bg-emerald-400/[0.08] border-x border-t border-emerald-400/30 rounded-t-2xl">
                   <span className="inline-flex items-center gap-2 font-extrabold text-white">
-                    <NevuxLogo size="small" showText={false} /> Nevux
+                    <NevuxLogo size="small" showText={false} gorro={false} /> Nevux
                   </span>
                 </th>
                 <th className="p-4 font-bold text-neutral-300">Apps sueltas</th>
