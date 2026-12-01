@@ -1,5 +1,7 @@
 "use client";
 
+import { PrecioPremium } from "@/app/components/PrecioPremium";
+
 // Secciones 7 a 13 de la landing (docs/landing.md): la cuenta, cómo funciona, comparativa, planes,
 // quién lo hace, preguntas frecuentes, cierre y pie de página.
 // Regla: nada inventado. Precios y lo que incluye cada plan salen de lib/planes.ts. No se prometen plazos ni resultados.
@@ -8,7 +10,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, Calculator, Check, ChevronDown, CreditCard, Feather, MessageCircle, Minus, ShieldCheck, Store, Wrench, X, Zap } from "lucide-react";
 import NevuxLogo from "@/app/components/landing/NevuxLogo";
-import { PLANES } from "@/lib/planes";
+import { precioHoy, PLANES } from "@/lib/planes";
 import { CountUp, EASE, Glow, Reveal, Tilt } from "./fx";
 import { Duda, Eyebrow, Grad, PREMIUM_URL, SUSCRIPCION_URL, WHATSAPP_URL, WhatsAppCta, ars, num, trackWhatsApp } from "./cta";
 import { PIECE_COUNT } from "./secciones";
@@ -45,7 +47,7 @@ function Selector({ valor, onChange, id }: { valor: PlanId; onChange: (p: PlanId
             <motion.span layoutId={`pastilla-${id}`} transition={{ duration: 0.4, ease: EASE }} className={`absolute inset-0 rounded-lg ${p === "premium" ? "bg-amber-300" : "bg-emerald-400"}`} />
           )}
           <span className="relative">
-            {NOMBRE[p]} · {ars(PLANES[p].precio)}
+            {NOMBRE[p]} · {ars(precioHoy(p))}
           </span>
         </button>
       ))}
@@ -86,7 +88,7 @@ export function LaCuenta({ ticket, setTicket }: { ticket: number; setTicket: (n:
   const ventasHoy = (visitas * conv) / 100;
   const ventasExtra = (visitas * mejora) / 100;
   const extra = ventasExtra * ticket;
-  const precio = PLANES[plan].precio;
+  const precio = precioHoy(plan);
   const seaPaga = ventasPara(precio, ticket);
   const premium = plan === "premium";
 
@@ -396,7 +398,7 @@ export function Planes({ ticket }: { ticket: number }) {
   const b = PLANES.basico;
   const p = PLANES.premium;
   const vb = ventasPara(b.precio, ticket);
-  const vp = ventasPara(p.precio, ticket);
+  const vp = ventasPara(precioHoy("premium"), ticket);
   return (
     <section id="precio" className="relative py-20 md:py-28 bg-[#0b0c0f] border-y border-white/5 overflow-hidden scroll-mt-20">
       <Glow className="top-1/3 left-1/4 -translate-x-1/2 w-[900px] h-[700px]" color="rgba(16,185,129,0.10)" />
@@ -450,10 +452,7 @@ export function Planes({ ticket }: { ticket: number }) {
                   <span className="inline-block bg-black text-amber-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">Premium</span>
                   <h3 className="text-xl sm:text-2xl font-extrabold mb-1">{p.nombre}</h3>
                   <p className="text-black/60 text-sm mb-6">Tu tienda entera, como las marcas grandes</p>
-                  <div className="flex items-end justify-center gap-2 mb-2">
-                    <span className="text-[clamp(2.2rem,10vw,3rem)] leading-none font-black tracking-tight tabular-nums">{ars(p.precio)}</span>
-                    <span className="text-black/60 text-sm font-semibold mb-1.5">/mes</span>
-                  </div>
+                  <div className="mb-3"><PrecioPremium tono="claro" centrado /></div>
                   <p className="text-[13px] text-black/75 font-semibold mb-6">
                     Con un ticket de {ars(ticket)}, se paga con {vp} venta{vp === 1 ? "" : "s"} al mes.
                   </p>
@@ -589,7 +588,7 @@ export function QuienLoHace() {
 /* ---------- 12. Preguntas frecuentes ---------- */
 
 const PRECIO_B = ars(PLANES.basico.precio);
-const PRECIO_P = ars(PLANES.premium.precio);
+const PRECIO_P = ars(precioHoy("premium"));
 
 const GRUPOS_FAQ: { t: string; items: { q: string; a: React.ReactNode }[] }[] = [
   {
@@ -609,7 +608,7 @@ const GRUPOS_FAQ: { t: string; items: { q: string; a: React.ReactNode }[] }[] = 
     items: [
       {
         q: "“Es caro para mi tienda.”",
-        a: `Tiene sentido mirarlo así. Pensalo en ventas: con un ticket promedio de $35.000, el Básico (${PRECIO_B}) se paga con ${ventasPara(PLANES.basico.precio, 35000)} ventas al mes y el Premium (${PRECIO_P}), con ${ventasPara(PLANES.premium.precio, 35000)}. Hacé la cuenta con tus números en la calculadora.`,
+        a: `Tiene sentido mirarlo así. Pensalo en ventas: con un ticket promedio de $35.000, el Básico (${PRECIO_B}) se paga con ${ventasPara(PLANES.basico.precio, 35000)} ventas al mes y el Premium (${PRECIO_P}), con ${ventasPara(precioHoy("premium"), 35000)}. Hacé la cuenta con tus números en la calculadora.`,
       },
       { q: "¿Cuál me conviene, Básico o Premium?", a: "El Básico, si querés que tu ficha de producto venda más y mantener tu home con secciones de confianza. El Premium, si además querés una home de marca grande, con video, categorías que rotan y carrito con envío gratis. En el análisis te decimos cuál te sirve más." },
       { q: "¿Cómo se paga?", a: "Es una suscripción mensual por Mercado Pago, con tarjeta o con tu cuenta. Se debita sola cada mes." },

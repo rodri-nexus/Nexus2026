@@ -42,6 +42,24 @@ export const PLANES: Record<"basico" | "premium", Plan> = {
   },
 };
 
+// Promo de Navidad 2026 (pedido de Rodrigo, 01/12): el Premium baja de $69.900 a $54.000 hasta Nochebuena.
+// Quien se suscribe en ese plazo queda con $54.000 para siempre: su plan de Mercado Pago ("Nevux Premium · Precio Navidad")
+// se crea con ese monto y no cambia. Después de "hasta", todo vuelve solo al precio de lista.
+export const PROMO = {
+  plan: "premium" as const,
+  precio: 54000,
+  hasta: "2026-12-24T23:59:59-03:00",
+  nombre: "Precio Navidad",
+  nota: "Queda fijo para siempre si te suscribís antes de Navidad",
+};
+export function promoActiva(ahora = Date.now()) {
+  return ahora < Date.parse(PROMO.hasta);
+}
+// Precio que se cobra hoy (el de la promo mientras dura)
+export function precioHoy(id: "basico" | "premium", ahora = Date.now()) {
+  return id === PROMO.plan && promoActiva(ahora) ? PROMO.precio : PLANES[id].precio;
+}
+
 export function precioTexto(n: number) {
   return "$" + n.toLocaleString("es-AR");
 }

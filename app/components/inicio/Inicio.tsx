@@ -148,6 +148,7 @@ export default function Inicio() {
                   premium={PLANES.premium}
                   hrefBasico="/suscribirme?plan=basico"
                   hrefPremium="/suscribirme?plan=premium"
+                  promo
                   nota="Sin apps · Sin cambiar de plantilla · Cancelás cuando quieras"
                   link={{ href: "/tiendanube", texto: "Ver todo sobre el rediseño de tiendas" }}
                 />
