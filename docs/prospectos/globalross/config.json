@@ -73,7 +73,9 @@
     "[data-store=\"home-video\"]",
     "[data-store=\"home-facebook-page\"]",
     "[data-store=\"home-instagram-feed\"]",
-    ".js-addbar"
+    ".js-addbar",
+    ".social-widgets-mobile",
+    ".js-pinterest-share"
   ],
   "faq": [
     {
@@ -438,6 +440,8 @@
       "Envíos a todo el país",
       "Por mayor y por menor"
     ],
-    "url": "/set-de-mates/"
+    "url": "/set-de-mates/",
+    "textoDurante": "🎄 Faltan para Navidad",
+    "franjaDurante": "Navidad en"
   }
 }

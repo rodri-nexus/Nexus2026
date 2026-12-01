@@ -247,6 +247,27 @@
   // Abajo: bloque negro de lado a lado con las secciones de la ficha de Wess, pasadas al mundo reloj.
   function fichaWessAbajo(root, d) {
     var C = NEVUX.color, CT = NEVUX.colorTexto, FW = NEVUX.ficha || {}, O = (NEVUX.marca && NEVUX.marca.oscuro) || '#0c0b0a', money = d.money, esc = d.esc;
+    // Descripción de la tienda en una tarjeta plegable: título, texto prolijo y "Ver descripción completa"
+    if (FW.descripcion !== false) {
+      [].forEach.call(document.querySelectorAll('.product-description, [data-store="product-description"], .js-product-description'), function (ds) {
+        if (ds.closest('.nvx-dsc') || !ds.textContent.trim() || ds.textContent.trim().length < 280) return;
+        hCss('nvx-dsc-css',
+          '.nvx-dsc{clear:both;margin:22px 0 6px;border:1px solid #ececec;border-radius:18px;background:#fff;box-shadow:0 10px 30px -18px rgba(0,0,0,.25);overflow:hidden;font-family:Inter,sans-serif;text-align:left}' +
+          '.nvx-dsc>.h{display:flex;align-items:center;gap:10px;padding:16px 18px 12px;border-bottom:1px solid #f1f1f1}.nvx-dsc>.h i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:' + C + ';color:' + (luz(C) > 0.45 ? '#111' : '#fff') + ';font-style:normal}.nvx-dsc>.h i svg{width:17px;height:17px}' +
+          '.nvx-dsc>.h b{font:400 20px/1 Anton,Oswald,sans-serif;text-transform:uppercase;letter-spacing:.01em;color:#111}' +
+          '.nvx-dsc .cu{position:relative;max-height:300px;overflow:hidden;padding:14px 18px 4px;transition:max-height .6s ease}.nvx-dsc.ab .cu{max-height:none}' +
+          '.nvx-dsc .cu:after{content:"";position:absolute;left:0;right:0;bottom:0;height:110px;background:linear-gradient(rgba(255,255,255,0),#fff);pointer-events:none}.nvx-dsc.ab .cu:after{display:none}' +
+          '.nvx-dsc .cu,.nvx-dsc .cu *{font-family:Inter,sans-serif!important;color:#333;font-size:14.5px!important;line-height:1.55!important}' +
+          '.nvx-dsc .cu h1,.nvx-dsc .cu h2,.nvx-dsc .cu h3,.nvx-dsc .cu h4,.nvx-dsc .cu strong{color:#111!important;font-weight:800!important}' +
+          '.nvx-dsc .cu h1,.nvx-dsc .cu h2,.nvx-dsc .cu h3{font-size:16px!important;margin:16px 0 6px!important}.nvx-dsc .cu p{margin:0 0 10px!important}.nvx-dsc .cu ul{margin:4px 0 12px!important;padding-left:18px!important}' +
+          '.nvx-dsc button{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 36px);margin:8px 18px 18px;border:1.5px solid #111;background:#fff;color:#111;border-radius:999px;padding:13px;font:800 12px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}' +
+          '.nvx-dsc button i{font-style:normal;transition:transform .3s}.nvx-dsc.ab button i{transform:rotate(180deg)}');
+        var box = document.createElement('div'); box.className = 'nvx-dsc';
+        box.innerHTML = '<div class="h"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg></i><b>' + hEsc(FW.descripcionTitulo || 'Descripción') + '</b></div><div class="cu"></div><button type="button"><span>Ver descripción completa</span> <i>↓</i></button>';
+        ds.parentNode.insertBefore(box, ds); box.querySelector('.cu').appendChild(ds);
+        box.querySelector('button').addEventListener('click', function () { var ab = box.classList.toggle('ab'); this.querySelector('span').textContent = ab ? 'Ver menos' : 'Ver descripción completa'; if (!ab) box.scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+      });
+    }
     hCss('nvx-wd-css',
       'html,body{overflow-x:clip}' +
       '.nvx-wd{clear:both;position:relative;left:50%;width:100vw;margin:26px 0 0 -50vw;background:' + O + ';color:#fff;font-family:Inter,sans-serif;text-align:left}' +
@@ -1200,7 +1221,8 @@
     }
 
     // 2b) Cuenta regresiva grande, justo antes de los packs (o debajo de la entrega si no hay packs)
-    if (!WS && !DF) montarCuenta(NEVUX.cuentaRegresiva, function (html) {
+    // En la ficha estilo Wess solo va si hay un evento con fecha (no la de despacho, que ya está arriba)
+    if (!DF && (!WS || EVENTO)) montarCuenta(NEVUX.cuentaRegresiva, function (html) {
       if (document.querySelector('.nvh-crw')) return null; // la home ya tiene su banner (ficha incrustada en la home)
       var antes = root.querySelector('.nvx-packs');
       var despues = root.querySelector('.nvx-ship') || root.querySelector('.nvx-urg') || priceBox;
@@ -2620,7 +2642,7 @@
         var meta = EVENTO === 'durante' ? EVp.hasta : EVENTO === 'antes' ? EVp.desde : null;
         if (meta) {
           var ms = new Date(meta) - Date.now(), sg = Math.max(0, Math.floor(ms / 1000));
-          tT.textContent = EVENTO === 'durante' ? 'Termina' : 'Empieza';
+          tT.textContent = EVENTO === 'durante' ? (EVp.franjaDurante || 'Termina') : (EVp.franjaAntes || 'Empieza');
           tN.innerHTML = cajaP(Math.floor(sg / 86400), 'D') + cajaP(Math.floor(sg % 86400 / 3600), 'H') + cajaP(Math.floor(sg % 3600 / 60), 'M') + cajaP(sg % 60, 'S');
         } else if (PO.reloj === false) {
           tT.textContent = frTexto; tN.innerHTML = '';
