@@ -75,7 +75,8 @@
     "[data-store=\"home-instagram-feed\"]",
     ".js-addbar",
     ".social-widgets-mobile",
-    ".js-pinterest-share"
+    ".js-pinterest-share",
+    "#ajax-cart-minumum-div"
   ],
   "faq": [
     {

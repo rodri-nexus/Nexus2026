@@ -1718,6 +1718,8 @@
     PAGOFACIL: '<svg viewBox="0 0 60 20"><rect width="60" height="20" rx="3" fill="#ffd200"/><text x="30" y="14" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="9" fill="#1d3f8f">PAGO FÁCIL</text></svg>',
     RAPIPAGO: '<svg viewBox="0 0 60 20"><rect width="60" height="20" rx="3" fill="#e30613"/><text x="30" y="14" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="9.5" fill="#fff">rapipago</text></svg>'
   };
+  var NOMBRES_PAGO = { VISA: 'Visa', MASTER: 'Mastercard', MASTERCARD: 'Mastercard', AMEX: 'Amex', NARANJA: 'Naranja', CABAL: 'Cabal', MP: 'Mercado Pago', MERCADOPAGO: 'Mercado Pago', DINERS: 'Diners', NATIVA: 'Nativa', PAGOFACIL: 'Pago Fácil', RAPIPAGO: 'Rapipago' };
+  function nombrePago(m) { return NOMBRES_PAGO[String(m).toUpperCase().replace(/\s+/g, '')] || m; }
   LOGOS_PAGO.MASTERCARD = LOGOS_PAGO.MASTER; LOGOS_PAGO.MERCADOPAGO = LOGOS_PAGO.MP; LOGOS_PAGO.AMERICANEXPRESS = LOGOS_PAGO.AMEX;
   // Tarjeta en cajas (referencia: tarjetas de Wess): precio de lista con "QUEDAN N", transferencia (verde) y cuotas (roja) con
   // los logos de pago, y "VER MÁS →". Todo con datos reales del producto: si la tienda no tiene descuento o cuotas, esa caja no va.
@@ -4135,7 +4137,7 @@
     var NIV = (CG.niveles || []).filter(function (n) { return n && n.monto > 0; }).sort(function (a, b) { return a.monto - b.monto; });
     var monto = NIV.length ? NIV[NIV.length - 1].monto : (CG.envioGratis || NEVUX.envioGratisDesde || 0), A = CG.acento || (NEVUX.home && NEVUX.home.destino && NEVUX.home.destino.acento) || '#e3262f';
     var RS = (CG.resenas || (NEVUX.home && NEVUX.home.destino && NEVUX.home.destino.resenas && NEVUX.home.destino.resenas.items) || NEVUX.resenas || []).filter(function (r) { return r && r.texto; });
-    var M = '#modal-cart.nvx-cart-hogar ', HSG = "'Space Grotesk','Helvetica Neue',Arial,sans-serif", HDG = "'Dela Gothic One','Archivo Black',Impact,sans-serif";
+    var M = ':is(#modal-cart,#ajax-cart-details).nvx-cart-hogar ', HSG = "'Space Grotesk','Helvetica Neue',Arial,sans-serif", HDG = "'Dela Gothic One','Archivo Black',Impact,sans-serif";
     if (CG.estilo === 'hogar' && !document.querySelector('#nvx-fd-f')) {
       var lkc = document.createElement('link'); lkc.id = 'nvx-fd-f'; lkc.rel = 'stylesheet';
       lkc.href = 'https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@400&family=Archivo:wght@400;600&display=swap';
@@ -4150,6 +4152,12 @@
         M + '.nvx-hg-cnt{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:7px;background:' + A + ';color:#fff;font:700 14px/1 ' + HSG + ';letter-spacing:0}' +
         M + '.modal-close,' + M + '.modal-close svg{color:#fff!important;fill:#fff!important}' +
         M + '.modal-body{background:' + NOC + '!important;padding:14px 16px 24px!important}' +
+        // Linkedman (#ajax-cart-details): mismas piezas con otros nombres
+        M + '.modal-xs-dialog,' + M + '.modal-content,' + M + '.ajax-cart-body{background:' + NOC + '!important;color:#fff}' + M + '.ajax-cart-body{padding:14px 16px 24px!important}' +
+        M + '.modal-xs-header{background:' + NOC + '!important;border-bottom:1px solid rgba(255,255,255,.1)!important;padding:18px 20px!important;text-decoration:none!important}' + M + '.modal-xs-header svg{fill:#fff!important;color:#fff!important}' +
+        M + '.modal-xs-header-text,' + M + '.modal-right-header h4{font:400 22px/1 ' + HDG + '!important;letter-spacing:-.5px;text-transform:uppercase;color:#fff!important;text-decoration:none!important;display:inline-flex;align-items:center;gap:10px}' +
+        M + '.lg .nvx-lgp{display:inline-grid!important;place-items:center;height:26px;min-width:46px;padding:0 6px!important;background:#fff!important;border-radius:6px}' + M + '.lg .nvx-lgp svg{height:14px;width:auto}' +
+        M + '.ajax-cart-table{float:none!important;width:100%!important}' + M + '.ajax-cart-table-header{display:none!important}' +
         M + '.js-ajax-cart-list{padding:0!important;background:transparent!important}' +
         M + '.js-ajax-cart-list .cart-item{display:grid!important;grid-template-columns:92px minmax(0,1fr);gap:14px;margin:0 0 10px!important;padding:12px!important;background:#fff;border-radius:18px;color:' + NOC + '}' +
         M + '.cart-item-image-container{width:92px!important;min-width:92px}' + M + '.cart-item-image-container img{width:92px!important;height:92px!important;object-fit:cover;border-radius:12px}' +
@@ -4200,8 +4208,8 @@
         '.nvx-hg-pg .wa .bt{border-color:rgba(255,255,255,.25)}' +
         '.nvx-hg-pg .lg{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:4px}.nvx-hg-pg .lg span{background:#fff;color:' + NOC + '!important;border-radius:6px;padding:6px 9px;font:700 10.5px/1 ' + HSG + ';letter-spacing:.04em}' +
         'body.nvx-cart-hogar-open .nvx-bar{display:none!important}' +
-        '@media(max-width:767px){#modal-cart.nvx-cart-hogar{width:100%!important;max-width:none!important}}': '') +
-      '#modal-cart.nvx-cart-hogar .nvx-cg-d{background:#eef7fd;border:1px solid rgba(52,152,219,.18);color:#17324d}#modal-cart.nvx-cart-hogar .nvx-cg-d svg{color:' + A + '}#modal-cart.nvx-cart-hogar .nvx-cg-d b{color:#1671a8}' +
+        '@media(max-width:767px){:is(#modal-cart,#ajax-cart-details).nvx-cart-hogar{width:100%!important;max-width:none!important}}': '') +
+      ':is(#modal-cart,#ajax-cart-details).nvx-cart-hogar .nvx-cg-d{background:#eef7fd;border:1px solid rgba(52,152,219,.18);color:#17324d}:is(#modal-cart,#ajax-cart-details).nvx-cart-hogar .nvx-cg-d svg{color:' + A + '}:is(#modal-cart,#ajax-cart-details).nvx-cart-hogar .nvx-cg-d b{color:#1671a8}' +
       '.nvx-cg-d{display:flex;align-items:center;gap:8px;margin:0 0 12px;background:#f4f4f4;border-radius:10px;padding:10px 12px;font:500 12.5px/1.3 Inter,' + FONT + ';color:#333}.nvx-cg-d svg{flex:none;width:17px;height:17px;color:#777}.nvx-cg-d b{color:#15803d;font-weight:700}' +
       '.nvx-cg{margin:12px 0 4px;font-family:Inter,' + FONT + ';color:#111}' +
       '.nvx-cg-info{display:flex;align-items:flex-start;gap:9px;margin:0 0 12px;padding:11px 12px;border:1px solid #e5e7eb;border-radius:10px;background:#fafafa;font:500 12px/1.35 Inter,' + FONT + ';color:#333}.nvx-cg-info svg{flex:none;width:17px;height:17px;color:' + A + '}.nvx-cg-info b{display:block;color:#111;font-size:12.5px}.nvx-cg-info span{display:block;color:#666;font-weight:400;margin-top:2px}' +
@@ -4252,11 +4260,11 @@
         var enCarro = [].map.call(lista.querySelectorAll('.cart-item-name'), function (x) { return x.textContent.trim().toLowerCase(); });
         SP = SP.filter(function (x) { return x && x.nombre && x.url && x.foto && !(EXc && EXc.test(x.nombre)) && enCarro.indexOf(x.nombre.trim().toLowerCase()) < 0; }).slice(0, 8);
         if (SP.length) {
-          hCss('nvx-cg-sg-css', '#modal-cart .nvx-cg-sg{margin:0 0 10px}#modal-cart .nvx-cg-sg>small{display:block;font:700 11px/1 ' + HSG + ';letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.75;margin:6px 2px 10px}' +
-            '#modal-cart .nvx-cg-sg .rw{display:grid;grid-auto-flow:column;grid-auto-columns:132px;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}#modal-cart .nvx-cg-sg .rw::-webkit-scrollbar{display:none}' +
-            '#modal-cart .nvx-cg-sg a{display:flex;flex-direction:column;background:#fff;border-radius:14px;padding:8px;color:' + NOC + '!important;text-decoration:none!important}#modal-cart .nvx-cg-sg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:7px}' +
-            '#modal-cart .nvx-cg-sg b{font:600 12px/1.25 ' + HSG + ';display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px;text-transform:none}#modal-cart .nvx-cg-sg span{font:700 14px/1 ' + HSG + ';margin-top:6px}' +
-            '#modal-cart .nvx-cg-sg em{font:700 11px/1 ' + HSG + ';font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:' + A + ';border-radius:999px;padding:7px 0;text-align:center;margin-top:8px}');
+          hCss('nvx-cg-sg-css', ':is(#modal-cart,#ajax-cart-details) .nvx-cg-sg{margin:0 0 10px}:is(#modal-cart,#ajax-cart-details) .nvx-cg-sg>small{display:block;font:700 11px/1 ' + HSG + ';letter-spacing:.14em;text-transform:uppercase;color:#fff;opacity:.75;margin:6px 2px 10px}' +
+            ':is(#modal-cart,#ajax-cart-details) .nvx-cg-sg .rw{display:grid;grid-auto-flow:column;grid-auto-columns:132px;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}:is(#modal-cart,#ajax-cart-details) .nvx-cg-sg .rw::-webkit-scrollbar{display:none}' +
+            ':is(#modal-cart,#ajax-cart-details) .nvx-cg-sg a{display:flex;flex-direction:column;background:#fff;border-radius:14px;padding:8px;color:' + NOC + '!important;text-decoration:none!important}:is(#modal-cart,#ajax-cart-details) .nvx-cg-sg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;margin-bottom:7px}' +
+            ':is(#modal-cart,#ajax-cart-details) .nvx-cg-sg b{font:600 12px/1.25 ' + HSG + ';display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px;text-transform:none}:is(#modal-cart,#ajax-cart-details) .nvx-cg-sg span{font:700 14px/1 ' + HSG + ';margin-top:6px}' +
+            ':is(#modal-cart,#ajax-cart-details) .nvx-cg-sg em{font:700 11px/1 ' + HSG + ';font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:' + A + ';border-radius:999px;padding:7px 0;text-align:center;margin-top:8px}');
           var eg = box.querySelector('.nvx-cg-eg');
           (eg || box.firstChild).insertAdjacentHTML(eg ? 'afterend' : 'beforebegin', '<div class="nvx-cg-sg"><small>' + hEsc(CG.sugeridosTitulo || 'Sumá y llegá al envío gratis') + '</small><div class="rw">' + SP.map(function (x) {
             return '<a href="' + hEsc(x.url) + '"><img src="' + hEsc(x.foto) + '" alt="" loading="lazy"><b>' + hEsc(x.nombre) + '</b><span>' + hEsc(x.precio) + '</span><em>+ Sumar</em></a>';
@@ -4287,7 +4295,7 @@
     // Carrito de Hogar Digital: título con cantidad, compra tranquila (datos de la ficha) y opciones de pago en tarjetas
     var armarHogar = function (modal, lista, vacio) {
       var TRF = NEVUX.transferencia || 0;
-      var tit = modal.querySelector('.modal-title, .js-modal-title, h2, h3');
+      var tit = modal.querySelector('.modal-title, .js-modal-title, .modal-xs-header-text, h2, h3, h4');
       var cant = [].reduce.call(modal.querySelectorAll('.js-cart-quantity-input'), function (n, i) { return n + (parseInt(i.value, 10) || 0); }, 0);
       if (tit) {
         if (!tit.querySelector('.nvx-hg-cnt')) tit.innerHTML = 'Tu carrito <span class="nvx-hg-cnt"></span>';
@@ -4310,10 +4318,10 @@
         var nombre = ((lista.querySelector('.cart-item-name') || {}).textContent || 'mi pedido').trim();
         var MP = NEVUX.mediosDePago || [];
         tot.insertAdjacentHTML('afterend', '<div class="nvx-hg-pg"><small>Iniciá el pago con:</small>' +
-          '<a class="on" href="#" data-nvx-hg="comprar"><div class="tp"><div><b>Pago online</b><span>' + hEsc(MP.length ? MP.join(', ').replace(/, ([^,]*)$/, ' o $1') : 'Tarjeta o Mercado Pago') + '</span></div><strong class="nvx-hg-tt"></strong></div><div class="bt">Iniciar compra <span>→</span></div></a>' +
+          '<a class="on" href="#" data-nvx-hg="comprar"><div class="tp"><div><b>Pago online</b><span>' + hEsc(MP.length ? MP.map(nombrePago).join(', ').replace(/, ([^,]*)$/, ' o $1') : 'Tarjeta o Mercado Pago') + '</span></div><strong class="nvx-hg-tt"></strong></div><div class="bt">Iniciar compra <span>→</span></div></a>' +
           (TRF > 0 ? '<a class="tr" href="#" data-nvx-hg="comprar"><div class="tp"><div><b>Transferencia <i>-' + TRF + '%</i></b><span class="nvx-hg-ah"></span></div><div class="pp"><s class="nvx-hg-tt"></s><strong class="nvx-hg-tf"></strong></div></div><div class="bt">Iniciar compra <span>→</span></div></a>' : '') +
           (NEVUX.whatsapp ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + hEsc(NEVUX.whatsapp) + '?text=' + encodeURIComponent('Hola! Quiero consultar otro medio de pago para ' + nombre + ' ' + location.href) + '"><div class="tp"><div><b>Otro medio de pago</b><span>Consultanos por WhatsApp</span></div></div><div class="bt">Consultar <span>→</span></div></a>' : '') +
-          (MP.length ? '<div class="lg">' + MP.map(function (m) { return '<span>' + hEsc(m) + '</span>'; }).join('') + '</div>' : '') + '</div>');
+          (MP.length ? '<div class="lg">' + MP.map(function (m) { var lg = LOGOS_PAGO[String(m).toUpperCase().replace(/\s+/g, '')]; return lg ? '<span class="nvx-lgp" title="' + hEsc(m) + '">' + lg + '</span>' : '<span>' + hEsc(m) + '</span>'; }).join('') + '</div>' : '') + '</div>');
         pg = modal.querySelector('.nvx-hg-pg');
         [].forEach.call(pg.querySelectorAll('[data-nvx-hg="comprar"]'), function (bt) { bt.addEventListener('click', function (e) {
           e.preventDefault();
@@ -4339,7 +4347,7 @@
       }
     };
     var conectar = function () {
-      var modal = document.querySelector('#modal-cart, .js-modal-cart');
+      var modal = document.querySelector('#modal-cart, .js-modal-cart, .js-ajax-cart-panel');
       if (!modal || modal.getAttribute('data-nvx-cg')) return !!modal;
       modal.setAttribute('data-nvx-cg', '1');
       if (CG.estilo === 'hogar') modal.classList.add('nvx-cart-hogar');
