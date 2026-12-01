@@ -33,7 +33,14 @@
     "boton": "Ver más"
   },
   "packs": [],
-  "ventas": false,
+  "ventas": {
+    "modo": "real",
+    "estilo": "chico",
+    "quedan": 5,
+    "cada": 16,
+    "primero": 5000,
+    "acento": "#fdd541"
+  },
   "efecto3d": true,
   "carrito": {
     "estilo": "hogar",
@@ -128,7 +135,59 @@
   },
   "ficha": {
     "detallesEtiqueta": "En video",
-    "detallesTitulo": "Miralo de cerca"
+    "detallesTitulo": "Miralo de cerca",
+    "confianza": [
+      {
+        "icono": "envio",
+        "titulo": "Envíos a todo el país",
+        "texto": "Te lo mandamos a donde estés."
+      },
+      {
+        "icono": "garantia",
+        "titulo": "MercadoLíder Platinum",
+        "texto": "La reputación más alta de Mercado Libre."
+      },
+      {
+        "icono": "cuotas",
+        "titulo": "Pagá como quieras",
+        "texto": "Tarjeta de crédito, débito o efectivo."
+      }
+    ],
+    "regaloLinea": "Ideal para regalar en Navidad",
+    "whatsappTexto": "¿Lo querés por mayor o con tu logo?",
+    "regalo": {
+      "etiqueta": "Para regalar",
+      "titulo": "Un regalo que se usa todos los días",
+      "card": "Navidad, cumpleaños o un regalo empresarial",
+      "texto": "Si lo querés con el logo de tu empresa, lo personalizamos con Global Ross Merch. Escribinos por WhatsApp."
+    },
+    "tranquilo": {
+      "etiqueta": "Comprá tranquilo",
+      "titulo": "Así comprás en Global Ross",
+      "items": [
+        {
+          "titulo": "Envíos a todo el país",
+          "texto": "Calculá el costo con tu código postal antes de comprar."
+        },
+        {
+          "titulo": "Por mayor y por menor",
+          "texto": "Una unidad o tu pedido para revender, en el portal mayorista."
+        },
+        {
+          "titulo": "Pagá como quieras",
+          "texto": "Tarjeta de crédito o débito, o efectivo por Pago Fácil y Rapipago."
+        },
+        {
+          "titulo": "Atención por WhatsApp",
+          "texto": "De lunes a viernes de 9 a 17 h."
+        }
+      ]
+    },
+    "cta": {
+      "etiqueta": "Global Ross",
+      "titulo": "¿Lo sumás a tu mate?",
+      "boton": "Comprar ahora"
+    }
   },
   "home": {
     "portada": {
@@ -367,5 +426,18 @@
       "boton": "Ver el catálogo completo",
       "url": "/productos/"
     }
+  },
+  "evento": {
+    "nombre": "Navidad",
+    "desde": "2026-12-01T00:00:00-03:00",
+    "hasta": "2026-12-24T23:59:59-03:00",
+    "anticipo": 0,
+    "barra": "🎄 Regalos materos para Navidad · Pedí con tiempo",
+    "cinta": [
+      "Regalos para Navidad",
+      "Envíos a todo el país",
+      "Por mayor y por menor"
+    ],
+    "url": "/set-de-mates/"
   }
 }

@@ -2808,7 +2808,13 @@
     var mejor = src.split(',').map(function (x) { return x.trim().split(' ')[0]; }).filter(function (u) { return /-(240|320|480)-0\./.test(u); })[0] ||
       src.split(',').map(function (x) { return x.trim().split(' ')[0]; }).pop() || img.getAttribute('data-src') || img.getAttribute('src');
     if (!mejor || /^data:/.test(mejor)) return null;
+    var stock = null, antes = 0;
+    try { var vs = JSON.parse((c.hasAttribute('data-variants') ? c : c.querySelector('[data-variants]')).getAttribute('data-variants')); if (vs.every(function (x) { return x.stock != null; })) stock = vs.reduce(function (a, x) { return a + (+x.stock || 0); }, 0); antes = vs[0].compare_at_price_number || 0; } catch (e) {}
+    var cp = c.querySelector('.js-compare-price-display');
     return {
+      stock: stock,
+      off: antes && hNum(pr.textContent) && antes > hNum(pr.textContent) ? Math.round((1 - hNum(pr.textContent) / antes) * 100) : 0,
+      antes: cp && antes ? cp.textContent.trim().replace(/,00$/, '') : '',
       nombre: ((nom && nom.textContent) || img.getAttribute('alt') || '').trim(),
       precio: pr.textContent.trim().replace(/,00$/, ''),
       foto: mejor.indexOf('//') === 0 ? 'https:' + mejor : mejor,
@@ -2871,6 +2877,28 @@
       var t = document.getElementById('nvxToast');
       var azar = function (a) { return a[Math.floor(Math.random() * a.length)]; };
       var ultimo = -1;
+      // Modo "real" (ventas.modo 'real'): no inventa compras. Muestra datos reales de los productos:
+      // stock bajo ("Quedan 3 unidades") y descuentos vigentes, con su foto y precio.
+      if (V.modo === 'real') {
+        var reales = prods.filter(function (p) { return (p.stock > 0 && p.stock <= (V.quedan || 5)) || p.off > 0; });
+        if (!reales.length) { t.remove(); return; }
+        var ur = -1;
+        var mostrarReal = function () {
+          var i; do { i = Math.floor(Math.random() * reales.length); } while (reales.length > 1 && i === ur); ur = i;
+          var p = reales[i], bajo = p.stock > 0 && p.stock <= (V.quedan || 5);
+          t.querySelector('img').src = p.foto;
+          t.querySelector('small').textContent = bajo ? (p.stock === 1 ? 'Queda 1 unidad' : 'Quedan ' + p.stock + ' unidades') : p.off + '% OFF';
+          t.querySelector('b').textContent = p.nombre;
+          t.querySelector('em').textContent = bajo ? 'Stock actual' + (p.off > 0 ? ' · ' + p.off + '% OFF' : '') : (p.antes ? 'Antes ' + p.antes : 'Precio con descuento');
+          t.querySelector('strong').textContent = p.precio;
+          t.href = p.url;
+          t.classList.add('nvx-show');
+          setTimeout(function () { t.classList.remove('nvx-show'); }, 5500);
+          setTimeout(mostrarReal, ((V.cada || 20) + Math.random() * 10) * 1000);
+        };
+        setTimeout(mostrarReal, V.primero || 6000);
+        return;
+      }
       var mostrar = function () {
         var i;
         do { i = Math.floor(Math.random() * prods.length); } while (prods.length > 1 && i === ultimo);
