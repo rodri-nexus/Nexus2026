@@ -12,6 +12,7 @@ import { PLANES, precioTexto } from "@/lib/planes";
 import { trackWhatsApp } from "@/app/components/landing/cta";
 import { BotonWA, Cabecera, Celular, PieGeneral, Titulo, WA_GENERAL, WA_TIENDA, WA_WEB, PLANES_WEB, waLink } from "./comun";
 import PlanesFlip from "./PlanesFlip";
+import Carrusel from "./Carrusel";
 import Escena from "@/app/components/navidad/Escena";
 import { CuentaNavidad, FIN_NAVIDAD, Nieve, Regalo } from "@/app/components/navidad/piezas";
 
@@ -186,10 +187,10 @@ export default function Inicio() {
                 </div>
                 <a href="/sitios-web" className="shrink-0 text-sm font-bold text-emerald-300 hover:text-emerald-200">Ver el servicio →</a>
               </div>
-              <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+              <Carrusel etiqueta="Páginas web">
                 {CASOS_WEB.map((c, i) => <CasoCel key={c.id} caso={c} delay={i * 0.08} />)}
                 <Proximo texto="Tu página puede ser la próxima" detalle="Con tu marca, tus fotos y tus videos. Te armo una muestra sin cargo." origen="casos-web-proximo" />
-              </div>
+              </Carrusel>
             </div>
 
             {/* Rediseños de tiendas */}
@@ -201,10 +202,10 @@ export default function Inicio() {
                 </div>
                 <a href="/tiendanube" className="shrink-0 text-sm font-bold text-emerald-300 hover:text-emerald-200">Ver el servicio →</a>
               </div>
-              <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+              <Carrusel etiqueta="Rediseños de tiendas">
                 {CASOS_TIENDAS.map((c, i) => <CasoCel key={c.id} caso={c} delay={i * 0.08} />)}
                 <Proximo texto="Tu tienda puede ser la próxima" detalle="Pasame el link de tu Tiendanube y te muestro cómo quedaría." origen="casos-tiendas-proximo" />
-              </div>
+              </Carrusel>
             </div>
           </div>
         </section>
