@@ -15,12 +15,13 @@ const TITULO = "Nevux | No te faltan visitas. Te faltan ventas.";
 const DESCRIPCION =
   "Convertimos las fichas de tu Tiendanube en páginas que venden. Análisis gratis de tu tienda por WhatsApp. Sin apps y sin cambiar de plantilla.";
 const IMAGEN = {
-  url: "https://nevux.ar/compartir.jpg",
-  secureUrl: "https://nevux.ar/compartir.jpg",
+  // Navidad 2026: imagen con el pueblo nevado (scripts/compartir/navidad.js). Después de Reyes volver a compartir.jpg
+  url: "https://nevux.ar/compartir-navidad.jpg",
+  secureUrl: "https://nevux.ar/compartir-navidad.jpg",
   type: "image/jpeg",
   width: 1200,
   height: 630,
-  alt: "Nevux · No te faltan visitas. Te faltan ventas.",
+  alt: "Nevux en Navidad · Tu marca, a otro nivel",
 };
 
 export const metadata: Metadata = {
