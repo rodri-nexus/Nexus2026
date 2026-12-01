@@ -3,6 +3,8 @@
 
 export type Plan = {
   nombre: string;
+  // Nombre con el que está creado en Mercado Pago (no cambiarlo: identifica los planes que ya existen)
+  nombreMp: string;
   precio: number;
   link: string;
   bajada: string;
@@ -11,7 +13,8 @@ export type Plan = {
 
 export const PLANES: Record<"basico" | "premium", Plan> = {
   basico: {
-    nombre: "Pack Landing Page Pro",
+    nombre: "Rediseño Esencial",
+    nombreMp: "Pack Landing Page Pro",
     precio: 49900,
     link: "https://mpago.la/2u5gT97",
     bajada: "Tu ficha de producto rediseñada como las de las marcas grandes, con efectos, y tu home con secciones de confianza. Sin cambiar de plantilla y sin apps.",
@@ -26,7 +29,8 @@ export const PLANES: Record<"basico" | "premium", Plan> = {
     ],
   },
   premium: {
-    nombre: "Nevux Premium",
+    nombre: "Rediseño Integral",
+    nombreMp: "Nevux Premium",
     precio: 69900,
     link: "https://mpago.la/2mkcebx",
     bajada: "Tu tienda como las marcas grandes de ropa: home con video, categorías que rotan, comunidad, números que suben y carrito con envío gratis. Sin apps.",

@@ -176,7 +176,9 @@
 
 - **Portada navideña** en el inicio (`app/components/navidad/`): pueblo nevado, trineo, Papá Noel por la chimenea, nieve, guirnalda, cuenta regresiva y regalo. Se apaga sola el 7/1/2027 (`FIN_NAVIDAD` en `piezas.tsx`).
 - **Precio Navidad:** Premium de Tiendanube a $54.000 (lista $69.900) hasta el 24/12 23:59 (`PROMO` en `lib/planes.ts`). Quien se suscribe en ese plazo queda con $54.000 para siempre: plan "Nevux Premium · Precio Navidad" en Mercado Pago, creado por `/suscribirme/navidad`. El 25/12 todo vuelve solo a $69.900.
-- **Casos permitidos en nevux.ar:** Power Gym (Leila), Hogar Digital (Marcelo). Cherry (Yari) cuando esté terminada. Miguel (Valmont) y Lorenzo cuando paguen y se rehagan sus tiendas (Lorenzo cambió de dominio). Perfumez no tiene permiso.
+- **Casos en nevux.ar (con permiso):** sitios web: Power Gym (Leila) y Cherry (Yari). Tiendas: Hogar Digital (Marcelo) y Perfumez (Lorenzo, se muestra como se veía: se rehace con su dominio nuevo cuando pague). Valmont (Miguel) cuando pague y se rehaga su tienda.
+- **Nombres de los planes de tiendas (01/12):** Básico = **Rediseño Esencial**, Premium = **Rediseño Integral**. En Mercado Pago siguen los nombres viejos (`nombreMp` en `lib/planes.ts`) para no duplicar los planes que ya existen.
+- **Gorro navideño** en el logo (`NevuxLogo`) hasta Reyes, solo.
 - **Nazarena y Global Ross:** vistas previas en pausa, no publicadas (`docs/prospectos/README-pausados.md`).
 
 ## Estructura de nevux.ar (18/11/2026)

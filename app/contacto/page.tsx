@@ -81,7 +81,7 @@ export default function ContactoPage() {
                   Pedí tu demo personalizada
                 </h2>
                 <p className="text-slate-600">
-                  Te mostramos cómo va a quedar tu tienda con Nevux Premium
+                  Te mostramos cómo va a quedar tu tienda con el Rediseño Integral
                 </p>
               </div>
               <ContactForm />
@@ -95,7 +95,7 @@ export default function ContactoPage() {
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-              ¿Por qué Nevux Premium?
+              ¿Por qué el Rediseño Integral?
             </h2>
             <p className="text-lg text-slate-600 max-w-2xl mx-auto">
               Diseño profesional que convierte visitas en ventas
@@ -184,7 +184,7 @@ export default function ContactoPage() {
                   Hogar Digital
                 </h3>
                 <p className="text-slate-600 mb-6">
-                  Tienda de audio, smartwatches y accesorios. Con Nevux Premium implementaron 
+                  Tienda de audio, smartwatches y accesorios. Con el Rediseño Integral implementaron 
                   una experiencia de compra profesional que aumentó sus ventas un 47% en el primer mes.
                 </p>
                 <div className="space-y-3">
