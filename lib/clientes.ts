@@ -36,6 +36,38 @@ export const CLIENTES: Record<string, Cliente> = {
     dominios: ['hogardigital.com.ar'],
     plan: 'premium',
     config: {
+      "bloques": [
+        {
+          "pagina": "producto",
+          "estilo": "claro",
+          "video": "https://nevux.ar/media/hogar-digital/combo2/combo-video.mp4",
+          "poster": "https://nevux.ar/media/hogar-digital/combo2/combo-video.jpg",
+          "sonido": false,
+          "sello": "Nuevo combo",
+          "etiqueta": "Pieza por pieza",
+          "titulo": "Todo lo que necesitás,",
+          "destacado": "en un solo bolso",
+          "serif": true,
+          "texto": "Bolso matero, termo, mate imperial, bombilla, yerbera y azucarera. Mirá cada pieza antes de elegirlo.",
+          "cita": "Un equipo completo para tu mateada o para regalar.",
+          "boton": "Lo quiero",
+          "url": "#"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "oscuro",
+          "foto": "https://nevux.ar/media/hogar-digital/combo2/combo.jpg",
+          "sello": "Foto real",
+          "etiqueta": "Así llega a tu casa",
+          "titulo": "Lo que ves",
+          "destacado": "es lo que recibís",
+          "serif": true,
+          "texto": "Esta es la foto del combo tal cual lo enviamos, con cada pieza que trae.",
+          "cita": "Sin sorpresas: el mismo equipo, en tu puerta.",
+          "boton": "Comprar el combo",
+          "url": "#"
+        }
+      ],
       "color": "#2f5122",
       "marca": {
         "oscuro": "#1b3112",
@@ -433,12 +465,12 @@ export const CLIENTES: Record<string, Cliente> = {
         "presentacion": {
           "etiqueta": "Equipo matero completo",
           "titulo": "El mate se comparte. Tu equipo, también.",
-          "resumen": "Bolso · Termo 1 L · Mate · Bombilla · Latas",
+          "resumen": "Bolso · Termo · Mate · Bombilla · Latas",
           "texto": "Todo lo que necesitás para matear en casa, en el trabajo o de viaje, guardado en un bolso para llevarlo a donde vayas.",
           "puntos": [
-            "Termo de acero de 1 litro",
-            "Mate de calabaza natural",
-            "Bolso acolchado con correa",
+            "Termo negro con manija y tapa de acero",
+            "Mate imperial forrado en cuero",
+            "Bolso de eco cuero con correa",
             "Envío gratis a todo el país"
           ],
           "boton": "Lo quiero"
@@ -466,7 +498,7 @@ export const CLIENTES: Record<string, Cliente> = {
             "titulo": "Con el Equipo Matero Completo",
             "items": [
               "Todo combina: el mismo estilo negro en cada pieza.",
-              "Un bolso acolchado con lugar para cada cosa.",
+              "Un bolso de eco cuero para llevar todo junto.",
               "Listo para regalar, con envío gratis a todo el país."
             ]
           }
@@ -478,23 +510,23 @@ export const CLIENTES: Record<string, Cliente> = {
           "items": [
             {
               "titulo": "Bolso matero",
-              "texto": "De cordura, resistente al agua, acolchado y con correa ajustable. 36 × 23 × 13 cm."
+              "texto": "Eco cuero negro con costura blanca, solapa con remaches y correa de tela. 33 × 24 × 11 cm."
             },
             {
-              "titulo": "Termo de 1 litro",
-              "texto": "Acero inoxidable, pico cebador y mantiene la temperatura."
+              "titulo": "Termo con manija",
+              "texto": "Negro mate, con tapa de acero y pico cebador."
             },
             {
-              "titulo": "Mate de calabaza",
-              "texto": "Interior de calabaza natural con virola de metal cincelada."
+              "titulo": "Mate imperial",
+              "texto": "De calabaza, forrado en cuero, con pie y virola cincelada."
             },
             {
-              "titulo": "Bombilla plana",
-              "texto": "Acero inoxidable, 17 cm, fácil de lavar."
+              "titulo": "Bombilla",
+              "texto": "Tipo cuchara, para que no se tape."
             },
             {
               "titulo": "Yerbera y azucarera",
-              "texto": "Forradas en eco cuero, con pico vertedor. 14 y 9,5 cm."
+              "texto": "Forradas en eco cuero, con tapa dosificadora."
             }
           ]
         },
@@ -507,32 +539,37 @@ export const CLIENTES: Record<string, Cliente> = {
             {
               "tab": "Todo",
               "titulo": "El equipo completo",
-              "texto": "Bolso, termo, mate, bombilla, yerbera y azucarera, todo en el mismo estilo."
-            },
-            {
-              "tab": "Qué trae",
-              "titulo": "Seis piezas",
-              "texto": "Todo lo que necesitás para matear, sin comprar nada aparte (salvo la yerba)."
+              "texto": "Bolso, termo, mate, bombilla, yerbera y azucarera, en el mismo estilo negro."
             },
             {
               "tab": "Bolso",
               "titulo": "Bolso matero",
-              "texto": "Cordura resistente al agua, acolchado y con correa ajustable."
-            },
-            {
-              "tab": "Por dentro",
-              "titulo": "Todo en su lugar",
-              "texto": "Compartimentos para el termo, el mate y la bombilla."
+              "texto": "Eco cuero negro con costura blanca y correa de tela. 33 × 24 × 11 cm."
             },
             {
               "tab": "Termo",
-              "titulo": "Termo de 1 litro",
-              "texto": "Acero inoxidable con pico cebador."
+              "titulo": "Termo con manija",
+              "texto": "Negro mate, con tapa de acero."
+            },
+            {
+              "tab": "Pico",
+              "titulo": "Pico cebador",
+              "texto": "Sacás la tapa y cebás directo, sin derramar."
             },
             {
               "tab": "Mate",
-              "titulo": "Mate de calabaza",
-              "texto": "Interior de calabaza natural y virola cincelada."
+              "titulo": "Mate imperial",
+              "texto": "Forrado en cuero, con pie y virola cincelada (el dibujo puede variar levemente)."
+            },
+            {
+              "tab": "Bombilla",
+              "titulo": "Bombilla",
+              "texto": "Tipo cuchara, para que no se tape."
+            },
+            {
+              "tab": "Latas",
+              "titulo": "Yerbera y azucarera",
+              "texto": "Forradas en eco cuero, con tapa dosificadora."
             }
           ]
         },
@@ -556,7 +593,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "otro": "Por separado",
         "filas": [
           "Todo combina en el mismo estilo",
-          "Bolso acolchado para llevarlo",
+          "Bolso de eco cuero para llevarlo",
           "Envío gratis a todo el país",
           "Listo para regalar",
           "Un solo pedido, una sola entrega"
