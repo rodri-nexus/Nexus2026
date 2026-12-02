@@ -446,7 +446,7 @@ export function Planes({ ticket }: { ticket: number }) {
             <Tilt max={4} scroll={0} className="h-full rounded-3xl">
               <div className="relative h-full flex flex-col bg-gradient-to-b from-amber-200 to-amber-400 text-black rounded-3xl p-5 sm:p-7 shadow-[0_30px_80px_-30px_rgba(251,191,36,0.55)]">
                 <span className="absolute -top-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-black text-amber-300 text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 ring-1 ring-amber-300/50">
-                  El más completo
+                  👑 El más elegido
                 </span>
                 <div className="text-center">
                   <span className="inline-block bg-black text-amber-300 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-5">Premium</span>
@@ -457,14 +457,20 @@ export function Planes({ ticket }: { ticket: number }) {
                     Con un ticket de {ars(ticket)}, se paga con {vp} venta{vp === 1 ? "" : "s"} al mes.
                   </p>
                 </div>
-                <ul className="space-y-2.5 text-left text-[13.5px] mb-7">
-                  {p.incluye.map((t) => (
+                <div className="mb-3 rounded-xl bg-black/10 px-3 py-2 text-center text-[12.5px] font-extrabold">Todo lo del Esencial, y además:</div>
+                <ul className="space-y-2.5 text-left text-[13.5px] mb-5">
+                  {p.incluye.filter((t) => !/todo lo del plan/i.test(t)).map((t) => (
                     <li key={t} className="flex items-start gap-3">
-                      <Check className="w-4 h-4 shrink-0 mt-0.5" />
-                      {t}
+                      <span className="mt-0.5 grid h-4 w-4 shrink-0 place-items-center rounded-full bg-black text-amber-300"><Check className="w-3 h-3" /></span>
+                      <span className="font-semibold">{t}</span>
                     </li>
                   ))}
                 </ul>
+                <div className="mb-6 grid grid-cols-3 gap-2 text-center text-[11px] font-bold">
+                  {["Sin costo de creación", "Sin permanencia", "Garantía de 7 días"].map((t) => (
+                    <div key={t} className="rounded-xl border border-black/15 bg-white/30 px-1.5 py-2 leading-tight">{t}</div>
+                  ))}
+                </div>
                 <div className="mt-auto">
                   <a href={PREMIUM_URL} className="nvx-press nvx-shine w-full inline-flex items-center justify-center gap-2 bg-black hover:bg-neutral-800 text-white font-extrabold px-6 py-4 rounded-2xl">
                     Quiero el Premium <ArrowRight className="w-4 h-4" />
