@@ -4668,6 +4668,24 @@
     pintar();
   }
 
+
+  // ===== DESCRIPCIÓN DEL PRODUCTO DESDE NEVUX (config.descripcionHtml = { '/productos/<url>/': '<html>' }) =====
+  // Reemplaza la descripción que cargó la tienda por la versión diseñada (HTML con estilos en línea, sin scripts),
+  // para cuando el editor de Tiendanube no deja pegar código. Solo en la ficha de ese producto.
+  function initDescripcion() {
+    var D = NEVUX.descripcionHtml;
+    if (!D) return;
+    var ruta = location.pathname.replace(/\/?$/, '/'), html = null;
+    Object.keys(D).forEach(function (k) { if (ruta.indexOf(k) === 0) html = D[k]; });
+    if (!html) return;
+    var poner = function () {
+      var cajas = document.querySelectorAll('[data-store^="product-description"] .user-content, .product-description, .js-product-description');
+      [].forEach.call(cajas, function (c) { if (c.getAttribute('data-nvx-desc')) return; c.setAttribute('data-nvx-desc', '1'); c.innerHTML = html; });
+      return cajas.length;
+    };
+    if (!poner()) { var k = 0, iv = setInterval(function () { if (poner() || ++k > 20) clearInterval(iv); }, 500); }
+  }
+
   function arrancar() {
     // Secciones de la plantilla que el cliente no quiere ver (ej: el newsletter de la home)
     if (NEVUX.ocultar && NEVUX.ocultar.length) hCss('nvx-ocultar-css', NEVUX.ocultar.join(',') + '{display:none!important}');
@@ -4690,6 +4708,7 @@
     initEfecto3D();
     initCredito();
     initBloques();
+    initDescripcion();
     setTimeout(initLlegaA, 800);
     setTimeout(initArmado, 800);
     // Las tarjetas que la plantilla carga después (carruseles, scroll infinito) también se completan
