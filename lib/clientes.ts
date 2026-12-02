@@ -154,9 +154,9 @@ export const CLIENTES: Record<string, Cliente> = {
           "sello": "La bombilla",
           "etiqueta": "El detalle que importa",
           "titulo": "Bombilla",
-          "destacado": "tipo cuchara",
+          "destacado": "de alpaca",
           "serif": true,
-          "texto": "Caño labrado y cuchara con filtro, para que la yerba no se tape.",
+          "texto": "Alpaca cincelada, tamaño mediano, con cuchara con filtro para que la yerba no se tape.",
           "boton": "Lo quiero",
           "url": "#",
           "lado": "der",
@@ -631,7 +631,7 @@ export const CLIENTES: Record<string, Cliente> = {
             },
             {
               "titulo": "Bombilla",
-              "texto": "Tipo cuchara, para que no se tape."
+              "texto": "De alpaca cincelada, tamaño mediano, con cuchara para que no se tape."
             },
             {
               "titulo": "Yerbera y azucarera",
@@ -673,7 +673,7 @@ export const CLIENTES: Record<string, Cliente> = {
             {
               "tab": "Bombilla",
               "titulo": "Bombilla",
-              "texto": "Tipo cuchara, para que no se tape."
+              "texto": "De alpaca cincelada, tamaño mediano, con cuchara para que no se tape."
             },
             {
               "tab": "Latas",
