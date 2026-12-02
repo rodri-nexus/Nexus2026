@@ -82,7 +82,7 @@ export default function PlanesFlip({
         </ul>
         {oro && (
           <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-200">Y además, todo lo del Básico</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-200">Y además, todo lo del Esencial</p>
             <ul className="mt-3 space-y-2">
               {delBasico.map((t) => (
                 <li key={t} className="flex gap-2 text-[13.5px] text-neutral-300"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300/80" /> {t}</li>
