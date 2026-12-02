@@ -74,7 +74,22 @@ export const CLIENTES: Record<string, Cliente> = {
         {
           "pagina": "producto",
           "estilo": "claro",
-          "lado": "izq",
+          "foto": "https://nevux.ar/media/hogar-digital/combo2/bolso-foto.jpg",
+          "sello": "El bolso",
+          "etiqueta": "Llevá todo junto",
+          "titulo": "Bolso matero",
+          "destacado": "de eco cuero",
+          "serif": true,
+          "texto": "Rígido, con costura blanca, solapa con remaches y correa de tela para llevarlo al hombro. 33 × 24 × 11 cm.",
+          "cita": "Adentro va todo el equipo: termo, mate, bombilla y latas.",
+          "boton": "Lo quiero",
+          "url": "#",
+          "lado": "izq"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "oscuro",
+          "lado": "der",
           "video": "https://nevux.ar/media/hogar-digital/combo2/termo-video.mp4",
           "poster": "https://nevux.ar/media/hogar-digital/combo2/termo-video.jpg",
           "sonido": false,
@@ -90,7 +105,7 @@ export const CLIENTES: Record<string, Cliente> = {
         },
         {
           "pagina": "producto",
-          "estilo": "oscuro",
+          "estilo": "claro",
           "foto": "https://nevux.ar/media/hogar-digital/combo2/termo-exterior.jpg",
           "sello": "Termo",
           "etiqueta": "Para llevar a todos lados",
@@ -100,11 +115,11 @@ export const CLIENTES: Record<string, Cliente> = {
           "texto": "Negro mate con tapa y base de acero, y manija para llevarlo cómodo.",
           "boton": "Lo quiero",
           "url": "#",
-          "lado": "der"
+          "lado": "izq"
         },
         {
           "pagina": "producto",
-          "estilo": "claro",
+          "estilo": "oscuro",
           "video": "https://nevux.ar/media/hogar-digital/combo2/mate-video.mp4",
           "poster": "https://nevux.ar/media/hogar-digital/combo2/mate-video.jpg",
           "sonido": true,
@@ -117,11 +132,11 @@ export const CLIENTES: Record<string, Cliente> = {
           "cita": "Es artesanal: el dibujo del fleje puede variar levemente.",
           "boton": "Lo quiero",
           "url": "#",
-          "lado": "izq"
+          "lado": "der"
         },
         {
           "pagina": "producto",
-          "estilo": "oscuro",
+          "estilo": "claro",
           "foto": "https://nevux.ar/media/hogar-digital/combo2/mate-mano.jpg",
           "sello": "Hecho a mano",
           "etiqueta": "Detalle",
@@ -131,11 +146,11 @@ export const CLIENTES: Record<string, Cliente> = {
           "texto": "Interior de calabaza y fleje cincelado. Se siente firme en la mano y se apoya derecho sobre sus patas.",
           "boton": "Lo quiero",
           "url": "#",
-          "lado": "der"
+          "lado": "izq"
         },
         {
           "pagina": "producto",
-          "estilo": "claro",
+          "estilo": "oscuro",
           "foto": "https://nevux.ar/media/hogar-digital/combo2/latas-foto.jpg",
           "sello": "Yerbera y azucarera",
           "etiqueta": "Todo en orden",
@@ -145,7 +160,7 @@ export const CLIENTES: Record<string, Cliente> = {
           "texto": "Forradas en eco cuero negro, con tapa de acero y dosificador. Una grande para la yerba y una más chica para el azúcar.",
           "boton": "Lo quiero",
           "url": "#",
-          "lado": "izq"
+          "lado": "der"
         }
       ],
       "color": "#2f5122",
