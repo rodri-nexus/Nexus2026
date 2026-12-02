@@ -42,6 +42,7 @@ export const PLANES: Record<"basico" | "premium", Plan> = {
       "Avisos de urgencia reales: stock bajo, descuentos y \"¿llega antes de la fecha?\"",
       "Carrito con sugeridos, barra de compra mínima o envío gratis y formas de pago",
       "Reseñas reales, tus clientes, tu equipo y tu local con mapa",
+      "Página de producto armada para vender: beneficios, qué incluye, comparativa, preguntas y garantía con tu marca",
       "Modo fechas especiales: Navidad, Día de la Madre, Black Friday, con cuenta regresiva",
       "Material de Instagram en tu tienda: reels, destacadas y fotos de clientes",
       "Cambios ilimitados por WhatsApp y atención directa conmigo",
