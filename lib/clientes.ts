@@ -150,7 +150,21 @@ export const CLIENTES: Record<string, Cliente> = {
         },
         {
           "pagina": "producto",
-          "estilo": "oscuro",
+          "foto": "https://nevux.ar/media/hogar-digital/combo2/bombilla-foto.jpg",
+          "sello": "La bombilla",
+          "etiqueta": "El detalle que importa",
+          "titulo": "Bombilla",
+          "destacado": "tipo cuchara",
+          "serif": true,
+          "texto": "Caño labrado y cuchara con filtro, para que la yerba no se tape.",
+          "boton": "Lo quiero",
+          "url": "#",
+          "lado": "der",
+          "estilo": "oscuro"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "claro",
           "foto": "https://nevux.ar/media/hogar-digital/combo2/latas-foto.jpg",
           "sello": "Yerbera y azucarera",
           "etiqueta": "Todo en orden",
@@ -160,7 +174,7 @@ export const CLIENTES: Record<string, Cliente> = {
           "texto": "Forradas en eco cuero negro, con tapa de acero y dosificador. Una grande para la yerba y una más chica para el azúcar.",
           "boton": "Lo quiero",
           "url": "#",
-          "lado": "der"
+          "lado": "izq"
         }
       ],
       "color": "#2f5122",
