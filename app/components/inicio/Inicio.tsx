@@ -44,7 +44,7 @@ const CASOS_WEB: Caso[] = [
   { id: "cherry", etiqueta: "Sitio web · Catálogo", nombre: "Cherry · Ropa informal", texto: "Catálogo completo por categoría, cada prenda con talle, color y precio, y pedido armado por WhatsApp.", url: "https://cherry-ropa.vercel.app", video: "/casos/cherry/recorrido.mp4", poster: "/casos/cherry/recorrido.jpg" },
 ];
 const CASOS_TIENDAS: Caso[] = [
-  { id: "hogar-digital", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Hogar Digital", texto: "Su Equipo Matero en una página que vende: ficha completa, modo Navidad con cuenta regresiva, comparativa y carrito.", url: "https://hogardigital.com.ar", video: "/casos/hogar-digital/recorrido.mp4", poster: "/casos/hogar-digital/recorrido.jpg" },
+  { id: "hogar-digital", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Hogar Digital", texto: "Su Equipo Matero en una página que vende: ficha completa con fotos y videos, llega antes de Nochebuena, comparativa, preguntas y carrito.", url: "https://hogardigital.com.ar", video: "/casos/hogar-digital/recorrido.mp4", poster: "/casos/hogar-digital/recorrido.jpg" },
   { id: "perfumez", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Perfumez · Perfumes árabes", texto: "Estilo negro y dorado con logo en 3D, ficha con notas olfativas y carrito con sugeridos.", video: "/casos/perfumez/recorrido.mp4", poster: "/casos/perfumez/recorrido.jpg" },
 ];
 
