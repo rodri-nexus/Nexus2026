@@ -4561,6 +4561,113 @@
     intentar();
   }
 
+
+  // ===== ¿LLEGA PARA LA FECHA? (config.llegaA = { fecha: '2026-12-24', nombre: 'Nochebuena' }) =====
+  // Con los días reales de despacho y envío (config.envio) calcula el último día para pedir y recibirlo antes de la fecha.
+  // Mini calendario (hoy, último día para pedir, cuándo llega y la fecha) y cuenta regresiva hasta ese corte.
+  // Pasado el corte lo dice con honestidad; pasada la fecha, desaparece.
+  function initLlegaA() {
+    var LA = NEVUX.llegaA, E = NEVUX.envio;
+    if (!LA || !LA.fecha || !E || !E.dias || document.querySelector('.nvx-la')) return;
+    var ancla = document.querySelector('.nvx-ship, .nvx-wship');
+    if (!ancla) { initLlegaA.k = (initLlegaA.k || 0) + 1; if (initLlegaA.k < 15) setTimeout(initLlegaA, 600); return; }
+    var AR = function () { return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Argentina/Buenos_Aires' })); };
+    var meta = new Date(LA.fecha + 'T00:00:00'), ahora = AR();
+    if (ahora >= new Date(meta.getTime() + 864e5)) return;
+    var hab = function (dd, n) { var r = new Date(dd); while (n > 0) { r.setDate(r.getDate() + 1); if (r.getDay() % 6) n--; } return r; };
+    var mismoDia = function (a, b) { return a.toDateString() === b.toDateString(); };
+    // Último día de despacho que llega a tiempo (con el plazo máximo)
+    var ult = null, d = new Date(meta); d.setHours(0, 0, 0, 0);
+    for (var k = 0; k < 40 && !ult; k++) { d.setDate(d.getDate() - 1); if (E.dias.indexOf(d.getDay()) > -1 && hab(d, E.max) < meta) ult = new Date(d); }
+    if (!ult) return;
+    var corte = new Date(ult); corte.setHours(E.corte, 0, 0, 0);
+    var DS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], DL = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+    var C = NEVUX.color, M = NEVUX.marca || {}, OS = M.oscuro || '#111', RJ = '#c62828';
+    hCss('nvx-la-css',
+      '.nvx-la{margin:14px 0;border-radius:18px;overflow:hidden;border:1px solid ' + C + '33;background:#fff;font-family:Inter,sans-serif;text-align:left;box-shadow:0 14px 30px -20px rgba(0,0,0,.35)}' +
+      '.nvx-la .h{display:flex;align-items:center;gap:10px;padding:13px 14px;background:' + OS + ';color:#fff}.nvx-la .h i{font-style:normal;font-size:22px}' +
+      '.nvx-la .h b{display:block;font:800 14.5px/1.2 Inter,sans-serif}.nvx-la .h small{display:block;margin-top:2px;font-size:12px;opacity:.8}' +
+      '.nvx-la .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:12px 12px 4px}' +
+      '.nvx-la .cal div{position:relative;text-align:center;border-radius:9px;padding:6px 0 5px;background:#f6f4ef;font:700 13px/1 Inter,sans-serif;color:#555}' +
+      '.nvx-la .cal div small{display:block;font:700 9px/1 Inter,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#999;margin-bottom:4px}' +
+      '.nvx-la .cal .pa{opacity:.35}.nvx-la .cal .hoy{outline:2px solid ' + OS + '}' +
+      '.nvx-la .cal .ok{background:' + C + ';color:#fff}.nvx-la .cal .ok small{color:rgba(255,255,255,.8)}' +
+      '.nvx-la .cal .lg{background:' + C + '22;color:' + C + '}.nvx-la .cal .lg small{color:' + C + '}' +
+      '.nvx-la .cal .fx{background:' + RJ + ';color:#fff;animation:nvx-la-p 1.6s ease-in-out infinite}.nvx-la .cal .fx small{color:#fff}@keyframes nvx-la-p{50%{transform:scale(1.08)}}' +
+      '.nvx-la .ref{display:flex;flex-wrap:wrap;gap:6px 12px;padding:4px 14px 10px;font-size:11px;color:#666}.nvx-la .ref span{display:inline-flex;align-items:center;gap:5px}.nvx-la .ref i{width:10px;height:10px;border-radius:3px;display:inline-block}' +
+      '.nvx-la .cd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 12px 12px;padding:10px 12px;border-radius:12px;background:' + RJ + '10;border:1px dashed ' + RJ + '66}' +
+      '.nvx-la .cd span{font:700 12px/1.3 Inter,sans-serif;color:' + RJ + '}.nvx-la .cd b{font:800 18px/1 Inter,sans-serif;color:' + RJ + ';font-variant-numeric:tabular-nums;white-space:nowrap}' +
+      '.nvx-la.tarde .cd{background:#fff7e6;border-color:#e0a10066}.nvx-la.tarde .cd span{color:#8a5a00}');
+    var html = '<div class="nvx-la"><div class="h"><i>🎄</i><div><b></b><small></small></div></div><div class="cal"></div>' +
+      '<div class="ref"><span><i style="background:' + C + '"></i>Último día para pedir</span><span><i style="background:' + C + '33"></i>Llega</span><span><i style="background:' + RJ + '"></i>' + hEsc(LA.nombre || 'La fecha') + '</span></div>' +
+      '<div class="cd"><span></span><b></b></div></div>';
+    ancla.insertAdjacentHTML('afterend', html);
+    var box = document.querySelector('.nvx-la');
+    var pintar = function () {
+      var n = AR(), aTiempo = n < corte;
+      box.classList.toggle('tarde', !aTiempo);
+      box.querySelector('.h b').textContent = aTiempo ? '¿Llega antes de ' + (LA.nombre || 'la fecha') + '? ¡Sí!' : 'Ya no llega antes de ' + (LA.nombre || 'la fecha');
+      box.querySelector('.h small').textContent = aTiempo ? 'Pedí antes del ' + DL[ult.getDay()] + ' ' + ult.getDate() + ' a las ' + E.corte + ' h' : 'Los envíos que salen ahora pueden llegar después';
+      var sg = Math.max(0, Math.floor((corte - n) / 1000)), dd = function (x) { return (x < 10 ? '0' : '') + x; };
+      box.querySelector('.cd span').textContent = aTiempo ? 'Para recibirlo a tiempo, pedí en' : 'Escribinos por WhatsApp y vemos opciones';
+      box.querySelector('.cd b').textContent = aTiempo ? (Math.floor(sg / 86400) ? Math.floor(sg / 86400) + 'd ' : '') + dd(Math.floor(sg % 86400 / 3600)) + ':' + dd(Math.floor(sg % 3600 / 60)) + ':' + dd(sg % 60) : '';
+    };
+    // Calendario: desde el lunes de esta semana hasta la semana de la fecha (máx. 3 semanas)
+    var lunes = function (x) { var r = new Date(x); r.setHours(0, 0, 0, 0); r.setDate(r.getDate() - ((r.getDay() + 6) % 7)); return r; };
+    var ini = lunes(ahora), finCal = lunes(meta); finCal.setDate(finCal.getDate() + 6);
+    // Máximo 3 semanas: si la fecha está lejos, arranca en la semana del último día para pedir
+    if ((finCal - ini) / 864e5 > 20) ini = lunes(ult);
+    var desde = hab(ult, E.min), hasta = hab(ult, E.max), cal = '';
+    for (var c = new Date(ini), m = 0; m < 21 && c <= finCal; m++, c.setDate(c.getDate() + 1)) {
+      var cl = c < new Date(ahora.toDateString()) ? 'pa' : '';
+      if (mismoDia(c, ahora)) cl += ' hoy';
+      if (mismoDia(c, ult)) cl += ' ok'; else if (c >= desde && c <= hasta) cl += ' lg';
+      if (mismoDia(c, meta)) cl = 'fx';
+      cal += '<div class="' + cl + '"><small>' + DS[c.getDay()] + '</small>' + c.getDate() + '</div>';
+    }
+    box.querySelector('.cal').innerHTML = cal;
+    pintar(); setInterval(pintar, 1000);
+  }
+
+  // ===== ARMÁ TU EQUIPO (config.armado = { piezas: ['Bolso', ...], texto }) =====
+  // Barra que aparece al bajar con las piezas del producto: se van tildando a medida que se recorre la página
+  // y al llegar al final dice "¡Equipo completo!" con el botón para agregar al carrito.
+  function initArmado() {
+    var A = NEVUX.armado;
+    if (!A || !A.piezas || !A.piezas.length || document.querySelector('.nvx-ar')) return;
+    var btn = document.querySelector('.js-addtocart:not(.nvx-bar *), [data-store="product-buy-button"]');
+    if (!btn) { initArmado.k = (initArmado.k || 0) + 1; if (initArmado.k < 15) setTimeout(initArmado, 600); return; }
+    var C = NEVUX.color, M = NEVUX.marca || {}, OS = M.oscuro || '#111';
+    hCss('nvx-ar-css',
+      '.nvx-ar{position:fixed;left:10px;right:10px;top:10px;z-index:9990;max-width:520px;margin:0 auto;background:' + OS + 'f2;color:#fff;border-radius:16px;padding:9px 10px 10px;font-family:Inter,sans-serif;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);transform:translateY(-140%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}' +
+      '.nvx-ar.on{transform:none}.nvx-ar .t{display:flex;justify-content:space-between;align-items:center;font:800 10.5px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin:0 2px 7px;opacity:.85}' +
+      '.nvx-ar .p{display:flex;gap:5px}.nvx-ar .p span{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font:700 9.5px/1.1 Inter,sans-serif;opacity:.45;transition:opacity .3s}' +
+      '.nvx-ar .p span i{width:22px;height:22px;border-radius:50%;border:2px solid rgba(255,255,255,.5);display:grid;place-items:center;font-style:normal;font-size:12px;transition:all .3s}' +
+      '.nvx-ar .p span.ok{opacity:1}.nvx-ar .p span.ok i{background:' + C + ';border-color:' + C + ';transform:scale(1.1)}' +
+      '.nvx-ar .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}.nvx-ar .bar b{display:block;height:100%;width:0;background:' + C + ';transition:width .3s}' +
+      '.nvx-ar .fin{display:none;align-items:center;justify-content:space-between;gap:10px}.nvx-ar.lleno .fin{display:flex}.nvx-ar.lleno .p,.nvx-ar.lleno .bar,.nvx-ar.lleno .t{display:none}' +
+      '.nvx-ar .fin b{font:800 15px/1.2 Inter,sans-serif}.nvx-ar .fin button{border:0;border-radius:999px;background:#fff;color:' + OS + ';font:800 12.5px/1 Inter,sans-serif;padding:11px 16px;cursor:pointer;white-space:nowrap}' +
+      '@media (prefers-reduced-motion: reduce){.nvx-ar{transition:none}}');
+    document.body.insertAdjacentHTML('beforeend', '<div class="nvx-ar" aria-live="polite"><div class="t"><span>' + hEsc(A.texto || 'Armando tu equipo') + '</span><span class="n">0/' + A.piezas.length + '</span></div>' +
+      '<div class="p">' + A.piezas.map(function (x) { return '<span><i>✓</i>' + hEsc(x) + '</span>'; }).join('') + '</div><div class="bar"><b></b></div>' +
+      '<div class="fin"><b>🎉 ' + hEsc(A.completo || '¡Equipo completo!') + '</b><button type="button">' + hEsc(A.boton || 'Agregar al carrito') + '</button></div></div>');
+    var ar = document.querySelector('.nvx-ar'), chips = ar.querySelectorAll('.p span'), n = chips.length;
+    ar.querySelector('.fin button').addEventListener('click', function () { var b = document.querySelector('.js-addtocart'); if (b) { b.scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(function () { b.click(); }, 500); } });
+    var pend = false, inicio = function () { var r = btn.getBoundingClientRect(); return r.bottom + scrollY; };
+    var pintar = function () {
+      pend = false;
+      var y0 = inicio(), y1 = document.body.scrollHeight - innerHeight * 2.2, y = scrollY;
+      var vis = y > y0;
+      ar.classList.toggle('on', vis);
+      var p = Math.max(0, Math.min(1, (y - y0) / Math.max(1, y1 - y0))), k = Math.round(p * n);
+      [].forEach.call(chips, function (c, i) { c.classList.toggle('ok', i < k); });
+      ar.querySelector('.n').textContent = k + '/' + n; ar.querySelector('.bar b').style.width = (p * 100) + '%';
+      ar.classList.toggle('lleno', k >= n);
+    };
+    addEventListener('scroll', function () { if (!pend) { pend = true; requestAnimationFrame(pintar); } }, { passive: true });
+    pintar();
+  }
+
   function arrancar() {
     // Secciones de la plantilla que el cliente no quiere ver (ej: el newsletter de la home)
     if (NEVUX.ocultar && NEVUX.ocultar.length) hCss('nvx-ocultar-css', NEVUX.ocultar.join(',') + '{display:none!important}');
@@ -4583,6 +4690,8 @@
     initEfecto3D();
     initCredito();
     initBloques();
+    setTimeout(initLlegaA, 800);
+    setTimeout(initArmado, 800);
     // Las tarjetas que la plantilla carga después (carruseles, scroll infinito) también se completan
     if (NEVUX.tarjetas && 'MutationObserver' in window) {
       var t;
