@@ -132,6 +132,20 @@ export const CLIENTES: Record<string, Cliente> = {
           "boton": "Lo quiero",
           "url": "#",
           "lado": "der"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "claro",
+          "foto": "https://nevux.ar/media/hogar-digital/combo2/latas-foto.jpg",
+          "sello": "Yerbera y azucarera",
+          "etiqueta": "Todo en orden",
+          "titulo": "Yerbera y azucarera,",
+          "destacado": "haciendo juego",
+          "serif": true,
+          "texto": "Forradas en eco cuero negro, con tapa de acero y dosificador. Una grande para la yerba y una más chica para el azúcar.",
+          "boton": "Lo quiero",
+          "url": "#",
+          "lado": "izq"
         }
       ],
       "color": "#2f5122",
