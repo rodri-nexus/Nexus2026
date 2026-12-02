@@ -188,7 +188,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "pie": "#1b3112"
       },
       "anuncios": [
-        "🚚 Envío gratis a todo el país",
+        "🚚 Envíos a todo el país",
         "💸 10% OFF pagando por transferencia",
         "💬 Atención personalizada por WhatsApp"
       ],
@@ -511,7 +511,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "logoBlanco": "https://nevux.ar/clientes/hogar-digital/logo-mate-blanco.png"
       },
       "fichaDestino": {
-        "sello": "Hogar Digital · *Envío gratis* a todo el país",
+        "sello": "Hogar Digital · *Envíos* a todo el país",
         "estilo": "hogar",
         "chip": "",
         "confianza": [
@@ -527,14 +527,14 @@ export const CLIENTES: Record<string, Cliente> = {
           },
           {
             "icono": "camion",
-            "titulo": "Envío gratis",
+            "titulo": "Envíos a todo el país",
             "texto": "A todo el país"
           }
         ],
         "faq": [
           {
-            "p": "¿El envío es gratis?",
-            "r": "Sí, el envío es gratis a todo el país."
+            "p": "¿Cuánto sale el envío?",
+            "r": "Enviamos a todo el país por Correo Argentino. El costo se calcula en el carrito con tu código postal."
           },
           {
             "p": "¿Cuánto tarda en llegar?",
@@ -580,7 +580,7 @@ export const CLIENTES: Record<string, Cliente> = {
             "Termo negro con manija y tapa de acero",
             "Mate imperial forrado en cuero",
             "Bolso de eco cuero con correa",
-            "Envío gratis a todo el país"
+            "Envíos a todo el país"
           ],
           "boton": "Lo quiero"
         },
@@ -608,7 +608,7 @@ export const CLIENTES: Record<string, Cliente> = {
             "items": [
               "Todo combina: el mismo estilo negro en cada pieza.",
               "Un bolso de eco cuero para llevar todo junto.",
-              "Listo para regalar, con envío gratis a todo el país."
+              "Listo para regalar, con envío a todo el país."
             ]
           }
         },
@@ -687,12 +687,12 @@ export const CLIENTES: Record<string, Cliente> = {
           "titulo": "Tu próxima ronda empieza acá",
           "boton": "Agregar al carrito",
           "garantias": [
-            "Envío gratis a todo el país",
+            "Envíos a todo el país",
             "Compra protegida",
             "10 días para arrepentirte"
           ]
         },
-        "envios": "Envío gratis a todo el país"
+        "envios": "Envíos a todo el país"
       },
       "comparativa": {
         "etiqueta": "Comparativa",
@@ -703,15 +703,14 @@ export const CLIENTES: Record<string, Cliente> = {
         "filas": [
           "Todo combina en el mismo estilo",
           "Bolso de eco cuero para llevarlo",
-          "Envío gratis a todo el país",
           "Listo para regalar",
           "Un solo pedido, una sola entrega"
         ]
       },
       "faq": [
         {
-          "p": "¿El envío es gratis?",
-          "r": "Sí, el envío es gratis a todo el país."
+          "p": "¿Cuánto sale el envío?",
+          "r": "Enviamos a todo el país por Correo Argentino. El costo se calcula en el carrito con tu código postal."
         },
         {
           "p": "¿Cuánto tarda en llegar?",
