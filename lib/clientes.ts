@@ -36,6 +36,8 @@ export const CLIENTES: Record<string, Cliente> = {
     dominios: ['hogardigital.com.ar'],
     plan: 'premium',
     config: {
+      "llegaA": { "fecha": "2026-12-24", "nombre": "Nochebuena" },
+      "armado": { "piezas": ["Bolso", "Termo", "Mate", "Bombilla", "Yerbera", "Azucarera"], "texto": "Armando tu equipo", "completo": "¡Equipo completo!", "boton": "Lo quiero" },
       "bloques": [
         {
           "pagina": "producto",
