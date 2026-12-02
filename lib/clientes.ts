@@ -51,7 +51,8 @@ export const CLIENTES: Record<string, Cliente> = {
           "texto": "Bolso matero, termo, mate imperial, bombilla, yerbera y azucarera. Mirá cada pieza antes de elegirlo.",
           "cita": "Un equipo completo para tu mateada o para regalar.",
           "boton": "Lo quiero",
-          "url": "#"
+          "url": "#",
+          "lado": "izq"
         },
         {
           "pagina": "producto",
@@ -65,6 +66,24 @@ export const CLIENTES: Record<string, Cliente> = {
           "texto": "Esta es la foto del combo tal cual lo enviamos, con cada pieza que trae.",
           "cita": "Sin sorpresas: el mismo equipo, en tu puerta.",
           "boton": "Comprar el combo",
+          "url": "#",
+          "lado": "der"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "claro",
+          "lado": "izq",
+          "video": "https://nevux.ar/media/hogar-digital/combo2/termo-video.mp4",
+          "poster": "https://nevux.ar/media/hogar-digital/combo2/termo-video.jpg",
+          "sonido": false,
+          "sello": "El termo",
+          "etiqueta": "Mirá el termo",
+          "titulo": "Con manija",
+          "destacado": "y pico cebador",
+          "serif": true,
+          "texto": "Negro mate con tapa de acero. Sacás la tapa y cebás directo desde el pico, sin derramar.",
+          "cita": "El mismo termo que viene en tu combo.",
+          "boton": "Lo quiero",
           "url": "#"
         }
       ],
