@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equipo Matero Completo con Bolso · Hogar Digital</title>
+<!-- Tipografías de la tienda (no es una librería: si no cargan, quedan Georgia y la letra del sistema) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Colores y letras de Hogar Digital (cambiar acá) ===== */
+.pp-ht{
+  --pp-verde:#2f5122;
+  --pp-verde-oscuro:#1b3112;
+  --pp-crema:#fbf6ec;
+  --pp-arena:#e4d6bb;
+  --pp-marron:#7a4d2b;
+  --pp-dorado:#c9a227;
+  --pp-texto:#2a1c10;
+  /* Tonos derivados de la paleta (no son colores nuevos) */
+  --pp-crema-2:#f4ecdc;
+  --pp-texto-suave:rgba(42,28,16,.68);
+  --pp-titulo:"Cormorant Garamond",Georgia,serif;
+  --pp-letra:Rubik,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pp-radio:18px;
+}
+.pp-ht,.pp-ht *{box-sizing:border-box}
+.pp-ht{margin:0;background:var(--pp-crema);color:var(--pp-texto);font:400 16px/1.55 var(--pp-letra);-webkit-font-smoothing:antialiased;padding-bottom:84px}
+.pp-ht img{display:block;max-width:100%}
+.pp-ht a{color:inherit}
+.pp-ht .in{max-width:1080px;margin:0 auto;padding:0 18px}
+.pp-ht section{padding:44px 0}
+.pp-ht .eb{display:flex;align-items:center;gap:10px;font:700 11.5px/1 var(--pp-letra);letter-spacing:.2em;text-transform:uppercase;color:var(--pp-marron);margin:0 0 12px}
+.pp-ht .eb:before{content:"";width:22px;height:2px;background:var(--pp-dorado)}
+.pp-ht h1,.pp-ht h2{font-family:var(--pp-titulo);font-weight:700;color:var(--pp-verde-oscuro);letter-spacing:-.01em;margin:0}
+.pp-ht h2{font-size:clamp(30px,8vw,44px);line-height:1.05;margin-bottom:12px}
+.pp-ht h2 em{font-style:italic;font-weight:600;color:var(--pp-marron)}
+.pp-ht .bajada{color:var(--pp-texto-suave);margin:0 0 26px;max-width:620px}
+.pp-ht .completar{background:var(--pp-dorado);color:var(--pp-verde-oscuro);font-weight:700;padding:1px 6px;border-radius:5px}
+.pp-ht .btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border:0;border-radius:999px;background:var(--pp-verde);color:var(--pp-crema);font:700 16px/1 var(--pp-letra);padding:18px 22px;text-decoration:none;cursor:pointer;box-shadow:0 14px 30px -14px var(--pp-verde);transition:transform .15s,background .2s}
+.pp-ht .btn:hover{background:var(--pp-verde-oscuro)}.pp-ht .btn:active{transform:scale(.98)}
+.pp-ht .btn i{font-style:normal;transition:transform .2s}.pp-ht .btn:hover i{transform:translateX(4px)}
+
+/* ===== 1. Hero ===== */
+.pp-ht .hero{padding-top:18px}
+.pp-ht .gal{position:relative;border-radius:var(--pp-radio);overflow:hidden;background:var(--pp-crema-2);aspect-ratio:1}
+.pp-ht .gal .pista{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pp-ht .gal .pista::-webkit-scrollbar{display:none}
+.pp-ht .gal img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.pp-ht .gal .sello{position:absolute;left:12px;top:12px;background:var(--pp-verde-oscuro);color:var(--pp-crema);border:1.5px solid var(--pp-dorado);border-radius:999px;padding:7px 12px;font:700 11px/1 var(--pp-letra);letter-spacing:.12em;text-transform:uppercase}
+.pp-ht .gal .num{position:absolute;right:12px;bottom:12px;background:rgba(27,49,18,.75);color:var(--pp-crema);border-radius:999px;padding:5px 10px;font-size:12px}
+.pp-ht .min{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.pp-ht .min button{padding:0;border:2px solid transparent;border-radius:12px;overflow:hidden;background:var(--pp-crema-2);cursor:pointer;aspect-ratio:1}
+.pp-ht .min button img{width:100%;height:100%;object-fit:cover}
+.pp-ht .min button.on{border-color:var(--pp-verde)}
+.pp-ht .info{margin-top:22px}
+.pp-ht h1{font-size:clamp(32px,9vw,48px);line-height:1.02}
+.pp-ht .promesa{font-size:17px;color:var(--pp-texto-suave);margin:12px 0 18px}
+.pp-ht .precio{border:1px solid var(--pp-arena);background:#fff;border-radius:var(--pp-radio);padding:16px}
+.pp-ht .precio .lista{font-size:14px;color:var(--pp-texto-suave)}
+.pp-ht .precio .lista b{font-size:22px;color:var(--pp-texto)}
+.pp-ht .precio .tr{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pp-ht .precio .tr b{font:700 36px/1 var(--pp-letra);color:var(--pp-verde);letter-spacing:-.02em}
+.pp-ht .precio .tr span{background:var(--pp-verde);color:var(--pp-crema);border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700}
+.pp-ht .precio small{display:block;margin-top:6px;color:var(--pp-texto-suave);font-size:13.5px}
+.pp-ht .llega{display:flex;gap:12px;align-items:center;margin:14px 0;padding:12px 14px;border-radius:14px;background:var(--pp-verde-oscuro);color:var(--pp-crema);font-size:14px}
+.pp-ht .llega i{font-style:normal;font-size:22px}
+.pp-ht .llega b{color:var(--pp-dorado)}
+.pp-ht .llega .t{font-variant-numeric:tabular-nums;font-weight:700}
+.pp-ht .conf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.pp-ht .conf div{text-align:center;font-size:12px;line-height:1.3;color:var(--pp-texto-suave);padding:10px 4px;border:1px solid var(--pp-arena);border-radius:14px;background:#fff}
+.pp-ht .conf svg{width:22px;height:22px;margin:0 auto 6px;color:var(--pp-verde)}
+.pp-ht .conf b{display:block;color:var(--pp-texto);font-size:12.5px}
+
+/* ===== 2. Beneficios ===== */
+.pp-ht .ben{display:grid;gap:12px}
+.pp-ht .ben article{background:#fff;border:1px solid var(--pp-arena);border-radius:var(--pp-radio);padding:20px}
+.pp-ht .ben b{display:block;font-family:var(--pp-titulo);font-size:24px;line-height:1.1;color:var(--pp-verde-oscuro);margin-bottom:6px}
+.pp-ht .ben p{margin:0;color:var(--pp-texto-suave)}
+.pp-ht .ben span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pp-crema-2);color:var(--pp-marron);font:700 14px/1 var(--pp-letra);margin-bottom:12px}
+
+/* ===== 3. Qué incluye y cómo funciona ===== */
+.pp-ht .osc{background:var(--pp-verde-oscuro);color:var(--pp-crema)}
+.pp-ht .osc h2{color:var(--pp-crema)}.pp-ht .osc h2 em{color:var(--pp-dorado)}.pp-ht .osc .bajada{color:rgba(251,246,236,.75)}.pp-ht .osc .eb{color:var(--pp-dorado)}
+.pp-ht .inc{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+.pp-ht .inc li{display:flex;gap:14px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(251,246,236,.06);border:1px solid rgba(251,246,236,.12)}
+.pp-ht .inc li i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pp-dorado);color:var(--pp-verde-oscuro);font-style:normal;font-weight:700;font-size:13px}
+.pp-ht .inc b{display:block}.pp-ht .inc small{color:rgba(251,246,236,.7);font-size:13.5px}
+.pp-ht .pasos{display:grid;gap:10px;counter-reset:p}
+.pp-ht .pasos div{display:flex;gap:14px;align-items:center}
+.pp-ht .pasos div:before{counter-increment:p;content:counter(p);flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--pp-dorado);color:var(--pp-dorado);font:700 26px/1 var(--pp-titulo)}
+
+/* ===== 4. Comparativa ===== */
+.pp-ht .cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--pp-arena);border-radius:var(--pp-radio);overflow:hidden;font-size:14px}
+.pp-ht .cmp th,.pp-ht .cmp td{padding:13px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--pp-arena)}
+.pp-ht .cmp tr:last-child td{border-bottom:0}
+.pp-ht .cmp th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--pp-texto-suave);background:var(--pp-crema-2)}
+.pp-ht .cmp th.yo{background:var(--pp-verde);color:var(--pp-crema)}
+.pp-ht .cmp td.yo{background:rgba(47,81,34,.06);font-weight:500}
+.pp-ht .cmp td:first-child{color:var(--pp-texto-suave);font-size:13px;width:28%}
+.pp-ht .cmp .si{color:var(--pp-verde);font-weight:700}.pp-ht .cmp .no{color:var(--pp-marron)}
+
+/* ===== 5. Reseñas ===== */
+.pp-ht .rs{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:0 18px 4px}
+.pp-ht .rs::-webkit-scrollbar{display:none}
+.pp-ht .rs article{scroll-snap-align:start;background:#fff;border:1px dashed var(--pp-dorado);border-radius:var(--pp-radio);padding:18px}
+.pp-ht .rs .ej{display:inline-block;background:var(--pp-dorado);color:var(--pp-verde-oscuro);font:700 10.5px/1 var(--pp-letra);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:6px;margin-bottom:12px}
+.pp-ht .rs .st{color:var(--pp-dorado);letter-spacing:2px}
+.pp-ht .rs p{margin:8px 0 14px;font-style:italic}
+.pp-ht .rs footer{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.pp-ht .rs footer i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--pp-crema-2);color:var(--pp-marron);font-style:normal;font-weight:700}
+.pp-ht .rs footer small{display:block;color:var(--pp-texto-suave);font-size:12px}
+
+/* ===== 6. Preguntas ===== */
+.pp-ht details{background:#fff;border:1px solid var(--pp-arena);border-radius:14px;margin-bottom:10px}
+.pp-ht summary{list-style:none;cursor:pointer;padding:16px 46px 16px 16px;font-weight:500;position:relative}
+.pp-ht summary::-webkit-details-marker{display:none}
+.pp-ht summary:after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--pp-verde);transition:transform .2s}
+.pp-ht details[open] summary:after{transform:translateY(-50%) rotate(45deg)}
+.pp-ht details p{margin:0;padding:0 16px 16px;color:var(--pp-texto-suave)}
+
+/* ===== 7. Garantía ===== */
+.pp-ht .gar{display:grid;gap:18px;align-items:center;background:#fff;border:2px solid var(--pp-dorado);border-radius:24px;padding:24px 20px;text-align:center}
+.pp-ht .gar .escudo{width:84px;height:84px;margin:0 auto;display:grid;place-items:center;border-radius:50%;background:var(--pp-verde-oscuro);color:var(--pp-dorado)}
+.pp-ht .gar .escudo svg{width:42px;height:42px}
+.pp-ht .gar h2{font-size:clamp(26px,7vw,36px)}
+.pp-ht .gar p{margin:0;color:var(--pp-texto-suave)}
+.pp-ht .gar ul{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px;text-align:left}
+.pp-ht .gar li{display:flex;gap:10px}.pp-ht .gar li:before{content:"✓";color:var(--pp-verde);font-weight:700}
+
+/* ===== 8. Cierre ===== */
+.pp-ht .fin{text-align:center}
+.pp-ht .fin h2{color:var(--pp-crema)}
+.pp-ht .fin .btn{background:var(--pp-dorado);color:var(--pp-verde-oscuro);max-width:420px;margin:22px auto 0;box-shadow:none}
+.pp-ht .fin .btn:hover{background:var(--pp-crema)}
+.pp-ht .fin small{display:block;margin-top:14px;color:rgba(251,246,236,.7);font-size:13px}
+
+/* Barra de compra fija (celular) */
+.pp-ht .barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--pp-crema);border-top:1px solid var(--pp-arena);box-shadow:0 -10px 30px -18px rgba(42,28,16,.5);transform:translateY(110%);transition:transform .35s}
+.pp-ht .barra.on{transform:none}
+.pp-ht .barra div{flex:1;line-height:1.2}.pp-ht .barra b{display:block;font-size:18px;color:var(--pp-verde)}.pp-ht .barra small{font-size:12px;color:var(--pp-texto-suave)}
+.pp-ht .barra .btn{width:auto;padding:14px 20px;font-size:14.5px}
+
+/* Entrada suave al bajar */
+.pp-ht .rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.pp-ht .rv.on{opacity:1;transform:none}
+
+/* ===== Computadora ===== */
+@media (min-width:860px){
+  .pp-ht{padding-bottom:0}
+  .pp-ht section{padding:70px 0}
+  .pp-ht .hero .in{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:start}
+  .pp-ht .hero .gal-col{position:sticky;top:20px}
+  .pp-ht .info{margin-top:0}
+  .pp-ht .ben{grid-template-columns:repeat(3,1fr)}
+  .pp-ht .dos{display:grid;grid-template-columns:1.2fr 1fr;gap:44px}
+  .pp-ht .rs{grid-auto-flow:row;grid-template-columns:repeat(3,1fr);margin:0;padding:0;overflow:visible}
+  .pp-ht .gar{grid-template-columns:auto 1fr;text-align:left;padding:36px 40px;gap:30px}
+  .pp-ht .barra{display:none}
+}
+@media (prefers-reduced-motion:reduce){.pp-ht .rv{opacity:1;transform:none;transition:none}.pp-ht .barra{transition:none}}
+</style>
+</head>
+<body style="margin:0">
+<div class="pp-ht">
+
+  <!-- 1. HERO -->
+  <section class="hero">
+    <div class="in">
+      <div class="gal-col">
+        <div class="gal">
+          <div class="pista" id="pp-pista">
+            <img src="fotos/1-principal.jpg" alt="Equipo matero completo: bolso, termo, mate, bombilla, yerbera y azucarera">
+            <img src="fotos/2-detalle.jpg" alt="Mate imperial forrado en cuero con virola cincelada">
+            <img src="fotos/3-en-uso.jpg" alt="Termo negro con manija y pico cebador">
+            <img src="fotos/4-caja.jpg" alt="Bolso matero de eco cuero con correa">
+          </div>
+          <span class="sello">Regalo ideal para Navidad</span>
+          <span class="num" id="pp-num">1 / 4</span>
+        </div>
+        <div class="min" id="pp-min">
+          <button class="on" aria-label="Foto 1"><img src="fotos/1-principal.jpg" alt=""></button>
+          <button aria-label="Foto 2"><img src="fotos/2-detalle.jpg" alt=""></button>
+          <button aria-label="Foto 3"><img src="fotos/3-en-uso.jpg" alt=""></button>
+          <button aria-label="Foto 4"><img src="fotos/4-caja.jpg" alt=""></button>
+        </div>
+      </div>
+
+      <div class="info">
+        <p class="eb">Hogar Digital · Equipos materos</p>
+        <h1>Equipo Matero Completo con Bolso</h1>
+        <p class="promesa">Todo tu mate, combinado y listo para salir. Para vos o para regalar.</p>
+
+        <div class="precio">
+          <div class="lista">Precio de lista <b>$109.999</b></div>
+          <div class="tr"><b>$98.999</b><span>10% OFF</span></div>
+          <small>Pagando por transferencia o depósito. También hasta 12 cuotas con tarjeta.</small>
+        </div>
+
+        <div class="llega" id="pp-llega">
+          <i>🎄</i>
+          <div><b>¿Llega antes de Nochebuena? Sí.</b><br>Pedí antes del martes 15 a las 18 h · faltan <span class="t" id="pp-cuenta">--</span></div>
+        </div>
+
+        <a class="btn" href="https://hogardigital.com.ar/productos/equipo-matero-completo/">Lo quiero <i>→</i></a>
+
+        <div class="conf">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><b>Envíos</b>a todo el país</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s8-4 8-10V5l-8-3-8 3v6c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><b>30 días</b>de garantía</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><b>Pago</b>seguro</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. BENEFICIOS -->
+  <section>
+    <div class="in">
+      <p class="eb">Por qué lo vas a disfrutar</p>
+      <h2 class="rv">Menos lío, <em>más mateadas</em></h2>
+      <p class="bajada rv">Lo que cambia cuando tenés todo tu equipo en un solo lugar.</p>
+      <div class="ben">
+        <article class="rv"><span>01</span><b>Salís de casa en un minuto</b><p>Todo entra en el bolso. Lo cargás, te lo colgás al hombro y vas a la plaza, al trabajo o de viaje sin olvidarte nada.</p></article>
+        <article class="rv"><span>02</span><b>Un equipo que da gusto mostrar</b><p>Cada pieza combina con la otra en el mismo estilo negro. Nada de termos y mates de distintos colores.</p></article>
+        <article class="rv"><span>03</span><b>El regalo, resuelto</b><p>Llega completo y listo para usar. Es de esos regalos que se usan todos los días y se comparten en cada ronda.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. QUÉ INCLUYE Y CÓMO FUNCIONA -->
+  <section class="osc">
+    <div class="in dos">
+      <div>
+        <p class="eb">Qué trae</p>
+        <h2 class="rv">Seis piezas, <em>un solo equipo</em></h2>
+        <p class="bajada rv">Todo lo que necesitás para matear. Solo falta la yerba.</p>
+        <ul class="inc">
+          <li class="rv"><i>1</i><div><b>Bolso matero de eco cuero</b><small>Negro con costura blanca, solapa con remaches y correa de tela. 33 × 24 × 11 cm.</small></div></li>
+          <li class="rv"><i>2</i><div><b>Termo con manija</b><small>Negro mate, tapa de acero y pico cebador. Capacidad: 1 litro.</small></div></li>
+          <li class="rv"><i>3</i><div><b>Mate imperial</b><small>De calabaza, forrado en cuero, con pie y virola cincelada. Es artesanal: el dibujo puede variar levemente.</small></div></li>
+          <li class="rv"><i>4</i><div><b>Bombilla de alpaca cincelada</b><small>Tamaño mediano, con cuchara para que no se tape.</small></div></li>
+          <li class="rv"><i>5</i><div><b>Yerbera y azucarera</b><small>Forradas en eco cuero, con tapa de acero y dosificador.</small></div></li>
+        </ul>
+      </div>
+      <div>
+        <p class="eb">Cómo funciona</p>
+        <div class="pasos">
+          <div class="rv"><span><b>Pedís hoy</b><br><small style="opacity:.75">Si comprás antes de las 18 h, sale ese mismo día.</small></span></div>
+          <div class="rv"><span><b>Lo recibís en 5 a 6 días hábiles</b><br><small style="opacity:.75">Por Correo Argentino, con número de seguimiento.</small></span></div>
+          <div class="rv"><span><b>Curás el mate y a disfrutar</b><br><small style="opacity:.75">Te dejamos el paso a paso en las preguntas de abajo.</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. COMPARATIVA -->
+  <section>
+    <div class="in">
+      <p class="eb">Comparativa</p>
+      <h2 class="rv">Este equipo vs. <em>armarlo barato</em></h2>
+      <p class="bajada rv">Lo barato sale caro cuando hay que comprarlo dos veces.</p>
+      <table class="cmp rv">
+        <tr><th></th><th class="yo">Este equipo</th><th>Genérico</th></tr>
+        <tr><td>Estilo</td><td class="yo"><span class="si">✓</span> Todo combina en negro</td><td><span class="no">✕</span> Piezas sueltas de distintos colores</td></tr>
+        <tr><td>Mate</td><td class="yo"><span class="si">✓</span> Calabaza forrada en cuero</td><td><span class="no">✕</span> Plástico o vidrio</td></tr>
+        <tr><td>Bombilla</td><td class="yo"><span class="si">✓</span> Alpaca cincelada</td><td><span class="no">✕</span> Metal común que se tapa</td></tr>
+        <tr><td>Para llevarlo</td><td class="yo"><span class="si">✓</span> Bolso con lugar para todo</td><td><span class="no">✕</span> Todo suelto en la mochila</td></tr>
+        <tr><td>Compra</td><td class="yo"><span class="si">✓</span> Un pedido, una entrega</td><td><span class="no">✕</span> Varias compras y envíos</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- 5. RESEÑAS -->
+  <section style="padding-top:0">
+    <div class="in">
+      <p class="eb">Opiniones</p>
+      <h2 class="rv">Lo que dicen <em>quienes ya lo tienen</em></h2>
+      <div class="rs">
+        <article class="rv"><span class="ej">EJEMPLO: reemplazar por reseña real</span><div class="st">★★★★★</div><p>“Texto de la reseña real de un cliente sobre el equipo.”</p><footer><i>N</i><div><b>Nombre del cliente</b><small>Ciudad · Compra verificada</small></div></footer></article>
+        <article class="rv"><span class="ej">EJEMPLO: reemplazar por reseña real</span><div class="st">★★★★★</div><p>“Texto de la reseña real de un cliente que lo compró para regalar.”</p><footer><i>N</i><div><b>Nombre del cliente</b><small>Ciudad · Compra verificada</small></div></footer></article>
+        <article class="rv"><span class="ej">EJEMPLO: reemplazar por reseña real</span><div class="st">★★★★★</div><p>“Texto de la reseña real sobre el envío y cómo llegó.”</p><footer><i>N</i><div><b>Nombre del cliente</b><small>Ciudad · Compra verificada</small></div></footer></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PREGUNTAS -->
+  <section style="padding-top:0">
+    <div class="in" style="max-width:760px">
+      <p class="eb">Preguntas</p>
+      <h2 class="rv">Antes de <em>comprar</em></h2>
+      <details><summary>¿Por qué cuesta más que un equipo armado por separado?</summary><p>Porque no es lo mismo: el mate es de calabaza forrado en cuero, la bombilla es de alpaca cincelada y todo viene en un bolso de eco cuero, combinado en el mismo estilo. Además, pagando por transferencia tenés 10% OFF ($98.999).</p></details>
+      <details><summary>¿Cuánto sale el envío y cuánto tarda?</summary><p>Enviamos a todo el país por Correo Argentino. El costo se calcula en el carrito con tu código postal. Si comprás antes de las 18 h sale ese mismo día, y llega en 5 a 6 días hábiles.</p></details>
+      <details><summary>¿Tiene garantía?</summary><p>Sí, 30 días desde que lo recibís por falla de fabricación, producto dañado o error en el envío. En esos casos la devolución es gratis.</p></details>
+      <details><summary>¿Puedo devolverlo si me arrepiento?</summary><p>Sí, dentro de los 10 días corridos desde que lo recibís, sin uso y con su embalaje original.</p></details>
+      <details><summary>¿Cómo curo el mate?</summary><p>Llenalo con yerba usada y agua caliente (no hirviendo) sin pasar la virola, dejalo 24 horas, raspá suave el interior y repetí una vez más. Después ya está listo.</p></details>
+      <details><summary>¿El mate es igual al de la foto?</summary><p>Es artesanal: no hay dos iguales y el dibujo de la virola puede variar levemente.</p></details>
+      <details><summary>¿Trae yerba?</summary><p>No. Trae bolso, termo, mate, bombilla, yerbera y azucarera.</p></details>
+    </div>
+  </section>
+
+  <!-- 7. GARANTÍA -->
+  <section style="padding-top:0">
+    <div class="in">
+      <div class="gar rv">
+        <div class="escudo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s8-4 8-10V5l-8-3-8 3v6c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <div>
+          <h2>Comprá tranquilo</h2>
+          <p>Si algo no está bien, lo resolvemos.</p>
+          <ul>
+            <li>30 días de garantía por falla de fabricación o daño en el envío</li>
+            <li>10 días para arrepentirte, sin uso y con el embalaje original</li>
+            <li>Atención directa por WhatsApp antes y después de comprar</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CIERRE -->
+  <section class="osc fin">
+    <div class="in">
+      <p class="eb" style="justify-content:center">Tu próxima ronda empieza acá</p>
+      <h2 class="rv">Todo tu mate, <em>en un solo bolso</em></h2>
+      <p class="bajada rv" style="margin:0 auto">$98.999 por transferencia · $109.999 con tarjeta</p>
+      <a class="btn" href="https://hogardigital.com.ar/productos/equipo-matero-completo/">Quiero mi equipo <i>→</i></a>
+      <small>Envíos a todo el país · 30 días de garantía · Pago seguro</small>
+    </div>
+  </section>
+
+  <!-- Barra fija de compra (celular) -->
+  <div class="barra" id="pp-barra">
+    <div><b>$98.999</b><small>por transferencia · $109.999 con tarjeta</small></div>
+    <a class="btn" href="https://hogardigital.com.ar/productos/equipo-matero-completo/">Lo quiero</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  var raiz = document.querySelector('.pp-ht');
+  // Galería: deslizar o tocar miniaturas
+  var pista = raiz.querySelector('#pp-pista'), mins = raiz.querySelectorAll('#pp-min button'), num = raiz.querySelector('#pp-num');
+  mins.forEach(function (b, i) { b.addEventListener('click', function () { pista.scrollTo({ left: pista.clientWidth * i, behavior: 'smooth' }); }); });
+  pista.addEventListener('scroll', function () {
+    var i = Math.round(pista.scrollLeft / pista.clientWidth);
+    mins.forEach(function (b, k) { b.classList.toggle('on', k === i); }); num.textContent = (i + 1) + ' / ' + mins.length;
+  }, { passive: true });
+
+  // ¿Llega antes de Nochebuena? Último día para pedir: martes 15/12 a las 18 h (despacho lun a vie hasta las 18 h, 5 a 6 días hábiles)
+  var corte = new Date('2026-12-15T18:00:00-03:00'), caja = raiz.querySelector('#pp-llega'), t = raiz.querySelector('#pp-cuenta');
+  function tic() {
+    var s = Math.floor((corte - Date.now()) / 1000);
+    if (s <= 0) { caja.innerHTML = '<i>📦</i><div>Los pedidos de hoy salen en el próximo despacho y llegan en 5 a 6 días hábiles.</div>'; return; }
+    var d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), dd = function (x) { return (x < 10 ? '0' : '') + x; };
+    t.textContent = (d ? d + 'd ' : '') + dd(h) + 'h ' + dd(m) + 'm';
+    setTimeout(tic, 30000);
+  }
+  if (Date.now() > new Date('2026-12-25T00:00:00-03:00')) caja.remove(); else tic();
+
+  // Entrada suave al bajar
+  var rv = raiz.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: .15 });
+    rv.forEach(function (e) { io.observe(e); });
+  } else rv.forEach(function (e) { e.classList.add('on'); });
+
+  // Barra fija: aparece cuando el botón principal sale de pantalla
+  var barra = raiz.querySelector('#pp-barra'), boton = raiz.querySelector('.info .btn');
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { barra.classList.toggle('on', !es[0].isIntersecting && es[0].boundingClientRect.top < 0); }).observe(boton);
+})();
+</script>
+</body>
+</html>

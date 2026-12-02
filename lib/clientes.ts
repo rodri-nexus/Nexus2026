@@ -574,10 +574,10 @@ export const CLIENTES: Record<string, Cliente> = {
         "presentacion": {
           "etiqueta": "Equipo matero completo",
           "titulo": "El mate se comparte. Tu equipo, también.",
-          "resumen": "Bolso · Termo · Mate · Bombilla · Latas",
+          "resumen": "Bolso · Termo 1 L · Mate · Bombilla · Latas",
           "texto": "Todo lo que necesitás para matear en casa, en el trabajo o de viaje, guardado en un bolso para llevarlo a donde vayas.",
           "puntos": [
-            "Termo negro con manija y tapa de acero",
+            "Termo de 1 litro con manija y tapa de acero",
             "Mate imperial forrado en cuero",
             "Bolso de eco cuero con correa",
             "Envíos a todo el país"
@@ -622,8 +622,8 @@ export const CLIENTES: Record<string, Cliente> = {
               "texto": "Eco cuero negro con costura blanca, solapa con remaches y correa de tela. 33 × 24 × 11 cm."
             },
             {
-              "titulo": "Termo con manija",
-              "texto": "Negro mate, con tapa de acero y pico cebador."
+              "titulo": "Termo de 1 litro",
+              "texto": "Negro mate, con manija, tapa de acero y pico cebador."
             },
             {
               "titulo": "Mate imperial",
