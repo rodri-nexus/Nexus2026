@@ -2,7 +2,7 @@ import { readFile } from "fs/promises";
 import { join } from "path";
 import { ImageResponse } from "next/og";
 import { CLIENTES } from "@/lib/clientes";
-import { planDe, precioTexto, PLANES, PROMO, promoActiva } from "@/lib/planes";
+import { planDe, precioTexto, PLANES, PROMO, promoActiva, promoCliente } from "@/lib/planes";
 
 // Imagen de vista previa (1200x630) que muestran WhatsApp, Instagram y Facebook al compartir un link de nevux.ar.
 // /og?v=suscripcion&c=<cliente> → "Activá Nevux en <tienda>" con el precio. Sin parámetros → imagen general de Nevux.
@@ -77,7 +77,7 @@ export async function GET(req: Request) {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           {suscripcion ? (
             <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
-              <div style={{ fontSize: 58, fontWeight: 800 }}>{precioTexto(!cliente && plan === PLANES.premium && promoActiva() ? PROMO.precio : plan.precio)}</div>
+              <div style={{ fontSize: 58, fontWeight: 800 }}>{precioTexto((!cliente && plan === PLANES.premium && promoActiva()) || promoCliente(cliente) ? PROMO.precio : plan.precio)}</div>
               <div style={{ fontSize: 28, color: "#a1a1aa" }}>/ mes · Garantía de 7 días</div>
             </div>
           ) : (

@@ -3,7 +3,7 @@ import { Check, ShieldCheck, MessageCircle, CreditCard, Wrench, Rocket } from "l
 import NevuxLogo from "@/app/components/landing/NevuxLogo";
 import { CLIENTES } from "@/lib/clientes";
 import BotonPago from "./BotonPago";
-import { planDe, precioTexto, PLANES, PROMO, promoActiva } from "@/lib/planes";
+import { planDe, precioTexto, PLANES, PROMO, promoActiva, promoCliente } from "@/lib/planes";
 import { CuentaPromo } from "@/app/components/PrecioPremium";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +19,7 @@ export function generateMetadata({ searchParams }: { searchParams: { c?: string;
   const tienda = c ? CLIENTES[c].nombre.replace(/\s*\(.*\)\s*$/, "") : undefined;
   const titulo = tienda ? `Activá Nevux en ${tienda}` : "Activá Nevux en tu tienda";
   const plan = planDe(searchParams.plan, c ? CLIENTES[c].plan : undefined);
-  const promo = !c && plan === PLANES.premium && promoActiva();
+  const promo = (!c && plan === PLANES.premium && promoActiva()) || (!!c && promoCliente(CLIENTES[c]));
   const descripcion = promo
     ? `${plan.nombre} · ${PROMO.nombre}: ${precioTexto(PROMO.precio)} por mes (antes ${precioTexto(plan.precio)}), fijo para siempre si te suscribís antes de Navidad. Cobro automático por Mercado Pago.`
     : `${plan.nombre} · ${precioTexto(plan.precio)} por mes con cobro automático por Mercado Pago. Cancelás cuando quieras. Garantía de 7 días.`;
@@ -57,8 +57,9 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
   const link =
     cliente && searchParams.c && cliente.cobro.tipo === "mercadopago" && cliente.cobro.planPropio ? `/pagar/${searchParams.c}/ir` : plan.link;
   // Promo de Navidad: el Premium sin cliente va al plan de $54.000 (queda fijo para siempre)
-  const promo = !cliente && plan === PLANES.premium && promoActiva();
-  const linkFinal = promo ? "/suscribirme/navidad" : link;
+  const promoGeneral = !cliente && plan === PLANES.premium && promoActiva();
+  const promo = promoGeneral || promoCliente(cliente);
+  const linkFinal = promoGeneral ? "/suscribirme/navidad" : link;
   const precio = promo ? PROMO.precio : plan.precio;
   const tienda = cliente?.nombre.replace(/\s*\(.*\)\s*$/, "");
   const whatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
