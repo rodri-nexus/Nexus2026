@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efecto cortina + beneficios (referencia Bad Boy)</title>
+<!-- Demo del efecto guardado en docs/referencias/badboy-cortina.md. Fotos y textos de ejemplo: en un cliente van los suyos. -->
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,sans-serif;background:#fff;color:#111}
+/* 1. Barra de anuncios que rota y se va al bajar */
+.anu{height:30px;background:#111;color:#fff;font:700 10px/30px Inter,sans-serif;letter-spacing:.08em;text-align:center;overflow:hidden;transition:height .35s ease}
+.anu span{display:block;animation:anuIn .5s ease}
+@keyframes anuIn{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}
+body.bajo .anu{height:0}
+.hdr{position:sticky;top:0;z-index:30;height:52px;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;font:900 15px Inter;letter-spacing:.1em}
+/* 2. Cortina: la portada queda fija y la sección blanca sube y la tapa */
+.hero{position:sticky;top:52px;z-index:1;height:62vh;background:linear-gradient(#3a3a3a,#555);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding-bottom:24px;color:#fff;text-align:center}
+.hero h1{font:900 44px/0.95 Inter;letter-spacing:-1px;text-transform:uppercase}
+.hero h1 small{display:block;font-size:26px}
+.hero a{margin-top:16px;background:#fff;color:#111;font:800 11px Inter;letter-spacing:.12em;padding:12px 18px;border-radius:6px;text-decoration:none}
+.tapa{position:relative;z-index:2;background:#fff;padding-top:18px;box-shadow:0 -10px 30px rgba(0,0,0,.25)}
+/* 3. Barra de progreso + carrusel de beneficios (tarjeta centrada, vecinas asomando) */
+.prog{position:relative;height:4px;margin:0 18px 14px;background:#111;border-radius:2px;overflow:hidden}
+.prog i{position:absolute;top:0;bottom:0;background:#cbb59c;border-radius:2px;transition:left .55s cubic-bezier(.65,0,.35,1)}
+.ben{overflow:hidden}
+.ben-r{display:flex;gap:12px;transition:transform .55s cubic-bezier(.65,0,.35,1);padding-left:calc((100% - 72%)/2)}
+.ben-c{flex:0 0 72%;height:118px;background:#111;color:#fff;border-radius:6px;border-top:3px solid #cbb59c;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px}
+.ben-c svg{width:22px;height:22px;stroke:#cbb59c;fill:none;stroke-width:1.8}
+.ben-c b{font:900 15px Inter;text-transform:uppercase;letter-spacing:.02em}
+.ben-c small{font-size:11px;color:#bbb}
+.cats{padding:34px 18px 600px}.cats h2{font:900 17px Inter;text-transform:uppercase;margin-bottom:14px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g div{aspect-ratio:4/5;background:#e9e9e9;border-radius:6px}
+</style></head><body>
+<div class="anu"><span id="anu">COMPRA MÍNIMA · TEXTO 1</span></div>
+<div class="hdr">MARCA</div>
+<section class="hero"><h1>Título grande<small>de la portada</small></h1><a href="#">EXPLORÁ LA COLECCIÓN →</a></section>
+<section class="tapa">
+  <div class="prog"><i id="pi"></i></div>
+  <div class="ben"><div class="ben-r" id="br">
+    <div class="ben-c"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Stock real</b><small>Variedad de modelos</small></div>
+    <div class="ben-c"><svg viewBox="0 0 24 24"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg><b>Envíos a todo el país</b><small>Preparamos en 24 a 48 h</small></div>
+    <div class="ben-c"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 10l2-6h14l2 6M9 20v-5h6v5"/></svg><b>Retiro sin costo</b><small>En nuestro local</small></div>
+    <div class="ben-c"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><b>Beneficio 4</b><small>Texto corto</small></div>
+  </div></div>
+  <div class="cats"><h2>Categorías</h2><div class="g"><div></div><div></div><div></div><div></div></div></div>
+</section>
+<script>
+// Anuncios rotando cada 3,5 s
+const A=["COMPRA MÍNIMA · TEXTO 1","ENVÍOS A TODO EL PAÍS · TEXTO 2","VENTA MAYORISTA · TEXTO 3"];let ai=0;
+setInterval(()=>{ai=(ai+1)%A.length;const s=document.getElementById('anu');s.textContent=A[ai];s.style.animation='none';s.offsetWidth;s.style.animation='';},3500);
+// La barra de anuncios se va apenas bajás
+addEventListener('scroll',()=>document.body.classList.toggle('bajo',scrollY>10),{passive:true});
+// Carrusel: pasa solo cada 4 s (también con el dedo); la barra muestra en cuál vas
+const br=document.getElementById('br'),pi=document.getElementById('pi'),n=br.children.length;let k=0;
+function ir(i){k=(i+n)%n;const w=br.children[0].getBoundingClientRect().width+12;br.style.transform=`translateX(${-k*w}px)`;pi.style.width=(100/n)+'%';pi.style.left=(k*100/n)+'%';}
+ir(0);let t=setInterval(()=>ir(k+1),4000);
+let x0=null;br.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+br.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){ir(k+(d<0?1:-1));clearInterval(t);t=setInterval(()=>ir(k+1),4000);}x0=null;});
+</script></body></html>
