@@ -80,19 +80,53 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
       </header>
 
       <main className="max-w-xl mx-auto px-4 sm:px-6 py-10">
+        {promo ? (
+          // Portada navideña mientras dura el Precio Navidad: guirnalda de luces, nieve y la tienda en dorado
+          <section className="relative -mx-4 sm:-mx-6 mb-8 overflow-hidden rounded-3xl border border-amber-300/25 bg-[radial-gradient(120%_90%_at_50%_0%,#7a0f1c_0%,#3a0910_45%,#0b0507_100%)] px-5 sm:px-8 pt-12 pb-8">
+            <style>{`@keyframes nvxNieve{0%{transform:translateY(-12px)}100%{transform:translateY(420px)}}@keyframes nvxLuz{0%,100%{opacity:.35}50%{opacity:1}}`}</style>
+            <div aria-hidden className="pointer-events-none absolute inset-x-0 top-3 flex justify-between px-3">
+              {Array.from({ length: 13 }).map((_, i) => (
+                <span key={i} className="h-2.5 w-2.5 rounded-full" style={{ background: ["#ffd166", "#ef233c", "#06d6a0", "#f8f9fa"][i % 4], boxShadow: `0 0 12px ${["#ffd166", "#ef233c", "#06d6a0", "#f8f9fa"][i % 4]}`, animation: `nvxLuz 1.6s ease-in-out ${(i % 4) * 0.4}s infinite`, marginTop: i % 2 ? 6 : 0 }} />
+              ))}
+            </div>
+            <div aria-hidden className="pointer-events-none absolute inset-0">
+              {Array.from({ length: 22 }).map((_, i) => (
+                <span key={i} className="absolute rounded-full bg-white/80" style={{ left: `${(i * 37) % 100}%`, top: -10, width: 2 + (i % 3), height: 2 + (i % 3), opacity: 0.35 + (i % 4) * 0.15, animation: `nvxNieve ${6 + (i % 5)}s linear ${-(i * 0.9)}s infinite` }} />
+              ))}
+            </div>
+            <div className="relative">
+              <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-amber-200">🎄 Edición Navidad · Suscripción mensual</p>
+              <h1 className="mt-4 text-3xl sm:text-4xl font-extrabold tracking-tight">
+                {tienda ? (
+                  <>
+                    Activá Nevux en{" "}
+                    <span className="bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 bg-clip-text text-transparent">{tienda}</span>
+                  </>
+                ) : (
+                  "Activá Nevux en tu tienda"
+                )}
+              </h1>
+              <p className="mt-3 text-sm sm:text-base leading-relaxed text-rose-100/80">{plan.bajada}</p>
+              <p className="mt-5 text-sm font-bold text-amber-200">🎁 Tu tienda lista para vender en Navidad, con {PROMO.nombre} fijo para siempre.</p>
+            </div>
+          </section>
+        ) : (
+          <>
         <p className="text-xs font-bold text-emerald-300 uppercase tracking-[0.18em] mb-3">Suscripción mensual</p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
-          {tienda ? (
-            <>
-              Activá Nevux en <span className="text-emerald-300">{tienda}</span>
-            </>
-          ) : (
-            "Activá Nevux en tu tienda"
-          )}
-        </h1>
-        <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mb-8">
-          {plan.bajada}
-        </p>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
+            {tienda ? (
+              <>
+                Activá Nevux en <span className="text-emerald-300">{tienda}</span>
+              </>
+            ) : (
+              "Activá Nevux en tu tienda"
+            )}
+          </h1>
+          <p className="text-neutral-400 text-sm sm:text-base leading-relaxed mb-8">
+            {plan.bajada}
+          </p>
+          </>
+        )}
 
         <div className="bg-[#0f1013] border border-emerald-500/40 rounded-3xl p-6 sm:p-8 shadow-[0_0_80px_-20px_rgba(16,185,129,0.35)]">
           <div className="flex items-baseline justify-between gap-3 mb-1">
