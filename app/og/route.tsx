@@ -19,6 +19,16 @@ async function cargarFuente(): Promise<ArrayBuffer | null> {
   }
 }
 
+// Logo de Nevux (el mismo de la web) y gorro de Papá Noel, como en nevux.ar hasta Reyes
+const FIN_GORRO = Date.parse("2027-01-07T00:00:00-03:00");
+const svg = (x: string) => "data:image/svg+xml;base64," + Buffer.from(x).toString("base64");
+const LOGO = svg(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><defs><linearGradient id="g" x1="13.5" y1="11.5" x2="28.5" y2="30.5" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="20" cy="20" r="20" fill="#000"/><rect x="13.5" y="11.5" width="3.5" height="17" fill="#fff"/><rect x="23" y="11.5" width="3.5" height="9" fill="#fff"/><polygon points="13.5,11.5 17,11.5 28.5,30.5 25,30.5" fill="url(#g)"/></svg>'
+);
+const GORRO = svg(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40"><path d="M6 30 C 10 14, 22 4, 34 6 C 40 7, 44 12, 43 20 C 41 16, 37 14, 33 15 C 36 20, 38 25, 38 30 Z" fill="#d62839"/><path d="M22 9 C 30 6, 38 8, 40 14 C 36 12, 31 12, 28 14 Z" fill="#a51d2d" opacity=".55"/><circle cx="43.5" cy="21.5" r="4.6" fill="#fff"/><rect x="3" y="27" width="38" height="9" rx="4.5" fill="#fff"/><rect x="3" y="31.5" width="38" height="4.5" rx="2.2" fill="#e6ecf5"/></svg>'
+);
+
 export async function GET(req: Request) {
   const q = new URL(req.url).searchParams;
   const suscripcion = q.get("v") === "suscripcion";
@@ -65,21 +75,13 @@ export async function GET(req: Request) {
             <div key={"n" + i} style={{ position: "absolute", left: (i * 97) % 1200, top: 60 + ((i * 53) % 560), width: 3 + (i % 4), height: 3 + (i % 4), borderRadius: 4, background: "rgba(255,255,255," + (0.25 + (i % 4) * 0.15) + ")" }} />
           ))}
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div
-            style={{
-              width: 64,
-              height: 64,
-              borderRadius: 32,
-              background: "#000",
-              border: "2px solid rgba(255,255,255,0.15)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 36,
-              fontWeight: 800,
-            }}
-          >
-            N
+          <div style={{ position: "relative", width: 64, height: 64, display: "flex" }}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={LOGO} width={64} height={64} alt="" style={{ borderRadius: 32, border: "2px solid rgba(255,255,255,0.15)" }} />
+            {Date.now() < FIN_GORRO && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={GORRO} width={68} height={57} alt="" style={{ position: "absolute", left: -8, top: -33, transform: "rotate(-16deg)" }} />
+            )}
           </div>
           <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1 }}>Nevux</div>
         </div>
