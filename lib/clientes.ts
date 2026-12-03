@@ -239,12 +239,12 @@ export const CLIENTES: Record<string, Cliente> = {
           "numeros": [
             {
               "valor": 2024,
+              "fijo": true,
               "texto": "Vendiendo desde"
             },
             {
               "valor": 0,
               "contar": "/productos/",
-              "mas": true,
               "texto": "Productos en la tienda"
             },
             {

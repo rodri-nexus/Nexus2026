@@ -4925,7 +4925,7 @@
       }
       if (H.numeros && H.numeros.length) {
         h += '<section class="fk-sec" style="padding-top:26px;padding-bottom:26px"><div class="fk-in"><div class="fk-nums fk-rv" style="--n:' + H.numeros.length + '">' + H.numeros.map(function (n) {
-          return '<div><b data-v="' + (n.valor || 0) + '"' + (n.contar ? ' data-contar="' + hEsc(n.contar) + '"' : '') + (n.mas ? ' data-mas="1"' : '') + '>0</b><small>' + hEsc(n.texto) + '</small></div>';
+          return '<div><b data-v="' + (n.valor || 0) + '"' + (n.contar ? ' data-contar="' + hEsc(n.contar) + '"' : '') + (n.mas ? ' data-mas="1"' : '') + (n.fijo ? ' data-fijo="1"' : '') + '>' + (n.fijo ? hEsc(n.valor) : '0') + '</b><small>' + hEsc(n.texto) + '</small></div>';
         }).join('') + '</div></div></section>';
       }
       var W = H.porQue;
@@ -4987,11 +4987,12 @@
             requestAnimationFrame(paso);
           };
           var url = b.getAttribute('data-contar');
+          if (b.getAttribute('data-fijo')) { b.textContent = b.getAttribute('data-v'); return; }
           if (!url) return animar(+b.getAttribute('data-v'));
           var total = 0, pag = 1;
           var sig = function () {
             fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'page=' + pag, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (txt) {
-              var n = (txt.match(/js-item-product\b/g) || []).length; total += n;
+              var n = new DOMParser().parseFromString(txt, 'text/html').querySelectorAll('.js-item-product').length; total += n;
               if (n >= 12 && pag < 15) { pag++; sig(); } else animar(total);
             }).catch(function () { animar(total); });
           };
