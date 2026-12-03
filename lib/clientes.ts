@@ -47,12 +47,6 @@ export const CLIENTES: Record<string, Cliente> = {
         "pie": "#0a1424",
         "fondo": "#f3f8fd"
       },
-      "premium": {
-        "titulos": "Oswald",
-        "texto": "Inter",
-        "animar": true,
-        "tema": "wess"
-      },
       "whatsapp": "5493434560778",
       "pie": {
         "logo": "https://nevux.ar/media/gema-sport/logo-sport.png",
@@ -66,24 +60,6 @@ export const CLIENTES: Record<string, Cliente> = {
         "marca": "Nevux",
         "url": "https://nevux.ar"
       },
-      "estiloFicha": "wess",
-      "precios": true,
-      "tarjetas": {
-        "estilo": "cajas",
-        "quedan": 3,
-        "pagoTexto": "Todos los medios de pago",
-        "boton": "Ver más"
-      },
-      "packs": [],
-      "ventas": {
-        "modo": "real",
-        "estilo": "chico",
-        "quedan": 3,
-        "cada": 16,
-        "primero": 5000,
-        "acento": "#75aadb"
-      },
-      "efecto3d": true,
       "carrito": {
         "estilo": "hogar",
         "acento": "#75aadb",
@@ -92,18 +68,6 @@ export const CLIENTES: Record<string, Cliente> = {
         "marcador": "GS",
         "despacho": false
       },
-      "anuncios": [
-        "🎄 Camisetas para regalar en Navidad",
-        "🚚 Envíos a todo el país",
-        "💳 Todos los medios de pago"
-      ],
-      "cinta": [
-        "Camisetas de fútbol",
-        "Envíos a todo el país",
-        "Talles S a XXL",
-        "Todos los medios de pago",
-        "Diamante · Paraná y zona"
-      ],
       "ocultar": [
         "[data-store=\"home-slider\"]",
         "[data-store=\"home-products-featured\"]",
@@ -150,329 +114,226 @@ export const CLIENTES: Record<string, Cliente> = {
         "NARANJA"
       ],
       "transferencia": 0,
-      "css": "body{font-family:Inter,system-ui,sans-serif!important}@media(max-width:767px){.nvh-cats-t{grid-template-columns:repeat(2,1fr)!important}}:is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2{font-family:Oswald,sans-serif!important;text-transform:uppercase;letter-spacing:-.01em}:is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2 em{font-style:normal}.nvx-lg .m.i{width:130px!important;height:52px!important}body,.nvh-ben,.nvh-gw-s,.nvh-cat-s,.nvh-cg-s,.nvh-crw,.template-product,.product-detail,.nvx-rel,.nvh-gw-h,.nvh-gw{background:repeating-linear-gradient(90deg,#eaf3fc 0 54px,#f8fbfe 54px 108px)!important}.nvh-cg-s,.nvh-cg-s .nvh-cg-rail,.nvh-cg-s>div{background-color:transparent!important;background-image:none!important}.nvh-cg-s{background:repeating-linear-gradient(90deg,#eaf3fc 0 54px,#f8fbfe 54px 108px)!important}.nvh-ben *{background-color:transparent}html body .nvh-ben,html body .nvh-cg-s{background:repeating-linear-gradient(90deg,#eaf3fc 0 54px,#f8fbfe 54px 108px)!important}",
-      "cabecera": {
-        "imagen": "https://nevux.ar/media/gema-sport/logo-sport.png",
-        "nombre": "",
-        "tamano": 64,
-        "vuelta": 5,
-        "redondeo": 0
-      },
-      "fichaVideos": [],
-      "ficha": {
-        "detallesEtiqueta": "De cerca",
-        "detallesTitulo": "Mirala de cerca",
-        "confianza": [
-          {
-            "icono": "envio",
-            "titulo": "Envíos a todo el país",
-            "texto": "Por Correo Argentino, a donde estés."
-          },
-          {
-            "icono": "cuotas",
-            "titulo": "Todos los medios de pago",
-            "texto": "Tarjeta de crédito o débito con Pago Nube."
-          },
-          {
-            "icono": "garantia",
-            "titulo": "Atención por WhatsApp",
-            "texto": "Te asesoramos con el talle antes de comprar."
-          }
-        ],
-        "regaloLinea": "Ideal para regalar en Navidad",
-        "whatsappTexto": "¿Dudas con el talle?",
-        "regalo": {
-          "etiqueta": "Para regalar",
-          "titulo": "El regalo que se pone el día que juega su equipo",
-          "card": "Navidad, cumpleaños o Día del Padre",
-          "texto": "Si buscás una camiseta que no está en la tienda, la traemos. Escribinos por WhatsApp."
-        },
-        "tranquilo": {
-          "etiqueta": "Comprá tranquilo",
-          "titulo": "Así comprás en Gema Sport",
-          "items": [
-            {
-              "titulo": "Envíos a todo el país",
-              "texto": "Calculá el costo con tu código postal antes de comprar."
-            },
-            {
-              "titulo": "Talles S a XXL",
-              "texto": "Si dudás con el talle, te asesoramos por WhatsApp."
-            },
-            {
-              "titulo": "Todos los medios de pago",
-              "texto": "Tarjeta de crédito o débito con Pago Nube."
-            },
-            {
-              "titulo": "La camiseta que buscás",
-              "texto": "Si no la ves en la tienda, la traemos."
-            }
-          ]
-        },
-        "cta": {
-          "etiqueta": "Gema Sport",
-          "titulo": "¿Te la llevás?",
-          "boton": "Comprar ahora"
-        }
-      },
-      "home": {
-        "portada": {
-          "marca": "Gema Sport",
-          "franja": "Camisetas de fútbol · Envíos a todo el país",
-          "reloj": false,
-          "etiqueta": "Camisetas · Básquet · Urbano",
-          "titulo": "Vestí la",
-          "titulo2": "camiseta.",
-          "texto": "Camisetas de fútbol, conjuntos de básquet y ropa urbana importada. Talles S a XXL y envíos a todo el país.",
-          "boton": "Ver camisetas",
-          "url": "#nvx-grilla",
-          "foto": "https://nevux.ar/media/gema-sport/portada.png",
-          "reemplazarBanner": true
-        },
-        "beneficios": [
-          {
-            "icono": "envio",
-            "titulo": "Envíos a todo el país",
-            "texto": "Por Correo Argentino."
-          },
-          {
-            "icono": "cuotas",
-            "titulo": "Todos los medios de pago",
-            "texto": "Tarjeta de crédito o débito."
-          },
-          {
-            "icono": "descuento",
-            "titulo": "Precios con descuento",
-            "texto": "En toda la tienda."
-          },
-          {
-            "icono": "garantia",
-            "titulo": "Atención por WhatsApp",
-            "texto": "Te ayudamos con el talle."
-          }
-        ],
-        "categoriasEtiqueta": "Elegí tu estilo",
-        "categoriasTitulo": "Comprá por categoría",
-        "categoriasEstilo": "tarjetas",
-        "categorias": [
-          {
-            "nombre": "Camisetas Player",
-            "url": "/futbol/camisetas-player/",
-            "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/e2d32c4a-39ff14df19226882e717737513274893-1024-1024.webp",
-            "texto": "Versión jugador"
-          },
-          {
-            "nombre": "Camisetas Fan",
-            "url": "/futbol/camisetas-fan/",
-            "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/394eb806-0bd9-4593-bb53-425eee5000bb-15ee50eaa94639345317811313379829-1024-1024.webp",
-            "texto": "Versión hincha"
-          },
-          {
-            "nombre": "Básquet",
-            "url": "/indumentaria/basquet/",
-            "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/img-20250313-wa0144_original-d0fc47bae4031d788817811286300858-1024-1024.webp",
-            "texto": "Conjuntos NBA"
-          },
-          {
-            "nombre": "Buzos y camperas",
-            "url": "/futbol/buzos-y-camperas/",
-            "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/img_2213-9986c198da83a0769a17805874019094-1024-1024.webp",
-            "texto": "Para el frío"
-          },
-          {
-            "nombre": "Shorts",
-            "url": "/futbol/short/",
-            "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/img_2886-61bf9b6f8460b7516017806017894909-1024-1024.webp",
-            "texto": "De selección y clubes"
-          },
-          {
-            "nombre": "Niños",
-            "url": "/futbol/nino/",
-            "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/293b8d91-5e58-4073-b235-19633d0d7f8c-13449e1b3093faa9f517812066769870-1024-1024.webp",
-            "texto": "Para los más chicos"
-          }
-        ],
-        "vitrinas": [
-          {
-            "estilo": "wess",
-            "etiqueta": "Selección Gema Sport",
-            "titulo": "Camisetas Player",
-            "pill": "Jugador",
-            "url": "/futbol/camisetas-player/",
-            "boton": "Ver todas las camisetas"
-          }
-        ],
-        "grilla": [
-          {
-            "titulo": "Básquet",
-            "url": "/indumentaria/basquet/",
-            "cantidad": 6,
-            "pill": "NBA",
-            "quedan": 3,
-            "boton": "Ver básquet"
-          },
-          {
-            "titulo": "Entrenamiento",
-            "url": "/futbol/entrenamiento/",
-            "cantidad": 6,
-            "pill": "Entrená",
-            "quedan": 3,
-            "boton": "Ver entrenamiento"
-          }
-        ],
-        "porQue": {
-          "etiqueta": "Desde 2024",
-          "titulo": "Por qué Gema Sport",
-          "items": [
-            {
-              "destacado": "Importada",
-              "titulo": "Indumentaria",
-              "texto": "La mejor opción precio y calidad.",
-              "pie": "Importada"
-            },
-            {
-              "destacado": "A pedido",
-              "titulo": "Tu camiseta",
-              "texto": "Traemos la que siempre quisiste.",
-              "pie": "La que elijas"
-            },
-            {
-              "destacado": "Envíos",
-              "titulo": "A todo el país",
-              "texto": "Por Correo Argentino.",
-              "pie": "Todo el país"
-            },
-            {
-              "destacado": "S a XXL",
-              "titulo": "Todos los talles",
-              "texto": "Te asesoramos por WhatsApp.",
-              "pie": "Talles"
-            }
-          ]
-        },
-        "colgado": {
-          "etiqueta": "Con descuento",
-          "titulo": "Remeras",
-          "titulo2": "y pantalones.",
-          "url": "/futbol/remeras/",
-          "mas": [
-            "/futbol/pantalones-jogging/",
-            "/indumentaria/urbano/"
-          ],
-          "completo": true,
-          "cantidad": 8,
-          "botonItem": "Ver",
-          "boton": "Ver remeras"
-        },
-        "faqTitulo": "Preguntas frecuentes",
-        "cierre": {
-          "etiqueta": "Gema Sport",
-          "titulo": "Esto fue una selección",
-          "texto": "En el catálogo completo están todas las camisetas, conjuntos y ropa urbana.",
-          "boton": "Ver el catálogo completo",
-          "url": "/productos/"
-        }
-      },
-      "evento": {
-        "nombre": "Navidad",
-        "desde": "2026-12-01T00:00:00-03:00",
-        "hasta": "2026-12-24T23:59:59-03:00",
-        "anticipo": 0,
-        "barra": "🎄 Regalá la camiseta de su equipo esta Navidad",
-        "cinta": [
-          "Regalos para Navidad",
-          "Envíos a todo el país",
-          "Todos los medios de pago"
-        ],
-        "url": "/futbol/camisetas-player/",
-        "textoDurante": "🎄 Faltan para Navidad",
-        "franjaDurante": "Navidad en"
-      },
+      "css": ":is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2{font-family:Archivo,Inter,sans-serif!important;font-stretch:118%;text-transform:uppercase;letter-spacing:-.01em}:is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2 em{font-style:normal}",
       "descripcionHtml": {
         "/productos/argentina-mundial-2026/": "<div style=\"text-align:left;color:#1a1d22;line-height:1.55;font-size:15px;\">\n<div style=\"background:#0b0d10;color:#fff;border-radius:18px;padding:22px 16px;margin:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#75aadb;\">— Versión jugador</p>\n<h2 style=\"margin:0 0 8px 0;font-size:28px;line-height:1.1;color:#fff;\">La camiseta del <em style=\"color:#75aadb;\">Mundial 2026</em></h2>\n<p style=\"margin:0;color:#c9ced6;\">Camiseta importada, versión jugador, con tecnología HEAT.RDY: la tela pensada para la cancha, liviana y ajustada al cuerpo.</p>\n</div>\n<div style=\"padding:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2f6fa8;\">— Lo que tenés que saber</p>\n<ul style=\"margin:0;padding:0 0 0 18px;\">\n<li style=\"margin:0 0 10px 0;\"><strong>Talles del S al XXL.</strong> <span style=\"color:#5b6470;\">La versión jugador calza más ajustada: si te gusta holgada, pedí un talle más.</span></li>\n<li style=\"margin:0 0 10px 0;\"><strong>Envíos a todo el país.</strong> <span style=\"color:#5b6470;\">Por Correo Argentino. El costo se calcula con tu código postal antes de pagar.</span></li>\n<li style=\"margin:0;\"><strong>Todos los medios de pago.</strong> <span style=\"color:#5b6470;\">Tarjeta de crédito o débito con Pago Nube.</span></li>\n</ul>\n</div>\n<div style=\"padding:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2f6fa8;\">— Preguntas</p>\n<p style=\"margin:0 0 4px 0;\"><strong>¿Qué diferencia hay entre jugador e hincha?</strong></p>\n<p style=\"margin:0 0 14px 0;color:#5b6470;\">La de jugador es la que se usa en la cancha: tela más liviana y calce ajustado. La de hincha es más holgada, para usar todos los días.</p>\n<p style=\"margin:0 0 4px 0;\"><strong>¿Me ayudan con el talle?</strong></p>\n<p style=\"margin:0;color:#5b6470;\">Sí, escribinos por WhatsApp con tu altura y cómo te gusta que te quede y te recomendamos el talle.</p>\n</div>\n<div style=\"background:#75aadb;border-radius:18px;padding:20px 16px;text-align:center;\">\n<h2 style=\"margin:0 0 6px 0;font-size:24px;line-height:1.1;color:#0b0d10;\">Regalá la camiseta de su equipo</h2>\n<p style=\"margin:0;color:#0b0d10;\">Envíos a todo el país · Todos los medios de pago</p>\n</div>\n</div>"
       },
-      "bloques": [
-        {
-          "pagina": "home",
-          "estilo": "oscuro",
-          "video": "https://nevux.ar/media/gema-sport/inter.mp4",
-          "poster": "https://nevux.ar/media/gema-sport/inter.jpg",
-          "sonido": false,
-          "sello": "Versión jugador",
-          "etiqueta": "Camisetas de clubes",
-          "titulo": "La de tu club,",
-          "destacado": "como la de la cancha",
-          "texto": "Inter, Real Madrid, River, Boca y más. Versión jugador: la misma tela liviana y el calce ajustado que usan los profesionales.",
-          "cita": "Mirala de cerca antes de elegirla.",
-          "boton": "Ver camisetas Player",
-          "url": "/futbol/camisetas-player/",
-          "lado": "izq"
+      "fabrica": {
+        "acento": "#75aadb",
+        "oscuro": "#0a1424",
+        "suave": "#eef4fa",
+        "anuncios": [
+          {
+            "texto": "Regalá la camiseta de su equipo",
+            "detalle": "Navidad 2026",
+            "desde": "2026-12-01T00:00:00-03:00",
+            "hasta": "2026-12-24T23:59:59-03:00"
+          },
+          {
+            "texto": "Envíos a todo el país",
+            "detalle": "por Correo Argentino"
+          },
+          {
+            "texto": "Todos los medios de pago",
+            "detalle": "con Pago Nube"
+          },
+          {
+            "texto": "Talles S a XXL",
+            "detalle": "te asesoramos por WhatsApp"
+          }
+        ],
+        "verDetalles": "Ver detalles",
+        "home": {
+          "portada": {
+            "video": "https://nevux.ar/media/gema-sport/brasil.mp4",
+            "poster": "https://nevux.ar/media/gema-sport/brasil.jpg",
+            "titulo": "Vestí la",
+            "titulo2": "camiseta",
+            "texto": "Camisetas importadas · Talles S a XXL",
+            "boton": "Explorá la colección",
+            "url": "/futbol/camisetas-player/"
+          },
+          "beneficios": [
+            {
+              "icono": "garantia",
+              "titulo": "Versión jugador",
+              "texto": "La que se usa en la cancha"
+            },
+            {
+              "icono": "envio",
+              "titulo": "Envíos a todo el país",
+              "texto": "Por Correo Argentino"
+            },
+            {
+              "icono": "cuotas",
+              "titulo": "Todos los medios de pago",
+              "texto": "Tarjeta de crédito o débito"
+            },
+            {
+              "icono": "chat",
+              "titulo": "Talles S a XXL",
+              "texto": "Te asesoramos por WhatsApp"
+            }
+          ],
+          "categoriasTitulo": "Categorías",
+          "categorias": [
+            {
+              "nombre": "Camisetas Player",
+              "url": "/futbol/camisetas-player/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/e2d32c4a-39ff14df19226882e717737513274893-1024-1024.webp"
+            },
+            {
+              "nombre": "Camisetas Fan",
+              "url": "/futbol/camisetas-fan/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/394eb806-0bd9-4593-bb53-425eee5000bb-15ee50eaa94639345317811313379829-1024-1024.webp"
+            },
+            {
+              "nombre": "Básquet",
+              "url": "/indumentaria/basquet/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/img-20250313-wa0144_original-d0fc47bae4031d788817811286300858-1024-1024.webp"
+            },
+            {
+              "nombre": "Buzos y camperas",
+              "url": "/futbol/buzos-y-camperas/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/img_2213-9986c198da83a0769a17805874019094-1024-1024.webp"
+            },
+            {
+              "nombre": "Shorts",
+              "url": "/futbol/short/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/img_2886-61bf9b6f8460b7516017806017894909-1024-1024.webp"
+            },
+            {
+              "nombre": "Niños",
+              "url": "/futbol/nino/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/293b8d91-5e58-4073-b235-19633d0d7f8c-13449e1b3093faa9f517812066769870-1024-1024.webp"
+            }
+          ],
+          "destacados": {
+            "titulo": "Productos destacados",
+            "url": "/futbol/camisetas-player/",
+            "cantidad": 6,
+            "sub": "Versión jugador · S a XXL"
+          },
+          "calidad": {
+            "video": "https://nevux.ar/media/gema-sport/river.mp4",
+            "poster": "https://nevux.ar/media/gema-sport/river.jpg",
+            "rotulo": "Así llegan",
+            "pregunta": "¿La camiseta es como la de la foto?",
+            "titulo": "Sí. Cada detalle, como en la cancha.",
+            "texto": "Escudos y detalles de la versión jugador. Si tenés dudas con el talle, te asesoramos por WhatsApp.",
+            "items": [
+              {
+                "titulo": "Versión jugador",
+                "texto": "La misma tela liviana y el calce ajustado que usan los profesionales."
+              },
+              {
+                "titulo": "Talles S a XXL",
+                "texto": "La de jugador calza más ajustada: si te gusta holgada, pedí un talle más."
+              },
+              {
+                "titulo": "La traemos",
+                "texto": "Si la que buscás no está en la tienda, la conseguimos."
+              }
+            ]
+          },
+          "numeros": [
+            {
+              "valor": 2024,
+              "texto": "Vendiendo desde"
+            },
+            {
+              "valor": 0,
+              "contar": "/productos/",
+              "mas": true,
+              "texto": "Productos en la tienda"
+            },
+            {
+              "valor": 5,
+              "texto": "Talles, de S a XXL"
+            }
+          ],
+          "porQue": {
+            "etiqueta": "Por qué Gema Sport",
+            "titulo": "La camiseta que querés, sin vueltas.",
+            "texto": "Indumentaria deportiva importada, con envío a todo el país y atención directa por WhatsApp.",
+            "items": [
+              {
+                "icono": "remera",
+                "titulo": "Importada",
+                "texto": "Precio y calidad"
+              },
+              {
+                "icono": "envio",
+                "titulo": "Envíos",
+                "texto": "A todo el país"
+              },
+              {
+                "icono": "chat",
+                "titulo": "A pedido",
+                "texto": "Traemos la que quieras"
+              }
+            ]
+          },
+          "faqEtiqueta": "Ayuda",
+          "faqTitulo": "Preguntas frecuentes",
+          "pedido": {
+            "etiqueta": "Para regalar",
+            "titulo": "La camiseta de su equipo.",
+            "texto": "Fútbol, básquet y ropa urbana. Si no la encontrás, escribinos y la traemos.",
+            "url": "/futbol/camisetas-fan/",
+            "cantidad": 10,
+            "botonTodos": "Ver todos los productos",
+            "urlTodos": "/productos/",
+            "botonWhatsapp": "Pedí la tuya por WhatsApp",
+            "whatsappTexto": "Hola Gema Sport! Busco una camiseta"
+          }
         },
-        {
-          "pagina": "home",
-          "estilo": "claro",
-          "video": "https://nevux.ar/media/gema-sport/brasil.mp4",
-          "poster": "https://nevux.ar/media/gema-sport/brasil.jpg",
-          "sonido": false,
-          "sello": "Selecciones",
-          "etiqueta": "Para alentar en el Mundial",
-          "titulo": "Tu selección,",
-          "destacado": "lista para el 2026",
-          "texto": "Argentina, Brasil, Japón, Estados Unidos y más. Titulares, alternativas y de entrenamiento.",
-          "cita": "La camiseta que vas a usar todo el Mundial.",
-          "boton": "Ver camisetas",
-          "url": "/futbol/",
-          "lado": "der"
+        "ficha": {
+          "chip": "Camiseta importada",
+          "precioTexto": "Precio",
+          "caja": {
+            "etiqueta": "Medios de pago",
+            "titulo": "Todos los medios de pago",
+            "texto": "Tarjeta de crédito o débito con Pago Nube."
+          },
+          "confianza": [
+            {
+              "icono": "envio",
+              "titulo": "Envíos a todo el país",
+              "texto": "Por Correo Argentino"
+            },
+            {
+              "icono": "cuotas",
+              "titulo": "Pago seguro",
+              "texto": "Con Pago Nube"
+            },
+            {
+              "icono": "chat",
+              "titulo": "Atención directa",
+              "texto": "Te asesoramos por WhatsApp"
+            }
+          ],
+          "whatsappTexto": "¿Dudas con el talle?",
+          "descripcionTitulo": "Descripción",
+          "descripcionAbierta": true,
+          "acordeon": [
+            {
+              "titulo": "Talles",
+              "texto": "Del S al XXL. La versión jugador calza más ajustada: si te gusta holgada, pedí un talle más. Si tenés dudas, escribinos por WhatsApp y te asesoramos."
+            },
+            {
+              "titulo": "Envíos y pagos",
+              "texto": "Enviamos a todo el país por Correo Argentino; el costo se calcula con tu código postal. Pagás con tarjeta de crédito o débito con Pago Nube."
+            }
+          ],
+          "barraTexto": "Tu camiseta",
+          "barraBoton": "Comprar"
         },
-        {
-          "pagina": "home",
-          "estilo": "oscuro",
-          "video": "https://nevux.ar/media/gema-sport/real-madrid.mp4",
-          "poster": "https://nevux.ar/media/gema-sport/real-madrid.jpg",
-          "sonido": false,
-          "sello": "A pedido",
-          "etiqueta": "¿No la encontrás?",
-          "titulo": "Traemos la camiseta",
-          "destacado": "que siempre quisiste",
-          "texto": "Si la que buscás no está en la tienda, escribinos por WhatsApp y la conseguimos. Talles del S al XXL.",
-          "cita": "Elegila vos, nosotros la traemos.",
-          "boton": "Pedila por WhatsApp",
-          "url": "https://wa.me/5493434560778?text=Hola%20Gema%20Sport!%20Busco%20una%20camiseta",
-          "lado": "izq"
-        },
-        {
-          "pagina": "producto",
-          "estilo": "oscuro",
-          "video": "https://nevux.ar/media/gema-sport/river.mp4",
-          "poster": "https://nevux.ar/media/gema-sport/river.jpg",
-          "sonido": false,
-          "sello": "Así llegan",
-          "etiqueta": "Mirala de cerca",
-          "titulo": "Cada detalle,",
-          "destacado": "como en la cancha",
-          "texto": "Escudos y detalles de la versión jugador. Si tenés dudas con el talle, te asesoramos por WhatsApp.",
-          "cita": "Talles del S al XXL.",
-          "boton": "Consultar talle",
-          "url": "https://wa.me/5493434560778?text=Hola%20Gema%20Sport!%20Tengo%20una%20consulta%20por%20el%20talle",
-          "lado": "izq"
-        },
-        {
-          "pagina": "producto",
-          "estilo": "claro",
-          "video": "https://nevux.ar/media/gema-sport/eeuu.mp4",
-          "poster": "https://nevux.ar/media/gema-sport/eeuu.jpg",
-          "sonido": true,
-          "sello": "Selecciones",
-          "etiqueta": "Más camisetas",
-          "titulo": "Armá tu colección",
-          "destacado": "para el Mundial",
-          "texto": "Titulares, alternativas y de entrenamiento de todas las selecciones. Y si no está la que buscás, la traemos.",
-          "cita": "Envíos a todo el país.",
-          "boton": "Ver todas las camisetas",
-          "url": "/futbol/",
-          "lado": "der"
-        }
-      ]
+        "logo": "https://nevux.ar/media/gema-sport/logo-sport.png",
+        "logoAlto": 40
+      },
+      "ventas": false,
+      "packs": []
     },
   },
   "hogar-digital": {
