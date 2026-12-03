@@ -68,6 +68,12 @@ export function precioHoy(id: "basico" | "premium", ahora = Date.now()) {
   return id === PROMO.plan && promoActiva(ahora) ? PROMO.precio : PLANES[id].precio;
 }
 
+// Promo para un cliente puntual (campo `promo: true` en lib/clientes.ts): Premium a $54.000 mientras dura la promo.
+// Su plan propio de Mercado Pago se crea con ese monto, así que le queda fijo aunque después termine la promo.
+export function promoCliente(c?: { plan?: string; promo?: boolean }, ahora = Date.now()) {
+  return !!c?.promo && c.plan === PROMO.plan && promoActiva(ahora);
+}
+
 export function precioTexto(n: number) {
   return "$" + n.toLocaleString("es-AR");
 }

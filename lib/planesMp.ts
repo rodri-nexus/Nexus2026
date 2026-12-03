@@ -1,5 +1,5 @@
 import type { Cliente } from "./clientes";
-import { planDe, PLANES, PROMO } from "./planes";
+import { planDe, PLANES, PROMO, promoCliente } from "./planes";
 
 // Plan propio de Mercado Pago por cliente (cobro.planPropio): cada cliente paga su propio plan
 // ("Nevux Premium · Hogar Digital (hogar-digital)"), así la suscripción se identifica sola y su tienda
@@ -41,14 +41,15 @@ export async function planesDelCliente(id: string, c?: Cliente): Promise<PlanMp[
 // Link de pago del plan propio del cliente: usa el que ya existe con el precio actual o lo crea
 export async function linkPlanPropio(id: string, c: Cliente): Promise<string> {
   const plan = planDe(undefined, c.plan);
+  const precio = promoCliente(c) ? PROMO.precio : plan.precio;
   const existentes = await planesDelCliente(id, c);
-  const vigente = existentes.find((p) => p.status === "active" && p.reason?.trim() === nombrePlan(c) && p.auto_recurring?.transaction_amount === plan.precio && p.init_point);
+  const vigente = existentes.find((p) => p.status === "active" && p.reason?.trim() === nombrePlan(c) && p.auto_recurring?.transaction_amount === precio && p.init_point);
   if (vigente?.init_point) return vigente.init_point;
   const nuevo = await mp<PlanMp>("/preapproval_plan", {
     method: "POST",
     body: JSON.stringify({
       reason: nombrePlan(c),
-      auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: plan.precio, currency_id: "ARS" },
+      auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: precio, currency_id: "ARS" },
       back_url: "https://nevux.ar/gracias",
     }),
   });
