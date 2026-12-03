@@ -15,6 +15,7 @@ Cada pieza de Nevux se escribe desde cero y usa datos reales de la tienda del cl
 | **Destino Clothes** (`destinoclothes.mitiendanube.com`, video, 01/11) | Recife + Praxis | **Referencia oficial del Premium**: home completa con efectos | [destino.md](destino.md) |
 | **Bad Boy Style** (`badboyindustry.com.ar`, video, 03/12) | Tiendanube | **Efecto guardado por Rodrigo:** portada fija que tapa la sección blanca (cortina) + carrusel de beneficios negros con barra de progreso | [badboy-cortina.md](badboy-cortina.md) |
 | Bad Boy Style · categorías (video, 03/12) | Tiendanube | **Efecto guardado por Rodrigo:** categorías en 2 columnas que aparecen al bajar, creciendo desde chicas, la derecha un poco después | [badboy-categorias.md](badboy-categorias.md) |
+| Bad Boy Style · resto de la home y ficha (video, 03/12) | Tiendanube | Destacados, calidad, números que cuentan, "por qué" con tarjetas que entran de a una, preguntas, armá tu pedido. **Construido como `config.fabrica`** | [badboy-home-resto.md](badboy-home-resto.md) |
 | Doggies (`fafala.mitiendanube.com`) | Morelia + app Wigy | Ficha muy completa con calculadora de talle, combos y antes/después | [doggies.md](doggies.md) |
 
 El orden de construcción y el estado de cada pieza están en [hoja-de-ruta.md](hoja-de-ruta.md).
