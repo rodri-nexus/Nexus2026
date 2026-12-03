@@ -243,7 +243,7 @@ export const CLIENTES: Record<string, Cliente> = {
           "modo": "editorial",
           "cinta": [
             "🎄 *Navidad* matera",
-            "Envío *gratis* a todo el país",
+            "Envíos a *todo el país*",
             "*10% OFF* por transferencia",
             "Atención por *WhatsApp*"
           ],
