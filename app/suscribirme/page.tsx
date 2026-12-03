@@ -25,7 +25,7 @@ export function generateMetadata({ searchParams }: { searchParams: { c?: string;
     : `${plan.nombre} · ${precioTexto(plan.precio)} por mes con cobro automático por Mercado Pago. Cancelás cuando quieras. Garantía de 7 días.`;
   const extra = c ? `?c=${c}` : searchParams.plan ? `?plan=${searchParams.plan}` : "";
   const url = c ? `/pagar/${c}` : `/suscribirme${extra}`;
-  const imagen = `/og?v=suscripcion${c ? `&c=${c}` : searchParams.plan ? `&plan=${searchParams.plan}` : ""}`;
+  const imagen = `/og?v=suscripcion&g=1${c ? `&c=${c}` : searchParams.plan ? `&plan=${searchParams.plan}` : ""}`;
   return {
     title: `${titulo} · Nevux`,
     description: descripcion,
