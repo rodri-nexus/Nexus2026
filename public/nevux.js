@@ -4944,8 +4944,8 @@
     };
 
     // Probador de talle en 5 pasos (como el "Tu talle en 20 segundos" de Wess), en los colores de la tienda.
-    // Para quién, versión, altura, peso y calce. Estima pecho y cintura con la altura y el peso, y busca el talle en la tabla
-    // real de la tienda (versiones[].cortes: [{ talle, hasta: pecho en cm }]). Sin tabla real no se muestra.
+    // Para quién, versión, altura, peso y calce. Busca el talle en la tabla real de la tienda por altura y peso
+    // (versiones[].tabla; nino.tabla se elige solo por altura). Sin tabla real no se muestra.
     var PB_GLOBOS = ['¡Hola! ¿Para quién buscamos?', '¿Qué versión te gusta?', 'Mové la barra y crezco.', 'Ahora te doy tu forma.', 'Mirá cómo me queda con cada calce.', '¡Listo! Ya sé tu talle.'];
     var probadorHtml = function (PB) {
       hCss('nvx-fk-pb-css',
@@ -5017,70 +5017,76 @@
       return '<section class="fk-sec fk-pb" id="probador"><div class="fk-in"><div class="tp fk-rv"><span class="pl"><i></i>' + hEsc(PB.etiqueta || 'Tu talle en 20 segundos') + '</span>' +
         '<h2 class="fk-t">' + hEsc(PB.titulo || 'Probate la camiseta') + ' <em>' + hEsc(PB.destacado || 'sin salir de casa') + '</em></h2>' + (PB.texto ? '<p>' + hEsc(PB.texto) + '</p>' : '') + '</div>' +
         '<div class="gr fk-rv"><div class="vz">' + (PB.video ? '<video data-src="' + hEsc(PB.video) + '" muted loop playsinline></video>' : '') + '<div class="gl"></div>' + fig +
-        '<div class="hud">' + chip('alt', 'Altura', 'cm') + chip('pec', 'Pecho', 'cm') + chip('cin', 'Cintura', 'cm') + chip('tal', 'Talle') + '</div></div>' +
+        '<div class="hud">' + chip('alt', 'Altura', 'cm') + chip('pes', 'Peso', 'kg') + chip('pec', 'Pecho camiseta', 'cm') + chip('tal', 'Talle') + '</div></div>' +
         '<div class="qz"><div class="br"><i></i><i></i><i></i><i></i><i></i></div><div class="ps"></div><h3></h3><p></p><div class="cn"></div>' +
         '<div class="nv"><button type="button" class="at">Atrás</button><button type="button" class="sg">Siguiente</button></div></div></div></div></section>';
     };
     var initProbador = function (box, PB) {
       if (!box) return;
-      var VS = PB.versiones || [], $ = function (q) { return box.querySelector(q); };
+      // Tabla real de la tienda: versiones[].tabla y nino.tabla = [{ talle, pecho, largo, alt: [min, max], peso: [min, max] }]
+      var VS = PB.versiones || [], NI = PB.nino, $ = function (q) { return box.querySelector(q); };
+      var PARA = (PB.para || [{ n: 'Hombre' }, { n: 'Mujer' }]).concat(NI ? [{ n: NI.nombre || 'Niño', s: NI.texto || '' }] : []);
       var R = { para: '', ver: VS.length === 1 ? VS[0].nombre : '', alt: 175, pes: 72, fit: null }, paso = 0;
-      var PASOS = [
-        { k: 'para', q: '¿Para quién buscamos?', t: 'Cambia la escala del cuerpo.', o: (PB.para || [{ n: 'Hombre' }, { n: 'Mujer' }]) },
-        { k: 'ver', q: PB.versionPregunta || '¿Qué versión buscás?', t: PB.versionTexto || '', o: VS.map(function (v) { return { n: v.nombre, s: v.texto }; }) },
-        { k: 'alt', q: '¿Cuánto medís?', t: 'Mové la barra hasta tu altura.', min: 148, max: 205, u: 'cm' },
-        { k: 'pes', q: '¿Cuánto pesás?', t: 'Con esto estimamos tu pecho y tu cintura.', min: 45, max: 140, u: 'kg' },
-        { k: 'fit', q: '¿Cómo te gusta que quede?', t: '', o: [{ n: 'Ajustada', s: 'Pegada al cuerpo', v: -1 }, { n: 'Normal', s: 'Como viene', v: 0 }, { n: 'Suelta', s: 'Más holgada', v: 1 }] }
-      ];
-      if (VS.length < 2) PASOS.splice(1, 1);
-      var NP = PASOS.length;
-      box.querySelector('.br').innerHTML = new Array(NP + 1).join('<i></i>');
-      box.querySelector('.br').style.gridTemplateColumns = 'repeat(' + NP + ',1fr)';
-      // Medidas estimadas (misma cuenta que el probador de Wess)
-      var medidas = function () {
-        var k = Math.max(.74, Math.min(1.62, Math.pow(R.pes / (.92 * (R.alt - 100)), .62))), m = R.para === 'Mujer';
-        return { k: k, pec: Math.round((m ? 84 : 94) * k + .18 * (R.alt - 170)), cin: Math.round((m ? 68 : 80) * Math.pow(k, 1.35) + .12 * (R.alt - 170)) };
+      var esNino = function () { return !!NI && R.para === (NI.nombre || 'Niño'); };
+      var PASOS, NP;
+      var armar = function () {
+        var n = esNino();
+        PASOS = [{ k: 'para', q: '¿Para quién buscamos?', t: 'Cambia la tabla de talles y el tamaño del personaje.', o: PARA }];
+        if (!n && VS.length > 1) PASOS.push({ k: 'ver', q: PB.versionPregunta || '¿Qué versión buscás?', t: PB.versionTexto || '', o: VS.map(function (v) { return { n: v.nombre, s: v.texto }; }) });
+        PASOS.push(n ? { k: 'alt', q: '¿Cuánto mide?', t: 'En los talles de niño, el talle se elige por altura.', min: 90, max: 170, u: 'cm' } : { k: 'alt', q: '¿Cuánto medís?', t: 'Mové la barra hasta tu altura.', min: 148, max: 205, u: 'cm' });
+        if (!n) {
+          PASOS.push({ k: 'pes', q: '¿Cuánto pesás?', t: 'La tabla de talles usa altura y peso.', min: 45, max: 130, u: 'kg' });
+          PASOS.push({ k: 'fit', q: '¿Cómo te gusta que quede?', t: '', o: [{ n: 'Ajustada', s: 'Un talle menos', v: -1 }, { n: 'Normal', s: 'El de la tabla', v: 0 }, { n: 'Suelta', s: 'Un talle más', v: 1 }] });
+        }
+        NP = PASOS.length;
+        var br = $('.br'); if (br.children.length !== NP) { br.innerHTML = new Array(NP + 1).join('<i></i>'); br.style.gridTemplateColumns = 'repeat(' + NP + ',1fr)'; }
       };
       var version = function () { for (var i = 0; i < VS.length; i++) if (VS[i].nombre === R.ver) return VS[i]; return VS[0]; };
       var talle = function () {
-        var md = medidas(), V = version(), C = V.cortes, pec = md.pec + (R.para === 'Mujer' ? 6 : 0), i = 0;
-        while (i < C.length - 1 && pec > C[i].hasta) i++;
-        if (R.fit != null) i = Math.max(0, Math.min(C.length - 1, i + R.fit));
-        return { t: C[i].talle, i: i, n: C.length, md: md, V: V };
+        var n = esNino(), V = n ? NI : version(), C = V.tabla, pos = function (val, k) { for (var j = 0; j < C.length; j++) if (C[j][k] && val <= C[j][k][1]) return j; return C.length - 1; };
+        var i = pos(R.alt, 'alt');
+        if (!n && C[0].peso) i = Math.max(i, pos(R.pes, 'peso'));
+        if (!n && R.fit) i = Math.max(0, Math.min(C.length - 1, i + R.fit));
+        return { r: C[i], t: C[i].talle, i: i, n: C.length, V: V };
       };
       var fg = $('.fg'), bd = $('.fg .bd'), hd = $('.fg .hd'), cm = $('.fg .cm');
+      hd.style.transformOrigin = '100px 120px';
       var dibujar = function () {
-        var md = medidas(), sy = Math.max(.84, Math.min(1.1, R.alt / 178)), sx = Math.max(.82, Math.min(1.5, .55 + .45 * md.k)) * (R.para === 'Mujer' ? .93 : 1);
+        var n = esNino(), sy = n ? Math.max(.5, Math.min(.96, R.alt / 178)) : Math.max(.84, Math.min(1.1, R.alt / 178));
+        var k = n ? 1 : Math.max(.8, Math.min(1.5, Math.pow(R.pes / (.92 * (R.alt - 100)), .62)));
+        var sx = (n ? sy * 1.05 : Math.max(.82, Math.min(1.45, .55 + .45 * k))) * (R.para === 'Mujer' ? .93 : 1);
         bd.style.transform = 'scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
-        hd.style.transform = 'translateY(' + ((396 - 120) * (1 - sy)).toFixed(1) + 'px)';
-        var f = R.fit == null ? 1 : R.fit < 0 ? .94 : R.fit > 0 ? 1.12 : 1;
-        cm.style.transform = 'scale(' + f + ',' + (R.fit > 0 ? 1.04 : 1) + ')';
-        var set = function (k, v) { var el = box.querySelector('[data-c="' + k + '"] span'); if (el) el.textContent = v; };
-        set('alt', R.alt); set('pec', md.pec); set('cin', md.cin);
-        set('tal', paso >= NP ? talle().t : '—');
+        hd.style.transform = 'translateY(' + ((396 - 120) * (1 - sy)).toFixed(1) + 'px)' + (n ? ' scale(' + Math.max(.72, sy * 1.15).toFixed(3) + ')' : '');
+        var f = R.fit == null || n ? 1 : R.fit < 0 ? .94 : R.fit > 0 ? 1.12 : 1;
+        cm.style.transform = 'scale(' + f + ',' + (R.fit > 0 && !n ? 1.04 : 1) + ')';
+        var set = function (c, v) { var el = box.querySelector('[data-c="' + c + '"] span'); if (el) el.textContent = v; };
+        var T = R.para ? talle() : null, fin = paso >= NP;
+        set('alt', R.alt); set('pes', n ? '—' : R.pes);
+        set('pec', fin && T ? T.r.pecho : '—'); set('tal', fin && T ? T.t : '—');
       };
       var globo = function (t) { var g = $('.gl'); g.textContent = t; g.classList.remove('in'); void g.offsetWidth; g.classList.add('in'); };
       var pintar = function () {
+        armar();
         var fin = paso >= NP, P = PASOS[paso];
         [].forEach.call(box.querySelectorAll('.br i'), function (i, n) { i.classList.toggle('on', n <= paso); });
-        var gi = fin ? 5 : ['para', 'ver', 'alt', 'pes', 'fit'].indexOf(P.k);
-        globo(PB_GLOBOS[gi]);
-        [].forEach.call(box.querySelectorAll('.hud div'), function (d) { var c = d.getAttribute('data-c'); d.classList.toggle('on', !fin && ((P.k === 'alt' && c === 'alt') || ((P.k === 'pes' || P.k === 'fit') && (c === 'pec' || c === 'cin')))); });
+        globo(PB_GLOBOS[fin ? 5 : ['para', 'ver', 'alt', 'pes', 'fit'].indexOf(P.k)]);
+        [].forEach.call(box.querySelectorAll('.hud div'), function (d) { var c = d.getAttribute('data-c'); d.classList.toggle('on', fin ? (c === 'tal' || c === 'pec') : (P.k === c)); });
         $('.ps').textContent = fin ? 'Resultado' : 'Paso ' + (paso + 1) + ' de ' + NP;
         $('h3').textContent = fin ? '' : P.q; $('h3').style.display = fin ? 'none' : '';
         var pp = box.querySelector('.qz>p'); pp.textContent = fin ? '' : P.t; pp.style.display = !fin && P.t ? '' : 'none';
         var c = $('.cn'), nv = $('.nv');
         nv.style.display = fin ? 'none' : 'flex';
         if (fin) {
-          var T = talle(), V = T.V, calce = R.fit < 0 ? 'ajustada' : R.fit > 0 ? 'suelta' : 'con calce normal';
-          var url = (V.url || PB.url || '/productos/');
-          var msg = (PB.whatsappTexto || 'Hola! Usé el probador de talle y me dio') + ' talle ' + T.t + (R.ver ? ' (' + R.ver.toLowerCase() + ')' : '') + '. Mido ' + R.alt + ' cm y peso ' + R.pes + ' kg. ¿Me confirman?';
+          var T = talle(), V = T.V, n = esNino(), calce = R.fit < 0 ? 'ajustada' : R.fit > 0 ? 'suelta' : 'con calce normal';
+          var url = V.url || PB.url || '/productos/', ver = n ? (NI.nombre || 'niño').toLowerCase() : (R.ver || '').toLowerCase();
+          var msg = (PB.whatsappTexto || 'Hola! Usé el probador de talle y me dio') + ' talle ' + T.t + (ver ? ' (versión ' + ver + ')' : '') + '. ' + (n ? 'Mide ' + R.alt + ' cm' : 'Mido ' + R.alt + ' cm y peso ' + R.pes + ' kg') + '. ¿Me confirman?';
           c.innerHTML = '<div class="rs"><div class="ar"><svg viewBox="0 0 120 120"><circle class="b" cx="60" cy="60" r="55"/><circle class="f" cx="60" cy="60" r="55"/></svg><b>' + hEsc(T.t) + '</b></div>' +
-            '<h4>¡Listo! Sos talle ' + hEsc(T.t) + '</h4><p>Con ' + R.alt + ' cm y ' + R.pes + ' kg' + (R.ver ? ', versión ' + hEsc(R.ver.toLowerCase()) : '') + ' y porque te gusta ' + calce + '.' + (V.nota ? ' ' + hEsc(V.nota) : '') + '</p>' +
-            '<a class="go" href="' + hEsc(url) + '">' + hEsc(PB.boton || 'Ver camisetas') + ' ' + flecha + '</a>' +
+            '<h4>¡Listo! ' + (n ? 'Es' : 'Sos') + ' talle ' + hEsc(T.t) + '</h4><p>' + (n ? 'Con ' + R.alt + ' cm, versión ' + hEsc(ver) + '.' : 'Con ' + R.alt + ' cm y ' + R.pes + ' kg' + (ver ? ', versión ' + hEsc(ver) : '') + ' y porque te gusta ' + calce + '.') +
+            (T.r.pecho ? ' La camiseta mide ' + T.r.pecho + ' cm de contorno de pecho' + (T.r.largo ? ' y ' + T.r.largo + ' cm de largo' : '') + '.' : '') + '</p>' +
+            '<a class="go" href="' + hEsc(url) + '">' + hEsc(V.boton || PB.boton || 'Ver camisetas') + ' ' + flecha + '</a>' +
             (NEVUX.whatsapp ? '<a class="wa" target="_blank" rel="noopener" href="' + wa(msg) + '">' + waIco + ' Confirmar por WhatsApp</a>' : '') +
-            '<button type="button" class="nt" style="border:0;background:none;cursor:pointer;width:100%">↺ Volver a empezar</button><span class="nt">' + hEsc(PB.aviso || 'Medidas estimadas con tu altura y peso.') + '</span></div>';
-          c.querySelector('button.nt').addEventListener('click', function () { paso = 0; R.fit = null; R.altOk = R.pesOk = false; pintar(); });
+            '<button type="button" class="nt" style="border:0;background:none;cursor:pointer;width:100%">↺ Volver a empezar</button><span class="nt">' + hEsc(PB.aviso || 'Tabla de talles de la tienda, a modo de referencia.') + '</span></div>';
+          c.querySelector('button.nt').addEventListener('click', function () { paso = 0; R.fit = null; pintar(); });
           setTimeout(function () { var a = c.querySelector('.ar .f'); if (a) a.style.strokeDashoffset = 346 - 346 * (.35 + .65 * (T.i + 1) / T.n); }, 80);
           if (!reduce) {
             fg.classList.remove('fs'); void fg.getBoundingClientRect(); fg.classList.add('fs');
@@ -5096,16 +5102,20 @@
             var v = 'v' in o ? o.v : o.n; return '<button type="button" data-i="' + i + '"' + (R[P.k] === v ? ' class="on"' : '') + '>' + hEsc(o.n) + (o.s ? '<small>' + hEsc(o.s) + '</small>' : '') + '</button>';
           }).join('') + '</div>';
           [].forEach.call(c.querySelectorAll('button'), function (b) {
-            b.addEventListener('click', function () { var o = P.o[+b.getAttribute('data-i')]; R[P.k] = 'v' in o ? o.v : o.n; pintar(); });
+            b.addEventListener('click', function () {
+              var o = P.o[+b.getAttribute('data-i')], antes = esNino(); R[P.k] = 'v' in o ? o.v : o.n;
+              if (P.k === 'para' && esNino() !== antes) R.alt = esNino() ? 125 : 175;
+              pintar();
+            });
           });
         } else {
-          R[P.k + 'Ok'] = true;
+          if (R[P.k] < P.min || R[P.k] > P.max) R[P.k] = Math.round((P.min + P.max) / 2);
           c.innerHTML = '<div class="rg"><b><span>' + R[P.k] + '</span><i>' + P.u + '</i></b><input type="range" min="' + P.min + '" max="' + P.max + '" value="' + R[P.k] + '" aria-label="' + hEsc(P.q) + '"><div class="ll"><span>' + P.min + ' ' + P.u + '</span><span>' + P.max + ' ' + P.u + '</span></div></div>';
           var inp = c.querySelector('input');
           inp.addEventListener('input', function () { R[P.k] = +inp.value; c.querySelector('.rg span').textContent = R[P.k]; dibujar(); });
         }
         var sg = $('.sg'), at = $('.at');
-        if (!fin) { at.disabled = !paso; sg.textContent = paso === NP - 1 ? 'Ver mi talle' : 'Siguiente'; sg.disabled = !!(P.o && R[P.k] == null || P.o && R[P.k] === ''); }
+        if (!fin) { at.disabled = !paso; sg.textContent = paso === NP - 1 ? 'Ver mi talle' : 'Siguiente'; sg.disabled = !!(P.o && (R[P.k] == null || R[P.k] === '')); }
         dibujar();
       };
       $('.sg').addEventListener('click', function () { if (paso < NP) { paso++; pintar(); } });
@@ -5141,7 +5151,7 @@
           }).join('') + '</div></div></section>';
       }
       if (H.destacados && H.destacados.url) h += '<section class="fk-sec fk-dst" style="padding-top:8px"><div class="fk-in"><h2 class="fk-t fk-h2 fk-rv">' + hEsc(H.destacados.titulo || 'Productos destacados') + '</h2><div class="fk-g2"></div></div></section>';
-      var PB = H.probador, conPB = PB && (PB.versiones || []).length && PB.versiones.every(function (v) { return v.cortes && v.cortes.length; });
+      var PB = H.probador, conPB = PB && (PB.versiones || []).length && PB.versiones.every(function (v) { return v.tabla && v.tabla.length; });
       if (conPB) h += probadorHtml(PB);
       var CL = H.calidad;
       if (CL) {
@@ -5308,7 +5318,11 @@
         if (FI.caja) {
           var pv = hNum((document.querySelector('#price_display') || {}).textContent), cpv = hNum((document.querySelector('#compare_price_display') || {}).textContent);
           var offF = cpv > pv && pv ? Math.round((1 - pv / cpv) * 100) : 0;
-          pc.insertAdjacentHTML('afterend', '<div class="fk-caja">' + (offF ? '<span class="tg">' + offF + '% OFF</span>' : '') + '<small>' + hEsc(FI.caja.etiqueta || '') + '</small><b>' + hEsc(FI.caja.titulo || '') + '</b>' + (FI.caja.texto ? '<p>' + hEsc(FI.caja.texto) + '</p>' : '') + '</div>');
+          var trF = PRC && PRC.transferencia, cuF = PRC && PRC.cuotas > 1 ? PRC.cuotas : 0;
+          // Con transferencia y cuotas reales (fabrica.precios): la caja muestra el precio pagando por transferencia y el valor de cada cuota
+          if (trF && pv) pc.insertAdjacentHTML('afterend', '<div class="fk-caja"><span class="tg">' + trF + '% OFF</span><small>Pagando por transferencia</small><b>' + hMoney(Math.round(pv * (1 - trF / 100))) + '</b>' +
+            (cuF ? '<p>O ' + cuF + ' cuotas sin interés de <strong>' + hMoney(Math.round(pv / cuF)) + '</strong> con tarjeta de crédito.</p>' : '') + '</div>');
+          else pc.insertAdjacentHTML('afterend', '<div class="fk-caja">' + (offF ? '<span class="tg">' + offF + '% OFF</span>' : '') + '<small>' + hEsc(FI.caja.etiqueta || '') + '</small><b>' + hEsc(FI.caja.titulo || '') + '</b>' + (FI.caja.texto ? '<p>' + hEsc(FI.caja.texto) + '</p>' : '') + '</div>');
         }
       }
       var lab = document.querySelector('.js-product-variants .form-label');
