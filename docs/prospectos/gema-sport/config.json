@@ -1,9 +1,9 @@
 {
-  "color": "#6cace4",
+  "color": "#75aadb",
   "marca": {
-    "oscuro": "#0b0d10",
-    "noche": "#14171c",
-    "pie": "#0b0d10"
+    "oscuro": "#0a1424",
+    "noche": "#10203a",
+    "pie": "#0a1424"
   },
   "premium": {
     "titulos": "Oswald",
@@ -13,7 +13,7 @@
   },
   "whatsapp": "5493434560778",
   "pie": {
-    "logo": "https://nevux.ar/media/gema-sport/logo.png",
+    "logo": "https://nevux.ar/media/gema-sport/logo-sport.png",
     "titulo": "Gema Sport",
     "texto": "Indumentaria deportiva importada · Diamante, Paraná y zona",
     "instagram": "https://www.instagram.com/gemasport90/",
@@ -39,12 +39,12 @@
     "quedan": 3,
     "cada": 16,
     "primero": 5000,
-    "acento": "#6cace4"
+    "acento": "#75aadb"
   },
   "efecto3d": true,
   "carrito": {
     "estilo": "hogar",
-    "acento": "#6cace4",
+    "acento": "#75aadb",
     "sugeridos": true,
     "sugeridosTitulo": "Completá tu equipo",
     "marcador": "GS",
@@ -108,13 +108,13 @@
     "NARANJA"
   ],
   "transferencia": 0,
-  "css": "body{font-family:Inter,system-ui,sans-serif!important}@media(max-width:767px){.nvh-cats-t{grid-template-columns:repeat(2,1fr)!important}}:is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2{font-family:Oswald,sans-serif!important;text-transform:uppercase;letter-spacing:-.01em}:is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2 em{font-style:normal}",
+  "css": "body{font-family:Inter,system-ui,sans-serif!important}@media(max-width:767px){.nvh-cats-t{grid-template-columns:repeat(2,1fr)!important}}:is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2{font-family:Oswald,sans-serif!important;text-transform:uppercase;letter-spacing:-.01em}:is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2 em{font-style:normal}.nvx-lg .m.i{width:130px!important;height:52px!important}",
   "cabecera": {
-    "imagen": "https://nevux.ar/media/gema-sport/logo-claro.png",
-    "nombre": "GEMA SPORT",
-    "tamano": 46,
+    "imagen": "https://nevux.ar/media/gema-sport/logo-sport.png",
+    "nombre": "",
+    "tamano": 64,
     "vuelta": 5,
-    "redondeo": 50
+    "redondeo": 0
   },
   "fichaVideos": [],
   "ficha": {
@@ -347,6 +347,6 @@
     "franjaDurante": "Navidad en"
   },
   "descripcionHtml": {
-    "/productos/argentina-mundial-2026/": "<div style=\"text-align:left;color:#1a1d22;line-height:1.55;font-size:15px;\">\n<div style=\"background:#0b0d10;color:#fff;border-radius:18px;padding:22px 16px;margin:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6cace4;\">— Versión jugador</p>\n<h2 style=\"margin:0 0 8px 0;font-size:28px;line-height:1.1;color:#fff;\">La camiseta del <em style=\"color:#6cace4;\">Mundial 2026</em></h2>\n<p style=\"margin:0;color:#c9ced6;\">Camiseta importada, versión jugador, con tecnología HEAT.RDY: la tela pensada para la cancha, liviana y ajustada al cuerpo.</p>\n</div>\n<div style=\"padding:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6cace4;\">— Lo que tenés que saber</p>\n<ul style=\"margin:0;padding:0 0 0 18px;\">\n<li style=\"margin:0 0 10px 0;\"><strong>Talles del S al XXL.</strong> <span style=\"color:#5b6470;\">La versión jugador calza más ajustada: si te gusta holgada, pedí un talle más.</span></li>\n<li style=\"margin:0 0 10px 0;\"><strong>Envíos a todo el país.</strong> <span style=\"color:#5b6470;\">Por Correo Argentino. El costo se calcula con tu código postal antes de pagar.</span></li>\n<li style=\"margin:0;\"><strong>Todos los medios de pago.</strong> <span style=\"color:#5b6470;\">Tarjeta de crédito o débito con Pago Nube.</span></li>\n</ul>\n</div>\n<div style=\"padding:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#6cace4;\">— Preguntas</p>\n<p style=\"margin:0 0 4px 0;\"><strong>¿Qué diferencia hay entre jugador e hincha?</strong></p>\n<p style=\"margin:0 0 14px 0;color:#5b6470;\">La de jugador es la que se usa en la cancha: tela más liviana y calce ajustado. La de hincha es más holgada, para usar todos los días.</p>\n<p style=\"margin:0 0 4px 0;\"><strong>¿Me ayudan con el talle?</strong></p>\n<p style=\"margin:0;color:#5b6470;\">Sí, escribinos por WhatsApp con tu altura y cómo te gusta que te quede y te recomendamos el talle.</p>\n</div>\n<div style=\"background:#6cace4;border-radius:18px;padding:20px 16px;text-align:center;\">\n<h2 style=\"margin:0 0 6px 0;font-size:24px;line-height:1.1;color:#0b0d10;\">Regalá la camiseta de su equipo</h2>\n<p style=\"margin:0;color:#0b0d10;\">Envíos a todo el país · Todos los medios de pago</p>\n</div>\n</div>"
+    "/productos/argentina-mundial-2026/": "<div style=\"text-align:left;color:#1a1d22;line-height:1.55;font-size:15px;\">\n<div style=\"background:#0b0d10;color:#fff;border-radius:18px;padding:22px 16px;margin:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#75aadb;\">— Versión jugador</p>\n<h2 style=\"margin:0 0 8px 0;font-size:28px;line-height:1.1;color:#fff;\">La camiseta del <em style=\"color:#75aadb;\">Mundial 2026</em></h2>\n<p style=\"margin:0;color:#c9ced6;\">Camiseta importada, versión jugador, con tecnología HEAT.RDY: la tela pensada para la cancha, liviana y ajustada al cuerpo.</p>\n</div>\n<div style=\"padding:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2f6fa8;\">— Lo que tenés que saber</p>\n<ul style=\"margin:0;padding:0 0 0 18px;\">\n<li style=\"margin:0 0 10px 0;\"><strong>Talles del S al XXL.</strong> <span style=\"color:#5b6470;\">La versión jugador calza más ajustada: si te gusta holgada, pedí un talle más.</span></li>\n<li style=\"margin:0 0 10px 0;\"><strong>Envíos a todo el país.</strong> <span style=\"color:#5b6470;\">Por Correo Argentino. El costo se calcula con tu código postal antes de pagar.</span></li>\n<li style=\"margin:0;\"><strong>Todos los medios de pago.</strong> <span style=\"color:#5b6470;\">Tarjeta de crédito o débito con Pago Nube.</span></li>\n</ul>\n</div>\n<div style=\"padding:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2f6fa8;\">— Preguntas</p>\n<p style=\"margin:0 0 4px 0;\"><strong>¿Qué diferencia hay entre jugador e hincha?</strong></p>\n<p style=\"margin:0 0 14px 0;color:#5b6470;\">La de jugador es la que se usa en la cancha: tela más liviana y calce ajustado. La de hincha es más holgada, para usar todos los días.</p>\n<p style=\"margin:0 0 4px 0;\"><strong>¿Me ayudan con el talle?</strong></p>\n<p style=\"margin:0;color:#5b6470;\">Sí, escribinos por WhatsApp con tu altura y cómo te gusta que te quede y te recomendamos el talle.</p>\n</div>\n<div style=\"background:#75aadb;border-radius:18px;padding:20px 16px;text-align:center;\">\n<h2 style=\"margin:0 0 6px 0;font-size:24px;line-height:1.1;color:#0b0d10;\">Regalá la camiseta de su equipo</h2>\n<p style=\"margin:0;color:#0b0d10;\">Envíos a todo el país · Todos los medios de pago</p>\n</div>\n</div>"
   }
 }
