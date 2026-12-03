@@ -198,12 +198,12 @@
       "numeros": [
         {
           "valor": 2024,
-          "texto": "Vendiendo desde"
+          "texto": "Vendiendo desde",
+          "fijo": true
         },
         {
           "valor": 0,
           "contar": "/productos/",
-          "mas": true,
           "texto": "Productos en la tienda"
         },
         {
