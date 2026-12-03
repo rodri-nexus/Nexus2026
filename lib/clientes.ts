@@ -40,12 +40,12 @@ export const CLIENTES: Record<string, Cliente> = {
     plan: "premium",
     promo: true,
     config: {
-      "color": "#75aadb",
+      "color": "#111111",
       "marca": {
-        "oscuro": "#0a1424",
-        "noche": "#10203a",
-        "pie": "#0a1424",
-        "fondo": "#f3f8fd"
+        "oscuro": "#111111",
+        "noche": "#1a1a1a",
+        "pie": "#111111",
+        "fondo": "#f1eee9"
       },
       "whatsapp": "5493434560778",
       "pie": {
@@ -62,7 +62,7 @@ export const CLIENTES: Record<string, Cliente> = {
       },
       "carrito": {
         "estilo": "hogar",
-        "acento": "#75aadb",
+        "acento": "#cbb59c",
         "sugeridos": true,
         "sugeridosTitulo": "Completá tu equipo",
         "marcador": "GS",
@@ -119,9 +119,9 @@ export const CLIENTES: Record<string, Cliente> = {
         "/productos/argentina-mundial-2026/": "<div style=\"text-align:left;color:#1a1d22;line-height:1.55;font-size:15px;\">\n<div style=\"background:#0b0d10;color:#fff;border-radius:18px;padding:22px 16px;margin:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#75aadb;\">— Versión jugador</p>\n<h2 style=\"margin:0 0 8px 0;font-size:28px;line-height:1.1;color:#fff;\">La camiseta del <em style=\"color:#75aadb;\">Mundial 2026</em></h2>\n<p style=\"margin:0;color:#c9ced6;\">Camiseta importada, versión jugador, con tecnología HEAT.RDY: la tela pensada para la cancha, liviana y ajustada al cuerpo.</p>\n</div>\n<div style=\"padding:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2f6fa8;\">— Lo que tenés que saber</p>\n<ul style=\"margin:0;padding:0 0 0 18px;\">\n<li style=\"margin:0 0 10px 0;\"><strong>Talles del S al XXL.</strong> <span style=\"color:#5b6470;\">La versión jugador calza más ajustada: si te gusta holgada, pedí un talle más.</span></li>\n<li style=\"margin:0 0 10px 0;\"><strong>Envíos a todo el país.</strong> <span style=\"color:#5b6470;\">Por Correo Argentino. El costo se calcula con tu código postal antes de pagar.</span></li>\n<li style=\"margin:0;\"><strong>Todos los medios de pago.</strong> <span style=\"color:#5b6470;\">Tarjeta de crédito o débito con Pago Nube.</span></li>\n</ul>\n</div>\n<div style=\"padding:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2f6fa8;\">— Preguntas</p>\n<p style=\"margin:0 0 4px 0;\"><strong>¿Qué diferencia hay entre jugador e hincha?</strong></p>\n<p style=\"margin:0 0 14px 0;color:#5b6470;\">La de jugador es la que se usa en la cancha: tela más liviana y calce ajustado. La de hincha es más holgada, para usar todos los días.</p>\n<p style=\"margin:0 0 4px 0;\"><strong>¿Me ayudan con el talle?</strong></p>\n<p style=\"margin:0;color:#5b6470;\">Sí, escribinos por WhatsApp con tu altura y cómo te gusta que te quede y te recomendamos el talle.</p>\n</div>\n<div style=\"background:#75aadb;border-radius:18px;padding:20px 16px;text-align:center;\">\n<h2 style=\"margin:0 0 6px 0;font-size:24px;line-height:1.1;color:#0b0d10;\">Regalá la camiseta de su equipo</h2>\n<p style=\"margin:0;color:#0b0d10;\">Envíos a todo el país · Todos los medios de pago</p>\n</div>\n</div>"
       },
       "fabrica": {
-        "acento": "#75aadb",
-        "oscuro": "#0a1424",
-        "suave": "#eef4fa",
+        "acento": "#cbb59c",
+        "oscuro": "#111111",
+        "suave": "#f1eee9",
         "anuncios": [
           {
             "texto": "Regalá la camiseta de su equipo",
@@ -239,8 +239,8 @@ export const CLIENTES: Record<string, Cliente> = {
           "numeros": [
             {
               "valor": 2024,
-              "fijo": true,
-              "texto": "Vendiendo desde"
+              "texto": "Vendiendo desde",
+              "fijo": true
             },
             {
               "valor": 0,
