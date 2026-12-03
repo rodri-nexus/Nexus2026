@@ -5,7 +5,7 @@ const cfg = fs.readFileSync(R + 'docs/prospectos/gema-sport/config.json', 'utf8'
 (async () => {
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true });
   await ctx.route(/nevux\.ar\/c\/.*\.js/, r => r.fulfill({ body: '', contentType: 'application/javascript' }));
-  await ctx.route(/nevux\.ar\/media\//, r => { const f = R + 'public' + new URL(r.request().url()).pathname; r.fulfill({ body: fs.readFileSync(f), contentType: f.endsWith('.png') ? 'image/png' : 'image/jpeg' }); });
+  await ctx.route(/nevux\.ar\/media\//, r => { const f = R + 'public' + new URL(r.request().url()).pathname; r.fulfill({ body: fs.readFileSync(f), contentType: f.endsWith('.mp4') ? 'video/mp4' : f.endsWith('.png') ? 'image/png' : 'image/jpeg' }); });
   await ctx.route('https://nevux.ar/nevux-test.js', r => r.fulfill({ body: eng, contentType: 'application/javascript' }));
   await ctx.addInitScript(c => { window.NEVUX_CFG = JSON.parse(c); document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('script'); s.src = 'https://nevux.ar/nevux-test.js'; document.head.appendChild(s); }); }, cfg);
   const p = await ctx.newPage(); const W = ms => p.waitForTimeout(ms);
