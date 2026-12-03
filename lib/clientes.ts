@@ -214,6 +214,29 @@ export const CLIENTES: Record<string, Cliente> = {
             "cantidad": 6,
             "sub": "Versión jugador · S a XXL"
           },
+          "probador": {
+            "etiqueta": "Tu talle en 20 segundos",
+            "titulo": "Probate la camiseta",
+            "destacado": "sin salir de casa",
+            "texto": "Contanos cómo sos y te decimos qué talle pedir.",
+            "video": "https://nevux.ar/media/gema-sport/brasil.mp4",
+            "versiones": [
+              {
+                "nombre": "Jugador",
+                "texto": "Calce más ajustado",
+                "url": "/futbol/camisetas-player/",
+                "cortes": []
+              },
+              {
+                "nombre": "Hincha",
+                "texto": "Calce clásico",
+                "url": "/futbol/camisetas-fan/",
+                "cortes": []
+              }
+            ],
+            "boton": "Ver camisetas",
+            "aviso": "Medidas estimadas con tu altura y peso. Ante la duda, te asesoramos por WhatsApp."
+          },
           "calidad": {
             "video": "https://nevux.ar/media/gema-sport/river.mp4",
             "poster": "https://nevux.ar/media/gema-sport/river.jpg",
@@ -330,7 +353,13 @@ export const CLIENTES: Record<string, Cliente> = {
           "barraBoton": "Comprar"
         },
         "logo": "https://nevux.ar/media/gema-sport/logo-sport.png",
-        "logoAlto": 40
+        "logoAlto": 40,
+        "precios": {
+          "etiquetaPrecio": "Precio",
+          "pagoEtiqueta": "Medios de pago",
+          "pagoTexto": "Todos los medios de pago",
+          "boton": "Ver más"
+        }
       },
       "ventas": false,
       "packs": []
