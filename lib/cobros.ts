@@ -42,6 +42,16 @@ async function buscarSuscripcion(id?: string, email?: string, planMp?: string): 
 export async function estadoCobro(c: Cliente, ahora = Date.now(), id?: string): Promise<EstadoCobro> {
   if (!c.activo) return { prendida: false, motivo: "Apagada a mano (activo: false)" };
   if (c.cobro.tipo === "manual") return { prendida: true, motivo: "Cobro manual: prendida a mano" };
+  if (c.cobro.tipo === "transferencia") {
+    const hasta = c.cobro.pagadoHasta;
+    if (!hasta) return { prendida: false, motivo: "Esperando la primera transferencia" };
+    // Vence al final del día (hora argentina) más los días de gracia
+    const fin = Date.parse(hasta + "T23:59:59-03:00") + (c.cobro.gracia ?? 3) * DIA;
+    if (isNaN(fin)) return { prendida: true, motivo: `Fecha pagadoHasta inválida (${hasta}): queda prendida` };
+    return ahora <= fin
+      ? { prendida: true, motivo: `Transferencia al día: pagado hasta el ${hasta}` }
+      : { prendida: false, motivo: `Transferencia vencida: estaba pagado hasta el ${hasta}` };
+  }
 
   // Si algo falla del lado de Mercado Pago, la tienda queda prendida: nunca se apaga por un error nuestro
   if (!process.env.MP_ACCESS_TOKEN) return { prendida: true, motivo: "Falta MP_ACCESS_TOKEN: no se puede consultar Mercado Pago (queda prendida)" };

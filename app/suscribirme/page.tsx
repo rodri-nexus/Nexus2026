@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Check, ShieldCheck, MessageCircle, CreditCard, Wrench, Rocket } from "lucide-react";
+import { Check, ShieldCheck, MessageCircle, CreditCard, Wrench, Rocket, Crown } from "lucide-react";
 import NevuxLogo from "@/app/components/landing/NevuxLogo";
 import { CLIENTES } from "@/lib/clientes";
 import BotonPago from "./BotonPago";
+import PagoTransferencia from "./PagoTransferencia";
 import { planDe, precioTexto, PLANES, PROMO, promoActiva, promoCliente } from "@/lib/planes";
 import { CuentaPromo } from "@/app/components/PrecioPremium";
 
@@ -20,7 +21,11 @@ export function generateMetadata({ searchParams }: { searchParams: { c?: string;
   const titulo = tienda ? `Activá Nevux en ${tienda}` : "Activá Nevux en tu tienda";
   const plan = planDe(searchParams.plan, c ? CLIENTES[c].plan : undefined);
   const promo = (!c && plan === PLANES.premium && promoActiva()) || (!!c && promoCliente(CLIENTES[c]));
-  const descripcion = promo
+  const cobroT = c ? CLIENTES[c].cobro : undefined;
+  const tr = cobroT?.tipo === "transferencia" ? cobroT : undefined;
+  const descripcion = tr
+    ? `${plan.nombre} · ${precioTexto(tr.precio)} por mes, pagando por transferencia al alias ${tr.alias}. Garantía de 7 días.`
+    : promo
     ? `${plan.nombre} · ${PROMO.nombre}: ${precioTexto(PROMO.precio)} por mes (antes ${precioTexto(plan.precio)}), fijo para siempre si te suscribís antes de Navidad. Cobro automático por Mercado Pago.`
     : `${plan.nombre} · ${precioTexto(plan.precio)} por mes con cobro automático por Mercado Pago. Cancelás cuando quieras. Garantía de 7 días.`;
   const extra = c ? `?c=${c}` : searchParams.plan ? `?plan=${searchParams.plan}` : "";
@@ -60,7 +65,13 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
   const promoGeneral = !cliente && plan === PLANES.premium && promoActiva();
   const promo = promoGeneral || promoCliente(cliente);
   const linkFinal = promoGeneral ? "/suscribirme/navidad" : link;
-  const precio = promo ? PROMO.precio : plan.precio;
+  const tr = cliente?.cobro.tipo === "transferencia" ? cliente.cobro : undefined;
+  const precio = tr ? tr.precio : promo ? PROMO.precio : plan.precio;
+  // El tachado solo cuando el precio que paga es menor al de lista
+  const tachado = precio < plan.precio;
+  const pasos = tr
+    ? [{ ...PASOS[0], d: `Transferís ${precioTexto(tr.precio)} al alias ${tr.alias} y nos mandás el comprobante por WhatsApp. Se paga una vez por mes.` }, ...PASOS.slice(1)]
+    : PASOS;
   const tienda = cliente?.nombre.replace(/\s*\(.*\)\s*$/, "");
   const whatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
     `Hola! Tengo una consulta sobre la suscripción a Nevux${tienda ? ` para ${tienda}` : ""}.`
@@ -74,7 +85,7 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
             <NevuxLogo size="medium" textColor="#ffffff" />
           </a>
           <span className="inline-flex items-center gap-1.5 text-xs text-neutral-400">
-            <ShieldCheck className="w-4 h-4 text-emerald-400" /> Pago seguro
+            <ShieldCheck className="w-4 h-4 text-[#e6c47a]" /> Pago seguro
           </span>
         </div>
       </header>
@@ -112,11 +123,11 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
           </section>
         ) : (
           <>
-        <p className="text-xs font-bold text-emerald-300 uppercase tracking-[0.18em] mb-3">Suscripción mensual</p>
+        <p className="text-xs font-bold text-[#e6c47a] uppercase tracking-[0.18em] mb-3">Suscripción mensual · Premium</p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
             {tienda ? (
               <>
-                Activá Nevux en <span className="text-emerald-300">{tienda}</span>
+                Activá Nevux en <span className="bg-gradient-to-r from-[#f6e2ae] via-[#dcb46a] to-[#b98a3e] bg-clip-text text-transparent">{tienda}</span>
               </>
             ) : (
               "Activá Nevux en tu tienda"
@@ -128,9 +139,10 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
           </>
         )}
 
-        <div className="bg-[#0f1013] border border-emerald-500/40 rounded-3xl p-6 sm:p-8 shadow-[0_0_80px_-20px_rgba(16,185,129,0.35)]">
-          <div className="flex items-baseline justify-between gap-3 mb-1">
+        <div className="relative overflow-hidden bg-[linear-gradient(180deg,#14120e_0%,#0c0b09_100%)] border border-[#c9a45c]/45 rounded-3xl p-6 sm:p-8 shadow-[0_0_90px_-24px_rgba(220,180,106,0.45)] before:absolute before:inset-x-0 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-[#f6e2ae] before:to-transparent">
+          <div className="flex items-center justify-between gap-3 mb-1">
             <h2 className="text-lg font-extrabold">{plan.nombre}</h2>
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dcb46a]/50 bg-[#dcb46a]/10 px-3 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-[#f1d699]"><Crown className="w-3.5 h-3.5" /> Premium</span>
           </div>
           {promo && (
             <div className="mb-3">
@@ -138,7 +150,7 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
             </div>
           )}
           <div className="flex flex-wrap items-end gap-x-2 mb-1">
-            {promo && <s className="text-xl font-bold text-neutral-500 mb-2">{precioTexto(plan.precio)}</s>}
+            {tachado && <s className="text-xl font-bold text-neutral-500 mb-2">{precioTexto(plan.precio)}</s>}
             <span className="text-5xl font-black tracking-tight">{precioTexto(precio)}</span>
             <span className="text-neutral-400 text-sm font-semibold mb-2 whitespace-nowrap">ARS / mes</span>
           </div>
@@ -149,33 +161,37 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
               <CuentaPromo className="mt-1.5 justify-start text-[15px]" />
             </div>
           )}
-          <p className="text-xs text-neutral-500 mb-6">Precio final. Se cobra automáticamente cada mes. Cancelás cuando quieras.</p>
+          <p className="text-xs text-neutral-500 mb-6">{tr ? "Precio final por mes. Pagás por transferencia, sin recargos. Dejás cuando quieras." : "Precio final. Se cobra automáticamente cada mes. Cancelás cuando quieras."}</p>
 
           <ul className="space-y-2.5 text-sm text-neutral-300 mb-8">
             {plan.incluye.map((t) => (
               <li key={t} className="flex items-start gap-3">
-                <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                <Check className="w-4 h-4 text-[#e6c47a] shrink-0 mt-0.5" />
                 {t}
               </li>
             ))}
           </ul>
 
-          {linkFinal ? (
+          {tr ? (
+            <PagoTransferencia alias={tr.alias} precio={precioTexto(tr.precio)} tienda={tienda} whatsapp={whatsapp} />
+          ) : linkFinal ? (
             <BotonPago url={linkFinal} tienda={tienda} plan={promo ? `${plan.nombre} · ${PROMO.nombre}` : plan.nombre} precio={precio} />
           ) : (
             <a
               href={whatsapp}
-              className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-black font-black text-base px-7 py-4 rounded-2xl transition-all active:scale-95"
+              className="w-full inline-flex items-center justify-center gap-2.5 bg-[linear-gradient(135deg,#f6e2ae_0%,#dcb46a_45%,#b98a3e_100%)] hover:brightness-110 text-[#1a1408] font-black text-base px-7 py-4 rounded-2xl transition-all shadow-[0_12px_40px_-10px_rgba(220,180,106,0.65)] active:scale-95"
             >
               Escribinos y te pasamos el link de pago
             </a>
           )}
           <p className="text-[11px] text-neutral-500 text-center mt-3">
-            Vas a ir a Mercado Pago para cargar tu tarjeta de forma segura. Nevux nunca ve los datos de tu tarjeta.
+            {tr
+              ? "Apenas confirmamos la transferencia, tu tienda queda activa por un mes."
+              : "Vas a ir a Mercado Pago para cargar tu tarjeta de forma segura. Nevux nunca ve los datos de tu tarjeta."}
           </p>
 
           <div className="mt-6 pt-5 border-t border-white/5 flex items-start gap-3">
-            <ShieldCheck className="w-6 h-6 text-emerald-400 shrink-0" />
+            <ShieldCheck className="w-6 h-6 text-[#e6c47a] shrink-0" />
             <p className="text-xs text-neutral-400 leading-relaxed">
               <b className="text-white">Garantía de 7 días.</b> Si en los primeros 7 días no te convence cómo quedó tu tienda, te devolvemos
               el 100% de lo que pagaste.
@@ -185,10 +201,10 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
 
         <h2 className="text-xl font-extrabold mt-12 mb-5">Qué pasa después de suscribirte</h2>
         <div className="space-y-3">
-          {PASOS.map((p, i) => (
+          {pasos.map((p, i) => (
             <div key={p.t} className="flex gap-4 bg-[#101114] border border-white/[0.07] rounded-2xl p-5">
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 grid place-items-center shrink-0">
-                <p.icon className="w-5 h-5 text-emerald-300" />
+              <div className="w-10 h-10 rounded-xl bg-[#dcb46a]/10 border border-[#dcb46a]/30 grid place-items-center shrink-0">
+                <p.icon className="w-5 h-5 text-[#e6c47a]" />
               </div>
               <div>
                 <span className="text-[11px] font-black text-neutral-600">PASO {i + 1}</span>
@@ -205,11 +221,11 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
           rel="noopener noreferrer"
           className="mt-8 w-full inline-flex items-center justify-center gap-2 border border-white/15 text-white font-bold text-sm py-3.5 rounded-xl hover:bg-white/5 transition-colors"
         >
-          <MessageCircle className="w-4 h-4 text-emerald-400" /> ¿Dudas? Escribinos por WhatsApp
+          <MessageCircle className="w-4 h-4 text-[#e6c47a]" /> ¿Dudas? Escribinos por WhatsApp
         </a>
 
         <footer className="mt-12 pt-6 border-t border-white/5 text-center text-xs text-neutral-500 space-y-2">
-          <p>Pago procesado por Mercado Pago · © 2026 Nevux</p>
+          <p>{tr ? "© 2026 Nevux" : "Pago procesado por Mercado Pago · © 2026 Nevux"}</p>
           <p className="flex items-center justify-center gap-3">
             <a href="/arrepentimiento" className="underline hover:text-white">Botón de arrepentimiento</a>
             <span>·</span>

@@ -4,6 +4,16 @@
 export type Cobro =
   | { tipo: "manual" }
   | {
+      // Pago por transferencia al alias de Nevux (sin comisión). La página nevux.ar/pagar/<id> muestra el alias y el precio.
+      // Cuando llega el comprobante se corre `pagadoHasta` un mes (AAAA-MM-DD): la tienda queda prendida hasta esa fecha
+      // más la gracia, y se apaga sola si no renueva. Sin `pagadoHasta` = todavía no pagó (apagada).
+      tipo: "transferencia";
+      alias: string;
+      precio: number;
+      pagadoHasta?: string;
+      gracia?: number;
+    }
+  | {
       tipo: "mercadopago";
       // ID de la suscripción en Mercado Pago (preferido) o email con el que se suscribió
       suscripcion?: string;
@@ -34,8 +44,8 @@ export const CLIENTES: Record<string, Cliente> = {
   "gema-sport": {
     nombre: "Gema Sport (Gema)",
     activo: true,
-    // Plan propio con Precio Navidad ($54.000 fijo): se prende sola cuando pague en nevux.ar/pagar/gema-sport
-    cobro: { tipo: "mercadopago", planPropio: true, gracia: 3 },
+    // Paga por transferencia al alias nevux.ar: $54.000 fijo (Precio Navidad). Al llegar el comprobante, cargar pagadoHasta
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 54000, gracia: 3 },
     dominios: ["gemasport90.mitiendanube.com"],
     plan: "premium",
     promo: true,
@@ -584,7 +594,8 @@ export const CLIENTES: Record<string, Cliente> = {
   "hogar-digital": {
     nombre: "Hogar Digital (Marcelo)",
     activo: true,
-    cobro: { tipo: 'mercadopago', planPropio: true, gracia: 3 },
+    // Marcelo: Mercado Pago cobró el 04/12, cubre hasta el 04/01. Desde ahí paga por transferencia al alias nevux.ar
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-04", gracia: 3 },
     dominios: ['hogardigital.com.ar'],
     plan: 'premium',
     config: {
@@ -1311,8 +1322,8 @@ export const CLIENTES: Record<string, Cliente> = {
   "perfumez": {
     nombre: "Perfumez (Lorenzo)",
     activo: true,
-    // Plan propio: se prende sola cuando Lorenzo pague en nevux.ar/pagar/perfumez (principios de diciembre)
-    cobro: { tipo: "mercadopago", planPropio: true, gracia: 3 },
+    // Paga por transferencia al alias nevux.ar ($69.900 por mes). Al llegar el comprobante, cargar pagadoHasta
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, gracia: 3 },
     dominios: ["perfumes405.mitiendanube.com"],
     plan: "premium",
     config: {
@@ -1783,8 +1794,8 @@ export const CLIENTES: Record<string, Cliente> = {
   "valmont": {
     nombre: "Valmont Relojes (Wess)",
     activo: true,
-    // Miguel se suscribió con el link general del Premium (mpago.la/2mkcebx): se lee la suscripción de ese plan
-    cobro: { tipo: "mercadopago", planMp: "86ce0bba2cc849f3b04e9208748581af", gracia: 3 },
+    // Miguel: Mercado Pago cubre hasta el 12/12. Desde ahí paga por transferencia al alias nevux.ar
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2026-12-12", gracia: 3 },
     dominios: ["valmontrelojes.mitiendanube.com", "valmontrelojes.com.ar"],
     plan: "premium",
     config: {

@@ -17,7 +17,7 @@ export default function BotonPago({ url, tienda, plan, precio }: { url: string; 
         w.fbq?.("track", "InitiateCheckout", { value: precio, currency: "ARS", content_name: tienda || plan });
         w.gtag?.("event", "begin_checkout", { value: precio, currency: "ARS", tienda, plan });
       }}
-      className="w-full inline-flex items-center justify-center gap-2.5 bg-emerald-500 hover:bg-emerald-400 text-black font-black text-base px-7 py-4 rounded-2xl transition-all shadow-[0_10px_40px_-8px_rgba(16,185,129,0.6)] active:scale-95"
+      className="w-full inline-flex items-center justify-center gap-2.5 bg-[linear-gradient(135deg,#f6e2ae_0%,#dcb46a_45%,#b98a3e_100%)] hover:brightness-110 text-[#1a1408] font-black text-base px-7 py-4 rounded-2xl transition-all shadow-[0_12px_40px_-10px_rgba(220,180,106,0.65)] active:scale-95"
     >
       <Lock className="w-5 h-5" />
       Suscribirme con Mercado Pago
