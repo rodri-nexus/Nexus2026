@@ -3,6 +3,7 @@ import { Check, ShieldCheck, MessageCircle, CreditCard, Wrench, Rocket } from "l
 import NevuxLogo from "@/app/components/landing/NevuxLogo";
 import { CLIENTES } from "@/lib/clientes";
 import BotonPago from "./BotonPago";
+import PagoTransferencia from "./PagoTransferencia";
 import { planDe, precioTexto, PLANES, PROMO, promoActiva, promoCliente } from "@/lib/planes";
 import { CuentaPromo } from "@/app/components/PrecioPremium";
 
@@ -20,7 +21,11 @@ export function generateMetadata({ searchParams }: { searchParams: { c?: string;
   const titulo = tienda ? `Activá Nevux en ${tienda}` : "Activá Nevux en tu tienda";
   const plan = planDe(searchParams.plan, c ? CLIENTES[c].plan : undefined);
   const promo = (!c && plan === PLANES.premium && promoActiva()) || (!!c && promoCliente(CLIENTES[c]));
-  const descripcion = promo
+  const cobroT = c ? CLIENTES[c].cobro : undefined;
+  const tr = cobroT?.tipo === "transferencia" ? cobroT : undefined;
+  const descripcion = tr
+    ? `${plan.nombre} · ${precioTexto(tr.precio)} por mes, pagando por transferencia al alias ${tr.alias}. Garantía de 7 días.`
+    : promo
     ? `${plan.nombre} · ${PROMO.nombre}: ${precioTexto(PROMO.precio)} por mes (antes ${precioTexto(plan.precio)}), fijo para siempre si te suscribís antes de Navidad. Cobro automático por Mercado Pago.`
     : `${plan.nombre} · ${precioTexto(plan.precio)} por mes con cobro automático por Mercado Pago. Cancelás cuando quieras. Garantía de 7 días.`;
   const extra = c ? `?c=${c}` : searchParams.plan ? `?plan=${searchParams.plan}` : "";
@@ -60,7 +65,13 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
   const promoGeneral = !cliente && plan === PLANES.premium && promoActiva();
   const promo = promoGeneral || promoCliente(cliente);
   const linkFinal = promoGeneral ? "/suscribirme/navidad" : link;
-  const precio = promo ? PROMO.precio : plan.precio;
+  const tr = cliente?.cobro.tipo === "transferencia" ? cliente.cobro : undefined;
+  const precio = tr ? tr.precio : promo ? PROMO.precio : plan.precio;
+  // El tachado solo cuando el precio que paga es menor al de lista
+  const tachado = precio < plan.precio;
+  const pasos = tr
+    ? [{ ...PASOS[0], d: `Transferís ${precioTexto(tr.precio)} al alias ${tr.alias} y nos mandás el comprobante por WhatsApp. Se paga una vez por mes.` }, ...PASOS.slice(1)]
+    : PASOS;
   const tienda = cliente?.nombre.replace(/\s*\(.*\)\s*$/, "");
   const whatsapp = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(
     `Hola! Tengo una consulta sobre la suscripción a Nevux${tienda ? ` para ${tienda}` : ""}.`
@@ -138,7 +149,7 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
             </div>
           )}
           <div className="flex flex-wrap items-end gap-x-2 mb-1">
-            {promo && <s className="text-xl font-bold text-neutral-500 mb-2">{precioTexto(plan.precio)}</s>}
+            {tachado && <s className="text-xl font-bold text-neutral-500 mb-2">{precioTexto(plan.precio)}</s>}
             <span className="text-5xl font-black tracking-tight">{precioTexto(precio)}</span>
             <span className="text-neutral-400 text-sm font-semibold mb-2 whitespace-nowrap">ARS / mes</span>
           </div>
@@ -149,7 +160,7 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
               <CuentaPromo className="mt-1.5 justify-start text-[15px]" />
             </div>
           )}
-          <p className="text-xs text-neutral-500 mb-6">Precio final. Se cobra automáticamente cada mes. Cancelás cuando quieras.</p>
+          <p className="text-xs text-neutral-500 mb-6">{tr ? "Precio final por mes. Pagás por transferencia, sin recargos. Dejás cuando quieras." : "Precio final. Se cobra automáticamente cada mes. Cancelás cuando quieras."}</p>
 
           <ul className="space-y-2.5 text-sm text-neutral-300 mb-8">
             {plan.incluye.map((t) => (
@@ -160,7 +171,9 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
             ))}
           </ul>
 
-          {linkFinal ? (
+          {tr ? (
+            <PagoTransferencia alias={tr.alias} precio={precioTexto(tr.precio)} tienda={tienda} whatsapp={whatsapp} />
+          ) : linkFinal ? (
             <BotonPago url={linkFinal} tienda={tienda} plan={promo ? `${plan.nombre} · ${PROMO.nombre}` : plan.nombre} precio={precio} />
           ) : (
             <a
@@ -171,7 +184,9 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
             </a>
           )}
           <p className="text-[11px] text-neutral-500 text-center mt-3">
-            Vas a ir a Mercado Pago para cargar tu tarjeta de forma segura. Nevux nunca ve los datos de tu tarjeta.
+            {tr
+              ? "Apenas confirmamos la transferencia, tu tienda queda activa por un mes."
+              : "Vas a ir a Mercado Pago para cargar tu tarjeta de forma segura. Nevux nunca ve los datos de tu tarjeta."}
           </p>
 
           <div className="mt-6 pt-5 border-t border-white/5 flex items-start gap-3">
@@ -185,7 +200,7 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
 
         <h2 className="text-xl font-extrabold mt-12 mb-5">Qué pasa después de suscribirte</h2>
         <div className="space-y-3">
-          {PASOS.map((p, i) => (
+          {pasos.map((p, i) => (
             <div key={p.t} className="flex gap-4 bg-[#101114] border border-white/[0.07] rounded-2xl p-5">
               <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/25 grid place-items-center shrink-0">
                 <p.icon className="w-5 h-5 text-emerald-300" />
@@ -209,7 +224,7 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
         </a>
 
         <footer className="mt-12 pt-6 border-t border-white/5 text-center text-xs text-neutral-500 space-y-2">
-          <p>Pago procesado por Mercado Pago · © 2026 Nevux</p>
+          <p>{tr ? "© 2026 Nevux" : "Pago procesado por Mercado Pago · © 2026 Nevux"}</p>
           <p className="flex items-center justify-center gap-3">
             <a href="/arrepentimiento" className="underline hover:text-white">Botón de arrepentimiento</a>
             <span>·</span>
