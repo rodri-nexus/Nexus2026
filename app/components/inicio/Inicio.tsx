@@ -45,6 +45,7 @@ const CASOS_WEB: Caso[] = [
 ];
 const CASOS_TIENDAS: Caso[] = [
   { id: "hogar-digital", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Hogar Digital", texto: "Su Equipo Matero en una página que vende: ficha completa con fotos y videos, llega antes de Nochebuena, comparativa, preguntas y carrito.", url: "https://hogardigital.com.ar", video: "/casos/hogar-digital/recorrido.mp4", poster: "/casos/hogar-digital/recorrido.jpg" },
+  { id: "gema-sport", etiqueta: "Tiendanube · Premium", nombre: "Gema Sport · Camisetas importadas", texto: "Portada en video, precio por transferencia y cuotas en cada camiseta, probador de talles interactivo, ficha completa y carrito con sugeridos.", url: "https://gemasport90.mitiendanube.com", video: "/casos/gema-sport/recorrido.mp4", poster: "/casos/gema-sport/recorrido.jpg" },
   { id: "perfumez", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Perfumez · Perfumes árabes", texto: "Estilo negro y dorado con logo en 3D, ficha con notas olfativas y carrito con sugeridos.", video: "/casos/perfumez/recorrido.mp4", poster: "/casos/perfumez/recorrido.jpg" },
 ];
 

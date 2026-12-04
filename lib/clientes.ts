@@ -45,7 +45,7 @@ export const CLIENTES: Record<string, Cliente> = {
     nombre: "Gema Sport (Gema)",
     activo: true,
     // Paga por transferencia al alias nevux.ar: $54.000 fijo (Precio Navidad). Al llegar el comprobante, cargar pagadoHasta
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 54000, gracia: 3 },
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 54000, pagadoHasta: "2027-01-04", gracia: 3 },
     dominios: ["gemasport90.mitiendanube.com"],
     plan: "premium",
     promo: true,
