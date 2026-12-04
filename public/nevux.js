@@ -4479,11 +4479,19 @@
   }
 
   // Crédito del pie (credito: { texto, marca, url }): reemplaza el "Tienda diseñada por ..." de la plantilla
+  // Firma Nevux (nevux.ar/firma.js): barra "Diseño y desarrollo · NEVUX" pegada al final del pie. firma: false la apaga.
   function initCredito() {
-    var C = NEVUX.credito; if (!C) return;
+    var C = NEVUX.credito, F = NEVUX.firma !== false;
+    if (F && !document.querySelector('script[src*="nevux.ar/firma.js"]')) {
+      var fs = document.createElement('script'); fs.src = 'https://nevux.ar/firma.js'; fs.defer = true;
+      if (typeof NEVUX.firma === 'object') window.NEVUX_FIRMA = NEVUX.firma;
+      document.head.appendChild(fs);
+    }
+    if (!C) return;
     var pie = document.querySelector('footer, [data-store="footer"]'); if (!pie) return;
     [].forEach.call(pie.querySelectorAll('p, div, span'), function (el) {
-      if (el.children.length > 3 || !/dise(ñ|n)ad[ao] por/i.test(el.textContent || '') || el.querySelector('p, div')) return;
+      if (el.children.length > 3 || !/dise(ñ|n)ad[ao] por/i.test(el.textContent || '') || el.querySelector('p, div') || el.closest('.nvx-fm')) return;
+      if (F) { el.style.display = 'none'; return; }
       el.innerHTML = hEsc(C.texto || 'Tienda diseñada por') + ' <a href="' + hEsc(C.url || 'https://nevux.ar') + '" target="_blank" rel="noopener" style="font-weight:700;color:inherit!important">' + hEsc(C.marca || 'Nevux') + '</a>';
     });
   }
