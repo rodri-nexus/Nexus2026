@@ -1,0 +1,295 @@
+{
+  "color": "#111111",
+  "marca": {
+    "oscuro": "#111111",
+    "noche": "#1a1a1a",
+    "pie": "#111111",
+    "fondo": "#f5f0e6"
+  },
+  "whatsapp": "5491132767854",
+  "pie": {
+    "logo": "https://nevux.ar/media/lola-indian/logo.png",
+    "titulo": "Lola Indian Concept",
+    "texto": "Ropa de lino y prendas de la India · Scalabrini Ortiz 2483, Palermo",
+    "instagram": "https://www.instagram.com/lolaindianconcept/",
+    "newsletter": "Registrate y enterate primero de los nuevos ingresos."
+  },
+  "credito": {
+    "texto": "Tienda diseñada por",
+    "marca": "Nevux",
+    "url": "https://nevux.ar"
+  },
+  "carrito": {
+    "estilo": "hogar",
+    "acento": "#c89e3e",
+    "sugeridos": true,
+    "sugeridosTitulo": "Completá tu look",
+    "marcador": "LO",
+    "despacho": false
+  },
+  "ocultar": [
+    "[data-store=\"home-slider\"]",
+    "[data-store=\"home-products-featured\"]",
+    "[data-store=\"home-products-sale\"]",
+    "[data-store=\"home-banner-horizontal\"]",
+    "[data-store=\"home-banner-promotional\"]",
+    "[data-store=\"banner-services\"]",
+    "[data-store=\"home-welcome-message\"]",
+    "[data-store=\"home-video\"]",
+    "[data-store=\"home-facebook-page\"]",
+    "[data-store=\"home-instagram-feed\"]",
+    ".js-addbar",
+    ".social-widgets-mobile",
+    ".js-pinterest-share",
+    "#ajax-cart-minumum-div",
+    "[data-store=\"home-newsletter\"]"
+  ],
+  "faq": [
+    {
+      "p": "¿Hacen envíos?",
+      "r": "Sí, enviamos a todo el país. En compras superiores a $100.000 el envío es gratis."
+    },
+    {
+      "p": "¿Cómo puedo pagar?",
+      "r": "Pagando por transferencia tenés 10% de descuento. También podés pagar con tarjeta de crédito o débito con Pago Nube."
+    },
+    {
+      "p": "¿Tienen promos llevando más de una prenda?",
+      "r": "Sí. Muchas prendas tienen descuento comprando 2 o más; lo ves en cada producto. No es acumulable con algunas promociones."
+    },
+    {
+      "p": "¿Puedo ir a probarme la ropa?",
+      "r": "Sí, te esperamos en el local de Scalabrini Ortiz 2483, Palermo."
+    },
+    {
+      "p": "¿Me ayudan con el talle o la disponibilidad?",
+      "r": "Sí, escribinos por WhatsApp y te asesoramos."
+    }
+  ],
+  "mediosDePago": [
+    "VISA",
+    "MASTER",
+    "CABAL"
+  ],
+  "transferencia": 10,
+  "fabrica": {
+    "acento": "#c89e3e",
+    "oscuro": "#111111",
+    "suave": "#f5f0e6",
+    "anuncios": [
+      {
+        "texto": "10% OFF",
+        "detalle": "pagando por transferencia"
+      },
+      {
+        "texto": "Envío gratis",
+        "detalle": "en compras superiores a $100.000"
+      },
+      {
+        "texto": "Descuentos comprando 2 o más",
+        "detalle": "en prendas seleccionadas"
+      },
+      {
+        "texto": "Local en Palermo",
+        "detalle": "Scalabrini Ortiz 2483"
+      }
+    ],
+    "verDetalles": "Ver detalles",
+    "home": {
+      "portada": {
+        "video": "https://nevux.ar/media/lola-indian/primavera.mp4",
+        "poster": "https://nevux.ar/media/lola-indian/primavera.jpg",
+        "titulo": "Lola",
+        "titulo2": "Primavera verano",
+        "texto": "Lino, vestidos y prendas de la India",
+        "boton": "Ver la colección",
+        "url": "/productos/"
+      },
+      "beneficios": [
+        {
+          "icono": "descuento",
+          "titulo": "10% OFF por transferencia",
+          "texto": "Se descuenta al pagar"
+        },
+        {
+          "icono": "envio",
+          "titulo": "Envío gratis",
+          "texto": "En compras superiores a $100.000"
+        },
+        {
+          "icono": "garantia",
+          "titulo": "Llevando 2 o más",
+          "texto": "Descuento en prendas seleccionadas"
+        },
+        {
+          "icono": "local",
+          "titulo": "Local en Palermo",
+          "texto": "Scalabrini Ortiz 2483"
+        }
+      ],
+      "categoriasTitulo": "Categorías",
+      "categorias": [
+        {
+          "nombre": "Pantalones",
+          "url": "/pantalones/",
+          "foto": "https://dcdn-us.mitiendanube.com/stores/008/128/543/products/d8b55904-edcd-5b73-92d9-361a4a014133-import-5614298c773e93c4d817945227774661-1024-1024.webp"
+        },
+        {
+          "nombre": "Vestidos",
+          "url": "/vestidos/",
+          "foto": "https://dcdn-us.mitiendanube.com/stores/008/128/543/products/e90beaf5-1609-5f05-9b13-ebfa716da619-import-efea5d48f881a7431217944190757357-1024-1024.webp"
+        },
+        {
+          "nombre": "Camperas y tapados",
+          "url": "/camperas-tapados-y-trenchs/",
+          "foto": "https://dcdn-us.mitiendanube.com/stores/008/128/543/products/e89d21ba-e7c1-4bc5-88a5-ae2452683323-catalog-import-1-a602d43929b9718a7c17887939119280-1024-1024.webp"
+        },
+        {
+          "nombre": "Camisas",
+          "url": "/camisas/",
+          "foto": "https://dcdn-us.mitiendanube.com/stores/008/128/543/products/f97606b3-6107-468f-a938-52c58667bf96-catalog-import-1-2cb4eeeb07b0817edd17887938812256-1024-1024.webp"
+        },
+        {
+          "nombre": "Blusas",
+          "url": "/blusas/",
+          "foto": "https://dcdn-us.mitiendanube.com/stores/008/128/543/products/82ffe4a4-5fa2-57b0-af18-086e0817ed32-import-580fe75416e1a774c017944190644417-1024-1024.webp"
+        },
+        {
+          "nombre": "Polleras",
+          "url": "/polleras/",
+          "foto": "https://dcdn-us.mitiendanube.com/stores/008/128/543/products/a7c4651f-b0e7-4a29-a32b-bdef51ee3e52-catalog-import-1-2818544365aa8f033517887939598455-1024-1024.webp"
+        }
+      ],
+      "destacados": {
+        "titulo": "Los más vendidos",
+        "url": "/pantalones/",
+        "cantidad": 6,
+        "sub": "Pantalones de lino y babuchas"
+      },
+      "calidad": {
+        "video": "https://nevux.ar/media/lola-indian/mas-vendido.mp4",
+        "poster": "https://nevux.ar/media/lola-indian/mas-vendido.jpg",
+        "rotulo": "Desde el local",
+        "pregunta": "¿Cuál es el más vendido de la temporada?",
+        "titulo": "El pantalón de lino.",
+        "texto": "Fresco, cómodo y versátil: para armar looks de día y de noche toda la temporada.",
+        "items": [
+          {
+            "titulo": "Lino",
+            "texto": "Prendas frescas y livianas para primavera y verano."
+          },
+          {
+            "titulo": "Muchos modelos",
+            "texto": "Palazzos, rectos, babuchas y estampados, para mujer y hombre."
+          },
+          {
+            "titulo": "Probátelo en el local",
+            "texto": "Te esperamos en Scalabrini Ortiz 2483, Palermo."
+          }
+        ]
+      },
+      "numeros": [
+        {
+          "valor": 0,
+          "contar": "/productos/",
+          "texto": "Prendas en la tienda"
+        },
+        {
+          "valor": 13,
+          "texto": "Categorías"
+        },
+        {
+          "valor": 10,
+          "texto": "% OFF por transferencia"
+        }
+      ],
+      "porQue": {
+        "etiqueta": "Por qué Lola",
+        "titulo": "El estilo de la India, en Palermo.",
+        "texto": "Ropa de lino, estampas y colores para todos los días. Comprá online con envío a todo el país o vení a probártela al local.",
+        "items": [
+          {
+            "icono": "remera",
+            "titulo": "Lino",
+            "texto": "Fresco y cómodo"
+          },
+          {
+            "icono": "envio",
+            "titulo": "Envíos",
+            "texto": "A todo el país"
+          },
+          {
+            "icono": "chat",
+            "titulo": "Atención",
+            "texto": "Por WhatsApp"
+          }
+        ]
+      },
+      "faqEtiqueta": "Ayuda",
+      "faqTitulo": "Preguntas frecuentes",
+      "pedido": {
+        "etiqueta": "Nuevos ingresos",
+        "titulo": "Tu próximo favorito.",
+        "texto": "Pantalones, vestidos, camisas y abrigos. Si buscás un modelo o un talle, escribinos.",
+        "url": "/productos/",
+        "cantidad": 10,
+        "botonTodos": "Ver todos los productos",
+        "urlTodos": "/productos/",
+        "botonWhatsapp": "Consultanos por WhatsApp",
+        "whatsappTexto": "Hola Lola! Quería consultar por una prenda"
+      }
+    },
+    "ficha": {
+      "chip": "Lola Indian Concept",
+      "precioTexto": "Precio",
+      "caja": {
+        "etiqueta": "Transferencia",
+        "titulo": "10% OFF pagando por transferencia",
+        "texto": "Y envío gratis en compras superiores a $100.000."
+      },
+      "confianza": [
+        {
+          "icono": "envio",
+          "titulo": "Envío gratis",
+          "texto": "En compras superiores a $100.000"
+        },
+        {
+          "icono": "descuento",
+          "titulo": "10% OFF",
+          "texto": "Pagando por transferencia"
+        },
+        {
+          "icono": "chat",
+          "titulo": "Atención directa",
+          "texto": "Te asesoramos por WhatsApp"
+        }
+      ],
+      "whatsappTexto": "¿Dudas con el talle?",
+      "descripcionTitulo": "Descripción",
+      "descripcionAbierta": true,
+      "acordeon": [
+        {
+          "titulo": "Envíos y pagos",
+          "texto": "Enviamos a todo el país; en compras superiores a $100.000 el envío es gratis. Pagando por transferencia tenés 10% OFF. También podés pagar con tarjeta con Pago Nube."
+        },
+        {
+          "titulo": "Local",
+          "texto": "Podés venir a probarte la prenda a Scalabrini Ortiz 2483, Palermo."
+        }
+      ],
+      "barraTexto": "Tu prenda",
+      "barraBoton": "Comprar"
+    },
+    "logo": "https://nevux.ar/media/lola-indian/logo.png",
+    "logoAlto": 38,
+    "precios": {
+      "transferencia": 10,
+      "etiquetaPrecio": "Precio",
+      "boton": "Ver más",
+      "pagoEtiqueta": "Tarjeta",
+      "pagoTexto": "Crédito o débito con Pago Nube"
+    }
+  },
+  "ventas": false,
+  "packs": []
+}
