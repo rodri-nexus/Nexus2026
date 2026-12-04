@@ -882,6 +882,8 @@
         Object.keys(o).forEach(function (c) { NEVUX[c] = o[c]; });
       }
     });
+    // Estilo fábrica: la ficha la arma initFabrica (sin packs, urgencia ni secciones extra)
+    if (NEVUX.fabrica && NEVUX.fabrica.ficha) return;
     var root = document.querySelector('#single-product, .js-product-detail');
     if (!root || root.getAttribute('data-nevux')) return;
     // En la home, si el cliente ocultó el producto principal de la plantilla (ocultar), no se arma la ficha ni su barra fija
@@ -1818,7 +1820,12 @@
     original: '<circle cx="12" cy="12" r="5"/><path d="M12 10v2l1.5 1M9 4h6l.5 3M9 20h6l.5-3M8.5 7 9 4M8.5 17 9 20"/>',
     regalo: '<path d="M3 9h18v4H3zM5 13h14v8H5zM12 9v12"/><path d="M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1"/>',
     factura: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
-    caja: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>'
+    caja: '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+    check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+    remera: '<path d="M8 3 3 6l2 4 3-1v12h8V9l3 1 2-4-5-3c0 2-1.8 3-4 3S8 5 8 3z"/>',
+    pedido: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/>',
+    local: '<path d="M4 9h16v11H4zM3 9l2-5h14l2 5M10 20v-5h4v5"/>'
   };
   function icono(k) {
     return ICONOS[k] ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">' + ICONOS[k] + '</svg>' : hEsc(k || '✓');
@@ -4686,6 +4693,738 @@
     if (!poner()) { var k = 0, iv = setInterval(function () { if (poner() || ++k > 20) clearInterval(iv); }, 500); }
   }
 
+  // ===== ESTILO FÁBRICA (config.fabrica) =====
+  // Inicio y ficha con la estructura de badboyindustry.com.ar (ver docs/referencias/badboy-*.md), escritos desde cero:
+  // barra de anuncios que rota, portada fija que tapa la sección blanca (cortina), carrusel de beneficios con barra de progreso,
+  // categorías que aparecen al bajar, destacados, sección de calidad, números que cuentan, "por qué" oscuro, preguntas y "armá tu pedido".
+  // Todo con datos reales de la tienda (productos y precios se leen de sus páginas).
+  function initFabrica() {
+    var F = NEVUX.fabrica;
+    if (!F || !window.LS) return;
+    var M = NEVUX.marca || {}, AC = F.acento || NEVUX.color || '#111', NG = F.oscuro || M.oscuro || '#111', SU = F.suave || '#eef2f6';
+    var ACT = luz(AC) > 0.45 ? '#111' : '#fff';
+    if (!document.querySelector('#nvx-archivo')) {
+      var lk = document.createElement('link'); lk.id = 'nvx-archivo'; lk.rel = 'stylesheet';
+      lk.href = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,700..900&family=Inter:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(lk);
+    }
+    var TIT = 'Archivo,Inter,system-ui,sans-serif', TXT = 'Inter,system-ui,sans-serif';
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var wa = function (t) { return NEVUX.whatsapp ? 'https://wa.me/' + NEVUX.whatsapp + '?text=' + encodeURIComponent(t || 'Hola! Tengo una consulta') : '#'; };
+    var flecha = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    var waIco = '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.2-1.2-.2-.2-.5-.3z"/></svg>';
+
+    // Aparecer al bajar: cada elemento .fk-rv se muestra cuando asoma, una sola vez
+    var io = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('fk-on'); io.unobserve(e.target); if (e.target._fk) e.target._fk(); } });
+    }, { threshold: .12, rootMargin: '0px 0px -6% 0px' }) : null;
+    var revelar = function (root) {
+      [].forEach.call((root || document).querySelectorAll('.fk-rv:not(.fk-obs)'), function (el) {
+        el.classList.add('fk-obs');
+        if (io) io.observe(el); else { el.classList.add('fk-on'); if (el._fk) el._fk(); }
+      });
+    };
+
+    hCss('nvx-fk-css',
+      '.fk,.fk-anu,body.fk-f{--fk-n:' + NG + ';--fk-a:' + AC + ';--fk-s:' + SU + '}' +
+      '.fk{font-family:' + TXT + ';color:#111;background:#fff;position:relative}.fk *{box-sizing:border-box}' +
+      '.fk a{text-decoration:none!important}' +
+      '.fk-t{font-family:' + TIT + ';font-stretch:125%;font-weight:900;text-transform:uppercase;letter-spacing:-.005em;line-height:1.02;margin:0}' +
+      '.fk-eb{font:800 11px/1.2 ' + TXT + ';letter-spacing:.2em;text-transform:uppercase;color:#7c7c7c;text-align:center;margin:0 0 8px}' +
+      '.fk-sec{padding:44px 18px}.fk-in{max-width:1100px;margin:0 auto}' +
+      '.fk-h2{font-size:clamp(19px,5.4vw,30px);margin-bottom:16px}.fk-c{text-align:center}' +
+      '.fk-p{font-size:15px;line-height:1.55;color:#555;margin:0 auto 22px;max-width:560px}' +
+      // Reveal genérico: sube y aparece; los títulos pasan de gris a negro
+      '.fk-rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1),color .6s ease}' +
+      '.fk-rv.fk-on{opacity:1;transform:none}.fk-t.fk-rv{color:#bdbdbd}.fk-t.fk-rv.fk-on{color:inherit}' +
+      // Barra de anuncios que rota (entra de abajo hacia arriba)
+      '.fk-anu{background:var(--fk-n);color:#fff;height:32px;overflow:hidden;text-align:center;font:700 10.5px/32px ' + TXT + ';letter-spacing:.1em;text-transform:uppercase;position:relative;z-index:60}' +
+      '.fk-anu span{display:block;animation:fkAnu .5s ease}.fk-anu em{font-style:normal;font-weight:500;opacity:.75;text-transform:none;letter-spacing:.02em}' +
+      '@keyframes fkAnu{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}' +
+      // Portada fija (cortina)
+      '.fk-hero{position:sticky;top:var(--fk-hh,0px);z-index:1;height:min(74vh,640px);min-height:440px;overflow:hidden;background:var(--fk-n);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 16px 34px}' +
+      '.fk-hero video,.fk-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}' +
+      '.fk-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 25%,rgba(0,0,0,.55) 55%,rgba(0,0,0,.9))}' +
+      '.fk-hero>div{position:relative;z-index:2}' +
+      '.fk-hero h1{font-size:clamp(44px,13.4vw,104px);line-height:.9;color:#fff}.fk-hero h1 small{display:block;font-size:.58em;line-height:.98}' +
+      '.fk-hero p{margin:14px 0 18px;font:700 11px/1.4 ' + TXT + ';letter-spacing:.22em;text-transform:uppercase}' +
+      '.fk-bw{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#111!important;border-radius:6px;padding:14px 22px;font:800 12px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase}' +
+      '.fk-tapa{position:relative;z-index:2;background:#fff;box-shadow:0 -14px 30px rgba(0,0,0,.28)}' +
+      // Beneficios: carrusel con barra de progreso
+      '.fk-ben{padding:18px 0 4px}' +
+      '.fk-pr{position:relative;height:4px;margin:0 18px 14px;background:var(--fk-n);border-radius:2px;overflow:hidden}' +
+      '.fk-pr i{position:absolute;top:0;bottom:0;background:var(--fk-a);border-radius:2px;transition:left .55s cubic-bezier(.65,0,.35,1)}' +
+      '.fk-br{overflow:hidden}.fk-brr{display:flex;gap:12px;transition:transform .55s cubic-bezier(.65,0,.35,1);padding-left:14%}' +
+      '.fk-bc{flex:0 0 72%;min-height:120px;background:var(--fk-n);color:#fff;border-radius:6px;border-top:3px solid var(--fk-a);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:5px;padding:14px}' +
+      '.fk-bc svg{width:24px;height:24px;color:var(--fk-a)}.fk-bc b{font:900 15px/1.1 ' + TIT + ';font-stretch:125%;text-transform:uppercase}.fk-bc small{font-size:11.5px;color:rgba(255,255,255,.7)}' +
+      '@media(min-width:768px){.fk-bc{flex-basis:30%}.fk-brr{padding-left:35%}}' +
+      // Categorías
+      '.fk-g2{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}@media(min-width:768px){.fk-g2{grid-template-columns:repeat(3,1fr)}}' +
+      '.fk-cat{display:block;color:#111!important;opacity:0;transform:translateY(22px) scale(.84);transform-origin:50% 60%;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}' +
+      '.fk-cat:nth-child(2n){transition-delay:.12s}.fk-cat.fk-on{opacity:1;transform:none}' +
+      '.fk-cat .f{aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:#ececec}.fk-cat img{width:100%;height:100%;object-fit:cover;display:block}' +
+      '.fk-cat .n{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:8px;font:900 11px/1.2 ' + TIT + ';font-stretch:112%;letter-spacing:.04em;text-transform:uppercase}' +
+      // Tarjeta de producto
+      '.fk-pc{display:flex;flex-direction:column;border:1px solid #e6e6e6;border-radius:12px;padding:6px;background:#fff;color:#111!important}' +
+      '.fk-pc .f{position:relative;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#f1f1f1}.fk-pc img{width:100%;height:100%;object-fit:cover;display:block}' +
+      '.fk-pc .off{position:absolute;left:8px;top:8px;background:var(--fk-n);color:#fff;border-radius:4px;padding:4px 7px;font:800 10px/1 ' + TXT + ';letter-spacing:.08em}' +
+      '.fk-pc .nm{margin:10px 4px 6px;font:700 12px/1.3 ' + TXT + ';letter-spacing:.04em;text-transform:uppercase;min-height:31px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+      '.fk-pc .pr{margin:0 4px;font:800 16px/1.2 ' + TXT + '}.fk-pc .pr s{font-size:11.5px;font-weight:500;color:#999;margin-left:6px}' +
+      '.fk-pc .sb{margin:3px 4px 10px;font:700 9.5px/1.3 ' + TXT + ';letter-spacing:.12em;text-transform:uppercase;color:#777}' +
+      '.fk-pc .vd{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--fk-n);color:#fff;border-radius:999px;padding:12px 8px;font:800 10.5px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase}' +
+      '.fk-g2 .fk-pc{opacity:0;transform:translateY(22px) scale(.9);transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1)}.fk-g2 .fk-pc:nth-child(2n){transition-delay:.12s}.fk-g2 .fk-pc.fk-on{opacity:1;transform:none}' +
+      // Calidad
+      '.fk-cal{background:var(--fk-s)}.fk-cal .md{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/5;background:#ddd;max-width:520px}' +
+      '.fk-cal .md video,.fk-cal .md img{width:100%;height:100%;object-fit:cover;display:block}' +
+      '.fk-cal .md b{position:absolute;left:12px;bottom:10px;color:#fff;font:900 22px/1 ' + TIT + ';font-stretch:125%;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.5)}' +
+      '.fk-cal .tx{margin-top:22px}.fk-pill{display:inline-block;background:var(--fk-n);color:#fff;border-radius:4px;padding:9px 12px;font:700 11px/1.2 ' + TXT + ';margin-bottom:14px}' +
+      '.fk-cal .fk-p{margin:12px 0 20px;text-align:left}' +
+      '.fk-it{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid #e3e6ea;border-radius:10px;padding:16px;margin-bottom:12px}' +
+      '.fk-it i{flex:none;width:28px;height:28px;border-radius:50%;background:var(--fk-a);color:' + ACT + ';display:flex;align-items:center;justify-content:center}.fk-it i svg{width:15px;height:15px}' +
+      '.fk-it b{display:block;font:900 14px/1.15 ' + TIT + ';font-stretch:118%;text-transform:uppercase}.fk-it p{margin:5px 0 0;font-size:13.5px;line-height:1.45;color:#666}' +
+      '.fk-it.fk-rv:nth-child(2){transition-delay:.1s}.fk-it.fk-rv:nth-child(3){transition-delay:.2s}' +
+      '@media(min-width:900px){.fk-cal .fk-in{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.fk-cal .tx{margin:0}}' +
+      // Números que cuentan
+      '.fk-nums{display:grid;grid-template-columns:repeat(var(--n,4),1fr);border-top:1px solid #eee;border-bottom:1px solid #eee;padding:26px 6px}' +
+      '.fk-nums div{text-align:center;padding:0 4px;border-left:1px solid #eee}.fk-nums div:first-child{border-left:0}' +
+      '.fk-nums b{display:block;font:900 clamp(22px,6.6vw,34px)/1 ' + TIT + ';font-stretch:112%;font-variant-numeric:tabular-nums}.fk-nums b sup{font-size:.45em;margin-left:2px}' +
+      '.fk-nums small{display:block;margin-top:7px;font:700 9.5px/1.3 ' + TXT + ';letter-spacing:.12em;text-transform:uppercase;color:#666}' +
+      // Por qué (oscuro)
+      '.fk-why{background:var(--fk-n);color:#fff}.fk-why .fk-eb{color:var(--fk-a)}.fk-why .fk-p{color:rgba(255,255,255,.75)}.fk-why .fk-t.fk-rv{color:rgba(255,255,255,.3)}.fk-why .fk-t.fk-rv.fk-on{color:#fff}' +
+      '.fk-wc{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px}@media(max-width:380px){.fk-wc{gap:6px}}' +
+      '.fk-w{background:#fff;color:#111;border-radius:10px;padding:10px 8px 16px;text-align:center;position:relative;opacity:.25;transform:scale(.94);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1)}' +
+      '.fk-w.fk-on{opacity:1;transform:none}.fk-w:nth-child(2){transition-delay:.25s}.fk-w:nth-child(3){transition-delay:.5s}.fk-w:nth-child(4){transition-delay:.75s}' +
+      '.fk-w small{position:absolute;left:9px;top:7px;font:700 9px/1 ' + TXT + ';color:#999}' +
+      '.fk-w .ic{position:relative;width:44px;height:44px;margin:14px auto 10px;display:flex;align-items:center;justify-content:center}.fk-w .ic svg.i{width:19px;height:19px}' +
+      '.fk-w .ic svg.r{position:absolute;inset:0;width:44px;height:44px;transform:rotate(-90deg)}.fk-w .ic circle{fill:none;stroke:#cfcfcf;stroke-width:1.5;stroke-dasharray:132;stroke-dashoffset:132;transition:stroke-dashoffset 1.1s ease .2s}' +
+      '.fk-w.fk-on .ic circle{stroke-dashoffset:0}' +
+      '.fk-w b{display:block;font:900 11px/1.15 ' + TIT + ';font-stretch:112%;text-transform:uppercase}.fk-w p{margin:6px 0 0;font-size:11px;line-height:1.35;color:#666}' +
+      // Preguntas
+      '.fk-faq{background:var(--fk-s)}.fk-q{max-width:760px;margin:0 auto}' +
+      '.fk-q details{background:#fff;border:1px solid #e3e6ea;border-radius:8px;margin-bottom:10px}' +
+      '.fk-q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:17px 16px;font:600 14.5px/1.35 ' + TXT + '}' +
+      '.fk-q summary::-webkit-details-marker{display:none}.fk-q summary i{flex:none;width:28px;height:28px;border-radius:50%;background:#eceff2;display:flex;align-items:center;justify-content:center;font:400 20px/1 ' + TXT + ';font-style:normal;transition:transform .3s}' +
+      '.fk-q details[open] summary i{transform:rotate(45deg)}.fk-q details div{padding:0 16px 16px;font-size:14px;line-height:1.55;color:#555}' +
+      // Armá tu pedido: carrusel que avanza solo
+      '.fk-car{overflow:hidden;margin:0 -18px 22px}.fk-carr{display:flex;gap:12px;padding:0 18px;will-change:transform}' +
+      '.fk-carr .fk-pc{flex:0 0 42%;max-width:220px}.fk-carr .fk-pc .vd{display:none}.fk-carr .fk-pc .sb{display:none}' +
+      '.fk-bb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:520px;margin:0 auto 12px;border-radius:6px;padding:16px;font:800 12.5px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase}' +
+      '.fk-bb.n{background:var(--fk-n);color:#fff!important}.fk-bb.w{background:#fff;color:#111!important;border:1.5px solid var(--fk-n)}.fk-bb.w svg{color:#25d366}' +
+      // Tarjetas de producto de la tienda (listados y "productos similares")
+      'body.fk-f .js-item-product .item-name,body.fk-f .js-item-product .js-item-name{font:700 12px/1.3 ' + TXT + '!important;letter-spacing:.04em;text-transform:uppercase}' +
+      'body.fk-f .js-item-product .item-price,body.fk-f .js-item-product .js-price-display{font:800 16px/1.2 ' + TXT + '!important;color:#111!important}' +
+      'body.fk-f .js-item-product .item-image,body.fk-f .js-item-product .item-image-container{border-radius:8px;overflow:hidden}' +
+      'body.fk-f .fk-vd{display:flex;align-items:center;justify-content:center;gap:8px;margin:10px 0 4px;background:var(--fk-n);color:#fff!important;border-radius:999px;padding:12px 8px;font:800 10.5px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase;text-decoration:none!important}' +
+      'body.fk-f .js-item-product{border:1px solid #e6e6e6;border-radius:12px;padding:6px!important;background:#fff}' +
+      'body.fk-f h1,body.fk-f h2.h1,body.fk-f .h1{font-family:' + TIT + '!important;font-stretch:125%;font-weight:900!important;text-transform:uppercase;letter-spacing:-.005em}' +
+      '@media (prefers-reduced-motion: reduce){.fk-rv,.fk-cat,.fk-pc,.fk-w{opacity:1!important;transform:none!important;transition:none!important}}');
+    document.body.classList.add('fk-f');
+
+    // Cabecera oscura con el logo de la marca, menú, buscar (lupa que abre el buscador) y carrito, como en la referencia
+    var hdr0 = document.querySelector('header.js-head-main, .js-head-main, header');
+    if (F.logo && hdr0) {
+      hCss('nvx-fk-hdr-css',
+        'body.fk-f .js-head-main,body.fk-f .head-main{background:var(--fk-n)!important;border:0!important;box-shadow:none!important}' +
+        'body.fk-f .js-head-main .btn-utility,body.fk-f .js-head-main .btn-utility svg,body.fk-f .js-head-main .cart-summary{color:#fff!important;fill:#fff!important}' +
+        'body.fk-f .js-head-main .js-cart-widget-amount,body.fk-f .js-head-main .badge{background:var(--fk-a)!important;color:' + ACT + '!important;border-radius:999px!important;min-width:16px;height:16px;padding:0 4px!important;font:800 10px/16px ' + TXT + '!important;text-align:center;border:0!important}' +
+        'body.fk-f .js-head-main .logo-img{height:' + (F.logoAlto || 44) + 'px!important;width:auto!important;max-width:170px;object-fit:contain}' +
+        'body.fk-f .js-head-main .head-logo-row{padding-top:8px!important;padding-bottom:8px!important}' +
+        '@media(max-width:767px){body.fk-f .js-head-main .js-search-utility{position:absolute!important;left:0;right:0;top:100%;padding:8px 15px;background:var(--fk-n);display:none}' +
+        'body.fk-f .js-head-main.fk-bus .js-search-utility{display:block}}' +
+        '.fk-lupa{background:none;border:0;padding:0 0 0 14px;color:#fff;line-height:0}@media(min-width:768px){.fk-lupa{display:none}}');
+      var lg = hdr0.querySelector('.logo-img, #logo img, .js-logo-container img');
+      if (lg) { lg.src = F.logo; lg.removeAttribute('srcset'); lg.removeAttribute('data-srcset'); }
+      var cart0 = hdr0.querySelector('#ajax-cart');
+      if (cart0 && !hdr0.querySelector('.fk-lupa')) {
+        cart0.parentNode.insertAdjacentHTML('beforebegin', '<button type="button" class="fk-lupa" aria-label="Buscar"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>');
+        hdr0.querySelector('.fk-lupa').addEventListener('click', function () { hdr0.classList.toggle('fk-bus'); var q = hdr0.querySelector('.js-search-utility input[type=search], .js-search-utility input'); if (q && hdr0.classList.contains('fk-bus')) q.focus(); });
+      }
+    }
+
+    // Barra de anuncios arriba de la cabecera (en todas las páginas)
+    var hoy = Date.now();
+    var anuncios = (F.anuncios || []).filter(function (a) {
+      return !a.desde && !a.hasta || ((!a.desde || hoy >= Date.parse(a.desde)) && (!a.hasta || hoy <= Date.parse(a.hasta)));
+    });
+    var hdr = document.querySelector('header.js-head-main, .js-head-main, header');
+    if (anuncios.length && hdr && !document.querySelector('.fk-anu')) {
+      var txtA = function (a) { return typeof a === 'string' ? hEsc(a) : hEsc(a.texto) + (a.detalle ? ' <em>· ' + hEsc(a.detalle) + '</em>' : ''); };
+      hdr.insertAdjacentHTML('beforebegin', '<div class="fk-anu"><span>' + txtA(anuncios[0]) + '</span></div>');
+      var bar = document.querySelector('.fk-anu'), ai = 0;
+      if (anuncios.length > 1) setInterval(function () { ai = (ai + 1) % anuncios.length; bar.innerHTML = '<span>' + txtA(anuncios[ai]) + '</span>'; }, 3500);
+    }
+
+    // Cajas de precio en las tarjetas (como Wess, en los colores de la tienda): precio, transferencia, cuotas sin interés y "Ver más".
+    // Solo datos reales: transferencia y cuotas salen de la tienda (o de fabrica.precios); si no hay, esa caja no va.
+    var PRC = F.precios ? (F.precios === true ? {} : F.precios) : null;
+    var datosVar = function (c) {
+      var r = { sin: 0, tr: 0 };
+      try {
+        var dv = c.hasAttribute('data-variants') ? c : c.querySelector('[data-variants]'), v = dv && JSON.parse(dv.getAttribute('data-variants'))[0];
+        if (!v) {
+          var pe = c.querySelector('.js-price-display, .item-price'), ce = c.querySelector('.js-compare-price-display, .price-compare');
+          r.precio = pe ? hNum(pe.textContent) : 0; r.antes = ce && ce.textContent.trim() ? hNum(ce.textContent) : 0;
+          return r;
+        }
+        r.precio = v.price_number; r.antes = v.compare_at_price_number || 0;
+        if (v.price_with_payment_discount_short) { var pd = hNum(v.price_with_payment_discount_short); if (pd && pd < v.price_number) r.tr = Math.round((1 - pd / v.price_number) * 100); }
+        var inst = typeof v.installments_data === 'string' ? JSON.parse(v.installments_data) : v.installments_data;
+        if (inst && typeof inst === 'object') Object.keys(inst).forEach(function (g) { Object.keys(inst[g] || {}).forEach(function (n) { if (inst[g][n].without_interests && +n > r.sin) r.sin = +n; }); });
+      } catch (e) {}
+      return r;
+    };
+    // Etiqueta de descuento propia (reemplaza la de Tiendanube): se calcula con el precio y el precio anterior reales
+    var offBadge = function (precio, antes) {
+      var o = antes > precio && precio ? Math.round((1 - precio / antes) * 100) : 0;
+      return o >= 1 && o <= 90 ? '<span class="fk-off"><i>-' + o + '%</i><em>OFF</em></span>' : '';
+    };
+    if (PRC) hCss('nvx-fk-cj-css',
+      '.fk-cj{display:flex;flex-direction:column;gap:7px;margin:10px 0 2px;font-family:' + TXT + ';text-align:left}' +
+      '.fk-cj .bx{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;border-radius:12px;padding:9px 10px;border:1.5px solid #e4e4e4;background:#fff;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}' +
+      '.fk-on .fk-cj .bx,.fk-cj.fk-on .bx{opacity:1;transform:none}.fk-cj .bx:nth-child(2){transition-delay:.09s}.fk-cj .bx:nth-child(3){transition-delay:.18s}' +
+      '.fk-cj .bx:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-18deg);pointer-events:none}' +
+      '.fk-on .fk-cj .bx:after,.fk-cj.fk-on .bx:after{animation:fkSh 1.1s .4s ease forwards}@keyframes fkSh{to{left:130%}}' +
+      '.fk-cj .ic{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--fk-s);color:var(--fk-n)}.fk-cj .ic svg{width:16px;height:16px}' +
+      '.fk-cj .bx>div{min-width:0}.fk-cj small{display:block;font:700 9px/1.25 ' + TXT + ';letter-spacing:.13em;text-transform:uppercase;color:#8a8a8a}' +
+      '.fk-cj b{display:block;margin-top:2px;font:900 clamp(16px,4.6vw,20px)/1.05 ' + TIT + ';font-stretch:112%;color:#111;letter-spacing:-.01em;font-variant-numeric:tabular-nums}.fk-cj b{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:5px}.fk-cj s{font:500 11px ' + TXT + ';color:#9a9a9a}' +
+      '.fk-cj .tr{border-color:var(--fk-a);background:var(--fk-s)}.fk-cj .tr .ic{background:var(--fk-a);color:' + ACT + '}.fk-cj .tr small{color:#6f5c45}' +
+      '.fk-cj .cu{flex-direction:column;align-items:stretch;gap:0;border-color:var(--fk-n);background:var(--fk-n)}.fk-cj .cu .r{display:flex;align-items:center;gap:10px}' +
+      '.fk-cj .cu .ic{background:transparent;border:1.5px solid var(--fk-a);color:var(--fk-a)}.fk-cj .cu small{color:var(--fk-a)}.fk-cj .cu b{color:#fff;font-size:clamp(14px,4vw,17px);line-height:1.12}' +
+      '.fk-cj .lg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,.14)}' +
+      '.fk-cj .lg span{display:grid;place-items:center;height:21px;background:#fff;border-radius:4px}.fk-cj .lg svg{height:12px;width:auto;max-width:90%}' +
+      '.fk-cj .vm{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:3px;background:var(--fk-n);color:#fff!important;border-radius:10px;padding:13px 8px;font:800 11px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase;transition:background .25s,color .25s}' +
+      '.fk-cj .vm svg{transition:transform .25s}.fk-pc:hover .fk-cj .vm,.fk-cj .vm:hover{background:var(--fk-a);color:' + ACT + '!important}.fk-pc:hover .fk-cj .vm svg,.fk-cj .vm:hover svg{transform:translateX(4px)}' +
+      '.fk-pc:has(.fk-cj) .pr,.fk-pc:has(.fk-cj) .vd{display:none}' +
+      // Etiqueta de descuento propia
+      'body.fk-f [data-store="product-item-offer-label"]{display:none!important}' +
+      '.fk-off{position:absolute;left:8px;top:8px;z-index:6;display:inline-flex;align-items:baseline;gap:4px;background:var(--fk-n);border-radius:7px;padding:6px 8px 5px;box-shadow:0 6px 14px -6px rgba(0,0,0,.45);overflow:hidden;pointer-events:none}' +
+      '.fk-off i{font:900 13.5px/1 ' + TIT + ';font-stretch:112%;font-style:normal;color:var(--fk-a);letter-spacing:-.01em}.fk-off em{font:800 8.5px/1 ' + TXT + ';font-style:normal;letter-spacing:.16em;color:#fff}' +
+      '.fk-off:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:fkOf 3.2s 1s ease-in-out infinite}@keyframes fkOf{0%,60%{left:-70%}100%{left:140%}}' +
+      'body.fk-f [data-store^="product-image"]{position:relative}body.fk-f [data-store^="product-image"]>.fk-off{left:14px;top:14px;padding:8px 11px 7px}body.fk-f [data-store^="product-image"]>.fk-off i{font-size:17px}' +
+      // Tarjetas de la categoría: mismo alto, misma foto 4:5 y cajas abajo
+      'body.fk-f .js-item-product{display:flex!important;flex-direction:column}body.fk-f .js-item-product>.js-item-info-container{flex:none}body.fk-f .js-item-product>.fk-cj{flex:1}body.fk-f .js-item-product>.fk-cj>.vm{margin-top:auto}' +
+      'body.fk-f .js-item-product .js-item-image-padding{padding-bottom:125%!important}body.fk-f .js-item-product .js-item-image-padding img{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important}' +
+      'body.fk-f .js-item-product .item-description{padding:10px 4px 4px!important}body.fk-f .js-item-product .js-item-name{min-height:31px;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px!important;opacity:1!important;color:#111!important}' +
+      '.fk-cj .cs b{font-size:15px}.fk-cj .wq{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--fk-n);background:#fff;color:#111!important;font:800 10px/1.2 ' + TXT + ';letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:13px 8px}.fk-cj .wq svg{flex:none;color:#25d366}' +
+      // Carrusel: tarjeta compacta, sin huecos
+      '.fk-pc .mn{display:none}.fk-carr .fk-pc .fk-cj,.fk-carr .fk-pc .pr{display:none!important}.fk-carr .fk-pc .mn{display:flex;flex-direction:column;gap:6px;margin:0 4px 4px;flex:1}' +
+      '.fk-pc .mn .mp small{display:block;font:700 8.5px/1 ' + TXT + ';letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a}.fk-pc .mn .mp b{font:900 18px/1.2 ' + TIT + ';font-stretch:112%}.fk-pc .mn .mp s{margin-left:6px;font-size:11px;color:#9a9a9a}' +
+      '.fk-pc .mn .mt{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--fk-s);border:1px solid var(--fk-a);border-radius:8px;padding:7px 8px}.fk-pc .mn .mt span{font:800 8.5px/1.1 ' + TXT + ';letter-spacing:.1em;text-transform:uppercase;color:#6f5c45}.fk-pc .mn .mt b{font:900 14px/1 ' + TIT + ';font-stretch:112%}' +
+      '.fk-pc .mn .mc{font:500 11px/1.35 ' + TXT + ';color:#666}.fk-pc .mn .mc b{color:#111}' +
+      '.fk-pc .mn .mv{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--fk-n);color:#fff;border-radius:8px;padding:11px 6px;font:800 10px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase}' +
+      '.fk-carr{align-items:stretch}.fk-carr .fk-pc .nm{min-height:31px}' +
+      // Pie de página en los colores del diseño
+      'body.fk-f footer.js-footer,body.fk-f footer.js-footer .footer-colors,body.fk-f footer.footer-colors{background:var(--fk-n)!important;color:#d9d4cc!important;border-top:3px solid var(--fk-a)}' +
+      'body.fk-f footer.js-footer a,body.fk-f footer.js-footer .footer-menu-link{color:#f1eee9!important;text-decoration:none!important;transition:color .2s}body.fk-f footer.js-footer a:hover{color:var(--fk-a)!important}' +
+      'body.fk-f footer.js-footer svg{fill:var(--fk-a)!important;color:var(--fk-a)!important}' +
+      'body.fk-f footer.js-footer input[type=email],body.fk-f footer.js-footer input[type=text]{background:transparent!important;border:1.5px solid rgba(203,181,156,.55)!important;border-radius:8px!important;color:#fff!important}' +
+      'body.fk-f footer.js-footer input::placeholder{color:#bdb5aa!important}body.fk-f footer.js-footer input[type=submit],body.fk-f footer.js-footer .btn-link{color:var(--fk-a)!important;font-weight:800!important}' +
+      'body.fk-f footer.js-footer .footer-legal,body.fk-f footer.js-footer .js-footer-legal{background:#0b0b0b!important;color:#9a948b!important}body.fk-f footer.js-footer .footer-legal a{color:#d9d4cc!important}' +
+      'body.fk-f footer.js-footer .powered-by-logo svg,body.fk-f footer.js-footer .footer-legal svg{fill:#d9d4cc!important}' +
+      '.js-item-product:has(.fk-cj) .item-price-container,.js-item-product:has(.fk-cj) .js-price-display,.js-item-product:has(.fk-cj) .js-compare-price-display,.js-item-product:has(.fk-cj) .fk-vd{display:none!important}' +
+      '@media (prefers-reduced-motion:reduce){.fk-cj .bx{opacity:1;transform:none;transition:none}.fk-cj .bx:after{animation:none!important}}');
+    var cajas = function (p, href) {
+      if (!PRC || !p.precio) return '';
+      var IC_L = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="8" cy="8" r="1.5"/></svg>';
+      var IC_T = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>';
+      var IC_C = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>';
+      var tr = PRC.transferencia || p.tr || 0, sin = PRC.cuotas || p.sin || 0, MP = NEVUX.mediosDePago || [];
+      var h = '<div class="bx ls"><span class="ic">' + IC_L + '</span><div><small>' + hEsc(PRC.etiquetaPrecio || 'Precio') + '</small><b>' + hMoney(p.precio) + (p.antes > p.precio ? '<s>' + hMoney(p.antes) + '</s>' : '') + '</b></div></div>';
+      if (tr > 0) h += '<div class="bx tr"><span class="ic">' + IC_T + '</span><div><small>Transferencia · ' + tr + '% OFF</small><b>' + hMoney(Math.round(p.precio * (1 - tr / 100))) + '</b></div></div>';
+      var logos = MP.length ? '<div class="lg">' + MP.slice(0, 6).map(function (m) { return '<span title="' + hEsc(nombrePago(m)) + '">' + (LOGOS_PAGO[String(m).toUpperCase().replace(/\s+/g, '')] || hEsc(m)) + '</span>'; }).join('') + '</div>' : '';
+      if (sin > 1) h += '<div class="bx cu"><div class="r"><span class="ic">' + IC_C + '</span><div><small>' + sin + ' cuotas sin interés</small><b>' + hMoney(Math.round(p.precio / sin)) + '</b></div></div>' + logos + '</div>';
+      else if (PRC.pagoTexto) h += '<div class="bx cu"><div class="r"><span class="ic">' + IC_C + '</span><div><small>' + hEsc(PRC.pagoEtiqueta || 'Medios de pago') + '</small><b style="font-size:13.5px;line-height:1.2">' + hEsc(PRC.pagoTexto) + '</b></div></div>' + logos + '</div>';
+      var bt = hEsc(PRC.boton || 'Ver más') + ' ' + flecha;
+      return '<div class="fk-cj">' + h + (href ? '<a class="vm" href="' + hEsc(href) + '">' + bt + '</a>' : '<span class="vm">' + bt + '</span>') + '</div>';
+    };
+    // Tarjetas de la tienda (listados, similares): botón "Ver detalles"
+    var verDet = function () {
+      [].forEach.call(document.querySelectorAll('.js-item-product:not(.fk-vdo)'), function (c) {
+        if (c.closest('.fk')) return;
+        c.classList.add('fk-vdo');
+        var a = c.querySelector('a[href*="/productos/"]');
+        var dv0 = datosVar(c), imc = c.querySelector('.item-image, .js-product-item-image-container-private');
+        if (imc) imc.insertAdjacentHTML('beforeend', offBadge(dv0.precio, dv0.antes));
+        if (a && PRC && !dv0.precio) {
+          var nm0 = c.querySelector('.js-item-name');
+          c.insertAdjacentHTML('beforeend', '<div class="fk-cj fk-rv"><div class="bx ls cs"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><small>Precio</small><b>A consultar</b></div></div>' +
+            (NEVUX.whatsapp ? '<a class="bx wq" target="_blank" rel="noopener" href="' + wa('Hola! Quería consultar el precio de ' + (nm0 ? nm0.textContent.trim() : 'una camiseta')) + '">' + waIco + '<span>Consultar por WhatsApp</span></a>' : '') +
+            '<a class="vm" href="' + hEsc(a.getAttribute('href')) + '">' + hEsc(PRC.boton || 'Ver más') + ' ' + flecha + '</a></div>');
+          revelar(c); return;
+        }
+        if (a && PRC) { var dvp = dv0; if (dvp.precio) { c.insertAdjacentHTML('beforeend', cajas(dvp, a.getAttribute('href'))); var cj = c.querySelector('.fk-cj'); cj.classList.add('fk-rv'); revelar(c); return; } }
+        if (a) c.insertAdjacentHTML('beforeend', '<a class="fk-vd" href="' + a.getAttribute('href') + '">' + hEsc(F.verDetalles || 'Ver detalles') + ' ' + flecha + '</a>');
+      });
+    };
+    verDet();
+    if ('MutationObserver' in window) { var tv; new MutationObserver(function () { clearTimeout(tv); tv = setTimeout(verDet, 300); }).observe(document.body, { childList: true, subtree: true }); }
+
+    // Productos reales de una página de categoría de la tienda
+    var leerProductos = function (url, cant) {
+      return fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (txt) {
+        var doc = new DOMParser().parseFromString(txt, 'text/html');
+        return [].slice.call(doc.querySelectorAll('.js-item-product')).slice(0, cant || 6).map(function (c) {
+          var a = c.querySelector('a[href*="/productos/"]'), im = c.querySelector('img');
+          var ss = im && (im.getAttribute('data-srcset') || im.getAttribute('srcset') || '');
+          var foto = im ? (ss ? ss.split(',').pop().trim().split(' ')[0] : im.getAttribute('data-src') || im.getAttribute('src')) : '';
+          var nm = c.querySelector('.js-item-name, .item-name');
+          var pr = c.querySelector('.js-price-display, .item-price'), cp = c.querySelector('.js-compare-price-display, .price-compare');
+          var dv = datosVar(c);
+          return { url: a ? a.getAttribute('href') : '#', foto: (foto || '').replace(/^\/\//, 'https://'), nombre: nm ? nm.textContent.trim() : (a && a.getAttribute('title')) || '',
+            precio: pr ? hNum(pr.textContent) : 0, antes: cp && cp.textContent.trim() ? hNum(cp.textContent) : 0, sin: dv.sin, tr: dv.tr };
+        }).filter(function (p) { return p.nombre && p.precio; });
+      });
+    };
+    // Versión compacta de las cajas para tarjetas angostas (carrusel): precio, transferencia y cuotas
+    var mini = function (p) {
+      if (!PRC || !p.precio) return '';
+      var tr = PRC.transferencia || p.tr || 0, sin = PRC.cuotas || p.sin || 0;
+      return '<div class="mn"><div class="mp"><small>' + hEsc(PRC.etiquetaPrecio || 'Precio') + '</small><b>' + hMoney(p.precio) + '</b>' + (p.antes > p.precio ? '<s>' + hMoney(p.antes) + '</s>' : '') + '</div>' +
+        (tr > 0 ? '<div class="mt"><span>Transferencia</span><b>' + hMoney(Math.round(p.precio * (1 - tr / 100))) + '</b></div>' : '') +
+        (sin > 1 ? '<div class="mc">' + sin + ' cuotas sin interés de <b>' + hMoney(Math.round(p.precio / sin)) + '</b></div>' : '') +
+        '<span class="mv">' + hEsc(PRC.boton || 'Ver más') + ' ' + flecha + '</span></div>';
+    };
+    var tarjeta = function (p, sub) {
+      var off = p.antes > p.precio ? Math.round((1 - p.precio / p.antes) * 100) : 0;
+      return '<a class="fk-pc" href="' + hEsc(p.url) + '"><div class="f"><img src="' + hEsc(p.foto) + '" alt="' + hEsc(p.nombre) + '" loading="lazy">' +
+        offBadge(p.precio, p.antes) + '</div><div class="nm">' + hEsc(p.nombre) + '</div>' +
+        '<div class="pr">' + hMoney(p.precio) + (off ? '<s>' + hMoney(p.antes) + '</s>' : '') + '</div>' + mini(p) + (sub ? '<div class="sb">' + hEsc(sub) + '</div>' : '') + cajas(p) +
+        '<span class="vd">' + hEsc(F.verDetalles || 'Ver detalles') + ' ' + flecha + '</span></a>';
+    };
+
+    // Probador de talle en 5 pasos (como el "Tu talle en 20 segundos" de Wess), en los colores de la tienda.
+    // Para quién, versión, altura, peso y calce. Busca el talle en la tabla real de la tienda por altura y peso
+    // (versiones[].tabla; nino.tabla se elige solo por altura). Sin tabla real no se muestra.
+    var PB_GLOBOS = ['¡Hola! ¿Para quién buscamos?', '¿Qué versión te gusta?', 'Mové la barra y crezco.', 'Ahora te doy tu forma.', 'Mirá cómo me queda con cada calce.', '¡Listo! Ya sé tu talle.'];
+    var probadorHtml = function (PB) {
+      hCss('nvx-fk-pb-css',
+        '.fk-pb{background:var(--fk-s)}.fk-pb .tp{text-align:center;margin-bottom:16px}' +
+        '.fk-pb .pl{display:inline-flex;align-items:center;gap:8px;background:var(--fk-n);color:#fff;border-radius:999px;padding:8px 15px;font:800 10.5px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase}' +
+        '.fk-pb .pl i{width:8px;height:8px;border-radius:50%;background:var(--fk-a);animation:fkBl 1.2s ease-in-out infinite}@keyframes fkBl{50%{opacity:.25;transform:scale(.7)}}' +
+        '.fk-pb h2{margin:12px 0 0;font-size:clamp(22px,6.4vw,38px)}.fk-pb h2 em{font-style:normal;background:linear-gradient(transparent 58%,var(--fk-a) 58%);padding:0 3px}' +
+        '.fk-pb .tp p{margin:10px auto 0;max-width:460px;font-size:13.5px;line-height:1.5;color:#666}' +
+        '.fk-pb .gr{display:grid;grid-template-columns:44% 1fr;gap:10px;align-items:stretch;max-width:880px;margin:0 auto}' +
+        '.fk-pb .vz{position:relative;min-height:390px;border-radius:18px;overflow:hidden;background:#e9e6e1;isolation:isolate}' +
+        '.fk-pb .vz video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;filter:grayscale(.3) blur(1.5px)}.fk-pb .vz:before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(241,238,233,.72)}' +
+        '.fk-pb .gl{position:absolute;left:8px;right:8px;top:8px;z-index:3;background:#fff;border-radius:12px;padding:8px 10px;font:700 12px/1.3 ' + TXT + ';box-shadow:0 6px 16px rgba(0,0,0,.08)}' +
+        '.fk-pb .gl.in{animation:fkGl .5s cubic-bezier(.2,1.4,.4,1) both}@keyframes fkGl{from{opacity:0;transform:translateY(-6px) scale(.9)}}' +
+        '.fk-pb svg.fg{position:absolute;left:0;right:0;bottom:118px;margin:auto;height:calc(100% - 170px);width:100%;overflow:visible}' +
+        '.fk-pb .fg .bd,.fk-pb .fg .hd,.fk-pb .fg .cm{transform-box:view-box;transition:transform .55s cubic-bezier(.2,.8,.2,1)}' +
+        '.fk-pb .fg .bd{transform-origin:100px 396px}.fk-pb .fg .cm{transform-origin:100px 150px}.fk-pb .fg.fs{animation:fkFs 1s ease}@keyframes fkFs{30%{transform:translateY(-14px)}60%{transform:none}75%{transform:translateY(-6px)}}' +
+        '.fk-pb .hud{position:absolute;left:8px;right:8px;bottom:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px}' +
+        '.fk-pb .hud div{background:#fff;border-radius:10px;padding:7px 8px;text-align:center;border:1.5px solid transparent;transition:border-color .3s}.fk-pb .hud div.on{border-color:var(--fk-a)}' +
+        '.fk-pb .hud small{display:block;font:800 8.5px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase;color:#8a8a8a}' +
+        '.fk-pb .hud b{display:block;margin-top:4px;font:900 17px/1 ' + TIT + ';font-stretch:112%;font-variant-numeric:tabular-nums}.fk-pb .hud b i{font:600 10px ' + TXT + ';color:#8a8a8a;margin-left:2px;font-style:normal}' +
+        '.fk-pb .qz{background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;min-width:0;box-shadow:0 14px 30px -22px rgba(0,0,0,.35)}' +
+        '.fk-pb .br{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.fk-pb .br i{height:4px;border-radius:4px;background:#e7e4df;transition:background .35s}.fk-pb .br i.on{background:var(--fk-n)}' +
+        '.fk-pb .ps{margin-top:11px;font:800 9.5px/1 ' + TXT + ';letter-spacing:.16em;text-transform:uppercase;color:#6f5c45}' +
+        '.fk-pb h3{margin:6px 0 4px;font:900 clamp(16px,4.4vw,22px)/1.08 ' + TIT + ';font-stretch:112%;text-transform:uppercase;color:#111}' +
+        '.fk-pb .qz>p{margin:0 0 12px;font-size:12px;line-height:1.4;color:#777}' +
+        '.fk-pb .op{display:grid;grid-template-columns:1fr;gap:7px}.fk-pb .op.d2{grid-template-columns:1fr 1fr}' +
+        '.fk-pb .op button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1.5px solid #e4e1dc;background:#fff;border-radius:12px;padding:11px 6px;font:800 13px/1.15 ' + TXT + ';color:#111;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}' +
+        '.fk-pb .op button:active{transform:scale(.97)}.fk-pb .op button small{font:500 10.5px/1.25 ' + TXT + ';color:#888}' +
+        '.fk-pb .op button.on{border-color:var(--fk-n);background:var(--fk-s)}' +
+        '.fk-pb .rg{text-align:center;padding:4px 0}.fk-pb .rg b{display:block;font:900 clamp(34px,10vw,48px)/1 ' + TIT + ';font-stretch:112%;font-variant-numeric:tabular-nums}.fk-pb .rg b i{font:700 14px ' + TXT + ';font-style:normal;color:#888;margin-left:3px}' +
+        '.fk-pb .rg input{width:100%;margin-top:16px;accent-color:' + NG + '}.fk-pb .rg .ll{display:flex;justify-content:space-between;font:600 10.5px/1 ' + TXT + ';color:#9a9a9a;margin-top:5px}' +
+        '.fk-pb .rs{text-align:center}.fk-pb .ar{position:relative;width:118px;height:118px;margin:2px auto 8px}.fk-pb .ar svg{width:100%;height:100%;transform:rotate(-90deg)}' +
+        '.fk-pb .ar circle{fill:none;stroke-width:9;stroke-linecap:round}.fk-pb .ar .b{stroke:#eee}.fk-pb .ar .f{stroke:var(--fk-a);stroke-dasharray:346;stroke-dashoffset:346;transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)}' +
+        '.fk-pb .ar b{position:absolute;inset:0;display:grid;place-items:center;font:900 40px/1 ' + TIT + ';font-stretch:118%}' +
+        '.fk-pb .rs h4{margin:0;font:900 16px/1.15 ' + TIT + ';font-stretch:112%;text-transform:uppercase}.fk-pb .rs p{margin:6px 0 12px;font-size:12px;line-height:1.45;color:#666}' +
+        '.fk-pb .rs a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 8px;font:800 11px/1.1 ' + TXT + ';letter-spacing:.1em;text-transform:uppercase;margin-top:7px}' +
+        '.fk-pb .rs .go{background:var(--fk-n);color:#fff!important}.fk-pb .rs .wa{border:1.5px solid var(--fk-n);color:#111!important}' +
+        '.fk-pb .rs .nt{display:block;margin-top:9px;font-size:10.5px;color:#999}' +
+        '.fk-pb .nv{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:14px}' +
+        '.fk-pb .nv button{border:0;background:#f3f1ee;border-radius:12px;padding:13px 16px;font:700 13px/1 ' + TXT + ';color:#9a9a9a;cursor:pointer}.fk-pb .nv button:disabled{opacity:.5;cursor:default}' +
+        '.fk-pb .nv .sg{flex:1;background:var(--fk-n);color:#fff;font-weight:800;box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}' +
+        '.fk-pb .cf{position:absolute;z-index:6;width:8px;height:12px;border-radius:2px;top:16%;animation:fkCf 2s ease-in forwards}@keyframes fkCf{to{transform:translate(var(--dx),330px) rotate(var(--rt));opacity:0}}' +
+        '@media(max-width:380px){.fk-pb .gr{grid-template-columns:1fr}.fk-pb .vz{min-height:340px}}' +
+        '@media(min-width:768px){.fk-pb .gr{gap:16px}.fk-pb .qz{padding:22px}.fk-pb .vz{min-height:460px}}' +
+        '@media (prefers-reduced-motion:reduce){.fk-pb .pl i{animation:none}.fk-pb .fg .bd,.fk-pb .fg .hd,.fk-pb .fg .cm{transition:none}}');
+      var piel = '#d9a57c', cam = NG, det = AC;
+      var fig = '<svg class="fg" viewBox="0 0 200 400" preserveAspectRatio="xMidYMax meet" aria-hidden="true">' +
+        '<ellipse cx="100" cy="396" rx="46" ry="5" fill="rgba(0,0,0,.12)"/>' +
+        '<g class="bd">' +
+          // piernas, medias y botines
+          '<path d="M78 262h19l-2 110H82z" fill="' + piel + '"/><path d="M103 262h19l-4 110h-13z" fill="' + piel + '"/>' +
+          '<path d="M81 330h15l-1 42H82z" fill="#fff"/><path d="M104 330h15l-1 42h-13z" fill="#fff"/><path d="M81 336h15v5H81zM104 336h15v5h-15z" fill="' + det + '"/>' +
+          '<path d="M80 372h17v10H70c0-6 4-10 10-10z" fill="#111"/><path d="M103 372h17c6 0 10 4 10 10h-27z" fill="#111"/>' +
+          // short
+          '<path d="M72 236h56l5 52H105l-5-26-5 26H67z" fill="#111"/><path d="M72 236h56v6H72z" fill="' + det + '"/>' +
+          // brazos
+          '<path d="M52 150l-12 70c-1 6 8 8 10 2l14-62z" fill="' + piel + '"/><path d="M148 150l12 70c1 6-8 8-10 2l-14-62z" fill="' + piel + '"/>' +
+          // camiseta
+          '<g class="cm"><path d="M76 120l-26 12-10 34 16 6 10-20 1 92h66l1-92 10 20 16-6-10-34-26-12c-4 8-12 13-24 13s-20-5-24-13z" fill="' + cam + '"/>' +
+          '<path d="M76 120c4 8 12 13 24 13s20-5 24-13l-5-2c-4 6-10 9-19 9s-15-3-19-9z" fill="' + det + '"/>' +
+          '<path d="M40 166l16 6 2-5-16-6zM160 166l-16 6-2-5 16-6z" fill="' + det + '"/>' +
+          '<text x="100" y="196" text-anchor="middle" font-family="Archivo,Arial Black,sans-serif" font-weight="900" font-size="38" fill="' + det + '">10</text></g>' +
+        '</g>' +
+        '<g class="hd"><path d="M93 104h14v18H93z" fill="' + piel + '"/><circle cx="100" cy="86" r="22" fill="' + piel + '"/>' +
+          '<path d="M78 84c0-16 10-24 22-24s22 8 22 22c-6-6-14-8-22-8s-16 3-22 10z" fill="#2b2522"/>' +
+          '<circle cx="92" cy="88" r="2.4" fill="#2b2522"/><circle cx="108" cy="88" r="2.4" fill="#2b2522"/><path d="M93 97c4 3 10 3 14 0" stroke="#2b2522" stroke-width="2" fill="none" stroke-linecap="round"/></g>' +
+        '</svg>';
+      var chip = function (k, l, u) { return '<div data-c="' + k + '"><small>' + l + '</small><b><span>—</span>' + (u ? '<i>' + u + '</i>' : '') + '</b></div>'; };
+      return '<section class="fk-sec fk-pb" id="probador"><div class="fk-in"><div class="tp fk-rv"><span class="pl"><i></i>' + hEsc(PB.etiqueta || 'Tu talle en 20 segundos') + '</span>' +
+        '<h2 class="fk-t">' + hEsc(PB.titulo || 'Probate la camiseta') + ' <em>' + hEsc(PB.destacado || 'sin salir de casa') + '</em></h2>' + (PB.texto ? '<p>' + hEsc(PB.texto) + '</p>' : '') + '</div>' +
+        '<div class="gr fk-rv"><div class="vz">' + (PB.video ? '<video data-src="' + hEsc(PB.video) + '" muted loop playsinline></video>' : '') + '<div class="gl"></div>' + fig +
+        '<div class="hud">' + chip('alt', 'Altura', 'cm') + chip('pes', 'Peso', 'kg') + chip('pec', 'Pecho camiseta', 'cm') + chip('tal', 'Talle') + '</div></div>' +
+        '<div class="qz"><div class="br"><i></i><i></i><i></i><i></i><i></i></div><div class="ps"></div><h3></h3><p></p><div class="cn"></div>' +
+        '<div class="nv"><button type="button" class="at">Atrás</button><button type="button" class="sg">Siguiente</button></div></div></div></div></section>';
+    };
+    var initProbador = function (box, PB) {
+      if (!box) return;
+      // Tabla real de la tienda: versiones[].tabla y nino.tabla = [{ talle, pecho, largo, alt: [min, max], peso: [min, max] }]
+      var VS = PB.versiones || [], NI = PB.nino, $ = function (q) { return box.querySelector(q); };
+      var PARA = (PB.para || [{ n: 'Hombre' }, { n: 'Mujer' }]).concat(NI ? [{ n: NI.nombre || 'Niño', s: NI.texto || '' }] : []);
+      var R = { para: '', ver: VS.length === 1 ? VS[0].nombre : '', alt: 175, pes: 72, fit: null }, paso = 0;
+      var esNino = function () { return !!NI && R.para === (NI.nombre || 'Niño'); };
+      var PASOS, NP;
+      var armar = function () {
+        var n = esNino();
+        PASOS = [{ k: 'para', q: '¿Para quién buscamos?', t: 'Cambia la tabla de talles y el tamaño del personaje.', o: PARA }];
+        if (!n && VS.length > 1) PASOS.push({ k: 'ver', q: PB.versionPregunta || '¿Qué versión buscás?', t: PB.versionTexto || '', o: VS.map(function (v) { return { n: v.nombre, s: v.texto }; }) });
+        PASOS.push(n ? { k: 'alt', q: '¿Cuánto mide?', t: 'En los talles de niño, el talle se elige por altura.', min: 90, max: 170, u: 'cm' } : { k: 'alt', q: '¿Cuánto medís?', t: 'Mové la barra hasta tu altura.', min: 148, max: 205, u: 'cm' });
+        if (!n) {
+          PASOS.push({ k: 'pes', q: '¿Cuánto pesás?', t: 'La tabla de talles usa altura y peso.', min: 45, max: 130, u: 'kg' });
+          PASOS.push({ k: 'fit', q: '¿Cómo te gusta que quede?', t: '', o: [{ n: 'Ajustada', s: 'Un talle menos', v: -1 }, { n: 'Normal', s: 'El de la tabla', v: 0 }, { n: 'Suelta', s: 'Un talle más', v: 1 }] });
+        }
+        NP = PASOS.length;
+        var br = $('.br'); if (br.children.length !== NP) { br.innerHTML = new Array(NP + 1).join('<i></i>'); br.style.gridTemplateColumns = 'repeat(' + NP + ',1fr)'; }
+      };
+      var version = function () { for (var i = 0; i < VS.length; i++) if (VS[i].nombre === R.ver) return VS[i]; return VS[0]; };
+      var talle = function () {
+        var n = esNino(), V = n ? NI : version(), C = V.tabla, pos = function (val, k) { for (var j = 0; j < C.length; j++) if (C[j][k] && val <= C[j][k][1]) return j; return C.length - 1; };
+        var i = pos(R.alt, 'alt');
+        if (!n && C[0].peso) i = Math.max(i, pos(R.pes, 'peso'));
+        if (!n && R.fit) i = Math.max(0, Math.min(C.length - 1, i + R.fit));
+        return { r: C[i], t: C[i].talle, i: i, n: C.length, V: V };
+      };
+      var fg = $('.fg'), bd = $('.fg .bd'), hd = $('.fg .hd'), cm = $('.fg .cm');
+      hd.style.transformOrigin = '100px 120px';
+      var dibujar = function () {
+        var n = esNino(), sy = n ? Math.max(.5, Math.min(.96, R.alt / 178)) : Math.max(.84, Math.min(1.1, R.alt / 178));
+        var k = n ? 1 : Math.max(.8, Math.min(1.5, Math.pow(R.pes / (.92 * (R.alt - 100)), .62)));
+        var sx = (n ? sy * 1.05 : Math.max(.82, Math.min(1.45, .55 + .45 * k))) * (R.para === 'Mujer' ? .93 : 1);
+        bd.style.transform = 'scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
+        hd.style.transform = 'translateY(' + ((396 - 120) * (1 - sy)).toFixed(1) + 'px)' + (n ? ' scale(' + Math.max(.72, sy * 1.15).toFixed(3) + ')' : '');
+        var f = R.fit == null || n ? 1 : R.fit < 0 ? .985 : R.fit > 0 ? 1.03 : 1;
+        cm.style.transform = 'scale(' + f + ',1)';
+        var set = function (c, v) { var el = box.querySelector('[data-c="' + c + '"] span'); if (el) el.textContent = v; };
+        var T = R.para ? talle() : null, fin = paso >= NP;
+        set('alt', R.alt); set('pes', n ? '—' : R.pes);
+        set('pec', fin && T ? T.r.pecho : '—'); set('tal', fin && T ? T.t : '—');
+      };
+      var globo = function (t) { var g = $('.gl'); g.textContent = t; g.classList.remove('in'); void g.offsetWidth; g.classList.add('in'); };
+      var pintar = function () {
+        armar();
+        var fin = paso >= NP, P = PASOS[paso];
+        [].forEach.call(box.querySelectorAll('.br i'), function (i, n) { i.classList.toggle('on', n <= paso); });
+        globo(PB_GLOBOS[fin ? 5 : ['para', 'ver', 'alt', 'pes', 'fit'].indexOf(P.k)]);
+        [].forEach.call(box.querySelectorAll('.hud div'), function (d) { var c = d.getAttribute('data-c'); d.classList.toggle('on', fin ? (c === 'tal' || c === 'pec') : (P.k === c)); });
+        $('.ps').textContent = fin ? 'Resultado' : 'Paso ' + (paso + 1) + ' de ' + NP;
+        $('h3').textContent = fin ? '' : P.q; $('h3').style.display = fin ? 'none' : '';
+        var pp = box.querySelector('.qz>p'); pp.textContent = fin ? '' : P.t; pp.style.display = !fin && P.t ? '' : 'none';
+        var c = $('.cn'), nv = $('.nv');
+        nv.style.display = fin ? 'none' : 'flex';
+        if (fin) {
+          var T = talle(), V = T.V, n = esNino(), calce = R.fit < 0 ? 'ajustada' : R.fit > 0 ? 'suelta' : 'con calce normal';
+          var url = V.url || PB.url || '/productos/', ver = n ? (NI.nombre || 'niño').toLowerCase() : (R.ver || '').toLowerCase();
+          var msg = (PB.whatsappTexto || 'Hola! Usé el probador de talle y me dio') + ' talle ' + T.t + (ver ? ' (versión ' + ver + ')' : '') + '. ' + (n ? 'Mide ' + R.alt + ' cm' : 'Mido ' + R.alt + ' cm y peso ' + R.pes + ' kg') + '. ¿Me confirman?';
+          c.innerHTML = '<div class="rs"><div class="ar"><svg viewBox="0 0 120 120"><circle class="b" cx="60" cy="60" r="55"/><circle class="f" cx="60" cy="60" r="55"/></svg><b>' + hEsc(T.t) + '</b></div>' +
+            '<h4>¡Listo! ' + (n ? 'Es' : 'Sos') + ' talle ' + hEsc(T.t) + '</h4><p>' + (n ? 'Con ' + R.alt + ' cm, versión ' + hEsc(ver) + '.' : 'Con ' + R.alt + ' cm y ' + R.pes + ' kg' + (ver ? ', versión ' + hEsc(ver) : '') + ' y porque te gusta ' + calce + '.') +
+            (T.r.pecho ? ' La camiseta mide ' + T.r.pecho + ' cm de contorno de pecho' + (T.r.largo ? ' y ' + T.r.largo + ' cm de largo' : '') + '.' : '') + '</p>' +
+            '<a class="go" href="' + hEsc(url) + '">' + hEsc(V.boton || PB.boton || 'Ver camisetas') + ' ' + flecha + '</a>' +
+            (NEVUX.whatsapp ? '<a class="wa" target="_blank" rel="noopener" href="' + wa(msg) + '">' + waIco + ' Confirmar por WhatsApp</a>' : '') +
+            '<button type="button" class="nt" style="border:0;background:none;cursor:pointer;width:100%">↺ Volver a empezar</button><span class="nt">' + hEsc(PB.aviso || 'Tabla de talles de la tienda, a modo de referencia.') + '</span></div>';
+          c.querySelector('button.nt').addEventListener('click', function () { paso = 0; R.fit = null; pintar(); });
+          setTimeout(function () { var a = c.querySelector('.ar .f'); if (a) a.style.strokeDashoffset = 346 - 346 * (.35 + .65 * (T.i + 1) / T.n); }, 80);
+          if (!reduce) {
+            fg.classList.remove('fs'); void fg.getBoundingClientRect(); fg.classList.add('fs');
+            var vz = $('.vz'), cols = [NG, AC, '#fff', AC, NG];
+            for (var q = 0; q < 22; q++) (function (q) {
+              var d = document.createElement('i'); d.className = 'cf';
+              d.style.cssText = 'left:' + (30 + 40 * Math.random()) + '%;background:' + cols[q % 5] + ';--dx:' + Math.round(180 * (Math.random() - .5)) + 'px;--rt:' + Math.round(900 * Math.random() - 450) + 'deg;animation-duration:' + (1.4 + Math.random()).toFixed(2) + 's;animation-delay:' + (.3 * Math.random()).toFixed(2) + 's';
+              vz.appendChild(d); setTimeout(function () { d.remove(); }, 3200);
+            })(q);
+          }
+        } else if (P.o) {
+          c.innerHTML = '<div class="op' + (P.o.length === 2 || P.o.length === 4 ? ' d2' : '') + '">' + P.o.map(function (o, i) {
+            var v = 'v' in o ? o.v : o.n; return '<button type="button" data-i="' + i + '"' + (R[P.k] === v ? ' class="on"' : '') + '>' + hEsc(o.n) + (o.s ? '<small>' + hEsc(o.s) + '</small>' : '') + '</button>';
+          }).join('') + '</div>';
+          [].forEach.call(c.querySelectorAll('button'), function (b) {
+            b.addEventListener('click', function () {
+              var o = P.o[+b.getAttribute('data-i')], antes = esNino(); R[P.k] = 'v' in o ? o.v : o.n;
+              if (P.k === 'para' && esNino() !== antes) R.alt = esNino() ? 125 : 175;
+              pintar();
+            });
+          });
+        } else {
+          if (R[P.k] < P.min || R[P.k] > P.max) R[P.k] = Math.round((P.min + P.max) / 2);
+          c.innerHTML = '<div class="rg"><b><span>' + R[P.k] + '</span><i>' + P.u + '</i></b><input type="range" min="' + P.min + '" max="' + P.max + '" value="' + R[P.k] + '" aria-label="' + hEsc(P.q) + '"><div class="ll"><span>' + P.min + ' ' + P.u + '</span><span>' + P.max + ' ' + P.u + '</span></div></div>';
+          var inp = c.querySelector('input');
+          inp.addEventListener('input', function () { R[P.k] = +inp.value; c.querySelector('.rg span').textContent = R[P.k]; dibujar(); });
+        }
+        var sg = $('.sg'), at = $('.at');
+        if (!fin) { at.disabled = !paso; sg.textContent = paso === NP - 1 ? 'Ver mi talle' : 'Siguiente'; sg.disabled = !!(P.o && (R[P.k] == null || R[P.k] === '')); }
+        dibujar();
+      };
+      $('.sg').addEventListener('click', function () { if (paso < NP) { paso++; pintar(); } });
+      $('.at').addEventListener('click', function () { if (paso) { paso--; pintar(); } });
+      var vd = $('.vz video');
+      if (vd) box.querySelector('.gr')._fk = function () { vd.src = vd.getAttribute('data-src'); var pr = vd.play(); if (pr && pr.catch) pr.catch(function () {}); };
+      pintar();
+    };
+
+    if (LS.template === 'home' && !document.querySelector('.fk')) homeFabrica();
+    if (LS.template === 'product') fichaFabrica();
+
+    function homeFabrica() {
+      var H = F.home || {};
+      // La home de la plantilla se reemplaza entera
+      hCss('nvx-fk-home-css', '[data-store^="home-"]{display:none!important}');
+      var h = '';
+      var PO = H.portada || {};
+      h += '<section class="fk-hero">' + (PO.video ? '<video src="' + hEsc(PO.video) + '"' + (PO.poster ? ' poster="' + hEsc(PO.poster) + '"' : '') + ' autoplay muted loop playsinline></video>' :
+        PO.foto ? '<img src="' + hEsc(PO.foto) + '" alt="">' : '') +
+        '<div><h1 class="fk-t">' + hEsc(PO.titulo || '') + (PO.titulo2 ? '<small>' + hEsc(PO.titulo2) + '</small>' : '') + '</h1>' +
+        (PO.texto ? '<p>' + hEsc(PO.texto) + '</p>' : '') + (PO.boton ? '<a class="fk-bw" href="' + hEsc(PO.url || '/productos/') + '">' + hEsc(PO.boton) + ' ' + flecha + '</a>' : '') + '</div></section>';
+      h += '<div class="fk-tapa">';
+      if (H.beneficios && H.beneficios.length) {
+        h += '<div class="fk-ben"><div class="fk-pr"><i></i></div><div class="fk-br"><div class="fk-brr">' + H.beneficios.map(function (b) {
+          return '<div class="fk-bc">' + icono(b.icono) + '<b>' + hEsc(b.titulo) + '</b>' + (b.texto ? '<small>' + hEsc(b.texto) + '</small>' : '') + '</div>';
+        }).join('') + '</div></div></div>';
+      }
+      if (H.categorias && H.categorias.length) {
+        h += '<section class="fk-sec"><div class="fk-in"><h2 class="fk-t fk-h2 fk-rv">' + hEsc(H.categoriasTitulo || 'Categorías') + '</h2><div class="fk-g2">' +
+          H.categorias.map(function (c) {
+            return '<a class="fk-cat fk-rv" href="' + hEsc(c.url) + '"><div class="f"><img src="' + hEsc(c.foto) + '" alt="' + hEsc(c.nombre) + '" loading="lazy"></div><div class="n">' + hEsc(c.nombre) + flecha + '</div></a>';
+          }).join('') + '</div></div></section>';
+      }
+      if (H.destacados && H.destacados.url) h += '<section class="fk-sec fk-dst" style="padding-top:8px"><div class="fk-in"><h2 class="fk-t fk-h2 fk-rv">' + hEsc(H.destacados.titulo || 'Productos destacados') + '</h2><div class="fk-g2"></div></div></section>';
+      var PB = H.probador, conPB = PB && (PB.versiones || []).length && PB.versiones.every(function (v) { return v.tabla && v.tabla.length; });
+      if (conPB) h += probadorHtml(PB);
+      var CL = H.calidad;
+      if (CL) {
+        h += '<section class="fk-sec fk-cal"><div class="fk-in"><div class="md fk-rv">' + (CL.video ? '<video data-src="' + hEsc(CL.video) + '"' + (CL.poster ? ' poster="' + hEsc(CL.poster) + '"' : '') + ' muted loop playsinline></video>' : '<img src="' + hEsc(CL.foto) + '" alt="" loading="lazy">') +
+          (CL.rotulo ? '<b>' + hEsc(CL.rotulo) + '</b>' : '') + '</div><div class="tx">' + (CL.pregunta ? '<span class="fk-pill fk-rv">«' + hEsc(CL.pregunta) + '»</span>' : '') +
+          '<h2 class="fk-t fk-h2 fk-rv" style="margin-bottom:0">' + hEsc(CL.titulo || '') + '</h2>' + (CL.texto ? '<p class="fk-p fk-rv">' + hEsc(CL.texto) + '</p>' : '') +
+          (CL.items || []).map(function (it) { return '<div class="fk-it fk-rv"><i>' + icono('check') + '</i><div><b>' + hEsc(it.titulo) + '</b>' + (it.texto ? '<p>' + hEsc(it.texto) + '</p>' : '') + '</div></div>'; }).join('') +
+          '</div></div></section>';
+      }
+      if (H.numeros && H.numeros.length) {
+        h += '<section class="fk-sec" style="padding-top:26px;padding-bottom:26px"><div class="fk-in"><div class="fk-nums fk-rv" style="--n:' + H.numeros.length + '">' + H.numeros.map(function (n) {
+          return '<div><b data-v="' + (n.valor || 0) + '"' + (n.contar ? ' data-contar="' + hEsc(n.contar) + '"' : '') + (n.mas ? ' data-mas="1"' : '') + (n.fijo ? ' data-fijo="1"' : '') + '>' + (n.fijo ? hEsc(n.valor) : '0') + '</b><small>' + hEsc(n.texto) + '</small></div>';
+        }).join('') + '</div></div></section>';
+      }
+      var W = H.porQue;
+      if (W && W.items && W.items.length) {
+        h += '<section class="fk-sec fk-why"><div class="fk-in fk-c">' + (W.etiqueta ? '<div class="fk-eb">' + hEsc(W.etiqueta) + '</div>' : '') +
+          '<h2 class="fk-t fk-h2 fk-rv">' + hEsc(W.titulo || '') + '</h2>' + (W.texto ? '<p class="fk-p">' + hEsc(W.texto) + '</p>' : '') +
+          '<div class="fk-wc" style="--n:' + Math.min(W.items.length, 4) + '">' + W.items.map(function (it, i) {
+            return '<div class="fk-w fk-rv"><small>0' + (i + 1) + '</small><div class="ic"><svg class="r" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21"/></svg><span class="i">' + icono(it.icono).replace('<svg', '<svg class="i"') + '</span></div><b>' + hEsc(it.titulo) + '</b>' + (it.texto ? '<p>' + hEsc(it.texto) + '</p>' : '') + '</div>';
+          }).join('') + '</div></div></section>';
+      }
+      var FQ = H.faq || NEVUX.faq;
+      if (FQ && FQ.length) {
+        h += '<section class="fk-sec fk-faq"><div class="fk-in"><div class="fk-eb">' + hEsc(H.faqEtiqueta || 'Ayuda') + '</div><h2 class="fk-t fk-h2 fk-c fk-rv">' + hEsc(H.faqTitulo || 'Preguntas frecuentes') + '</h2><div class="fk-q">' +
+          FQ.map(function (f) { return '<details class="fk-rv"><summary>' + hEsc(f.p) + '<i>+</i></summary><div>' + hEsc(f.r) + '</div></details>'; }).join('') + '</div></div></section>';
+      }
+      var PE = H.pedido;
+      if (PE) {
+        h += '<section class="fk-sec fk-ped"><div class="fk-in fk-c">' + (PE.etiqueta ? '<div class="fk-eb">' + hEsc(PE.etiqueta) + '</div>' : '') +
+          '<h2 class="fk-t fk-h2 fk-rv" style="margin-bottom:10px">' + hEsc(PE.titulo || '') + '</h2>' + (PE.texto ? '<p class="fk-p">' + hEsc(PE.texto) + '</p>' : '') +
+          '<div class="fk-car"><div class="fk-carr"></div></div>' +
+          '<a class="fk-bb n" href="' + hEsc(PE.urlTodos || '/productos/') + '">' + hEsc(PE.botonTodos || 'Ver todos los productos') + '</a>' +
+          (NEVUX.whatsapp ? '<a class="fk-bb w" target="_blank" rel="noopener" href="' + wa(PE.whatsappTexto) + '">' + waIco + ' ' + hEsc(PE.botonWhatsapp || 'Consultar por WhatsApp') + '</a>' : '') +
+          '</div></section>';
+      }
+      h += '</div>';
+      var wrap = document.createElement('div'); wrap.className = 'fk'; wrap.innerHTML = h;
+      if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(wrap, hdr.nextSibling); else document.body.insertBefore(wrap, document.body.firstChild);
+      // La portada queda pegada justo debajo de la cabecera (si la cabecera es fija)
+      var ajHdr = function () {
+        var cs = hdr && getComputedStyle(hdr), fija = cs && (cs.position === 'fixed' || cs.position === 'sticky');
+        wrap.style.setProperty('--fk-hh', (fija ? hdr.getBoundingClientRect().height : 0) + 'px');
+      };
+      ajHdr(); addEventListener('resize', ajHdr);
+
+      // Carrusel de beneficios: pasa solo cada 4 s (y con el dedo); la barra marca en cuál vas
+      var brr = wrap.querySelector('.fk-brr');
+      if (brr) {
+        var pi = wrap.querySelector('.fk-pr i'), nb = brr.children.length, kb = 0, tb;
+        var irB = function (i) {
+          kb = (i + nb) % nb; var w = brr.children[0].getBoundingClientRect().width + 12;
+          brr.style.transform = 'translateX(' + (-kb * w) + 'px)'; pi.style.width = (100 / nb) + '%'; pi.style.left = (kb * 100 / nb) + '%';
+        };
+        var autoB = function () { clearInterval(tb); if (!reduce) tb = setInterval(function () { irB(kb + 1); }, 4000); };
+        irB(0); autoB(); addEventListener('resize', function () { irB(kb); });
+        var x0 = null;
+        brr.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        brr.addEventListener('touchend', function (e) { if (x0 == null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) { irB(kb + (d < 0 ? 1 : -1)); autoB(); } x0 = null; });
+      }
+      // Video de la sección de calidad: se carga y reproduce cuando aparece
+      var cv = wrap.querySelector('.fk-cal video');
+      if (cv) cv.parentNode._fk = function () { cv.src = cv.getAttribute('data-src'); var pr = cv.play(); if (pr && pr.catch) pr.catch(function () {}); };
+      // Números: cuentan desde 0 cuando aparecen; "contar" = cantidad real de productos de esa página de la tienda
+      var nums = wrap.querySelector('.fk-nums');
+      if (nums) nums._fk = function () {
+        [].forEach.call(nums.querySelectorAll('b[data-v]'), function (b) {
+          var animar = function (fin) {
+            var t0 = performance.now(), dur = 1600, mas = b.getAttribute('data-mas') ? '+' : '', fmt = fin >= 10000 ? function (n) { return hMoney(n).slice(1); } : function (n) { return String(n); };
+            var paso = function (t) { var q = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - q, 3); b.textContent = fmt(Math.round(fin * e)) + (q === 1 ? mas : ''); if (q < 1) requestAnimationFrame(paso); };
+            requestAnimationFrame(paso);
+          };
+          var url = b.getAttribute('data-contar');
+          if (b.getAttribute('data-fijo')) { b.textContent = b.getAttribute('data-v'); return; }
+          if (!url) return animar(+b.getAttribute('data-v'));
+          var total = 0, pag = 1;
+          var sig = function () {
+            fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'page=' + pag, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (txt) {
+              var n = new DOMParser().parseFromString(txt, 'text/html').querySelectorAll('.js-item-product').length; total += n;
+              if (n >= 12 && pag < 15) { pag++; sig(); } else animar(total);
+            }).catch(function () { animar(total); });
+          };
+          sig();
+        });
+      };
+      if (conPB) initProbador(wrap.querySelector('.fk-pb'), PB);
+      revelar(wrap);
+      // Destacados y "Armá tu pedido" con productos reales
+      var DS = H.destacados;
+      if (DS && DS.url) leerProductos(DS.url, DS.cantidad || 6).then(function (ps) {
+        var g = wrap.querySelector('.fk-dst .fk-g2');
+        if (!ps.length) { g.closest('section').remove(); return; }
+        g.innerHTML = ps.map(function (p) { return tarjeta(p, DS.sub); }).join('');
+        [].forEach.call(g.children, function (c) { c.classList.add('fk-rv'); }); revelar(g);
+      }).catch(function () {});
+      if (PE && PE.url) leerProductos(PE.url, PE.cantidad || 10).then(function (ps) {
+        var r = wrap.querySelector('.fk-carr');
+        if (!ps.length) { r.closest('.fk-car').remove(); return; }
+        r.innerHTML = ps.concat(ps).map(function (p) { return tarjeta(p); }).join('');
+        if (reduce) return;
+        // Avanza solo, de a una tarjeta, y vuelve a empezar sin salto
+        var k = 0, n = ps.length;
+        setInterval(function () {
+          var w = r.children[0].getBoundingClientRect().width + 12; k++;
+          r.style.transition = 'transform .7s cubic-bezier(.65,0,.35,1)'; r.style.transform = 'translateX(' + (-k * w) + 'px)';
+          if (k === n) setTimeout(function () { r.style.transition = 'none'; k = 0; r.style.transform = 'translateX(0)'; }, 750);
+        }, 2600);
+      }).catch(function () {});
+    }
+
+    function fichaFabrica() {
+      var FI = F.ficha || {};
+      hCss('nvx-fk-ficha-css',
+        'body.fk-f{background:#fff!important}@media(max-width:767px){body.fk-f.template-product .container.mt-4.mt-md-0{margin-top:0!important}}' +
+        'body.fk-f [data-store^="product-image"] .js-swiper-product{border-radius:0}' +
+        '@media(max-width:767px){body.fk-f .js-swiper-product{width:100vw!important;max-width:100vw!important;margin-left:calc(50% - 50vw)!important}' +
+        '}' +
+        // Galería a todo el ancho, foto vertical 4:5 que llena el cuadro (sin franjas vacías)
+        'body.fk-f .js-swiper-product .swiper-wrapper{height:auto!important;align-items:flex-start}body.fk-f .js-swiper-product .swiper-slide{height:auto!important}' +
+        'body.fk-f .js-product-slide-link{padding-bottom:125%!important;overflow:hidden;background:#f1f1f1}' +
+        'body.fk-f .js-product-slide-link img{position:absolute!important;inset:0!important;left:0!important;top:0!important;transform:none!important;width:100%!important;height:100%!important;object-fit:cover!important;max-height:none!important;max-width:none!important}' +
+        'body.fk-f .js-swiper-product-prev,body.fk-f .js-swiper-product-next{display:none!important}body.fk-f .js-swiper-product-pagination{font:700 11px/1 ' + TXT + ';letter-spacing:.14em;color:#777}' +
+        'body.fk-f .section-title,body.fk-f .products-section-title{font:900 clamp(20px,5.6vw,28px)/1.05 ' + TIT + '!important;font-stretch:125%!important;text-transform:uppercase;letter-spacing:-.005em;color:#111}' +
+        'body.fk-f [data-store^="product-info"] .page-header{text-align:left!important}' +
+        'body.fk-f [data-store^="product-info"] .breadcrumbs{font-size:11px;opacity:.6;text-align:left}' +
+        'body.fk-f .js-product-name{font:900 clamp(24px,7vw,36px)/1.04 ' + TIT + '!important;font-stretch:125%!important;text-transform:uppercase;letter-spacing:-.005em;text-align:left;margin:8px 0 12px!important;color:#111}' +
+        '.fk-chip{display:inline-block;border:1px solid #d5d5d5;border-radius:999px;padding:8px 14px;font:800 10.5px/1 ' + TXT + ';letter-spacing:.18em;text-transform:uppercase;color:#333;margin:0 0 18px}' +
+        'body.fk-f [data-store^="product-price"]{text-align:left!important}' +
+        '.fk-plab{font:800 10.5px/1 ' + TXT + ';letter-spacing:.2em;text-transform:uppercase;color:#777;margin-bottom:6px}' +
+        'body.fk-f #price_display{font:900 clamp(32px,9vw,44px)/1 ' + TIT + '!important;font-stretch:112%!important;color:#111!important}' +
+        'body.fk-f #compare_price_display{font-size:15px!important;color:#999!important;margin-left:8px}' +
+        'body.fk-f .js-price-container{display:flex;flex-wrap:wrap;align-items:baseline;margin-bottom:16px!important}' +
+        '.fk-caja{background:var(--fk-s);border:1px solid #dde3ea;border-radius:12px;padding:14px 16px;margin:0 0 18px;position:relative}' +
+        '.fk-caja small{display:block;font:800 10px/1.2 ' + TXT + ';letter-spacing:.18em;text-transform:uppercase;color:#555}' +
+        '.fk-caja b{display:block;font:900 22px/1.15 ' + TIT + ';font-stretch:112%;margin:6px 0 2px;color:#111}.fk-caja p{margin:0;font-size:13px;color:#555}' +
+        '.fk-caja .tg{position:absolute;right:12px;top:12px;background:var(--fk-n);color:#fff;border-radius:4px;padding:5px 8px;font:800 10px/1 ' + TXT + ';letter-spacing:.06em}' +
+        'body.fk-f .js-product-variants-group{text-align:left!important}' +
+        'body.fk-f .js-product-variants .form-label{display:block;text-align:left!important;font:800 11px/1 ' + TXT + '!important;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px!important;color:#111}' +
+        'body.fk-f .btn-variant{min-width:62px;height:52px;margin:0 6px 8px 0!important;border:1.5px solid #cfcfcf!important;border-radius:10px!important;background:#fff!important;color:#111!important;font:800 15px/1 ' + TXT + '!important;display:inline-flex!important;align-items:center;justify-content:center}' +
+        'body.fk-f .btn-variant.selected{border-color:#111!important;background:var(--fk-n)!important;color:#fff!important}' +
+        'body.fk-f .btn-variant.btn-variant-no-stock,body.fk-f .btn-variant[data-option-stock="false"]{background:#f2f2f2!important;color:#aaa!important;text-decoration:line-through}' +
+        'body.fk-f .js-addtocart,body.fk-f .btn-add-to-cart{height:56px!important;border-radius:10px!important;background:var(--fk-n)!important;border:0!important;color:#fff!important;font:800 14px/1 ' + TXT + '!important;letter-spacing:.16em!important;text-transform:uppercase!important;width:100%}' +
+        'body.fk-f .js-quantity .form-control,body.fk-f .js-quantity{border-radius:10px!important}' +
+        '.fk-conf{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 16px}' +
+        '.fk-conf div{border:1px solid #e3e3e3;border-radius:12px;padding:14px 6px;text-align:center}.fk-conf svg{width:20px;height:20px;color:#111}' +
+        '.fk-conf b{display:block;font:900 12px/1.15 ' + TIT + ';font-stretch:100%;margin:6px 0 4px;color:#111}.fk-conf p{margin:0;font-size:10.5px;line-height:1.3;color:#777}' +
+        '.fk-wa{display:block;text-align:center;margin:0 0 20px;font:700 15px/1.35 ' + TIT + ';color:#555}.fk-wa a{color:#111!important;text-decoration:underline!important}' +
+        '.fk-ac{border-top:1px solid #e5e5e5;margin-top:10px}.fk-ac details{border-bottom:1px solid #e5e5e5}' +
+        '.fk-ac summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 2px;font:900 14px/1.1 ' + TIT + ';font-stretch:118%;text-transform:uppercase;color:#111}' +
+        '.fk-ac summary::-webkit-details-marker{display:none}.fk-ac summary i{font:400 24px/1 ' + TXT + ';font-style:normal;transition:transform .3s}.fk-ac details[open] summary i{transform:rotate(45deg)}' +
+        '.fk-ac .cn{padding:0 2px 18px;font-size:14px;line-height:1.6;color:#444;text-align:left}' +
+        'body.fk-f [data-store^="product-description"]{text-align:left!important;margin-top:0!important}' +
+        '.fk-sbar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#fff;border-top:1px solid #e5e5e5;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .35s ease;font-family:' + TXT + '}' +
+        '.fk-sbar.on{transform:none}.fk-sbar small{display:block;font:800 9.5px/1 ' + TXT + ';letter-spacing:.18em;text-transform:uppercase;color:#777}.fk-sbar b{font:900 20px/1.1 ' + TIT + ';font-stretch:112%}' +
+        '.fk-sbar button{border:0;background:var(--fk-n);color:#fff;border-radius:8px;padding:15px 20px;font:800 12px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase}');
+      var info = document.querySelector('[data-store^="product-info"]');
+      if (!info || info.getAttribute('data-fk')) return;
+      info.setAttribute('data-fk', '1');
+      var nombre = document.querySelector('.js-product-name');
+      if (nombre && FI.chip) nombre.insertAdjacentHTML('afterend', '<div class="fk-chip">' + hEsc(FI.chip) + '</div>');
+      var pc = document.querySelector('[data-store^="product-price"]');
+      if (pc) {
+        pc.insertAdjacentHTML('afterbegin', '<div class="fk-plab">' + hEsc(FI.precioTexto || 'Precio') + '</div>');
+        if (FI.caja) {
+          var pv = hNum((document.querySelector('#price_display') || {}).textContent), cpv = hNum((document.querySelector('#compare_price_display') || {}).textContent);
+          var offF = cpv > pv && pv ? Math.round((1 - pv / cpv) * 100) : 0;
+          var trF = PRC && PRC.transferencia, cuF = PRC && PRC.cuotas > 1 ? PRC.cuotas : 0;
+          // Con transferencia y cuotas reales (fabrica.precios): la caja muestra el precio pagando por transferencia y el valor de cada cuota
+          if (trF && pv) pc.insertAdjacentHTML('afterend', '<div class="fk-caja"><span class="tg">' + trF + '% OFF</span><small>Pagando por transferencia</small><b>' + hMoney(Math.round(pv * (1 - trF / 100))) + '</b>' +
+            (cuF ? '<p>O ' + cuF + ' cuotas sin interés de <strong>' + hMoney(Math.round(pv / cuF)) + '</strong> con tarjeta de crédito.</p>' : '') + '</div>');
+          else pc.insertAdjacentHTML('afterend', '<div class="fk-caja">' + (offF ? '<span class="tg">' + offF + '% OFF</span>' : '') + '<small>' + hEsc(FI.caja.etiqueta || '') + '</small><b>' + hEsc(FI.caja.titulo || '') + '</b>' + (FI.caja.texto ? '<p>' + hEsc(FI.caja.texto) + '</p>' : '') + '</div>');
+        }
+      }
+      var gal = document.querySelector('[data-store^="product-image"]');
+      var ponOff = function () {
+        if (!gal) return; var v = gal.querySelector(':scope>.fk-off'); if (v) v.remove();
+        var a1 = hNum((document.querySelector('#price_display') || {}).textContent), a0 = hNum((document.querySelector('#compare_price_display') || {}).textContent);
+        var ce = document.querySelector('#compare_price_display'); if (ce && getComputedStyle(ce).display === 'none') a0 = 0;
+        gal.insertAdjacentHTML('beforeend', offBadge(a1, a0));
+      };
+      ponOff();
+      var pdE = document.querySelector('#price_display');
+      if (pdE && 'MutationObserver' in window) new MutationObserver(function () { setTimeout(ponOff, 50); }).observe(pdE, { childList: true, characterData: true, subtree: true });
+      var lab = document.querySelector('.js-product-variants .form-label');
+      if (lab) lab.textContent = lab.textContent.replace(/:?\s*$/, '');
+      var form = document.querySelector('#product_form, .js-product-form');
+      var conf = FI.confianza || (NEVUX.ficha && NEVUX.ficha.confianza) || [];
+      if (form) {
+        var extra = '';
+        if (conf.length) extra += '<div class="fk-conf">' + conf.slice(0, 3).map(function (c) { return '<div>' + icono(c.icono) + '<b>' + hEsc(c.titulo) + '</b>' + (c.texto ? '<p>' + hEsc(c.texto) + '</p>' : '') + '</div>'; }).join('') + '</div>';
+        if (NEVUX.whatsapp && FI.whatsappTexto) extra += '<div class="fk-wa">' + hEsc(FI.whatsappTexto) + '<br><a target="_blank" rel="noopener" href="' + wa('Hola! Tengo una consulta por ' + (nombre ? nombre.textContent.trim() : 'un producto')) + '">Escribinos por WhatsApp</a></div>';
+        var bc = form.querySelector('.js-buy-button-container');
+        var fila = bc && bc.parentNode;
+        if (fila) fila.insertAdjacentHTML('afterend', extra); else form.insertAdjacentHTML('beforeend', extra);
+      }
+      // Descripción y datos en acordeón
+      var desc = document.querySelector('[data-store^="product-description"]');
+      var secs = [];
+      if (desc && desc.textContent.trim()) secs.push({ t: FI.descripcionTitulo || 'Descripción', html: null });
+      (FI.acordeon || []).forEach(function (a) { secs.push({ t: a.titulo, html: '<p>' + hEsc(a.texto) + '</p>' }); });
+      if (secs.length && desc) {
+        var ac = document.createElement('div'); ac.className = 'fk-ac';
+        secs.forEach(function (s, i) {
+          var d = document.createElement('details'); if (i === 0 && FI.descripcionAbierta) d.open = true;
+          d.innerHTML = '<summary>' + hEsc(s.t) + '<i>+</i></summary><div class="cn"></div>';
+          if (s.html) d.querySelector('.cn').innerHTML = s.html; else { var uc = desc.querySelector('.user-content') || desc; d.querySelector('.cn').appendChild(uc); }
+          ac.appendChild(d);
+        });
+        desc.appendChild(ac);
+      }
+      // Barra fija abajo con el precio cuando el botón de compra queda fuera de pantalla
+      var btn = document.querySelector('.js-addtocart');
+      if (btn && 'IntersectionObserver' in window) {
+        var pr0 = document.querySelector('#price_display');
+        document.body.insertAdjacentHTML('beforeend', '<div class="fk-sbar"><div><small>' + hEsc(FI.barraTexto || 'Tu camiseta') + '</small><b class="p"></b></div><button type="button">' + hEsc(FI.barraBoton || 'Comprar') + '</button></div>');
+        var sb = document.querySelector('.fk-sbar'), visto = false;
+        var precioB = function () { sb.querySelector('.p').textContent = pr0 ? pr0.textContent.trim().replace(/,00$/, '') : ''; };
+        precioB(); if (pr0 && 'MutationObserver' in window) new MutationObserver(precioB).observe(pr0, { childList: true, characterData: true, subtree: true });
+        new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) visto = true; sb.classList.toggle('on', visto && !e.isIntersecting && e.boundingClientRect.top < 0); }); }).observe(btn);
+        sb.querySelector('button').addEventListener('click', function () { btn.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+      }
+    }
+  }
+
   function arrancar() {
     // Secciones de la plantilla que el cliente no quiere ver (ej: el newsletter de la home)
     if (NEVUX.ocultar && NEVUX.ocultar.length) hCss('nvx-ocultar-css', NEVUX.ocultar.join(',') + '{display:none!important}');
@@ -4697,6 +5436,7 @@
     initBarra();
     initVentas();
     initHome();
+    initFabrica();
     initDestino();
     initHomePro();
     initTarjetas();
