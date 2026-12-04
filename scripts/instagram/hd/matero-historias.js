@@ -6,10 +6,14 @@ const F = "public/clientes/hogar-digital/matero/", C2 = "public/media/hogar-digi
 
 // [archivo, destacada, placa]
 const H = [
+  // Vie 4 (arranca antes, con los fijados)
+  ["1204-1", "Equipo", { tipo: "portada", eyebrow: "Equipo matero completo", titulo: 'Todo tu mate, <em>en un solo bolso</em>', sub: "Bolso, termo, mate, bombilla, yerbera y azucarera.", img: F + "f1.jpg", pos: "center 40%" }],
+  ["1204-2", "Equipo", { tipo: "foto", chip: "El bolso", titulo: "Eco cuero, con lugar para todo", sub: "Negro con costura blanca, solapa con remaches y correa de tela. 33 × 24 × 11 cm.", img: C2 + "bolso.jpg" }],
+  ["1204-3", "Equipo", { tipo: "foto", chip: "El termo", titulo: "1 litro, con pico cebador", sub: "Negro mate, con manija y tapa de acero.", img: C2 + "termo-abierto.jpg" }],
   // Lun 7
-  ["1207-1", "Equipo", { tipo: "portada", eyebrow: "Equipo matero completo", titulo: 'Todo tu mate, <em>en un solo bolso</em>', sub: "Bolso, termo, mate, bombilla, yerbera y azucarera.", img: F + "f1.jpg", pos: "center 40%" }],
-  ["1207-2", "Equipo", { tipo: "foto", chip: "El bolso", titulo: "Eco cuero, con lugar para todo", sub: "Negro con costura blanca, solapa con remaches y correa de tela. 33 × 24 × 11 cm.", img: C2 + "bolso.jpg" }],
-  ["1207-3", "Equipo", { tipo: "foto", chip: "El termo", titulo: "1 litro, con pico cebador", sub: "Negro mate, con manija y tapa de acero.", img: C2 + "termo-abierto.jpg" }],
+  ["1207-1", "Equipo", { tipo: "foto", chip: "Para llevar a todos lados", titulo: "En casa, en la plaza o de viaje", sub: "El termo: negro mate, con tapa y base de acero, y manija para llevarlo cómodo.", img: C2 + "termo-exterior.jpg", pos: "center 55%" }],
+  ["1207-2", "Equipo", { tipo: "foto", chip: "En la mano", titulo: "Así es el mate imperial", sub: "De calabaza, forrado en cuero. Cada uno es único.", img: C2 + "mate-mano.jpg", pos: "center 45%" }],
+  ["1207-3", "Equipo", { tipo: "piezas", eyebrow: "Qué trae", titulo: 'Seis piezas, <em>un solo equipo</em>', fotos: [[C2 + "bolso.jpg", "Bolso"], [C2 + "termo.jpg", "Termo"], [C2 + "mate.jpg", "Mate"], [C2 + "bombilla.jpg", "Bombilla"], [C2 + "latas.jpg", "Yerbera y azucarera"], [C2 + "combo.jpg", "Todo junto"]], sub: "Solo te falta la yerba 🧉" }],
   // Mar 8
   ["1208-1", "Curado", { tipo: "portada", eyebrow: "Antes de la primera ronda", titulo: 'Cómo curar <em>tu mate</em>', sub: "Es de calabaza: curalo antes de usarlo. Son 3 pasos 👉", img: C2 + "mate.jpg" }],
   ["1208-2", "Curado", { tipo: "lista", eyebrow: "Paso a paso", titulo: 'Curado, <em>en 3 pasos</em>', items: [

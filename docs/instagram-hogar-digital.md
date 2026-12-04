@@ -114,9 +114,9 @@ pedir antes del martes 15/12 a las 18 h. Marcelo trabaja con dropshipping: confi
   (generador `matero.js`). Fotos: `public/clientes/hogar-digital/matero/` (las de la tienda) y `public/media/hogar-digital/combo2/`.
 - **3 fijados** (`matero-fijados.js`, `public/ig/hd/fijado-*`): conocé el equipo, comprá tranquilo y ¿llega antes de Nochebuena?
   Se suben el sábado 5/12 (12:00, 16:00 y 19:48, en orden 3, 2, 1) y se fijan.
-- **Lunes 7 a lunes 14: un carrusel por día (19:48) y 3 historias (10:12, 14:42, 21:12).** Las historias rehacen las **destacadas**,
+- **Lunes 7 a lunes 14: un carrusel por día (19:48). Historias (10:12, 14:42, 21:12) desde el viernes 4.** Las historias rehacen las **destacadas**,
   que todavía mostraban el combo viejo (`matero-historias.js`, `public/ig/hd/historias/12DD-N.jpg`; portadas `dest-*.jpg`):
-  - **Equipo:** 1207-1, 1207-2, 1207-3, 1209-1, 1209-2, 1209-3, 1211-3
+  - **Equipo:** 1204-1, 1204-2, 1204-3 (arrancan el viernes 4, con los fijados), 1207-1, 1207-2, 1207-3, 1209-1, 1209-2, 1209-3, 1211-3
   - **Curado:** 1208-1, 1208-2, 1208-3
   - **Precio:** 1210-1, 1210-2, 1210-3
   - **Preguntas:** 1211-1, 1211-2, 1214-2, 1214-3
