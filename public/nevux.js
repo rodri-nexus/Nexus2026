@@ -4809,7 +4809,7 @@
       '.fk-car{overflow:hidden;margin:0 -18px 22px}.fk-carr{display:flex;gap:12px;padding:0 18px;will-change:transform}' +
       '.fk-carr .fk-pc{flex:0 0 42%;max-width:220px}.fk-carr .fk-pc .vd{display:none}.fk-carr .fk-pc .sb{display:none}' +
       '.fk-bb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:520px;margin:0 auto 12px;border-radius:6px;padding:16px;font:800 12.5px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase}' +
-      '.fk-bb.n{background:var(--fk-n);color:#fff!important}.fk-bb.w{background:#25d366;color:#fff!important}' +
+      '.fk-bb.n{background:var(--fk-n);color:#fff!important}.fk-bb.w{background:#fff;color:#111!important;border:1.5px solid var(--fk-n)}.fk-bb.w svg{color:#25d366}' +
       // Tarjetas de producto de la tienda (listados y "productos similares")
       'body.fk-f .js-item-product .item-name,body.fk-f .js-item-product .js-item-name{font:700 12px/1.3 ' + TXT + '!important;letter-spacing:.04em;text-transform:uppercase}' +
       'body.fk-f .js-item-product .item-price,body.fk-f .js-item-product .js-price-display{font:800 16px/1.2 ' + TXT + '!important;color:#111!important}' +
@@ -4873,6 +4873,11 @@
       } catch (e) {}
       return r;
     };
+    // Etiqueta de descuento propia (reemplaza la de Tiendanube): se calcula con el precio y el precio anterior reales
+    var offBadge = function (precio, antes) {
+      var o = antes > precio && precio ? Math.round((1 - precio / antes) * 100) : 0;
+      return o >= 1 && o <= 90 ? '<span class="fk-off"><i>-' + o + '%</i><em>OFF</em></span>' : '';
+    };
     if (PRC) hCss('nvx-fk-cj-css',
       '.fk-cj{display:flex;flex-direction:column;gap:7px;margin:10px 0 2px;font-family:' + TXT + ';text-align:left}' +
       '.fk-cj .bx{position:relative;overflow:hidden;display:flex;align-items:center;gap:10px;border-radius:12px;padding:9px 10px;border:1.5px solid #e4e4e4;background:#fff;opacity:0;transform:translateY(12px) scale(.98);transition:opacity .5s ease,transform .55s cubic-bezier(.2,.8,.2,1)}' +
@@ -4890,6 +4895,32 @@
       '.fk-cj .vm{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:3px;background:var(--fk-n);color:#fff!important;border-radius:10px;padding:13px 8px;font:800 11px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase;transition:background .25s,color .25s}' +
       '.fk-cj .vm svg{transition:transform .25s}.fk-pc:hover .fk-cj .vm,.fk-cj .vm:hover{background:var(--fk-a);color:' + ACT + '!important}.fk-pc:hover .fk-cj .vm svg,.fk-cj .vm:hover svg{transform:translateX(4px)}' +
       '.fk-pc:has(.fk-cj) .pr,.fk-pc:has(.fk-cj) .vd{display:none}' +
+      // Etiqueta de descuento propia
+      'body.fk-f [data-store="product-item-offer-label"]{display:none!important}' +
+      '.fk-off{position:absolute;left:8px;top:8px;z-index:6;display:inline-flex;align-items:baseline;gap:4px;background:var(--fk-n);border-radius:7px;padding:6px 8px 5px;box-shadow:0 6px 14px -6px rgba(0,0,0,.45);overflow:hidden;pointer-events:none}' +
+      '.fk-off i{font:900 13.5px/1 ' + TIT + ';font-stretch:112%;font-style:normal;color:var(--fk-a);letter-spacing:-.01em}.fk-off em{font:800 8.5px/1 ' + TXT + ';font-style:normal;letter-spacing:.16em;color:#fff}' +
+      '.fk-off:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:fkOf 3.2s 1s ease-in-out infinite}@keyframes fkOf{0%,60%{left:-70%}100%{left:140%}}' +
+      'body.fk-f [data-store^="product-image"]{position:relative}body.fk-f [data-store^="product-image"]>.fk-off{left:14px;top:14px;padding:8px 11px 7px}body.fk-f [data-store^="product-image"]>.fk-off i{font-size:17px}' +
+      // Tarjetas de la categoría: mismo alto, misma foto 4:5 y cajas abajo
+      'body.fk-f .js-item-product{display:flex!important;flex-direction:column}body.fk-f .js-item-product>.js-item-info-container{flex:none}body.fk-f .js-item-product>.fk-cj{flex:1}body.fk-f .js-item-product>.fk-cj>.vm{margin-top:auto}' +
+      'body.fk-f .js-item-product .js-item-image-padding{padding-bottom:125%!important}body.fk-f .js-item-product .js-item-image-padding img{position:absolute!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;transform:none!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important}' +
+      'body.fk-f .js-item-product .item-description{padding:10px 4px 4px!important}body.fk-f .js-item-product .js-item-name{min-height:31px;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:6px!important;opacity:1!important;color:#111!important}' +
+      '.fk-cj .cs b{font-size:15px}.fk-cj .wq{display:flex;align-items:center;justify-content:center;gap:8px;border:1.5px solid var(--fk-n);background:#fff;color:#111!important;font:800 10px/1.2 ' + TXT + ';letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:13px 8px}.fk-cj .wq svg{flex:none;color:#25d366}' +
+      // Carrusel: tarjeta compacta, sin huecos
+      '.fk-pc .mn{display:none}.fk-carr .fk-pc .fk-cj,.fk-carr .fk-pc .pr{display:none!important}.fk-carr .fk-pc .mn{display:flex;flex-direction:column;gap:6px;margin:0 4px 4px;flex:1}' +
+      '.fk-pc .mn .mp small{display:block;font:700 8.5px/1 ' + TXT + ';letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a}.fk-pc .mn .mp b{font:900 18px/1.2 ' + TIT + ';font-stretch:112%}.fk-pc .mn .mp s{margin-left:6px;font-size:11px;color:#9a9a9a}' +
+      '.fk-pc .mn .mt{display:flex;justify-content:space-between;align-items:center;gap:6px;background:var(--fk-s);border:1px solid var(--fk-a);border-radius:8px;padding:7px 8px}.fk-pc .mn .mt span{font:800 8.5px/1.1 ' + TXT + ';letter-spacing:.1em;text-transform:uppercase;color:#6f5c45}.fk-pc .mn .mt b{font:900 14px/1 ' + TIT + ';font-stretch:112%}' +
+      '.fk-pc .mn .mc{font:500 11px/1.35 ' + TXT + ';color:#666}.fk-pc .mn .mc b{color:#111}' +
+      '.fk-pc .mn .mv{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--fk-n);color:#fff;border-radius:8px;padding:11px 6px;font:800 10px/1 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase}' +
+      '.fk-carr{align-items:stretch}.fk-carr .fk-pc .nm{min-height:31px}' +
+      // Pie de página en los colores del diseño
+      'body.fk-f footer.js-footer,body.fk-f footer.js-footer .footer-colors,body.fk-f footer.footer-colors{background:var(--fk-n)!important;color:#d9d4cc!important;border-top:3px solid var(--fk-a)}' +
+      'body.fk-f footer.js-footer a,body.fk-f footer.js-footer .footer-menu-link{color:#f1eee9!important;text-decoration:none!important;transition:color .2s}body.fk-f footer.js-footer a:hover{color:var(--fk-a)!important}' +
+      'body.fk-f footer.js-footer svg{fill:var(--fk-a)!important;color:var(--fk-a)!important}' +
+      'body.fk-f footer.js-footer input[type=email],body.fk-f footer.js-footer input[type=text]{background:transparent!important;border:1.5px solid rgba(203,181,156,.55)!important;border-radius:8px!important;color:#fff!important}' +
+      'body.fk-f footer.js-footer input::placeholder{color:#bdb5aa!important}body.fk-f footer.js-footer input[type=submit],body.fk-f footer.js-footer .btn-link{color:var(--fk-a)!important;font-weight:800!important}' +
+      'body.fk-f footer.js-footer .footer-legal,body.fk-f footer.js-footer .js-footer-legal{background:#0b0b0b!important;color:#9a948b!important}body.fk-f footer.js-footer .footer-legal a{color:#d9d4cc!important}' +
+      'body.fk-f footer.js-footer .powered-by-logo svg,body.fk-f footer.js-footer .footer-legal svg{fill:#d9d4cc!important}' +
       '.js-item-product:has(.fk-cj) .item-price-container,.js-item-product:has(.fk-cj) .js-price-display,.js-item-product:has(.fk-cj) .js-compare-price-display,.js-item-product:has(.fk-cj) .fk-vd{display:none!important}' +
       '@media (prefers-reduced-motion:reduce){.fk-cj .bx{opacity:1;transform:none;transition:none}.fk-cj .bx:after{animation:none!important}}');
     var cajas = function (p, href) {
@@ -4912,7 +4943,16 @@
         if (c.closest('.fk')) return;
         c.classList.add('fk-vdo');
         var a = c.querySelector('a[href*="/productos/"]');
-        if (a && PRC) { var dvp = datosVar(c); if (dvp.precio) { c.insertAdjacentHTML('beforeend', cajas(dvp, a.getAttribute('href'))); var cj = c.querySelector('.fk-cj'); cj.classList.add('fk-rv'); revelar(c); return; } }
+        var dv0 = datosVar(c), imc = c.querySelector('.item-image, .js-product-item-image-container-private');
+        if (imc) imc.insertAdjacentHTML('beforeend', offBadge(dv0.precio, dv0.antes));
+        if (a && PRC && !dv0.precio) {
+          var nm0 = c.querySelector('.js-item-name');
+          c.insertAdjacentHTML('beforeend', '<div class="fk-cj fk-rv"><div class="bx ls cs"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h16v11H9l-5 4z"/></svg></span><div><small>Precio</small><b>A consultar</b></div></div>' +
+            (NEVUX.whatsapp ? '<a class="bx wq" target="_blank" rel="noopener" href="' + wa('Hola! Quería consultar el precio de ' + (nm0 ? nm0.textContent.trim() : 'una camiseta')) + '">' + waIco + '<span>Consultar por WhatsApp</span></a>' : '') +
+            '<a class="vm" href="' + hEsc(a.getAttribute('href')) + '">' + hEsc(PRC.boton || 'Ver más') + ' ' + flecha + '</a></div>');
+          revelar(c); return;
+        }
+        if (a && PRC) { var dvp = dv0; if (dvp.precio) { c.insertAdjacentHTML('beforeend', cajas(dvp, a.getAttribute('href'))); var cj = c.querySelector('.fk-cj'); cj.classList.add('fk-rv'); revelar(c); return; } }
         if (a) c.insertAdjacentHTML('beforeend', '<a class="fk-vd" href="' + a.getAttribute('href') + '">' + hEsc(F.verDetalles || 'Ver detalles') + ' ' + flecha + '</a>');
       });
     };
@@ -4935,11 +4975,20 @@
         }).filter(function (p) { return p.nombre && p.precio; });
       });
     };
+    // Versión compacta de las cajas para tarjetas angostas (carrusel): precio, transferencia y cuotas
+    var mini = function (p) {
+      if (!PRC || !p.precio) return '';
+      var tr = PRC.transferencia || p.tr || 0, sin = PRC.cuotas || p.sin || 0;
+      return '<div class="mn"><div class="mp"><small>' + hEsc(PRC.etiquetaPrecio || 'Precio') + '</small><b>' + hMoney(p.precio) + '</b>' + (p.antes > p.precio ? '<s>' + hMoney(p.antes) + '</s>' : '') + '</div>' +
+        (tr > 0 ? '<div class="mt"><span>Transferencia</span><b>' + hMoney(Math.round(p.precio * (1 - tr / 100))) + '</b></div>' : '') +
+        (sin > 1 ? '<div class="mc">' + sin + ' cuotas sin interés de <b>' + hMoney(Math.round(p.precio / sin)) + '</b></div>' : '') +
+        '<span class="mv">' + hEsc(PRC.boton || 'Ver más') + ' ' + flecha + '</span></div>';
+    };
     var tarjeta = function (p, sub) {
       var off = p.antes > p.precio ? Math.round((1 - p.precio / p.antes) * 100) : 0;
       return '<a class="fk-pc" href="' + hEsc(p.url) + '"><div class="f"><img src="' + hEsc(p.foto) + '" alt="' + hEsc(p.nombre) + '" loading="lazy">' +
-        (off ? '<span class="off">' + off + '% OFF</span>' : '') + '</div><div class="nm">' + hEsc(p.nombre) + '</div>' +
-        '<div class="pr">' + hMoney(p.precio) + (off ? '<s>' + hMoney(p.antes) + '</s>' : '') + '</div>' + (sub ? '<div class="sb">' + hEsc(sub) + '</div>' : '') + cajas(p) +
+        offBadge(p.precio, p.antes) + '</div><div class="nm">' + hEsc(p.nombre) + '</div>' +
+        '<div class="pr">' + hMoney(p.precio) + (off ? '<s>' + hMoney(p.antes) + '</s>' : '') + '</div>' + mini(p) + (sub ? '<div class="sb">' + hEsc(sub) + '</div>' : '') + cajas(p) +
         '<span class="vd">' + hEsc(F.verDetalles || 'Ver detalles') + ' ' + flecha + '</span></a>';
     };
 
@@ -5057,8 +5106,8 @@
         var sx = (n ? sy * 1.05 : Math.max(.82, Math.min(1.45, .55 + .45 * k))) * (R.para === 'Mujer' ? .93 : 1);
         bd.style.transform = 'scale(' + sx.toFixed(3) + ',' + sy.toFixed(3) + ')';
         hd.style.transform = 'translateY(' + ((396 - 120) * (1 - sy)).toFixed(1) + 'px)' + (n ? ' scale(' + Math.max(.72, sy * 1.15).toFixed(3) + ')' : '');
-        var f = R.fit == null || n ? 1 : R.fit < 0 ? .94 : R.fit > 0 ? 1.12 : 1;
-        cm.style.transform = 'scale(' + f + ',' + (R.fit > 0 && !n ? 1.04 : 1) + ')';
+        var f = R.fit == null || n ? 1 : R.fit < 0 ? .985 : R.fit > 0 ? 1.03 : 1;
+        cm.style.transform = 'scale(' + f + ',1)';
         var set = function (c, v) { var el = box.querySelector('[data-c="' + c + '"] span'); if (el) el.textContent = v; };
         var T = R.para ? talle() : null, fin = paso >= NP;
         set('alt', R.alt); set('pes', n ? '—' : R.pes);
@@ -5325,6 +5374,16 @@
           else pc.insertAdjacentHTML('afterend', '<div class="fk-caja">' + (offF ? '<span class="tg">' + offF + '% OFF</span>' : '') + '<small>' + hEsc(FI.caja.etiqueta || '') + '</small><b>' + hEsc(FI.caja.titulo || '') + '</b>' + (FI.caja.texto ? '<p>' + hEsc(FI.caja.texto) + '</p>' : '') + '</div>');
         }
       }
+      var gal = document.querySelector('[data-store^="product-image"]');
+      var ponOff = function () {
+        if (!gal) return; var v = gal.querySelector(':scope>.fk-off'); if (v) v.remove();
+        var a1 = hNum((document.querySelector('#price_display') || {}).textContent), a0 = hNum((document.querySelector('#compare_price_display') || {}).textContent);
+        var ce = document.querySelector('#compare_price_display'); if (ce && getComputedStyle(ce).display === 'none') a0 = 0;
+        gal.insertAdjacentHTML('beforeend', offBadge(a1, a0));
+      };
+      ponOff();
+      var pdE = document.querySelector('#price_display');
+      if (pdE && 'MutationObserver' in window) new MutationObserver(function () { setTimeout(ponOff, 50); }).observe(pdE, { childList: true, characterData: true, subtree: true });
       var lab = document.querySelector('.js-product-variants .form-label');
       if (lab) lab.textContent = lab.textContent.replace(/:?\s*$/, '');
       var form = document.querySelector('#product_form, .js-product-form');
