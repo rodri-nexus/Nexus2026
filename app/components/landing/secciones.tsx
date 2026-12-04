@@ -1,5 +1,7 @@
 "use client";
 
+import { PrecioPremiumTexto } from "@/app/components/PrecioPremium";
+
 // Secciones 3 a 6 de la landing (docs/landing.md): caso real, el problema, diseños y qué hace.
 // Regla: nada inventado. Hogar Digital es real (con permiso de Marcelo); la demo es una marca de ejemplo y se dice.
 
@@ -21,12 +23,12 @@ const MARCELO = {
 
 // Capturas de la home Premium armada sobre su tienda real (public/casos/hogar-digital/)
 const CASO_HD = [
-  { foto: "/casos/hogar-digital/portada.jpg", titulo: "Portada de marca grande", texto: "Sus productos, a pantalla completa" },
-  { foto: "/casos/hogar-digital/beneficios.jpg", titulo: "Beneficios y categorías", texto: "Íconos que se dibujan y tira que corre" },
-  { foto: "/casos/hogar-digital/destacados.jpg", titulo: "Destacados", texto: "Con el % OFF y el precio real" },
-  { foto: "/casos/hogar-digital/categorias.jpg", titulo: "Encontrá lo tuyo", texto: "Categorías que rotan solas" },
-  { foto: "/casos/hogar-digital/audio.jpg", titulo: "Carruseles por categoría", texto: "Audio, preguntas y más" },
-  { foto: "/casos/hogar-digital/banner.jpg", titulo: "Banner con zoom", texto: "Para empujar la categoría que más vende" },
+  { foto: "/casos/hogar-digital/ficha.jpg", titulo: "Ficha que vende", texto: "Precio con transferencia, entrega y medios de pago" },
+  { foto: "/casos/hogar-digital/navidad.jpg", titulo: "Modo Navidad", texto: "Cuenta regresiva real a Nochebuena" },
+  { foto: "/casos/hogar-digital/solucion.jpg", titulo: "Problema y solución", texto: "Por qué este combo le resuelve la vida" },
+  { foto: "/casos/hogar-digital/detalle.jpg", titulo: "Cada pieza, en detalle", texto: "Pestañas con fotos de cada parte" },
+  { foto: "/casos/hogar-digital/comparativa.jpg", titulo: "Comparativa", texto: "El combo contra armarlo por separado" },
+  { foto: "/casos/hogar-digital/cierre.jpg", titulo: "Cierre de compra", texto: "Último empujón con el 10% por transferencia" },
 ];
 
 function Celu({ foto, titulo }: { foto: string; titulo: string }) {
@@ -110,16 +112,16 @@ export function CasoReal() {
             Así queda una tienda real <span className="text-amber-300">con el Premium.</span>
           </h2>
           <p className="text-neutral-400 text-[15px] sm:text-base leading-relaxed">
-            Hogar Digital vende tecnología y hogar en Tiendanube. Armamos su home y su ficha con sus productos, sus precios y su marca, en la misma plantilla y sin apps.
+            Hogar Digital vende su Equipo Matero Completo en Tiendanube. Armamos una página de producto que vende sola, con sus fotos, sus precios y su marca, en la misma plantilla y sin apps.
           </p>
         </Reveal>
 
         <div className="grid lg:grid-cols-[1.4fr_1fr] gap-10 lg:gap-12 items-center">
           <Reveal>
             <Tilt max={6} scroll={14} glare={false}>
-              <NotebookVideo src="/casos/premium/hogar-digital.mp4" poster="/casos/premium/hogar-digital.jpg" url="hogardigital.com.ar" titulo="Tienda Hogar Digital con el plan Premium: home y ficha de producto" />
+              <NotebookVideo src="/casos/premium/hogar-digital.mp4" poster="/casos/premium/hogar-digital.jpg" url="hogardigital.com.ar" titulo="Tienda Hogar Digital con el plan Premium: página del Equipo Matero Completo" />
             </Tilt>
-            <p className="mt-6 text-center text-xs text-neutral-500">Recorrido real: la home, toca un parlante y entra a la ficha.</p>
+            <p className="mt-6 text-center text-xs text-neutral-500">Recorrido real de hogardigital.com.ar, como está hoy.</p>
           </Reveal>
           <Reveal delay={0.1}>
             <figure className="relative rounded-3xl border border-emerald-400/25 bg-gradient-to-b from-emerald-400/[0.08] to-transparent p-6 sm:p-8">
@@ -134,7 +136,7 @@ export function CasoReal() {
               </figcaption>
             </figure>
             <ul className="mt-5 space-y-2.5 text-sm text-neutral-300">
-              {["Su tienda de Tiendanube, con su plantilla de siempre", "Home y ficha con sus productos, sus precios y su marca", "Sin apps: todo con una línea de código"].map((t) => (
+              {["Su tienda de Tiendanube, con su plantilla de siempre", "Su producto estrella, con sus fotos, sus precios y su marca", "Sin apps: todo con una línea de código"].map((t) => (
                 <li key={t} className="flex items-start gap-3">
                   <span className="mt-0.5 w-5 h-5 rounded-md bg-emerald-400/15 border border-emerald-400/30 grid place-items-center shrink-0">
                     <Check className="w-3.5 h-3.5 text-emerald-300" />
@@ -144,7 +146,7 @@ export function CasoReal() {
               ))}
             </ul>
             <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-amber-300/30 bg-amber-300/[0.06] px-3 py-1.5 text-[12px] text-amber-200">
-              Diseño armado sobre la tienda real de Hogar Digital · se activa el 10/11
+              Tienda real de Hogar Digital, funcionando hoy en hogardigital.com.ar
             </p>
           </Reveal>
         </div>
@@ -183,7 +185,7 @@ export function CasoReal() {
             <WhatsAppCta origen="caso" />
           </div>
           <p className="mt-4 text-xs text-neutral-500">
-            Premium: {ars(PLANES.premium.precio)} por mes · Garantía de 7 días · Cancelás cuando quieras
+            Premium: <PrecioPremiumTexto /> por mes · Garantía de 7 días · Cancelás cuando quieras
           </p>
         </Reveal>
       </div>

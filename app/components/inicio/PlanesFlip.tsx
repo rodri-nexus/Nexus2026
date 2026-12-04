@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, Crown, MessageCircle, RotateCw } from "lucide-react";
 import { precioTexto } from "@/lib/planes";
+import { PrecioPremium } from "@/app/components/PrecioPremium";
 
 type Plan = { nombre: string; precio: number; bajada: string; incluye: readonly string[] };
 
@@ -19,6 +20,7 @@ export default function PlanesFlip({
   whatsapp = false,
   nota,
   link,
+  promo = false,
 }: {
   etiqueta: string;
   icono: React.ReactNode;
@@ -29,6 +31,7 @@ export default function PlanesFlip({
   whatsapp?: boolean;
   nota: string;
   link?: { href: string; texto: string };
+  promo?: boolean;
 }) {
   const [esPremium, setPremium] = useState(false);
   const caraB = useRef<HTMLDivElement>(null);
@@ -79,7 +82,7 @@ export default function PlanesFlip({
         </ul>
         {oro && (
           <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-200">Y además, todo lo del Básico</p>
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-amber-200">Y además, todo lo del Esencial</p>
             <ul className="mt-3 space-y-2">
               {delBasico.map((t) => (
                 <li key={t} className="flex gap-2 text-[13.5px] text-neutral-300"><Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-300/80" /> {t}</li>
@@ -88,10 +91,12 @@ export default function PlanesFlip({
           </div>
         )}
         <div className="pt-8">
+          {oro && promo ? <PrecioPremium chico /> : (
           <div className="flex items-baseline gap-2">
             <span className="text-4xl font-extrabold tracking-[-0.03em] sm:text-5xl">{precioTexto(p.precio)}</span>
             <span className="text-sm text-neutral-400">/mes</span>
           </div>
+          )}
           <p className="mt-1 text-xs text-neutral-500">{nota}</p>
           <a
             href={oro ? hrefPremium : hrefBasico}

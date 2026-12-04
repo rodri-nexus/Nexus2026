@@ -22,7 +22,7 @@ export async function GET(req: Request) {
       return `<tr>
         <td><b>${esc(c.nombre)}</b><small>${esc(c.dominios.join(", "))} · c/${esc(id)}.js</small></td>
         <td><span class="${e.prendida ? "on" : "off"}">${e.prendida ? "Prendida" : "Apagada"}</span></td>
-        <td>${esc(c.cobro.tipo === "mercadopago" ? "Mercado Pago" : "Manual")}</td>
+        <td>${esc(c.cobro.tipo === "mercadopago" ? "Mercado Pago" : c.cobro.tipo === "transferencia" ? `Transferencia (${c.cobro.alias})` : "Manual")}</td>
         <td>${esc(e.motivo)}${e.suscripcion ? `<small>Último cobro: ${fecha(e.suscripcion.ultimoCobro)} · Próximo: ${fecha(e.suscripcion.proximoCobro)}</small>` : ""}</td>
       </tr>`;
     })

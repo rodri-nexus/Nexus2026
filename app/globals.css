@@ -195,3 +195,51 @@ video {
 .nvx-pulse-subtle {
   animation: nvx-pulse-subtle 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
+
+/* ===== Navidad 2026 (portada de nevux.ar, app/components/navidad) ===== */
+.nvx-xmas svg .nvx-estrella{animation:nvx-titila 3s ease-in-out infinite}
+@keyframes nvx-titila{0%,100%{opacity:.25}50%{opacity:1}}
+.nvx-xmas svg .nvx-humo{transform-box:fill-box;transform-origin:center;opacity:0;animation:nvx-humo 3.6s ease-out infinite}
+@keyframes nvx-humo{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.55}100%{opacity:0;transform:translate(18px,-70px) scale(2.2)}}
+.nvx-xmas svg .nvx-ventana{animation:nvx-ventana 4.5s ease-in-out infinite}
+@keyframes nvx-ventana{0%,100%{opacity:1}50%{opacity:.82}}
+.nvx-xmas svg .nvx-ventana-halo{animation:nvx-halo 4.5s ease-in-out infinite}
+@keyframes nvx-halo{0%,100%{opacity:.18}50%{opacity:.32}}
+.nvx-xmas svg .nvx-luz{animation:nvx-luz 1.8s steps(2,jump-none) infinite}
+@keyframes nvx-luz{0%,100%{opacity:1}50%{opacity:.3}}
+.nvx-xmas svg .nvx-vuelo{animation:nvx-vuelo 19s linear infinite}
+@keyframes nvx-vuelo{0%{transform:translate(-420px,360px) scale(.82)}100%{transform:translate(1820px,150px) scale(.82)}}
+.nvx-xmas svg .nvx-ola{animation:nvx-ola 2.8s ease-in-out infinite}
+@keyframes nvx-ola{0%,100%{transform:translateY(-10px)}50%{transform:translateY(12px)}}
+.nvx-xmas svg .nvx-pata,.nvx-xmas svg .nvx-pata-b{transform-box:fill-box;transform-origin:top center;animation:nvx-galope .5s ease-in-out infinite alternate}
+.nvx-xmas svg .nvx-pata-b{animation-direction:alternate-reverse}
+@keyframes nvx-galope{from{transform:rotate(-28deg)}to{transform:rotate(28deg)}}
+.nvx-xmas svg .nvx-nariz{transform-box:fill-box;transform-origin:center;animation:nvx-nariz 1.2s ease-in-out infinite}
+@keyframes nvx-nariz{0%,100%{transform:scale(.8);opacity:.25}50%{transform:scale(1.5);opacity:.6}}
+.nvx-xmas svg .nvx-estela{animation:nvx-estela 1s ease-in-out infinite}
+@keyframes nvx-estela{0%,100%{opacity:.15}50%{opacity:1}}
+.nvx-xmas svg .nvx-saludo{transform-box:fill-box;transform-origin:0% 100%;animation:nvx-saludo 1.4s ease-in-out infinite}
+@keyframes nvx-saludo{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(14deg)}}
+/* Guirnalda de luces de la cabecera */
+.nvx-guirnalda i{animation:nvx-foco 2.4s ease-in-out infinite}
+@keyframes nvx-foco{0%,100%{opacity:1;filter:none}50%{opacity:.35}}
+/* Regalo del cierre: la tapa salta cuando entra en pantalla */
+.nvx-regalo-tapa{transform-origin:50% 100%;transition:transform 1s cubic-bezier(.2,1.6,.4,1)}
+.nvx-regalo.on .nvx-regalo-tapa{transform:translateY(-26px) rotate(-12deg)}
+.nvx-regalo-brillo{opacity:0;transform:scale(.4);transition:opacity .8s .3s,transform 1.2s .3s cubic-bezier(.2,1,.3,1)}
+.nvx-regalo.on .nvx-regalo-brillo{opacity:1;transform:scale(1)}
+@media (prefers-reduced-motion: reduce){.nvx-xmas svg *,.nvx-guirnalda i{animation:none!important}}
+/* Navidad: los acentos verdes del inicio pasan a rojo y dorado */
+.nvx-xmas .text-emerald-300,.nvx-xmas .text-emerald-200,.nvx-xmas .text-emerald-400{color:#ffd98a!important}
+.nvx-xmas .hover\:text-emerald-200:hover,.nvx-xmas .hover\:text-emerald-300:hover{color:#fff1c9!important}
+.nvx-xmas .bg-emerald-400{background-color:#d62839!important;color:#fff!important}
+.nvx-xmas .hover\:bg-emerald-300:hover{background-color:#e8364a!important}
+.nvx-xmas [class*="bg-emerald-400/"],.nvx-xmas [class*="bg-emerald-500/"],.nvx-xmas [class*="bg-emerald-300/"]{background-color:rgba(214,40,57,.1)!important}
+.nvx-xmas [class*="border-emerald-300/"],.nvx-xmas [class*="border-emerald-400/"]{border-color:rgba(255,209,102,.3)!important}
+.nvx-xmas [class*="rgba(52,211,153"]{box-shadow:0 12px 40px -10px rgba(214,40,57,.75)!important}
+.nvx-xmas .from-emerald-300{--tw-gradient-from:#ffd166 var(--tw-gradient-from-position)!important}
+.nvx-xmas .from-emerald-500\/\[0\.1\]{--tw-gradient-from:rgba(214,40,57,.12) var(--tw-gradient-from-position)!important}
+.nvx-xmas .to-teal-200,.nvx-xmas .to-emerald-300{--tw-gradient-to:#fff3d1 var(--tw-gradient-to-position)!important}
+.nvx-xmas .via-teal-200{--tw-gradient-stops:var(--tw-gradient-from),#fff3d1 var(--tw-gradient-via-position),var(--tw-gradient-to)!important}
+.nvx-xmas .selection\:bg-emerald-400 *::selection{background:#d62839;color:#fff}
+.nvx-xmas .bg-\[\#0d0f12\]{background-color:#0c1326!important}

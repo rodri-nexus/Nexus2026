@@ -1,0 +1,34 @@
+{
+  "bloques": [
+    {
+      "pagina": "todas",
+      "estilo": "claro",
+      "video": "https://nevux.ar/media/hogar-digital/combo2/combo-video.mp4",
+      "poster": "https://nevux.ar/media/hogar-digital/combo2/combo-video.jpg",
+      "sonido": false,
+      "sello": "Nuevo combo",
+      "etiqueta": "Pieza por pieza",
+      "titulo": "Todo lo que necesitás,",
+      "destacado": "en un solo bolso",
+      "serif": true,
+      "texto": "Bolso matero, termo, mate imperial, bombilla, yerbera y azucarera. Mirá cada pieza antes de elegirlo.",
+      "cita": "Un equipo completo para tu mateada o para regalar.",
+      "boton": "Lo quiero",
+      "url": "#"
+    },
+    {
+      "pagina": "todas",
+      "estilo": "oscuro",
+      "foto": "https://nevux.ar/media/hogar-digital/combo2/combo.jpg",
+      "sello": "Foto real",
+      "etiqueta": "Así llega a tu casa",
+      "titulo": "Lo que ves",
+      "destacado": "es lo que recibís",
+      "serif": true,
+      "texto": "Esta es la foto del combo tal cual lo enviamos, con cada pieza que trae.",
+      "cita": "Sin sorpresas: el mismo equipo, en tu puerta.",
+      "boton": "Comprar el combo",
+      "url": "#"
+    }
+  ]
+}

@@ -4,6 +4,16 @@
 export type Cobro =
   | { tipo: "manual" }
   | {
+      // Pago por transferencia al alias de Nevux (sin comisión). La página nevux.ar/pagar/<id> muestra el alias y el precio.
+      // Cuando llega el comprobante se corre `pagadoHasta` un mes (AAAA-MM-DD): la tienda queda prendida hasta esa fecha
+      // más la gracia, y se apaga sola si no renueva. Sin `pagadoHasta` = todavía no pagó (apagada).
+      tipo: "transferencia";
+      alias: string;
+      precio: number;
+      pagadoHasta?: string;
+      gracia?: number;
+    }
+  | {
       tipo: "mercadopago";
       // ID de la suscripción en Mercado Pago (preferido) o email con el que se suscribió
       suscripcion?: string;
@@ -25,17 +35,712 @@ export type Cliente = {
   dominios: string[];
   // Plan de suscripción (lib/planes.ts). Sin plan = básico
   plan?: "basico" | "premium";
+  // Precio Navidad: paga $54.000 (PROMO en lib/planes.ts) si se suscribe antes de Nochebuena
+  promo?: boolean;
   config: Record<string, unknown>;
 };
 
 export const CLIENTES: Record<string, Cliente> = {
+  "gema-sport": {
+    nombre: "Gema Sport (Gema)",
+    activo: true,
+    // Paga por transferencia al alias nevux.ar: $54.000 fijo (Precio Navidad). Al llegar el comprobante, cargar pagadoHasta
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 54000, gracia: 3 },
+    dominios: ["gemasport90.mitiendanube.com"],
+    plan: "premium",
+    promo: true,
+    config: {
+      "color": "#111111",
+      "marca": {
+        "oscuro": "#111111",
+        "noche": "#1a1a1a",
+        "pie": "#111111",
+        "fondo": "#f1eee9"
+      },
+      "whatsapp": "5493434560778",
+      "pie": {
+        "logo": "https://nevux.ar/media/gema-sport/logo-sport.png",
+        "titulo": "Gema Sport",
+        "texto": "Indumentaria deportiva importada · Diamante, Paraná y zona",
+        "instagram": "https://www.instagram.com/gemasport90/",
+        "newsletter": "Registrate y enterate primero de las camisetas nuevas."
+      },
+      "credito": {
+        "texto": "Tienda diseñada por",
+        "marca": "Nevux",
+        "url": "https://nevux.ar"
+      },
+      "carrito": {
+        "estilo": "hogar",
+        "acento": "#cbb59c",
+        "sugeridos": true,
+        "sugeridosTitulo": "Completá tu equipo",
+        "marcador": "GS",
+        "despacho": false
+      },
+      "ocultar": [
+        "[data-store=\"home-slider\"]",
+        "[data-store=\"home-products-featured\"]",
+        "[data-store=\"home-products-sale\"]",
+        "[data-store=\"home-banner-horizontal\"]",
+        "[data-store=\"home-banner-promotional\"]",
+        "[data-store=\"banner-services\"]",
+        "[data-store=\"home-welcome-message\"]",
+        "[data-store=\"home-video\"]",
+        "[data-store=\"home-facebook-page\"]",
+        "[data-store=\"home-instagram-feed\"]",
+        ".js-addbar",
+        ".social-widgets-mobile",
+        ".js-pinterest-share",
+        "#ajax-cart-minumum-div",
+        "[data-store=\"home-newsletter\"]"
+      ],
+      "faq": [
+        {
+          "p": "¿Hacen envíos?",
+          "r": "Sí. Envío sin cargo en Diamante, y al resto del país por Correo Argentino y Vía Cargo."
+        },
+        {
+          "p": "¿Cómo puedo pagar?",
+          "r": "Pagando por transferencia tenés 20% de descuento. Con tarjeta de crédito, hasta 3 cuotas sin interés."
+        },
+        {
+          "p": "¿Qué talles tienen?",
+          "r": "Versión jugador del S al XXL, versión fan del S al 3XL y niños del 16 al 28. Probá el buscador de talle del inicio o escribinos por WhatsApp y te asesoramos."
+        },
+        {
+          "p": "¿Me pueden conseguir una camiseta que no está en la tienda?",
+          "r": "Sí. Traemos la camiseta que elijas, esa que siempre quisiste. Escribinos por WhatsApp."
+        },
+        {
+          "p": "¿Puedo cambiarla si no me queda?",
+          "r": "Sí, revisá la política de devolución en el menú de la tienda o escribinos por WhatsApp."
+        }
+      ],
+      "mediosDePago": [
+        "VISA",
+        "MASTER",
+        "AMEX",
+        "NARANJA"
+      ],
+      "transferencia": 20,
+      "css": ":is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2{font-family:Archivo,Inter,sans-serif!important;font-stretch:118%;text-transform:uppercase;letter-spacing:-.01em}:is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2 em{font-style:normal}",
+      "descripcionHtml": {
+        "/productos/argentina-mundial-2026/": "<div style=\"text-align:left;color:#1a1d22;line-height:1.55;font-size:15px;\">\n<div style=\"background:#0b0d10;color:#fff;border-radius:18px;padding:22px 16px;margin:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#75aadb;\">— Versión jugador</p>\n<h2 style=\"margin:0 0 8px 0;font-size:28px;line-height:1.1;color:#fff;\">La camiseta del <em style=\"color:#75aadb;\">Mundial 2026</em></h2>\n<p style=\"margin:0;color:#c9ced6;\">Camiseta importada, versión jugador, con tecnología HEAT.RDY: la tela pensada para la cancha, liviana y ajustada al cuerpo.</p>\n</div>\n<div style=\"padding:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2f6fa8;\">— Lo que tenés que saber</p>\n<ul style=\"margin:0;padding:0 0 0 18px;\">\n<li style=\"margin:0 0 10px 0;\"><strong>Talles del S al XXL.</strong> <span style=\"color:#5b6470;\">La versión jugador calza más ajustada: si te gusta holgada, pedí un talle más.</span></li>\n<li style=\"margin:0 0 10px 0;\"><strong>Envíos a todo el país.</strong> <span style=\"color:#5b6470;\">Por Correo Argentino. El costo se calcula con tu código postal antes de pagar.</span></li>\n<li style=\"margin:0;\"><strong>Todos los medios de pago.</strong> <span style=\"color:#5b6470;\">Tarjeta de crédito o débito con Pago Nube.</span></li>\n</ul>\n</div>\n<div style=\"padding:0 0 20px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#2f6fa8;\">— Preguntas</p>\n<p style=\"margin:0 0 4px 0;\"><strong>¿Qué diferencia hay entre jugador e hincha?</strong></p>\n<p style=\"margin:0 0 14px 0;color:#5b6470;\">La de jugador es la que se usa en la cancha: tela más liviana y calce ajustado. La de hincha es más holgada, para usar todos los días.</p>\n<p style=\"margin:0 0 4px 0;\"><strong>¿Me ayudan con el talle?</strong></p>\n<p style=\"margin:0;color:#5b6470;\">Sí, escribinos por WhatsApp con tu altura y cómo te gusta que te quede y te recomendamos el talle.</p>\n</div>\n<div style=\"background:#75aadb;border-radius:18px;padding:20px 16px;text-align:center;\">\n<h2 style=\"margin:0 0 6px 0;font-size:24px;line-height:1.1;color:#0b0d10;\">Regalá la camiseta de su equipo</h2>\n<p style=\"margin:0;color:#0b0d10;\">Envíos a todo el país · Todos los medios de pago</p>\n</div>\n</div>"
+      },
+      "fabrica": {
+        "acento": "#cbb59c",
+        "oscuro": "#111111",
+        "suave": "#f1eee9",
+        "anuncios": [
+          {
+            "texto": "Regalá la camiseta de su equipo",
+            "detalle": "Navidad 2026",
+            "desde": "2026-12-01T00:00:00-03:00",
+            "hasta": "2026-12-24T23:59:59-03:00"
+          },
+          {
+            "texto": "20% OFF",
+            "detalle": "pagando por transferencia"
+          },
+          {
+            "texto": "3 cuotas sin interés",
+            "detalle": "con tarjeta"
+          },
+          {
+            "texto": "Envío sin cargo en Diamante",
+            "detalle": "al resto del país por Correo Argentino y Vía Cargo"
+          }
+        ],
+        "verDetalles": "Ver detalles",
+        "home": {
+          "portada": {
+            "video": "https://nevux.ar/media/gema-sport/brasil.mp4",
+            "poster": "https://nevux.ar/media/gema-sport/brasil.jpg",
+            "titulo": "Vestí la",
+            "titulo2": "camiseta",
+            "texto": "Camisetas importadas · Talles S a 3XL",
+            "boton": "Explorá la colección",
+            "url": "/futbol/camisetas-player/"
+          },
+          "beneficios": [
+            {
+              "icono": "garantia",
+              "titulo": "Versión jugador",
+              "texto": "La que se usa en la cancha"
+            },
+            {
+              "icono": "descuento",
+              "titulo": "20% OFF por transferencia",
+              "texto": "Se descuenta al pagar"
+            },
+            {
+              "icono": "cuotas",
+              "titulo": "3 cuotas sin interés",
+              "texto": "Con tarjeta de crédito"
+            },
+            {
+              "icono": "envio",
+              "titulo": "Envío sin cargo en Diamante",
+              "texto": "Al resto del país por Correo Argentino y Vía Cargo"
+            }
+          ],
+          "categoriasTitulo": "Categorías",
+          "categorias": [
+            {
+              "nombre": "Camisetas Player",
+              "url": "/futbol/camisetas-player/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/e2d32c4a-39ff14df19226882e717737513274893-1024-1024.webp"
+            },
+            {
+              "nombre": "Camisetas Fan",
+              "url": "/futbol/camisetas-fan/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/394eb806-0bd9-4593-bb53-425eee5000bb-15ee50eaa94639345317811313379829-1024-1024.webp"
+            },
+            {
+              "nombre": "Básquet",
+              "url": "/indumentaria/basquet/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/img-20250313-wa0144_original-d0fc47bae4031d788817811286300858-1024-1024.webp"
+            },
+            {
+              "nombre": "Buzos y camperas",
+              "url": "/futbol/buzos-y-camperas/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/img_2213-9986c198da83a0769a17805874019094-1024-1024.webp"
+            },
+            {
+              "nombre": "Shorts",
+              "url": "/futbol/short/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/img_2886-61bf9b6f8460b7516017806017894909-1024-1024.webp"
+            },
+            {
+              "nombre": "Niños",
+              "url": "/futbol/nino/",
+              "foto": "https://dcdn-us.mitiendanube.com/stores/005/956/782/products/293b8d91-5e58-4073-b235-19633d0d7f8c-13449e1b3093faa9f517812066769870-1024-1024.webp"
+            }
+          ],
+          "destacados": {
+            "titulo": "Productos destacados",
+            "url": "/futbol/camisetas-player/",
+            "cantidad": 6,
+            "sub": "Versión jugador · S a XXL"
+          },
+          "probador": {
+            "etiqueta": "Tu talle en 20 segundos",
+            "titulo": "Probate la camiseta",
+            "destacado": "sin salir de casa",
+            "texto": "Contanos cómo sos y te decimos qué talle pedir, con la tabla de talles de Gema Sport.",
+            "video": "https://nevux.ar/media/gema-sport/brasil.mp4",
+            "versiones": [
+              {
+                "nombre": "Jugador",
+                "texto": "Calce más ajustado",
+                "url": "/futbol/camisetas-player/",
+                "tabla": [
+                  {
+                    "talle": "S",
+                    "pecho": 96,
+                    "largo": 70,
+                    "alt": [
+                      160,
+                      170
+                    ],
+                    "peso": [
+                      50,
+                      60
+                    ]
+                  },
+                  {
+                    "talle": "M",
+                    "pecho": 100,
+                    "largo": 72,
+                    "alt": [
+                      170,
+                      175
+                    ],
+                    "peso": [
+                      60,
+                      65
+                    ]
+                  },
+                  {
+                    "talle": "L",
+                    "pecho": 104,
+                    "largo": 74,
+                    "alt": [
+                      175,
+                      180
+                    ],
+                    "peso": [
+                      70,
+                      75
+                    ]
+                  },
+                  {
+                    "talle": "XL",
+                    "pecho": 108,
+                    "largo": 76,
+                    "alt": [
+                      180,
+                      185
+                    ],
+                    "peso": [
+                      80,
+                      85
+                    ]
+                  },
+                  {
+                    "talle": "XXL",
+                    "pecho": 112,
+                    "largo": 78,
+                    "alt": [
+                      180,
+                      195
+                    ],
+                    "peso": [
+                      85,
+                      95
+                    ]
+                  }
+                ]
+              },
+              {
+                "nombre": "Fan",
+                "texto": "Calce clásico",
+                "url": "/futbol/camisetas-fan/",
+                "tabla": [
+                  {
+                    "talle": "S",
+                    "pecho": 102,
+                    "largo": 70,
+                    "alt": [
+                      160,
+                      175
+                    ],
+                    "peso": [
+                      50,
+                      60
+                    ]
+                  },
+                  {
+                    "talle": "M",
+                    "pecho": 105,
+                    "largo": 72,
+                    "alt": [
+                      175,
+                      180
+                    ],
+                    "peso": [
+                      60,
+                      65
+                    ]
+                  },
+                  {
+                    "talle": "L",
+                    "pecho": 108,
+                    "largo": 74,
+                    "alt": [
+                      180,
+                      185
+                    ],
+                    "peso": [
+                      70,
+                      75
+                    ]
+                  },
+                  {
+                    "talle": "XL",
+                    "pecho": 112,
+                    "largo": 76,
+                    "alt": [
+                      185,
+                      190
+                    ],
+                    "peso": [
+                      80,
+                      85
+                    ]
+                  },
+                  {
+                    "talle": "XXL",
+                    "pecho": 116,
+                    "largo": 78,
+                    "alt": [
+                      190,
+                      195
+                    ],
+                    "peso": [
+                      85,
+                      95
+                    ]
+                  },
+                  {
+                    "talle": "3XL",
+                    "pecho": 122,
+                    "largo": 80,
+                    "alt": [
+                      195,
+                      200
+                    ],
+                    "peso": [
+                      95,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ],
+            "boton": "Ver camisetas",
+            "aviso": "Según la tabla de talles de Gema Sport, a modo de referencia. Ante la duda, te asesoramos por WhatsApp.",
+            "nino": {
+              "nombre": "Niño",
+              "texto": "Talles 16 a 28",
+              "url": "/futbol/nino/",
+              "boton": "Ver camisetas de niño",
+              "tabla": [
+                {
+                  "talle": "16",
+                  "pecho": 64,
+                  "largo": 43,
+                  "alt": [
+                    95,
+                    105
+                  ]
+                },
+                {
+                  "talle": "18",
+                  "pecho": 68,
+                  "largo": 47,
+                  "alt": [
+                    105,
+                    115
+                  ]
+                },
+                {
+                  "talle": "20",
+                  "pecho": 72,
+                  "largo": 50,
+                  "alt": [
+                    115,
+                    125
+                  ]
+                },
+                {
+                  "talle": "22",
+                  "pecho": 76,
+                  "largo": 53,
+                  "alt": [
+                    125,
+                    135
+                  ]
+                },
+                {
+                  "talle": "24",
+                  "pecho": 80,
+                  "largo": 56,
+                  "alt": [
+                    135,
+                    145
+                  ]
+                },
+                {
+                  "talle": "26",
+                  "pecho": 84,
+                  "largo": 58,
+                  "alt": [
+                    145,
+                    155
+                  ]
+                },
+                {
+                  "talle": "28",
+                  "pecho": 88,
+                  "largo": 61,
+                  "alt": [
+                    155,
+                    165
+                  ]
+                }
+              ]
+            }
+          },
+          "calidad": {
+            "video": "https://nevux.ar/media/gema-sport/river.mp4",
+            "poster": "https://nevux.ar/media/gema-sport/river.jpg",
+            "rotulo": "Así llegan",
+            "pregunta": "¿La camiseta es como la de la foto?",
+            "titulo": "Sí. Cada detalle, como en la cancha.",
+            "texto": "Escudos y detalles de la versión jugador. Si tenés dudas con el talle, te asesoramos por WhatsApp.",
+            "items": [
+              {
+                "titulo": "Versión jugador",
+                "texto": "La misma tela liviana y el calce ajustado que usan los profesionales."
+              },
+              {
+                "titulo": "Talles S a 3XL",
+                "texto": "Jugador del S al XXL y fan del S al 3XL. La de jugador calza más ajustada: si te gusta holgada, pedí un talle más."
+              },
+              {
+                "titulo": "La traemos",
+                "texto": "Si la que buscás no está en la tienda, la conseguimos."
+              }
+            ]
+          },
+          "numeros": [
+            {
+              "valor": 2024,
+              "texto": "Vendiendo desde",
+              "fijo": true
+            },
+            {
+              "valor": 0,
+              "contar": "/productos/",
+              "texto": "Productos en la tienda"
+            },
+            {
+              "valor": 6,
+              "texto": "Talles, de S a 3XL"
+            }
+          ],
+          "porQue": {
+            "etiqueta": "Por qué Gema Sport",
+            "titulo": "La camiseta que querés, sin vueltas.",
+            "texto": "Indumentaria deportiva importada, con envío sin cargo en Diamante, envíos a todo el país y atención directa por WhatsApp.",
+            "items": [
+              {
+                "icono": "remera",
+                "titulo": "Importada",
+                "texto": "Precio y calidad"
+              },
+              {
+                "icono": "envio",
+                "titulo": "Envíos",
+                "texto": "A todo el país"
+              },
+              {
+                "icono": "chat",
+                "titulo": "A pedido",
+                "texto": "Traemos la que quieras"
+              }
+            ]
+          },
+          "faqEtiqueta": "Ayuda",
+          "faqTitulo": "Preguntas frecuentes",
+          "pedido": {
+            "etiqueta": "Para regalar",
+            "titulo": "La camiseta de su equipo.",
+            "texto": "Fútbol, básquet y ropa urbana. Si no la encontrás, escribinos y la traemos.",
+            "url": "/futbol/camisetas-fan/",
+            "cantidad": 10,
+            "botonTodos": "Ver todos los productos",
+            "urlTodos": "/productos/",
+            "botonWhatsapp": "Pedí la tuya por WhatsApp",
+            "whatsappTexto": "Hola Gema Sport! Busco una camiseta"
+          }
+        },
+        "ficha": {
+          "chip": "Camiseta importada",
+          "precioTexto": "Precio",
+          "caja": {
+            "etiqueta": "Transferencia",
+            "titulo": "20% OFF pagando por transferencia",
+            "texto": "Y 3 cuotas sin interés con tarjeta de crédito."
+          },
+          "confianza": [
+            {
+              "icono": "envio",
+              "titulo": "Envío sin cargo en Diamante",
+              "texto": "Resto del país: Correo Argentino y Vía Cargo"
+            },
+            {
+              "icono": "cuotas",
+              "titulo": "3 cuotas sin interés",
+              "texto": "Y 20% OFF por transferencia"
+            },
+            {
+              "icono": "chat",
+              "titulo": "Atención directa",
+              "texto": "Te asesoramos por WhatsApp"
+            }
+          ],
+          "whatsappTexto": "¿Dudas con el talle?",
+          "descripcionTitulo": "Descripción",
+          "descripcionAbierta": true,
+          "acordeon": [
+            {
+              "titulo": "Talles",
+              "texto": "Versión jugador del S al XXL y versión fan del S al 3XL. La versión jugador calza más ajustada: si te gusta holgada, pedí un talle más. Niños: talles 16 a 28 (se eligen por altura). Usá el probador de talle del inicio o escribinos por WhatsApp."
+            },
+            {
+              "titulo": "Envíos y pagos",
+              "texto": "Envío sin cargo en Diamante. Al resto del país enviamos por Correo Argentino y Vía Cargo. Pagando por transferencia tenés 20% OFF, y con tarjeta de crédito hasta 3 cuotas sin interés."
+            }
+          ],
+          "barraTexto": "Tu camiseta",
+          "barraBoton": "Comprar"
+        },
+        "logo": "https://nevux.ar/media/gema-sport/logo-sport.png",
+        "logoAlto": 40,
+        "precios": {
+          "transferencia": 20,
+          "cuotas": 3,
+          "etiquetaPrecio": "Precio",
+          "boton": "Ver más"
+        }
+      },
+      "ventas": false,
+      "packs": []
+    },
+  },
   "hogar-digital": {
     nombre: "Hogar Digital (Marcelo)",
     activo: true,
-    cobro: { tipo: 'mercadopago', planPropio: true, gracia: 3 },
+    // Marcelo: Mercado Pago cobró el 04/12, cubre hasta el 04/01. Desde ahí paga por transferencia al alias nevux.ar
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-04", gracia: 3 },
     dominios: ['hogardigital.com.ar'],
     plan: 'premium',
     config: {
+      "descripcionHtml": { "/productos/equipo-matero-completo/": "<div style=\"color:#2a1c10;line-height:1.55;font-size:15px;max-width:100%;\">\n\n<div style=\"padding:8px 0 22px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#7a4d2b;\">— Por qué lo vas a disfrutar</p>\n<h2 style=\"margin:0 0 8px 0;font-size:28px;line-height:1.1;color:#1b3112;\">Menos lío, <em style=\"color:#7a4d2b;\">más mateadas</em></h2>\n<p style=\"margin:0 0 18px 0;color:#6b5f55;\">Lo que cambia cuando tenés todo tu equipo en un solo lugar.</p>\n\n<div style=\"background:#ffffff;border:1px solid #e4d6bb;border-radius:16px;padding:16px;margin:0 0 10px 0;\">\n<p style=\"margin:0 0 6px 0;font-size:12px;font-weight:700;color:#7a4d2b;\">01</p>\n<h3 style=\"margin:0 0 6px 0;font-size:20px;line-height:1.15;color:#1b3112;\">Salís de casa en un minuto</h3>\n<p style=\"margin:0;color:#6b5f55;\">Todo entra en el bolso. Lo cargás, te lo colgás al hombro y vas a la plaza, al trabajo o de viaje sin olvidarte nada.</p>\n</div>\n<div style=\"background:#ffffff;border:1px solid #e4d6bb;border-radius:16px;padding:16px;margin:0 0 10px 0;\">\n<p style=\"margin:0 0 6px 0;font-size:12px;font-weight:700;color:#7a4d2b;\">02</p>\n<h3 style=\"margin:0 0 6px 0;font-size:20px;line-height:1.15;color:#1b3112;\">Un equipo que da gusto mostrar</h3>\n<p style=\"margin:0;color:#6b5f55;\">Cada pieza combina con la otra en el mismo estilo negro. Nada de termos y mates de distintos colores.</p>\n</div>\n<div style=\"background:#ffffff;border:1px solid #e4d6bb;border-radius:16px;padding:16px;margin:0;\">\n<p style=\"margin:0 0 6px 0;font-size:12px;font-weight:700;color:#7a4d2b;\">03</p>\n<h3 style=\"margin:0 0 6px 0;font-size:20px;line-height:1.15;color:#1b3112;\">El regalo, resuelto</h3>\n<p style=\"margin:0;color:#6b5f55;\">Llega completo y listo para usar. Es de esos regalos que se usan todos los días y se comparten en cada ronda.</p>\n</div>\n</div>\n\n<div style=\"margin:0 0 22px 0;\">\n<img src=\"https://dcdn-us.mitiendanube.com/stores/007/275/409/products/1000080872-d2dd4499475e94c5e717961699678005-1024-1024.webp\" alt=\"Equipo matero completo con bolso\" style=\"width:100%;height:auto;border-radius:16px;display:block;\">\n</div>\n\n<div style=\"background:#1b3112;color:#fbf6ec;border-radius:18px;padding:22px 16px;margin:0 0 22px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#c9a227;\">— Qué trae</p>\n<h2 style=\"margin:0 0 8px 0;font-size:28px;line-height:1.1;color:#fbf6ec;\">Seis piezas, <em style=\"color:#c9a227;\">un solo equipo</em></h2>\n<p style=\"margin:0 0 16px 0;color:#e4d6bb;\">Todo lo que necesitás para matear. Solo falta la yerba.</p>\n<ul style=\"margin:0;padding:0 0 0 18px;\">\n<li style=\"margin:0 0 12px 0;\"><strong style=\"color:#fbf6ec;\">Bolso matero de eco cuero.</strong> <span style=\"color:#e4d6bb;\">Negro con costura blanca, solapa con remaches y correa de tela. 33 × 24 × 11 cm.</span></li>\n<li style=\"margin:0 0 12px 0;\"><strong style=\"color:#fbf6ec;\">Termo de 1 litro.</strong> <span style=\"color:#e4d6bb;\">Negro mate, con manija, tapa de acero y pico cebador.</span></li>\n<li style=\"margin:0 0 12px 0;\"><strong style=\"color:#fbf6ec;\">Mate imperial.</strong> <span style=\"color:#e4d6bb;\">De calabaza, forrado en cuero, con pie y virola cincelada. Es artesanal: el dibujo puede variar levemente.</span></li>\n<li style=\"margin:0 0 12px 0;\"><strong style=\"color:#fbf6ec;\">Bombilla de alpaca cincelada.</strong> <span style=\"color:#e4d6bb;\">Tamaño mediano, con cuchara para que no se tape.</span></li>\n<li style=\"margin:0;\"><strong style=\"color:#fbf6ec;\">Yerbera y azucarera.</strong> <span style=\"color:#e4d6bb;\">Forradas en eco cuero, con tapa de acero y dosificador.</span></li>\n</ul>\n</div>\n\n<div style=\"margin:0 0 22px 0;\">\n<table style=\"width:100%;border-collapse:collapse;\">\n<tbody>\n<tr>\n<td style=\"width:50%;padding:0 4px 0 0;vertical-align:top;\"><img src=\"https://dcdn-us.mitiendanube.com/stores/007/275/409/products/1000080881-a0db79455f7efda01a17961699660530-1024-1024.webp\" alt=\"Mate imperial forrado en cuero\" style=\"width:100%;height:auto;border-radius:12px;display:block;\"></td>\n<td style=\"width:50%;padding:0 0 0 4px;vertical-align:top;\"><img src=\"https://dcdn-us.mitiendanube.com/stores/007/275/409/products/1000080879-63d65517d1eac32cd017961699650656-1024-1024.webp\" alt=\"Termo de 1 litro con manija\" style=\"width:100%;height:auto;border-radius:12px;display:block;\"></td>\n</tr>\n</tbody>\n</table>\n</div>\n\n<div style=\"padding:0 0 22px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#7a4d2b;\">— Cómo funciona</p>\n<h2 style=\"margin:0 0 14px 0;font-size:26px;line-height:1.1;color:#1b3112;\">De tu compra a tu <em style=\"color:#7a4d2b;\">primera ronda</em></h2>\n<ol style=\"margin:0;padding:0 0 0 20px;\">\n<li style=\"margin:0 0 10px 0;\"><strong style=\"color:#1b3112;\">Pedís hoy.</strong> Si comprás antes de las 18 h, sale ese mismo día.</li>\n<li style=\"margin:0 0 10px 0;\"><strong style=\"color:#1b3112;\">Lo recibís en 5 a 6 días hábiles.</strong> Por Correo Argentino, con número de seguimiento.</li>\n<li style=\"margin:0;\"><strong style=\"color:#1b3112;\">Curás el mate y a disfrutar.</strong> Te dejamos el paso a paso en las preguntas de abajo.</li>\n</ol>\n</div>\n\n<div style=\"padding:0 0 22px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#7a4d2b;\">— Comparativa</p>\n<h2 style=\"margin:0 0 8px 0;font-size:26px;line-height:1.1;color:#1b3112;\">Este equipo vs. <em style=\"color:#7a4d2b;\">armarlo barato</em></h2>\n<p style=\"margin:0 0 14px 0;color:#6b5f55;\">Lo barato sale caro cuando hay que comprarlo dos veces.</p>\n<table style=\"width:100%;border-collapse:collapse;font-size:13px;background:#ffffff;\">\n<thead>\n<tr>\n<th style=\"width:24%;padding:10px 6px;text-align:left;background:#f4ecdc;border:1px solid #e4d6bb;\"></th>\n<th style=\"width:38%;padding:10px 6px;text-align:left;background:#2f5122;color:#fbf6ec;border:1px solid #2f5122;\">Este equipo</th>\n<th style=\"width:38%;padding:10px 6px;text-align:left;background:#f4ecdc;color:#6b5f55;border:1px solid #e4d6bb;\">Genérico</th>\n</tr>\n</thead>\n<tbody>\n<tr><td style=\"padding:10px 6px;border:1px solid #e4d6bb;color:#6b5f55;\">Estilo</td><td style=\"padding:10px 6px;border:1px solid #e4d6bb;\"><b style=\"color:#2f5122;\">✓</b> Todo combina en negro</td><td style=\"padding:10px 6px;border:1px solid #e4d6bb;color:#6b5f55;\"><span style=\"color:#7a4d2b;\">✕</span> Piezas sueltas de distintos colores</td></tr>\n<tr><td style=\"padding:10px 6px;border:1px solid #e4d6bb;color:#6b5f55;\">Mate</td><td style=\"padding:10px 6px;border:1px solid #e4d6bb;\"><b style=\"color:#2f5122;\">✓</b> Calabaza forrada en cuero</td><td style=\"padding:10px 6px;border:1px solid #e4d6bb;color:#6b5f55;\"><span style=\"color:#7a4d2b;\">✕</span> Plástico o vidrio</td></tr>\n<tr><td style=\"padding:10px 6px;border:1px solid #e4d6bb;color:#6b5f55;\">Bombilla</td><td style=\"padding:10px 6px;border:1px solid #e4d6bb;\"><b style=\"color:#2f5122;\">✓</b> Alpaca cincelada</td><td style=\"padding:10px 6px;border:1px solid #e4d6bb;color:#6b5f55;\"><span style=\"color:#7a4d2b;\">✕</span> Metal común que se tapa</td></tr>\n<tr><td style=\"padding:10px 6px;border:1px solid #e4d6bb;color:#6b5f55;\">Para llevarlo</td><td style=\"padding:10px 6px;border:1px solid #e4d6bb;\"><b style=\"color:#2f5122;\">✓</b> Bolso con lugar para todo</td><td style=\"padding:10px 6px;border:1px solid #e4d6bb;color:#6b5f55;\"><span style=\"color:#7a4d2b;\">✕</span> Todo suelto en la mochila</td></tr>\n<tr><td style=\"padding:10px 6px;border:1px solid #e4d6bb;color:#6b5f55;\">Compra</td><td style=\"padding:10px 6px;border:1px solid #e4d6bb;\"><b style=\"color:#2f5122;\">✓</b> Un pedido, una entrega</td><td style=\"padding:10px 6px;border:1px solid #e4d6bb;color:#6b5f55;\"><span style=\"color:#7a4d2b;\">✕</span> Varias compras y envíos</td></tr>\n</tbody>\n</table>\n</div>\n\n<div style=\"margin:0 0 22px 0;\">\n<img src=\"https://dcdn-us.mitiendanube.com/stores/007/275/409/products/1000080878-a96f8661c769a9a4a017961699636197-1024-1024.webp\" alt=\"Bolso matero de eco cuero\" style=\"width:100%;height:auto;border-radius:16px;display:block;\">\n</div>\n\n<div style=\"padding:0 0 22px 0;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#7a4d2b;\">— Preguntas</p>\n<h2 style=\"margin:0 0 14px 0;font-size:26px;line-height:1.1;color:#1b3112;\">Antes de <em style=\"color:#7a4d2b;\">comprar</em></h2>\n<p style=\"margin:0 0 4px 0;\"><strong style=\"color:#1b3112;\">¿Por qué cuesta más que un equipo armado por separado?</strong></p>\n<p style=\"margin:0 0 14px 0;color:#6b5f55;\">Porque no es lo mismo: el mate es de calabaza forrado en cuero, la bombilla es de alpaca cincelada y todo viene en un bolso de eco cuero, combinado en el mismo estilo. Además, pagando por transferencia tenés 10% OFF.</p>\n<p style=\"margin:0 0 4px 0;\"><strong style=\"color:#1b3112;\">¿Cuánto sale el envío y cuánto tarda?</strong></p>\n<p style=\"margin:0 0 14px 0;color:#6b5f55;\">Enviamos a todo el país por Correo Argentino. El costo se calcula en el carrito con tu código postal. Si comprás antes de las 18 h sale ese mismo día, y llega en 5 a 6 días hábiles.</p>\n<p style=\"margin:0 0 4px 0;\"><strong style=\"color:#1b3112;\">¿Tiene garantía?</strong></p>\n<p style=\"margin:0 0 14px 0;color:#6b5f55;\">Sí, 30 días desde que lo recibís por falla de fabricación, producto dañado o error en el envío. En esos casos la devolución es gratis.</p>\n<p style=\"margin:0 0 4px 0;\"><strong style=\"color:#1b3112;\">¿Puedo devolverlo si me arrepiento?</strong></p>\n<p style=\"margin:0 0 14px 0;color:#6b5f55;\">Sí, dentro de los 10 días corridos desde que lo recibís, sin uso y con su embalaje original.</p>\n<p style=\"margin:0 0 4px 0;\"><strong style=\"color:#1b3112;\">¿Cómo curo el mate?</strong></p>\n<p style=\"margin:0 0 14px 0;color:#6b5f55;\">Llenalo con yerba usada y agua caliente (no hirviendo) sin pasar la virola, dejalo 24 horas, raspá suave el interior y repetí una vez más. Después ya está listo.</p>\n<p style=\"margin:0 0 4px 0;\"><strong style=\"color:#1b3112;\">¿El mate es igual al de la foto?</strong></p>\n<p style=\"margin:0 0 14px 0;color:#6b5f55;\">Es artesanal: no hay dos iguales y el dibujo de la virola puede variar levemente.</p>\n<p style=\"margin:0 0 4px 0;\"><strong style=\"color:#1b3112;\">¿Trae yerba?</strong></p>\n<p style=\"margin:0;color:#6b5f55;\">No. Trae bolso, termo, mate, bombilla, yerbera y azucarera.</p>\n</div>\n\n<div style=\"background:#ffffff;border:2px solid #c9a227;border-radius:20px;padding:20px 16px;margin:0 0 22px 0;text-align:center;\">\n<p style=\"margin:0 0 6px 0;font-size:34px;line-height:1;color:#2f5122;\">🛡️</p>\n<h2 style=\"margin:0 0 6px 0;font-size:26px;line-height:1.1;color:#1b3112;\">Comprá tranquilo</h2>\n<p style=\"margin:0 0 12px 0;color:#6b5f55;\">Si algo no está bien, lo resolvemos.</p>\n<ul style=\"margin:0;padding:0 0 0 18px;text-align:left;\">\n<li style=\"margin:0 0 6px 0;\">30 días de garantía por falla de fabricación o daño en el envío</li>\n<li style=\"margin:0 0 6px 0;\">10 días para arrepentirte, sin uso y con el embalaje original</li>\n<li style=\"margin:0;\">Atención directa por WhatsApp antes y después de comprar</li>\n</ul>\n</div>\n\n<div style=\"background:#1b3112;border-radius:18px;padding:24px 16px;text-align:center;\">\n<p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#c9a227;\">Tu próxima ronda empieza acá</p>\n<h2 style=\"margin:0 0 8px 0;font-size:28px;line-height:1.1;color:#fbf6ec;\">Todo tu mate, <em style=\"color:#c9a227;\">en un solo bolso</em></h2>\n<p style=\"margin:0;color:#e4d6bb;\">Envíos a todo el país · 30 días de garantía · Pago seguro</p>\n</div>\n\n</div>" },
+      "llegaA": { "fecha": "2026-12-24", "nombre": "Nochebuena" },
+      "armado": { "piezas": ["Bolso", "Termo", "Mate", "Bombilla", "Yerbera", "Azucarera"], "texto": "Armando tu equipo", "completo": "¡Equipo completo!", "boton": "Lo quiero" },
+      "bloques": [
+        {
+          "pagina": "producto",
+          "estilo": "claro",
+          "video": "https://nevux.ar/media/hogar-digital/combo2/combo-video.mp4",
+          "poster": "https://nevux.ar/media/hogar-digital/combo2/combo-video.jpg",
+          "sonido": false,
+          "sello": "Nuevo combo",
+          "etiqueta": "Pieza por pieza",
+          "titulo": "Todo lo que necesitás,",
+          "destacado": "en un solo bolso",
+          "serif": true,
+          "texto": "Bolso matero, termo, mate imperial, bombilla, yerbera y azucarera. Mirá cada pieza antes de elegirlo.",
+          "cita": "Un equipo completo para tu mateada o para regalar.",
+          "boton": "Lo quiero",
+          "url": "#",
+          "lado": "izq"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "oscuro",
+          "foto": "https://nevux.ar/media/hogar-digital/combo2/combo.jpg",
+          "sello": "Foto real",
+          "etiqueta": "Así llega a tu casa",
+          "titulo": "Lo que ves",
+          "destacado": "es lo que recibís",
+          "serif": true,
+          "texto": "Esta es la foto del combo tal cual lo enviamos, con cada pieza que trae.",
+          "cita": "Sin sorpresas: el mismo equipo, en tu puerta.",
+          "boton": "Comprar el combo",
+          "url": "#",
+          "lado": "der"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "claro",
+          "foto": "https://nevux.ar/media/hogar-digital/combo2/bolso-foto.jpg",
+          "sello": "El bolso",
+          "etiqueta": "Llevá todo junto",
+          "titulo": "Bolso matero",
+          "destacado": "de eco cuero",
+          "serif": true,
+          "texto": "Rígido, con costura blanca, solapa con remaches y correa de tela para llevarlo al hombro. 33 × 24 × 11 cm.",
+          "cita": "Adentro va todo el equipo: termo, mate, bombilla y latas.",
+          "boton": "Lo quiero",
+          "url": "#",
+          "lado": "izq"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "oscuro",
+          "lado": "der",
+          "video": "https://nevux.ar/media/hogar-digital/combo2/termo-video.mp4",
+          "poster": "https://nevux.ar/media/hogar-digital/combo2/termo-video.jpg",
+          "sonido": false,
+          "sello": "El termo",
+          "etiqueta": "Mirá el termo",
+          "titulo": "Con manija",
+          "destacado": "y pico cebador",
+          "serif": true,
+          "texto": "Negro mate con tapa de acero. Sacás la tapa y cebás directo desde el pico, sin derramar.",
+          "cita": "El mismo termo que viene en tu combo.",
+          "boton": "Lo quiero",
+          "url": "#"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "claro",
+          "foto": "https://nevux.ar/media/hogar-digital/combo2/termo-exterior.jpg",
+          "sello": "Termo",
+          "etiqueta": "Para llevar a todos lados",
+          "titulo": "En casa,",
+          "destacado": "en la plaza o de viaje",
+          "serif": true,
+          "texto": "Negro mate con tapa y base de acero, y manija para llevarlo cómodo.",
+          "boton": "Lo quiero",
+          "url": "#",
+          "lado": "izq"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "oscuro",
+          "video": "https://nevux.ar/media/hogar-digital/combo2/mate-video.mp4",
+          "poster": "https://nevux.ar/media/hogar-digital/combo2/mate-video.jpg",
+          "sonido": true,
+          "sello": "El mate",
+          "etiqueta": "Miralo de cerca",
+          "titulo": "Mate imperial",
+          "destacado": "forrado en cuero",
+          "serif": true,
+          "texto": "Calabaza forrada en cuero negro, con virola de alpaca, fleje cincelado y base con patas reforzadas.",
+          "cita": "Es artesanal: el dibujo del fleje puede variar levemente.",
+          "boton": "Lo quiero",
+          "url": "#",
+          "lado": "der"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "claro",
+          "foto": "https://nevux.ar/media/hogar-digital/combo2/mate-mano.jpg",
+          "sello": "Hecho a mano",
+          "etiqueta": "Detalle",
+          "titulo": "Cada mate,",
+          "destacado": "trabajado a mano",
+          "serif": true,
+          "texto": "Interior de calabaza y fleje cincelado. Se siente firme en la mano y se apoya derecho sobre sus patas.",
+          "boton": "Lo quiero",
+          "url": "#",
+          "lado": "izq"
+        },
+        {
+          "pagina": "producto",
+          "foto": "https://nevux.ar/media/hogar-digital/combo2/bombilla-foto.jpg",
+          "sello": "La bombilla",
+          "etiqueta": "El detalle que importa",
+          "titulo": "Bombilla",
+          "destacado": "de alpaca",
+          "serif": true,
+          "texto": "Alpaca cincelada, tamaño mediano, con cuchara con filtro para que la yerba no se tape.",
+          "boton": "Lo quiero",
+          "url": "#",
+          "lado": "der",
+          "estilo": "oscuro"
+        },
+        {
+          "pagina": "producto",
+          "estilo": "claro",
+          "foto": "https://nevux.ar/media/hogar-digital/combo2/latas-foto.jpg",
+          "sello": "Yerbera y azucarera",
+          "etiqueta": "Todo en orden",
+          "titulo": "Yerbera y azucarera,",
+          "destacado": "haciendo juego",
+          "serif": true,
+          "texto": "Forradas en eco cuero negro, con tapa de acero y dosificador. Una grande para la yerba y una más chica para el azúcar.",
+          "boton": "Lo quiero",
+          "url": "#",
+          "lado": "izq"
+        }
+      ],
       "color": "#2f5122",
       "marca": {
         "oscuro": "#1b3112",
@@ -47,7 +752,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "pie": "#1b3112"
       },
       "anuncios": [
-        "🚚 Envío gratis a todo el país",
+        "🚚 Envíos a todo el país",
         "💸 10% OFF pagando por transferencia",
         "💬 Atención personalizada por WhatsApp"
       ],
@@ -87,11 +792,10 @@ export const CLIENTES: Record<string, Cliente> = {
         "[data-store=\"home-banner-promotional\"]",
         "[data-store=\"home-products-new\"]",
         "[data-store=\"banner-services\"]",
-        "[data-store^=\"product-description\"]",
         "#related-products",
         "[data-store=\"related-products\"]"
       ],
-      "ventas": true,
+      "ventas": false,
       "carrito": {
         "estilo": "hogar",
         "acento": "#7a4d2b"
@@ -102,7 +806,7 @@ export const CLIENTES: Record<string, Cliente> = {
           "modo": "editorial",
           "cinta": [
             "🎄 *Navidad* matera",
-            "Envío *gratis* a todo el país",
+            "Envíos a *todo el país*",
             "*10% OFF* por transferencia",
             "Atención por *WhatsApp*"
           ],
@@ -370,7 +1074,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "logoBlanco": "https://nevux.ar/clientes/hogar-digital/logo-mate-blanco.png"
       },
       "fichaDestino": {
-        "sello": "Hogar Digital · *Envío gratis* a todo el país",
+        "sello": "Hogar Digital · *Envíos* a todo el país",
         "estilo": "hogar",
         "chip": "",
         "confianza": [
@@ -386,14 +1090,14 @@ export const CLIENTES: Record<string, Cliente> = {
           },
           {
             "icono": "camion",
-            "titulo": "Envío gratis",
+            "titulo": "Envíos a todo el país",
             "texto": "A todo el país"
           }
         ],
         "faq": [
           {
-            "p": "¿El envío es gratis?",
-            "r": "Sí, el envío es gratis a todo el país."
+            "p": "¿Cuánto sale el envío?",
+            "r": "Enviamos a todo el país por Correo Argentino. El costo se calcula en el carrito con tu código postal."
           },
           {
             "p": "¿Cuánto tarda en llegar?",
@@ -436,10 +1140,10 @@ export const CLIENTES: Record<string, Cliente> = {
           "resumen": "Bolso · Termo 1 L · Mate · Bombilla · Latas",
           "texto": "Todo lo que necesitás para matear en casa, en el trabajo o de viaje, guardado en un bolso para llevarlo a donde vayas.",
           "puntos": [
-            "Termo de acero de 1 litro",
-            "Mate de calabaza natural",
-            "Bolso acolchado con correa",
-            "Envío gratis a todo el país"
+            "Termo de 1 litro con manija y tapa de acero",
+            "Mate imperial forrado en cuero",
+            "Bolso de eco cuero con correa",
+            "Envíos a todo el país"
           ],
           "boton": "Lo quiero"
         },
@@ -466,8 +1170,8 @@ export const CLIENTES: Record<string, Cliente> = {
             "titulo": "Con el Equipo Matero Completo",
             "items": [
               "Todo combina: el mismo estilo negro en cada pieza.",
-              "Un bolso acolchado con lugar para cada cosa.",
-              "Listo para regalar, con envío gratis a todo el país."
+              "Un bolso de eco cuero para llevar todo junto.",
+              "Listo para regalar, con envío a todo el país."
             ]
           }
         },
@@ -478,23 +1182,23 @@ export const CLIENTES: Record<string, Cliente> = {
           "items": [
             {
               "titulo": "Bolso matero",
-              "texto": "De cordura, resistente al agua, acolchado y con correa ajustable. 36 × 23 × 13 cm."
+              "texto": "Eco cuero negro con costura blanca, solapa con remaches y correa de tela. 33 × 24 × 11 cm."
             },
             {
               "titulo": "Termo de 1 litro",
-              "texto": "Acero inoxidable, pico cebador y mantiene la temperatura."
+              "texto": "Negro mate, con manija, tapa de acero y pico cebador."
             },
             {
-              "titulo": "Mate de calabaza",
-              "texto": "Interior de calabaza natural con virola de metal cincelada."
+              "titulo": "Mate imperial",
+              "texto": "De calabaza, forrado en cuero, con pie y virola cincelada."
             },
             {
-              "titulo": "Bombilla plana",
-              "texto": "Acero inoxidable, 17 cm, fácil de lavar."
+              "titulo": "Bombilla",
+              "texto": "De alpaca cincelada, tamaño mediano, con cuchara para que no se tape."
             },
             {
               "titulo": "Yerbera y azucarera",
-              "texto": "Forradas en eco cuero, con pico vertedor. 14 y 9,5 cm."
+              "texto": "Forradas en eco cuero, con tapa dosificadora."
             }
           ]
         },
@@ -507,32 +1211,37 @@ export const CLIENTES: Record<string, Cliente> = {
             {
               "tab": "Todo",
               "titulo": "El equipo completo",
-              "texto": "Bolso, termo, mate, bombilla, yerbera y azucarera, todo en el mismo estilo."
-            },
-            {
-              "tab": "Qué trae",
-              "titulo": "Seis piezas",
-              "texto": "Todo lo que necesitás para matear, sin comprar nada aparte (salvo la yerba)."
+              "texto": "Bolso, termo, mate, bombilla, yerbera y azucarera, en el mismo estilo negro."
             },
             {
               "tab": "Bolso",
               "titulo": "Bolso matero",
-              "texto": "Cordura resistente al agua, acolchado y con correa ajustable."
-            },
-            {
-              "tab": "Por dentro",
-              "titulo": "Todo en su lugar",
-              "texto": "Compartimentos para el termo, el mate y la bombilla."
+              "texto": "Eco cuero negro con costura blanca y correa de tela. 33 × 24 × 11 cm."
             },
             {
               "tab": "Termo",
-              "titulo": "Termo de 1 litro",
-              "texto": "Acero inoxidable con pico cebador."
+              "titulo": "Termo con manija",
+              "texto": "Negro mate, con tapa de acero."
+            },
+            {
+              "tab": "Pico",
+              "titulo": "Pico cebador",
+              "texto": "Sacás la tapa y cebás directo, sin derramar."
             },
             {
               "tab": "Mate",
-              "titulo": "Mate de calabaza",
-              "texto": "Interior de calabaza natural y virola cincelada."
+              "titulo": "Mate imperial",
+              "texto": "Forrado en cuero, con pie y virola cincelada (el dibujo puede variar levemente)."
+            },
+            {
+              "tab": "Bombilla",
+              "titulo": "Bombilla",
+              "texto": "De alpaca cincelada, tamaño mediano, con cuchara para que no se tape."
+            },
+            {
+              "tab": "Latas",
+              "titulo": "Yerbera y azucarera",
+              "texto": "Forradas en eco cuero, con tapa dosificadora."
             }
           ]
         },
@@ -541,12 +1250,12 @@ export const CLIENTES: Record<string, Cliente> = {
           "titulo": "Tu próxima ronda empieza acá",
           "boton": "Agregar al carrito",
           "garantias": [
-            "Envío gratis a todo el país",
+            "Envíos a todo el país",
             "Compra protegida",
             "10 días para arrepentirte"
           ]
         },
-        "envios": "Envío gratis a todo el país"
+        "envios": "Envíos a todo el país"
       },
       "comparativa": {
         "etiqueta": "Comparativa",
@@ -556,16 +1265,15 @@ export const CLIENTES: Record<string, Cliente> = {
         "otro": "Por separado",
         "filas": [
           "Todo combina en el mismo estilo",
-          "Bolso acolchado para llevarlo",
-          "Envío gratis a todo el país",
+          "Bolso de eco cuero para llevarlo",
           "Listo para regalar",
           "Un solo pedido, una sola entrega"
         ]
       },
       "faq": [
         {
-          "p": "¿El envío es gratis?",
-          "r": "Sí, el envío es gratis a todo el país."
+          "p": "¿Cuánto sale el envío?",
+          "r": "Enviamos a todo el país por Correo Argentino. El costo se calcula en el carrito con tu código postal."
         },
         {
           "p": "¿Cuánto tarda en llegar?",
@@ -614,8 +1322,8 @@ export const CLIENTES: Record<string, Cliente> = {
   "perfumez": {
     nombre: "Perfumez (Lorenzo)",
     activo: true,
-    // Plan propio: se prende sola cuando Lorenzo pague en nevux.ar/pagar/perfumez (principios de diciembre)
-    cobro: { tipo: "mercadopago", planPropio: true, gracia: 3 },
+    // Paga por transferencia al alias nevux.ar ($69.900 por mes). Al llegar el comprobante, cargar pagadoHasta
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, gracia: 3 },
     dominios: ["perfumes405.mitiendanube.com"],
     plan: "premium",
     config: {
@@ -1086,8 +1794,8 @@ export const CLIENTES: Record<string, Cliente> = {
   "valmont": {
     nombre: "Valmont Relojes (Wess)",
     activo: true,
-    // Miguel se suscribió con el link general del Premium (mpago.la/2mkcebx): se lee la suscripción de ese plan
-    cobro: { tipo: "mercadopago", planMp: "86ce0bba2cc849f3b04e9208748581af", gracia: 3 },
+    // Miguel: Mercado Pago cubre hasta el 12/12. Desde ahí paga por transferencia al alias nevux.ar
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2026-12-12", gracia: 3 },
     dominios: ["valmontrelojes.mitiendanube.com", "valmontrelojes.com.ar"],
     plan: "premium",
     config: {
