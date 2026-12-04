@@ -70,7 +70,7 @@
   .item .t { font-size: 40px; font-weight: 700; line-height: 1.22; }
   .item .d { font-size: 31px; color: var(--gris); margin-top: 6px; line-height: 1.32; font-weight: 500; }
   body.oscuro .item .d { color: #d6c7ad; }
-  body.historia .item .t { font-size: 42px; } body.historia .item .d { font-size: 34px; }
+  body.historia .item .t { font-size: 50px; } body.historia .item .d { font-size: 40px; } body.historia .item { padding: 40px 40px; } body.historia .items { gap: 32px; } body.historia .precio .grande { font-size: 190px; } body.historia .precio .bajo, body.historia .precio .cuotas { font-size: 42px; }
   /* precio */
   .precio { margin-top: 40px; background: #fff; border-radius: 34px; padding: 40px 44px; border: 3px solid var(--verde); }
   .precio .lista { font-size: 34px; color: var(--gris); text-decoration: line-through; }
@@ -96,6 +96,14 @@
   .fila-fotos { margin-top: 36px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .fila-fotos .foto { aspect-ratio: 1; border-radius: 24px; }
   .fila-fotos span { display: block; text-align: center; font-size: 24px; font-weight: 700; margin-top: 10px; color: var(--cuero); }
+  /* historias: pregunta y respuesta */
+  .qa-p { font-family: "Playfair Display", serif; font-size: 92px; line-height: 1.05; font-weight: 700; color: var(--osc); }
+  .qa-r { margin-top: 44px; background: #fff; border-left: 10px solid var(--verde); border-radius: 26px; padding: 40px 44px; font-size: 44px; line-height: 1.36; font-weight: 500; }
+  .qa-r b { color: var(--verde); }
+  /* portadas de destacadas */
+  body.destacada { --h: 1920px; display: grid; place-items: center; }
+  .dest { width: 640px; height: 640px; border-radius: 50%; background: var(--osc); display: grid; place-items: center; box-shadow: 0 0 0 14px var(--crema), 0 0 0 20px var(--oro); position: relative; z-index: 2; }
+  .dest svg { width: 300px; height: 300px; }
 </style>
 </head>
 <body>
@@ -135,6 +143,23 @@
     case "calendario":
       h = `<div class="cuerpo">${P.eyebrow ? `<div class="eyebrow">${P.eyebrow}</div>` : ""}<h2>${P.titulo}</h2><div class="cal">${P.dias.map((d) => `<div class="${d.c || ""}">${d.d}<b>${d.n}</b></div>`).join("")}</div>${P.sub ? `<p class="sub">${P.sub}</p>` : ""}</div>`;
       break;
+    case "qa":
+      h = `<div class="cuerpo">${P.eyebrow ? `<div class="eyebrow">${P.eyebrow}</div>` : ""}<div class="qa-p">${P.pregunta}</div><div class="qa-r">${P.respuesta}</div></div>`;
+      break;
+    case "destacada": {
+      const I = {
+        equipo: '<path d="M70 110h160v130a20 20 0 0 1-20 20H90a20 20 0 0 1-20-20z"/><path d="M110 110V80a40 40 0 0 1 80 0v30"/><path d="M120 160h60"/>',
+        precio: '<path d="M150 40v220"/><path d="M200 85c-10-20-30-28-50-28-30 0-50 16-50 38 0 52 104 30 104 84 0 24-24 40-54 40-24 0-46-10-56-30"/>',
+        envios: '<rect x="30" y="90" width="150" height="110" rx="10"/><path d="M180 130h50l40 40v30h-90z"/><circle cx="85" cy="215" r="22"/><circle cx="225" cy="215" r="22"/>',
+        garantia: '<path d="M150 35l100 40v70c0 60-45 100-100 120C95 245 50 205 50 145V75z"/><path d="M105 150l30 30 60-65"/>',
+        curado: '<path d="M90 95h120l-10 120a30 30 0 0 1-30 27h-40a30 30 0 0 1-30-27z"/><path d="M80 95h140"/><path d="M190 95l40-60"/><path d="M130 60c0-14 12-14 12-28M160 60c0-14 12-14 12-28"/>',
+        preguntas: '<circle cx="150" cy="150" r="110"/><path d="M115 115a38 38 0 0 1 74 10c0 28-39 34-39 58"/><path d="M150 215v4"/>',
+      };
+      document.body.className = "destacada";
+      h = `<div class="dest"><svg viewBox="0 0 300 300" fill="none" stroke="#c9a24a" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">${I[P.icono]}</svg></div>`;
+      document.getElementById("placa").innerHTML = h;
+      throw 0;
+    }
     case "piezas":
       h = `<div class="cuerpo">${P.eyebrow ? `<div class="eyebrow">${P.eyebrow}</div>` : ""}<h2>${P.titulo}</h2><div class="fila-fotos">${P.fotos.map((f) => `<div><div class="foto"><img src="${img(f[0])}"></div><span>${f[1]}</span></div>`).join("")}</div>${P.sub ? `<p class="sub">${P.sub}</p>` : ""}</div>`;
       break;
