@@ -594,7 +594,8 @@ export const CLIENTES: Record<string, Cliente> = {
   "hogar-digital": {
     nombre: "Hogar Digital (Marcelo)",
     activo: true,
-    cobro: { tipo: 'mercadopago', planPropio: true, gracia: 3 },
+    // Marcelo: Mercado Pago cobró el 04/12, cubre hasta el 04/01. Desde ahí paga por transferencia al alias nevux.ar
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-04", gracia: 3 },
     dominios: ['hogardigital.com.ar'],
     plan: 'premium',
     config: {
@@ -1793,8 +1794,8 @@ export const CLIENTES: Record<string, Cliente> = {
   "valmont": {
     nombre: "Valmont Relojes (Wess)",
     activo: true,
-    // Miguel se suscribió con el link general del Premium (mpago.la/2mkcebx): se lee la suscripción de ese plan
-    cobro: { tipo: "mercadopago", planMp: "86ce0bba2cc849f3b04e9208748581af", gracia: 3 },
+    // Miguel: Mercado Pago cubre hasta el 12/12. Desde ahí paga por transferencia al alias nevux.ar
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2026-12-12", gracia: 3 },
     dominios: ["valmontrelojes.mitiendanube.com", "valmontrelojes.com.ar"],
     plan: "premium",
     config: {
