@@ -96,7 +96,7 @@ export async function GET(req: Request) {
           {suscripcion ? (
             <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
               {navidad && <div style={{ fontSize: 34, color: "#fda4af", textDecoration: "line-through" }}>{precioTexto(plan.precio)}</div>}
-              <div style={{ fontSize: 58, fontWeight: 800 }}>{precioTexto((!cliente && plan === PLANES.premium && promoActiva()) || promoCliente(cliente) ? PROMO.precio : plan.precio)}</div>
+              <div style={{ fontSize: 58, fontWeight: 800 }}>{precioTexto(cliente?.cobro.tipo === "transferencia" ? cliente.cobro.precio : (!cliente && plan === PLANES.premium && promoActiva()) || promoCliente(cliente) ? PROMO.precio : plan.precio)}</div>
               <div style={{ fontSize: 28, color: navidad ? "#fecdd3" : "#a1a1aa" }}>{navidad ? "/ mes · fijo para siempre" : "/ mes · Garantía de 7 días"}</div>
             </div>
           ) : (
