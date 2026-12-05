@@ -18,6 +18,13 @@ const cfg = fs.readFileSync(R + 'docs/prospectos/thelma-louise/config.json', 'ut
   // 1) Inicio
   await cargar('https://thelmaylouisedog.com.ar/');
   await empezar(); await W(3500);
+  const tope = await p.evaluate(() => { const e = document.querySelector('.fk-rs'); return e ? e.getBoundingClientRect().top + scrollY - 40 : 0; });
+  const recorrerHasta = async (fin, paso, pausa) => { let y = await p.evaluate(() => scrollY); while (y < fin - 5) { y = Math.min(fin, y + paso); await suave(y, 1250); await W(pausa); } };
+  if (tope) { // Reseñas: se frena y pasa las tarjetas de a una
+    await recorrerHasta(tope, 640, 1250); await W(1500);
+    const k = await p.evaluate(() => document.querySelectorAll('.fk-rc').length);
+    for (let i = 1; i < k; i++) { await p.evaluate(i => new Promise(r => { const rr = document.querySelector('.fk-rsr'), c = rr.children[i], x0 = rr.scrollLeft, x1 = c.offsetLeft - 18, t = performance.now(); rr.style.scrollSnapType = 'none'; const f = n => { const q = Math.min(1, (n - t) / 900); rr.scrollLeft = x0 + (x1 - x0) * (q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2); q < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); }), i); await W(1900); }
+  }
   await recorrer(640, 1250); await W(1200);
   await cdp.send('Page.stopScreencast');
   // 2) Ficha

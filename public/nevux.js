@@ -4807,6 +4807,17 @@
       '.fk-w .ic svg.r{position:absolute;inset:0;width:44px;height:44px;transform:rotate(-90deg)}.fk-w .ic circle{fill:none;stroke:#cfcfcf;stroke-width:1.5;stroke-dasharray:132;stroke-dashoffset:132;transition:stroke-dashoffset 1.1s ease .2s}' +
       '.fk-w.fk-on .ic circle{stroke-dashoffset:0}' +
       '.fk-w b{display:block;font:900 11px/1.15 ' + TIT + ';font-stretch:112%;text-transform:uppercase}.fk-w p{margin:6px 0 0;font-size:11px;line-height:1.35;color:#666}' +
+      // Reseñas reales de clientes, con la foto que mandaron
+      '.fk-rs{background:#fff}.fk-rsr{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,320px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:4px 18px 8px}.fk-rsr::-webkit-scrollbar{display:none}' +
+      '.fk-rc{scroll-snap-align:start;background:var(--fk-s);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:left}' +
+      '.fk-rc .ft{aspect-ratio:4/5;background:#ddd}.fk-rc .ft img{width:100%;height:100%;object-fit:cover;display:block}' +
+      '.fk-rc .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}.fk-rc .st{color:var(--fk-a);letter-spacing:2px;font-size:13px;line-height:1}' +
+      '.fk-rc p{margin:0;font-size:15px;line-height:1.45;color:#222}.fk-rc .qn{margin-top:auto;display:flex;flex-direction:column;gap:3px}' +
+      '.fk-rc .qn b{font:700 13px/1.2 ' + TXT + '}.fk-rc .qn small{font:600 10px/1.2 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase;color:#888}' +
+      '.fk-rsd{display:flex;justify-content:center;gap:6px;margin-top:14px}.fk-rsd i{width:6px;height:6px;border-radius:50%;background:#d6d6d6;transition:background .3s,width .3s}.fk-rsd i.on{background:var(--fk-n);width:18px;border-radius:3px}' +
+      '@media(min-width:900px){.fk-rsr{grid-auto-columns:300px;justify-content:center}}' +
+      '.fk-rc.sf{background:var(--fk-n);color:#fff}.fk-rc.sf .bd{justify-content:center;padding:28px 22px}.fk-rc.sf .bd:before{content:"\\201C";font:400 90px/.6 Georgia,serif;color:var(--fk-a);height:40px}' +
+      '.fk-rc.sf p{color:#fff;font-size:19px}.fk-rc.sf .qn{margin-top:8px}.fk-rc.sf .qn b{color:#fff}.fk-rc.sf .qn small{color:rgba(255,255,255,.6)}' +
       // Preguntas
       '.fk-faq{background:var(--fk-s)}.fk-q{max-width:760px;margin:0 auto}' +
       '.fk-q details{background:#fff;border:1px solid #e3e6ea;border-radius:8px;margin-bottom:10px}' +
@@ -5240,6 +5251,16 @@
             return '<div class="fk-w fk-rv"><small>0' + (i + 1) + '</small><div class="ic"><svg class="r" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21"/></svg><span class="i">' + icono(it.icono).replace('<svg', '<svg class="i"') + '</span></div><b>' + hEsc(it.titulo) + '</b>' + (it.texto ? '<p>' + hEsc(it.texto) + '</p>' : '') + '</div>';
           }).join('') + '</div></div></section>';
       }
+      // Reseñas: solo reales (texto tal cual lo mandó el cliente). resenas = { etiqueta, titulo, texto, items: [{ nombre, detalle, foto, texto }] }
+      var RZ = H.resenas, RI = RZ && (RZ.items || []).filter(function (r) { return r && r.texto; });
+      if (RI && RI.length) {
+        h += '<section class="fk-sec fk-rs"><div class="fk-in fk-c">' + (RZ.etiqueta ? '<div class="fk-eb">' + hEsc(RZ.etiqueta) + '</div>' : '') +
+          '<h2 class="fk-t fk-h2 fk-rv">' + hEsc(RZ.titulo || 'Lo que dicen nuestros clientes') + '</h2>' + (RZ.texto ? '<p class="fk-p">' + hEsc(RZ.texto) + '</p>' : '') +
+          '<div class="fk-rsr">' + RI.map(function (r) {
+            return '<div class="fk-rc' + (r.foto ? '' : ' sf') + '">' + (r.foto ? '<div class="ft"><img src="' + hEsc(r.foto) + '" alt="" loading="lazy"></div>' : '') +
+              '<div class="bd">' + (r.estrellas ? '<div class="st">' + '★★★★★'.slice(0, r.estrellas) + '</div>' : '') + '<p>“' + hEsc(r.texto) + '”</p><div class="qn">' + (r.nombre ? '<b>' + hEsc(r.nombre) + '</b>' : '') + (r.detalle ? '<small>' + hEsc(r.detalle) + '</small>' : '') + '</div></div></div>';
+          }).join('') + '</div>' + (RI.length > 1 ? '<div class="fk-rsd">' + RI.map(function (r, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') + '</div></section>';
+      }
       var FQ = H.faq || NEVUX.faq;
       if (FQ && FQ.length) {
         h += '<section class="fk-sec fk-faq"><div class="fk-in"><div class="fk-eb">' + hEsc(H.faqEtiqueta || 'Ayuda') + '</div><h2 class="fk-t fk-h2 fk-c fk-rv">' + hEsc(H.faqTitulo || 'Preguntas frecuentes') + '</h2><div class="fk-q">' +
@@ -5279,6 +5300,8 @@
         brr.addEventListener('touchend', function (e) { if (x0 == null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) { irB(kb + (d < 0 ? 1 : -1)); autoB(); } x0 = null; });
       }
       // Video de la sección de calidad: se carga y reproduce cuando aparece
+      var rr = wrap.querySelector('.fk-rsr'), rd = wrap.querySelectorAll('.fk-rsd i');
+      if (rr && rd.length) rr.addEventListener('scroll', function () { var c = rr.firstChild, w = c ? c.offsetWidth + 12 : 1, k = Math.min(rd.length - 1, Math.round(rr.scrollLeft / w)); [].forEach.call(rd, function (d, i) { d.className = i === k ? 'on' : ''; }); }, { passive: true });
       var cv = wrap.querySelector('.fk-cal video');
       if (cv) cv.parentNode._fk = function () { cv.src = cv.getAttribute('data-src'); var pr = cv.play(); if (pr && pr.catch) pr.catch(function () {}); };
       // Números: cuentan desde 0 cuando aparecen; "contar" = cantidad real de productos de esa página de la tienda

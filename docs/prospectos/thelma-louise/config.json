@@ -209,6 +209,39 @@
           }
         ]
       },
+      "resenas": {
+        "etiqueta": "Reseñas",
+        "titulo": "Lo que nos cuentan",
+        "texto": "Mensajes y fotos que nos mandaron quienes ya tienen su Thelma & Louise en casa.",
+        "items": [
+          {
+            "foto": "https://nevux.ar/media/thelma-louise/resena-beagle.jpg",
+            "texto": "No espero ni a que le saque la funda! Hermosa la camita me encantó! Seguramente después le compre otra funda, todo divino! Gracias por la atención de mandar el auto!",
+            "detalle": "Por WhatsApp"
+          },
+          {
+            "foto": "https://nevux.ar/media/thelma-louise/resena-agostina.jpg",
+            "texto": "La cama es hermosa y mi perra la amaaa!! 💖 Gracias!!!",
+            "nombre": "Agostina",
+            "detalle": "Por WhatsApp"
+          },
+          {
+            "foto": "https://nevux.ar/media/thelma-louise/resena-felix.jpg",
+            "texto": "Recibí todo perfectamente! Muchas gracias! A Félix le encanta su nueva manta! 🥰",
+            "detalle": "Manta · por WhatsApp"
+          },
+          {
+            "foto": "https://nevux.ar/media/thelma-louise/resena-collie.jpg",
+            "texto": "Hermosa está! Re linda la calidad! Creo que le calcule un poco mal al espacio pero le anduvo perfecta.",
+            "detalle": "Por WhatsApp"
+          },
+          {
+            "texto": "Sii es hermosa la manta, me encantó! Y a los pichichos también!",
+            "nombre": "Ivana L.",
+            "detalle": "Manta · por WhatsApp"
+          }
+        ]
+      },
       "faqEtiqueta": "Ayuda",
       "faqTitulo": "Preguntas frecuentes",
       "pedido": {
@@ -275,7 +308,7 @@
   },
   "ventas": false,
   "packs": [],
-  "css": "@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');.fk-t,html body.fk-f h1,html body.fk-f h2.h1,html body.fk-f .h1,html body h1.js-product-name,html body [data-store^=\"product-name\"] h1{font-family:'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;font-weight:600!important;text-transform:none!important;letter-spacing:-.005em!important;line-height:1!important}.fk-hero h1{font-size:clamp(62px,18vw,128px)!important;line-height:.9!important}.fk-hero h1 *{font-family:inherit!important;font-size:1em!important;text-transform:none!important}h2.fk-t{font-size:clamp(32px,9vw,52px)!important}html body.fk-f h1{font-size:clamp(34px,9.5vw,52px)!important}html body.fk-f .js-product-name{font:600 clamp(36px,10vw,52px)/1 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important;letter-spacing:-.005em!important}html body.fk-f .section-title,html body.fk-f .products-section-title{font:600 clamp(30px,8.4vw,44px)/1.05 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important}.fk-cal .md b{font:600 30px/1 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important}.nvx-bq.sf h3{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;font-size:clamp(28px,7.4vw,46px)!important;line-height:1.02!important}.nvx-bq.sf h3 em{font-weight:500!important}",
+  "css": "@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');.fk-t,html body.fk-f h1,html body.fk-f h2.h1,html body.fk-f .h1,html body h1.js-product-name,html body [data-store^=\"product-name\"] h1{font-family:'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;font-weight:600!important;text-transform:none!important;letter-spacing:-.005em!important;line-height:1!important}.fk-hero h1{font-size:clamp(62px,18vw,128px)!important;line-height:.9!important}.fk-hero h1 *{font-family:inherit!important;font-size:1em!important;text-transform:none!important}h2.fk-t{font-size:clamp(32px,9vw,52px)!important}html body.fk-f h1{font-size:clamp(34px,9.5vw,52px)!important}html body.fk-f .js-product-name{font:600 clamp(36px,10vw,52px)/1 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important;letter-spacing:-.005em!important}html body.fk-f .section-title,html body.fk-f .products-section-title{font:600 clamp(30px,8.4vw,44px)/1.05 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important}.fk-cal .md b{font:600 30px/1 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important}.nvx-bq.sf h3{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;font-size:clamp(28px,7.4vw,46px)!important;line-height:1.02!important}.nvx-bq.sf h3 em{font-weight:500!important}.fk-rc p{font:italic 500 19px/1.32 'Cormorant Garamond',Georgia,serif!important;color:#2d231d!important}.fk-rc.sf p{color:#f4efe8!important;font-size:24px!important}",
   "bloques": [
     {
       "pagina": "home",
