@@ -91,12 +91,13 @@
     "verDetalles": "Ver detalles",
     "home": {
       "portada": {
-        "foto": "https://acdn-us.mitiendanube.com/stores/007/953/026/products/cama-loma-tienda-01-ff42cd164a797ca3bd17938043163264-1024-1024.webp",
         "titulo": "For homes",
         "titulo2": "with dogs",
         "texto": "Camas, mantas y accesorios de paseo pensados para ellos y para tu casa.",
         "boton": "Ver las camas",
-        "url": "/descansar/camas/"
+        "url": "/descansar/camas/",
+        "video": "https://nevux.ar/media/thelma-louise/portada.mp4",
+        "poster": "https://nevux.ar/media/thelma-louise/portada.jpg"
       },
       "beneficios": [
         {
@@ -150,7 +151,6 @@
         "sub": "Talles S, M y L · Fundas lavables"
       },
       "calidad": {
-        "foto": "https://acdn-us.mitiendanube.com/stores/007/953/026/products/cama-loma-tienda-07-51ee6d84dd9508a97017938043197306-1024-1024.webp",
         "rotulo": "Pensadas para ellos",
         "pregunta": "¿Y los accidentes de todos los días?",
         "titulo": "Se saca, se lava y queda como nueva.",
@@ -168,7 +168,9 @@
             "titulo": "Funda desmontable y lavable",
             "texto": "Tapizados de alta resistencia, con cierre, que van al lavarropas con agua fría."
           }
-        ]
+        ],
+        "video": "https://nevux.ar/media/thelma-louise/fundas.mp4",
+        "poster": "https://nevux.ar/media/thelma-louise/fundas.jpg"
       },
       "numeros": [
         {
@@ -273,5 +275,109 @@
   },
   "ventas": false,
   "packs": [],
-  "css": "@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');.fk-t,html body.fk-f h1,html body.fk-f h2.h1,html body.fk-f .h1,html body h1.js-product-name,html body [data-store^=\"product-name\"] h1{font-family:'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;font-weight:600!important;text-transform:none!important;letter-spacing:-.005em!important;line-height:1!important}.fk-hero h1{font-size:clamp(62px,18vw,128px)!important;line-height:.9!important}.fk-hero h1 *{font-family:inherit!important;font-size:1em!important;text-transform:none!important}h2.fk-t{font-size:clamp(32px,9vw,52px)!important}html body.fk-f h1{font-size:clamp(34px,9.5vw,52px)!important}html body.fk-f .js-product-name{font:600 clamp(36px,10vw,52px)/1 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important;letter-spacing:-.005em!important}html body.fk-f .section-title,html body.fk-f .products-section-title{font:600 clamp(30px,8.4vw,44px)/1.05 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important}.fk-cal .md b{font:600 30px/1 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important}"
+  "css": "@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');.fk-t,html body.fk-f h1,html body.fk-f h2.h1,html body.fk-f .h1,html body h1.js-product-name,html body [data-store^=\"product-name\"] h1{font-family:'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;font-weight:600!important;text-transform:none!important;letter-spacing:-.005em!important;line-height:1!important}.fk-hero h1{font-size:clamp(62px,18vw,128px)!important;line-height:.9!important}.fk-hero h1 *{font-family:inherit!important;font-size:1em!important;text-transform:none!important}h2.fk-t{font-size:clamp(32px,9vw,52px)!important}html body.fk-f h1{font-size:clamp(34px,9.5vw,52px)!important}html body.fk-f .js-product-name{font:600 clamp(36px,10vw,52px)/1 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important;letter-spacing:-.005em!important}html body.fk-f .section-title,html body.fk-f .products-section-title{font:600 clamp(30px,8.4vw,44px)/1.05 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important}.fk-cal .md b{font:600 30px/1 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important}.nvx-bq.sf h3{font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:600!important;font-size:clamp(28px,7.4vw,46px)!important;line-height:1.02!important}.nvx-bq.sf h3 em{font-weight:500!important}",
+  "bloques": [
+    {
+      "pagina": "home",
+      "despues": ".fk-dst",
+      "estilo": "claro",
+      "lado": "izq",
+      "video": "https://nevux.ar/media/thelma-louise/loma.mp4",
+      "poster": "https://nevux.ar/media/thelma-louise/loma.jpg",
+      "sonido": false,
+      "sello": "Cama Loma",
+      "etiqueta": "Cama nueva",
+      "titulo": "Lugar favorito",
+      "destacado": "nuevo",
+      "serif": true,
+      "texto": "Placa entera de goma espuma que no se hunde, interior impermeable y funda que se saca con cierre.",
+      "cita": "Nuestra Loma ya tiene quien la disfrute. Y parece que está bastante cómodo.",
+      "boton": "Ver la Cama Loma",
+      "url": "/productos/cama-loma-boucle-liso-vx6x2/"
+    },
+    {
+      "pagina": "home",
+      "despues": ".fk-cal",
+      "estilo": "oscuro",
+      "lado": "der",
+      "foto": "https://acdn-us.mitiendanube.com/stores/007/953/026/products/dsc04304-db8a3e5a59e0a5809017890660168617-1024-1024.webp",
+      "sello": "Madera de Kiri",
+      "etiqueta": "Cama Refugio",
+      "titulo": "Un mueble de diseño",
+      "destacado": "y su lugar para descansar",
+      "serif": true,
+      "texto": "Base en madera de Kiri maciza con vetas naturales únicas. Lo eleva del suelo y lo aísla del frío y la humedad.",
+      "cita": "Silvio disfrutando de su Cama Refugio.",
+      "boton": "Ver la Cama Refugio",
+      "url": "/productos/cama-refugio-18gsw/",
+      "apilar": true
+    },
+    {
+      "pagina": "home",
+      "antes": ".fk-why",
+      "estilo": "claro",
+      "lado": "der",
+      "video": "https://nevux.ar/media/thelma-louise/rayas.mp4",
+      "poster": "https://nevux.ar/media/thelma-louise/rayas.jpg",
+      "sonido": false,
+      "sello": "New in",
+      "etiqueta": "Nuevos estampados",
+      "titulo": "Un pequeño cambio,",
+      "destacado": "un aire nuevo para tu casa",
+      "serif": true,
+      "texto": "Trama Verde y Rayas Clásicas: nuevas texturas y colores pensados para integrarse a tu casa, sin dejar de lado su comodidad.",
+      "cita": "No hace falta cambiar todo para darle un aire nuevo a un espacio.",
+      "boton": "Ver Rayas Clásicas",
+      "url": "/productos/cama-loma-pana-rayas-clasicas-10fpt/"
+    },
+    {
+      "pagina": "home",
+      "despues": ".fk-why",
+      "estilo": "claro",
+      "lado": "izq",
+      "foto": "https://acdn-us.mitiendanube.com/stores/007/953/026/products/_mg_6905-bedee0b05084aa70fb17876021651774-1024-1024.webp",
+      "sello": "80 × 120 cm",
+      "etiqueta": "Manta Líneas",
+      "titulo": "Para esas siestas",
+      "destacado": "que se hacen eternas",
+      "serif": true,
+      "texto": "Corderito ultrasuave de un lado y trama resistente del otro. Cuida sillones, el auto y la cama de pelos.",
+      "boton": "Ver la Manta",
+      "url": "/productos/manta-lineas-187y1/",
+      "apilar": true
+    },
+    {
+      "pagina": "home",
+      "antes": ".fk-ped",
+      "estilo": "oscuro",
+      "lado": "der",
+      "video": "https://nevux.ar/media/thelma-louise/origen.mp4",
+      "poster": "https://nevux.ar/media/thelma-louise/origen.jpg",
+      "sonido": false,
+      "sello": "Cama Origen",
+      "etiqueta": "Silvio en su cama",
+      "titulo": "Curioso como él,",
+      "destacado": "no se le escapa nada",
+      "serif": true,
+      "texto": "Base de madera maciza y descanso elevado: lo separa del piso frío y combina con tus muebles.",
+      "boton": "Ver la Cama Origen",
+      "url": "/productos/cama-origen-7mcfj/"
+    },
+    {
+      "pagina": "producto",
+      "estilo": "claro",
+      "lado": "izq",
+      "video": "https://nevux.ar/media/thelma-louise/pana-verde.mp4",
+      "poster": "https://nevux.ar/media/thelma-louise/pana-verde.jpg",
+      "sonido": false,
+      "sello": "New in",
+      "etiqueta": "Así queda en casa",
+      "titulo": "La misma comodidad,",
+      "destacado": "nuevas texturas",
+      "serif": true,
+      "texto": "Fundas en bouclé, pana y estampados como Trama Verde y Rayas Clásicas. Se cambian con cierre para darle un aire nuevo a su rincón.",
+      "boton": "Ver todas las camas",
+      "url": "/descansar/camas/"
+    }
+  ]
 }
