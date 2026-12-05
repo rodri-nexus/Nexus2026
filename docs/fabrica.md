@@ -18,7 +18,7 @@ fabrica: {
     calidad: { video|foto, poster, rotulo, pregunta, titulo, texto, items: [{ titulo, texto }] },
     numeros: [{ valor, texto, contar: '/productos/', mas: true }],            // cuentan desde 0; contar = cantidad real de productos
     porQue: { etiqueta, titulo, texto, items: [{ icono, titulo, texto }] },   // oscuro, tarjetas que entran de a una, círculo que se dibuja
-    resenas: { etiqueta, titulo, texto, items: [{ nombre, detalle, foto, texto, estrellas }] },  // reales (estrellas solo si el cliente las dio), texto tal cual; va antes de las preguntas
+    resenas: { etiqueta, titulo, texto, items: [{ nombre, detalle, foto | fotos: [...], texto, estrellas }] },  // reales (estrellas solo si el cliente las dio), texto tal cual; va antes de las preguntas
     faqEtiqueta, faqTitulo, faq,                                              // si no hay faq, usa config.faq
     pedido: { etiqueta, titulo, texto, url, cantidad, botonTodos, urlTodos, botonWhatsapp, whatsappTexto }  // carrusel que avanza solo
   },

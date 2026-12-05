@@ -215,15 +215,24 @@
         "texto": "Mensajes y fotos que nos mandaron quienes ya tienen su Thelma & Louise en casa.",
         "items": [
           {
-            "foto": "https://nevux.ar/media/thelma-louise/resena-beagle.jpg",
             "texto": "No espero ni a que le saque la funda! Hermosa la camita me encantó! Seguramente después le compre otra funda, todo divino! Gracias por la atención de mandar el auto!",
-            "detalle": "Por WhatsApp"
+            "detalle": "Por WhatsApp",
+            "fotos": [
+              "https://nevux.ar/media/thelma-louise/resena-beagle.jpg",
+              "https://nevux.ar/media/thelma-louise/resena-beagle-2.jpg"
+            ]
           },
           {
-            "foto": "https://nevux.ar/media/thelma-louise/resena-agostina.jpg",
             "texto": "La cama es hermosa y mi perra la amaaa!! 💖 Gracias!!!",
             "nombre": "Agostina",
-            "detalle": "Por WhatsApp"
+            "detalle": "Por WhatsApp",
+            "fotos": [
+              "https://nevux.ar/media/thelma-louise/resena-agostina.jpg",
+              "https://nevux.ar/media/thelma-louise/resena-agostina-2.jpg",
+              "https://nevux.ar/media/thelma-louise/resena-agostina-3.jpg",
+              "https://nevux.ar/media/thelma-louise/resena-agostina-4.jpg",
+              "https://nevux.ar/media/thelma-louise/resena-agostina-5.jpg"
+            ]
           },
           {
             "foto": "https://nevux.ar/media/thelma-louise/resena-felix.jpg",

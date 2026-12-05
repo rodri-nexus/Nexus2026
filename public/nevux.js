@@ -4812,7 +4812,8 @@
       // Reseñas reales de clientes, con la foto que mandaron
       '.fk-rs{background:#fff}.fk-rsr{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,320px);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -18px;padding:4px 18px 8px}.fk-rsr::-webkit-scrollbar{display:none}' +
       '.fk-rc{scroll-snap-align:start;background:var(--fk-s);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;text-align:left}' +
-      '.fk-rc .ft{aspect-ratio:4/5;background:#ddd}.fk-rc .ft img{width:100%;height:100%;object-fit:cover;display:block}' +
+      '.fk-rc .ft{position:relative;aspect-ratio:4/5;background:#ddd;overflow:hidden}.fk-rc .ft img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 3.2s ease}.fk-rc .ft img.on{opacity:1;transform:none}' +
+      '.fk-rc .ft .np{position:absolute;right:10px;top:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;border-radius:999px;padding:5px 9px;font:700 11px/1 ' + TXT + '}' +
       '.fk-rc .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}.fk-rc .st{color:var(--fk-a);letter-spacing:2px;font-size:13px;line-height:1}' +
       '.fk-rc p{margin:0;font-size:15px;line-height:1.45;color:#222}.fk-rc .qn{margin-top:auto;display:flex;flex-direction:column;gap:3px}' +
       '.fk-rc .qn b{font:700 13px/1.2 ' + TXT + '}.fk-rc .qn small{font:600 10px/1.2 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase;color:#888}' +
@@ -5260,7 +5261,8 @@
         h += '<section class="fk-sec fk-rs"><div class="fk-in fk-c">' + (RZ.etiqueta ? '<div class="fk-eb">' + hEsc(RZ.etiqueta) + '</div>' : '') +
           '<h2 class="fk-t fk-h2 fk-rv">' + hEsc(RZ.titulo || 'Lo que dicen nuestros clientes') + '</h2>' + (RZ.texto ? '<p class="fk-p">' + hEsc(RZ.texto) + '</p>' : '') +
           '<div class="fk-rsr">' + RI.map(function (r) {
-            return '<div class="fk-rc fk-rv' + (r.foto ? '' : ' sf') + '">' + (r.foto ? '<div class="ft"><img src="' + hEsc(r.foto) + '" alt="" loading="lazy"></div>' : '') +
+            var FT = (r.fotos || []).concat(r.foto ? [r.foto] : []).filter(Boolean);
+            return '<div class="fk-rc fk-rv' + (FT.length ? '' : ' sf') + '">' + (FT.length ? '<div class="ft">' + FT.map(function (u, i) { return '<img' + (i ? '' : ' class="on"') + ' src="' + hEsc(u) + '" alt="" loading="lazy">'; }).join('') + (FT.length > 1 ? '<span class="np">1/' + FT.length + '</span>' : '') + '</div>' : '') +
               '<div class="bd">' + (r.estrellas ? '<div class="st">' + '★★★★★'.slice(0, r.estrellas) + '</div>' : '') + '<p>“' + hEsc(r.texto) + '”</p><div class="qn">' + (r.nombre ? '<b>' + hEsc(r.nombre) + '</b>' : '') + (r.detalle ? '<small>' + hEsc(r.detalle) + '</small>' : '') + '</div></div></div>';
           }).join('') + '</div>' + (RI.length > 1 ? '<div class="fk-rsd">' + RI.map(function (r, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') + '</div></section>';
       }
@@ -5304,6 +5306,9 @@
       }
       // Video de la sección de calidad: se carga y reproduce cuando aparece
       var rr = wrap.querySelector('.fk-rsr'), rd = wrap.querySelectorAll('.fk-rsd i');
+      // Reseñas con varias fotos: pasan solas dentro de la tarjeta cada 2,6 s
+      [].forEach.call(wrap.querySelectorAll('.fk-rc .ft'), function (ft) { var im = ft.querySelectorAll('img'), np = ft.querySelector('.np'), k = 0; if (im.length < 2) return;
+        setInterval(function () { im[k].classList.remove('on'); k = (k + 1) % im.length; im[k].classList.add('on'); if (np) np.textContent = (k + 1) + '/' + im.length; }, 2600); });
       if (rr && rd.length) {
         var rk = function () { var c = rr.firstChild, w = c ? c.offsetWidth + 12 : 1; return rr.scrollLeft >= rr.scrollWidth - rr.clientWidth - 4 ? rd.length - 1 : Math.min(rd.length - 1, Math.round(rr.scrollLeft / w)); };
         rr.addEventListener('scroll', function () { var k = rk(); [].forEach.call(rd, function (d, i) { d.className = i === k ? 'on' : ''; }); }, { passive: true });
