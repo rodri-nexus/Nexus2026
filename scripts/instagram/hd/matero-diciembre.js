@@ -168,14 +168,14 @@ Sale hoy mismo por Correo Argentino, con número de seguimiento, y llega en 5 a 
   ["1216", "1216-regala-igual", "¿No llegaste para Navidad? Regalá igual", [
     tapa("¿Se te pasó la fecha?", 'Regalalo <em>igual</em>', "Un regalo que se usa todo el año no tiene fecha de vencimiento.", C2 + "bolso-foto.jpg", { pos: "center 60%" }),
     lista("Ideas", 'Para regalar <em>después</em>', [["Para Año Nuevo", "Empezar el año con su propio equipo."], ["Para Reyes", "El 6 de enero también se regala."], ["Para un cumpleaños", "Se usa todos los días."]]),
-    lista("Cómo te llega", 'Si lo pedís <em>hoy</em>', [["Antes de las 18 h", "Sale ese mismo día."], ["5 a 6 días hábiles", "Por Correo Argentino, con seguimiento."]]),
+    lista("Cómo te llega", 'Cuando lo <em>pedís</em>', [["Antes de las 18 h", "Sale ese mismo día."], ["5 a 6 días hábiles", "Por Correo Argentino, con seguimiento."]]),
     precio(),
     cierre("Equipo matero completo", 'Un regalo <em>de todo el año</em>', "Envíos a todo el país."),
   ], `🎁 ¿Se te pasó la fecha para Navidad? Regalalo igual.
 
 Un equipo matero se usa todo el año: para Año Nuevo, para Reyes o para un cumpleaños.
 
-📦 Si lo pedís hoy antes de las 18 h, sale ese mismo día y llega en 5 a 6 días hábiles.`],
+📦 Si lo pedís antes de las 18 h, sale ese mismo día y llega en 5 a 6 días hábiles.`],
   ["1217", "1217-regalo-para-vos", "Este año, el regalo es para vos", [
     tapa("Date un gusto", 'Este año, <em>el regalo es para vos</em>', "Porque tu termo viejo ya cumplió.", C2 + "termo-exterior.jpg", { pos: "center 55%" }),
     lista("Si te pasa esto", 'Es <em>tu señal</em>', [["Tu termo no tiene pico cebador", "Y cebás derramando."], ["Tu bombilla se tapa", "Y la ronda se corta."], ["Llevás todo suelto en la mochila", "El termo por un lado, la yerba por otro."]].map((x) => ({ t: x[0], d: x[1], c: "no", n: "✕" }))),
