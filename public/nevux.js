@@ -4502,12 +4502,14 @@
   // destacada, párrafo, cita con línea al costado, sello tipo "Desde 2020" sobre la foto y botón). Los videos traen
   // "Escuchar" para prender el sonido. Van alternando el lado solos. Sirven en la home y en la ficha.
   // bloques = [{ pagina: 'home'|'producto'|'todas', despues|antes: 'selector', estilo: 'claro'|'oscuro', lado: 'izq'|'der',
-  //   foto | video + poster, sonido: true, sello, etiqueta, titulo, destacado, serif: true, texto, cita, boton, url }]
+  //   foto | video + poster, sonido: true, sello, etiqueta, titulo, destacado, serif: true, texto, cita, boton, url,
+  //   rutas: ['/productos/cama-'] (opcional: solo en las páginas que empiezan así) }]
   function initBloques() {
     var B = NEVUX.bloques;
     if (!B || !B.length || document.querySelector('.nvx-bq')) return;
     var esHome = window.LS && LS.template === 'home', esProd = !!document.querySelector('#single-product, [data-store^="product-detail"], .js-product-detail');
-    var lista = B.filter(function (b) { var pg = b.pagina || 'todas'; return pg === 'todas' || (pg === 'home' && esHome) || (pg === 'producto' && esProd); });
+    var ruta = location.pathname;
+    var lista = B.filter(function (b) { var pg = b.pagina || 'todas'; if (b.rutas && !b.rutas.some(function (r) { return ruta.indexOf(r) === 0; })) return false; return pg === 'todas' || (pg === 'home' && esHome) || (pg === 'producto' && esProd); });
     if (!lista.length) return;
     var C = NEVUX.color, M = NEVUX.marca || {}, CT = luz(C) > 0.45 ? '#111' : '#fff';
     var OS = M.oscuro || '#111', CL = M.fondo || '#fbf8f2', TX = M.texto || '#1f1f1f', AO = luz(C) < 0.35 ? (M.acentoOscuro || '#f1d79a') : C;
