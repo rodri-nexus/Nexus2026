@@ -1,0 +1,277 @@
+{
+  "color": "#2d231d",
+  "marca": {
+    "oscuro": "#2d231d",
+    "noche": "#241c17",
+    "pie": "#2d231d",
+    "fondo": "#f4efe8"
+  },
+  "whatsapp": "5491126871169",
+  "pie": {
+    "logo": "https://nevux.ar/media/thelma-louise/logo.png",
+    "titulo": "Thelma & Louise",
+    "texto": "For homes with dogs. Diseño, descanso y paseo.",
+    "instagram": "https://www.instagram.com/thelmaylouise.dog/",
+    "newsletter": "Suscribite y enterate primero de los estampados nuevos."
+  },
+  "credito": {
+    "texto": "Tienda diseñada por",
+    "marca": "Nevux",
+    "url": "https://nevux.ar"
+  },
+  "carrito": {
+    "estilo": "hogar",
+    "acento": "#a8613e",
+    "sugeridos": true,
+    "sugeridosTitulo": "Sumale algo más",
+    "marcador": "T&L",
+    "despacho": false
+  },
+  "ocultar": [
+    "[data-store=\"home-slider\"]",
+    "[data-store=\"home-welcome-message\"]",
+    "[data-store=\"home-banner-categories\"]",
+    "[data-store=\"home-products-featured\"]",
+    "[data-store=\"home-banner-promotional\"]",
+    "[data-store=\"home-image-text-module\"]",
+    "[data-store=\"home-instagram-feed\"]",
+    "[data-store=\"home-newsletter\"]",
+    ".js-addbar",
+    ".social-widgets-mobile",
+    ".js-pinterest-share",
+    "#ajax-cart-minumum-div"
+  ],
+  "faq": [
+    {
+      "p": "¿Qué talle de cama elijo?",
+      "r": "S (60 × 40 cm) para perros de hasta 10 kg, como salchichas, pugs o caniches toy. M (85 × 60 cm) hasta 20 kg, como beagles o bulldogs franceses. L (110 × 80 cm, a pedido) hasta 35 kg, como golden o labradores. Si duerme estirado o está en el límite de peso, elegí un talle más."
+    },
+    {
+      "p": "¿Se puede lavar?",
+      "r": "Sí. La funda se saca con cierre y va al lavarropas con agua fría. La funda interior es impermeable y se limpia pasando un paño húmedo."
+    },
+    {
+      "p": "¿La cama se deforma con el uso?",
+      "r": "No. El relleno es una placa entera de goma espuma recubierta en guata, que no se hunde con el tiempo."
+    },
+    {
+      "p": "¿Cómo puedo pagar?",
+      "r": "Con 15% OFF pagando por transferencia o efectivo, o en 3 cuotas sin interés."
+    },
+    {
+      "p": "¿Tienen otros estampados?",
+      "r": "Sí: bouclé liso en beige y terracota, pana líneas, pana lunares, Trama Verde y Rayas Clásicas. Escribinos por WhatsApp y te contamos cuál queda mejor en tu casa."
+    }
+  ],
+  "mediosDePago": [
+    "VISA",
+    "MASTER",
+    "AMEX",
+    "NARANJA"
+  ],
+  "transferencia": 15,
+  "fabrica": {
+    "acento": "#a8613e",
+    "oscuro": "#2d231d",
+    "suave": "#f4efe8",
+    "anuncios": [
+      {
+        "texto": "15% OFF",
+        "detalle": "pagando por transferencia o efectivo"
+      },
+      {
+        "texto": "3 cuotas sin interés",
+        "detalle": "en toda la tienda"
+      },
+      {
+        "texto": "Fundas lavables",
+        "detalle": "se sacan con cierre"
+      }
+    ],
+    "verDetalles": "Ver detalles",
+    "home": {
+      "portada": {
+        "foto": "https://acdn-us.mitiendanube.com/stores/007/953/026/products/cama-loma-tienda-01-ff42cd164a797ca3bd17938043163264-1024-1024.webp",
+        "titulo": "For homes",
+        "titulo2": "with dogs",
+        "texto": "Camas, mantas y accesorios de paseo pensados para ellos y para tu casa.",
+        "boton": "Ver las camas",
+        "url": "/descansar/camas/"
+      },
+      "beneficios": [
+        {
+          "icono": "check",
+          "titulo": "Funda desmontable",
+          "texto": "Se saca con cierre y se lava"
+        },
+        {
+          "icono": "garantia",
+          "titulo": "Interior impermeable",
+          "texto": "Contra humedad y accidentes"
+        },
+        {
+          "icono": "descuento",
+          "titulo": "15% OFF",
+          "texto": "Por transferencia o efectivo"
+        },
+        {
+          "icono": "cuotas",
+          "titulo": "3 cuotas sin interés",
+          "texto": "En toda la tienda"
+        }
+      ],
+      "categoriasTitulo": "Para cada rincón",
+      "categorias": [
+        {
+          "nombre": "Camas",
+          "url": "/descansar/camas/",
+          "foto": "https://acdn-us.mitiendanube.com/stores/007/953/026/products/dsc04308-bb79f5205beaac630717890660157277-1024-1024.webp"
+        },
+        {
+          "nombre": "Mantas",
+          "url": "/descansar/manta/",
+          "foto": "https://acdn-us.mitiendanube.com/stores/007/953/026/products/_mg_6905-bedee0b05084aa70fb17876021651774-1024-1024.webp"
+        },
+        {
+          "nombre": "Mat de viaje",
+          "url": "/paseo/mat-viaje/",
+          "foto": "https://acdn-us.mitiendanube.com/stores/007/953/026/products/pomelli_photoshoot_image_4k_0902-2-5dd600d3e3e62f9dfc17884410794853-1024-1024.webp"
+        },
+        {
+          "nombre": "Paseo",
+          "url": "/paseo/accesorios-ptq4h/",
+          "foto": "https://acdn-us.mitiendanube.com/stores/007/953/026/products/juguete-perro-fc5ce29a349d4625dd17950085116818-1024-1024.webp"
+        }
+      ],
+      "destacados": {
+        "titulo": "Camas",
+        "url": "/descansar/camas/",
+        "cantidad": 4,
+        "sub": "Talles S, M y L · Fundas lavables"
+      },
+      "calidad": {
+        "foto": "https://acdn-us.mitiendanube.com/stores/007/953/026/products/cama-loma-tienda-07-51ee6d84dd9508a97017938043197306-1024-1024.webp",
+        "rotulo": "Pensadas para ellos",
+        "pregunta": "¿Y los accidentes de todos los días?",
+        "titulo": "Se saca, se lava y queda como nueva.",
+        "texto": "Porque vivir con perros también es esto: elegir cosas lindas, cómodas y prácticas.",
+        "items": [
+          {
+            "titulo": "Relleno con soporte real",
+            "texto": "Placa entera de goma espuma recubierta en guata: no se deforma ni se hunde con el tiempo."
+          },
+          {
+            "titulo": "Interior 100% impermeable",
+            "texto": "Protege el colchón contra la humedad, los accidentes y los olores."
+          },
+          {
+            "titulo": "Funda desmontable y lavable",
+            "texto": "Tapizados de alta resistencia, con cierre, que van al lavarropas con agua fría."
+          }
+        ]
+      },
+      "numeros": [
+        {
+          "valor": 0,
+          "contar": "/productos/",
+          "texto": "Productos en la tienda"
+        },
+        {
+          "valor": 3,
+          "texto": "Talles, del S al L"
+        },
+        {
+          "valor": 3,
+          "texto": "Cuotas sin interés"
+        }
+      ],
+      "porQue": {
+        "etiqueta": "Nuestra historia",
+        "titulo": "Crecimos entre muebles, interiores y perros.",
+        "texto": "Thelma & Louise nace de unir esos dos mundos: crear objetos que cuiden a nuestros perros y se integren naturalmente a la casa.",
+        "items": [
+          {
+            "icono": "local",
+            "titulo": "Diseño",
+            "texto": "Que combina con tu casa"
+          },
+          {
+            "icono": "garantia",
+            "titulo": "Descanso",
+            "texto": "Pensado para su bienestar"
+          },
+          {
+            "icono": "chat",
+            "titulo": "Atención directa",
+            "texto": "Te asesoramos por WhatsApp"
+          }
+        ]
+      },
+      "faqEtiqueta": "Ayuda",
+      "faqTitulo": "Preguntas frecuentes",
+      "pedido": {
+        "etiqueta": "Paseo",
+        "titulo": "Su lugar favorito, también fuera de casa.",
+        "texto": "Mat de viaje, mantas y accesorios para llevar a todos lados.",
+        "url": "/productos/",
+        "cantidad": 12,
+        "botonTodos": "Ver todos los productos",
+        "urlTodos": "/productos/",
+        "botonWhatsapp": "Consultanos por WhatsApp",
+        "whatsappTexto": "¡Hola Thelma & Louise! Quiero consultar por una cama"
+      }
+    },
+    "ficha": {
+      "chip": "For homes with dogs",
+      "precioTexto": "Precio",
+      "caja": {
+        "etiqueta": "Transferencia",
+        "titulo": "15% OFF pagando por transferencia o efectivo",
+        "texto": "Y 3 cuotas sin interés."
+      },
+      "confianza": [
+        {
+          "icono": "check",
+          "titulo": "Funda desmontable y lavable",
+          "texto": "Con cierre, al lavarropas con agua fría"
+        },
+        {
+          "icono": "cuotas",
+          "titulo": "3 cuotas sin interés",
+          "texto": "O 15% OFF por transferencia"
+        },
+        {
+          "icono": "chat",
+          "titulo": "¿Dudas con el talle?",
+          "texto": "Te asesoramos por WhatsApp"
+        }
+      ],
+      "whatsappTexto": "¿Dudas con el talle?",
+      "descripcionTitulo": "Descripción",
+      "descripcionAbierta": true,
+      "acordeon": [
+        {
+          "titulo": "Guía de talles",
+          "texto": "S (60 × 40 cm) para perros de hasta 10 kg, como salchichas, pugs o caniches toy. M (85 × 60 cm) hasta 20 kg, como beagles o bulldogs franceses. L (110 × 80 cm, a pedido) hasta 35 kg, como golden o labradores. Si duerme estirado o está en el límite de peso, elegí un talle más."
+        },
+        {
+          "titulo": "Cuidados",
+          "texto": "Sí. La funda se saca con cierre y va al lavarropas con agua fría. La funda interior es impermeable y se limpia pasando un paño húmedo."
+        }
+      ],
+      "barraTexto": "Tu cama",
+      "barraBoton": "Comprar"
+    },
+    "logo": "https://nevux.ar/media/thelma-louise/logo.png",
+    "logoAlto": 22,
+    "precios": {
+      "transferencia": 15,
+      "cuotas": 3,
+      "etiquetaPrecio": "Precio",
+      "boton": "Ver más"
+    }
+  },
+  "ventas": false,
+  "packs": [],
+  "css": "@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap');.fk-t,html body.fk-f h1,html body.fk-f h2.h1,html body.fk-f .h1,html body h1.js-product-name,html body [data-store^=\"product-name\"] h1{font-family:'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;font-weight:600!important;text-transform:none!important;letter-spacing:-.005em!important;line-height:1!important}.fk-hero h1{font-size:clamp(62px,18vw,128px)!important;line-height:.9!important}.fk-hero h1 *{font-family:inherit!important;font-size:1em!important;text-transform:none!important}h2.fk-t{font-size:clamp(32px,9vw,52px)!important}html body.fk-f h1{font-size:clamp(34px,9.5vw,52px)!important}html body.fk-f .js-product-name{font:600 clamp(36px,10vw,52px)/1 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important;letter-spacing:-.005em!important}html body.fk-f .section-title,html body.fk-f .products-section-title{font:600 clamp(30px,8.4vw,44px)/1.05 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important}.fk-cal .md b{font:600 30px/1 'Cormorant Garamond',Georgia,serif!important;font-stretch:normal!important;text-transform:none!important}"
+}
