@@ -266,7 +266,7 @@ En verano, a la plaza o la playa en su bolso. En invierno, termo de 1 litro para
 Llega completo y listo para usar: solo falta la yerba.`],
   ["1224", "1224-feliz-nochebuena", "Feliz Nochebuena", [
     tapa("🎄 24 de diciembre", '¡Feliz <em>Nochebuena</em>!', "Que esta noche haya ronda, mesa larga y gente que querés.", C2 + "mate-mano.jpg", { pos: "center 45%" }),
-    cierre("De parte de Hogar Digital", 'Gracias por <em>elegirnos</em>', "Felices fiestas 🎄", "Felices fiestas"),
+    cierre("De parte de Hogar Digital", 'Gracias por <em>elegirnos</em>', "Felices fiestas 🎄", ""),
   ], `🎄 ¡Feliz Nochebuena!
 
 Que esta noche haya ronda, mesa larga y gente que querés. Gracias por elegirnos este año.
@@ -274,7 +274,7 @@ Que esta noche haya ronda, mesa larga y gente que querés. Gracias por elegirnos
 — Hogar Digital`],
   ["1225", "1225-feliz-navidad", "Feliz Navidad", [
     tapa("25 de diciembre", '¡Feliz <em>Navidad</em>!', "Para la ronda de hoy: termo lleno y mate rico.", F + "f1.jpg", { pos: "center 35%" }),
-    cierre("De parte de Hogar Digital", 'Felices <em>fiestas</em>', "Gracias por acompañarnos.", "🎄"),
+    cierre("De parte de Hogar Digital", 'Felices <em>fiestas</em>', "Gracias por acompañarnos 🎄", ""),
   ], `🎄 ¡Feliz Navidad!
 
 Para la ronda de hoy: termo lleno y mate rico. Gracias por acompañarnos.
@@ -343,7 +343,7 @@ Todo tu mate, en un solo bolso.`],
 6. 30 días de garantía y 10 días para arrepentirte.`],
   ["1231", "1231-feliz-año-nuevo", "Feliz año nuevo", [
     tapa("🥂 31 de diciembre", '¡Feliz <em>año nuevo</em>!', "Gracias por cada ronda compartida en este 2026.", C2 + "mate-mano.jpg", { pos: "center 45%" }),
-    cierre("De parte de Hogar Digital", 'Nos vemos <em>en el 2027</em>', "Que el año nuevo venga con muchas mateadas.", "¡Feliz 2027!"),
+    cierre("De parte de Hogar Digital", 'Nos vemos <em>en el 2027</em>', "Que el año nuevo venga con muchas mateadas 🥂", ""),
   ], `🥂 ¡Feliz año nuevo!
 
 Gracias por cada ronda compartida en este 2026. Que el 2027 venga con muchas mateadas.
