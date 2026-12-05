@@ -4816,6 +4816,7 @@
       '.fk-rc .qn b{font:700 13px/1.2 ' + TXT + '}.fk-rc .qn small{font:600 10px/1.2 ' + TXT + ';letter-spacing:.14em;text-transform:uppercase;color:#888}' +
       '.fk-rsd{display:flex;justify-content:center;gap:6px;margin-top:14px}.fk-rsd i{width:6px;height:6px;border-radius:50%;background:#d6d6d6;transition:background .3s,width .3s}.fk-rsd i.on{background:var(--fk-n);width:18px;border-radius:3px}' +
       '@media(min-width:900px){.fk-rsr{grid-auto-columns:300px;justify-content:center}}' +
+      '.fk-rc.fk-rv{transform:translateY(22px) scale(.86)}.fk-rc.fk-rv.fk-on{transform:none}.fk-rc.fk-rv:nth-child(2){transition-delay:.12s}' +
       '.fk-rc.sf{background:var(--fk-n);color:#fff}.fk-rc.sf .bd{justify-content:center;padding:28px 22px}.fk-rc.sf .bd:before{content:"\\201C";font:400 90px/.6 Georgia,serif;color:var(--fk-a);height:40px}' +
       '.fk-rc.sf p{color:#fff;font-size:19px}.fk-rc.sf .qn{margin-top:8px}.fk-rc.sf .qn b{color:#fff}.fk-rc.sf .qn small{color:rgba(255,255,255,.6)}' +
       // Preguntas
@@ -5257,7 +5258,7 @@
         h += '<section class="fk-sec fk-rs"><div class="fk-in fk-c">' + (RZ.etiqueta ? '<div class="fk-eb">' + hEsc(RZ.etiqueta) + '</div>' : '') +
           '<h2 class="fk-t fk-h2 fk-rv">' + hEsc(RZ.titulo || 'Lo que dicen nuestros clientes') + '</h2>' + (RZ.texto ? '<p class="fk-p">' + hEsc(RZ.texto) + '</p>' : '') +
           '<div class="fk-rsr">' + RI.map(function (r) {
-            return '<div class="fk-rc' + (r.foto ? '' : ' sf') + '">' + (r.foto ? '<div class="ft"><img src="' + hEsc(r.foto) + '" alt="" loading="lazy"></div>' : '') +
+            return '<div class="fk-rc fk-rv' + (r.foto ? '' : ' sf') + '">' + (r.foto ? '<div class="ft"><img src="' + hEsc(r.foto) + '" alt="" loading="lazy"></div>' : '') +
               '<div class="bd">' + (r.estrellas ? '<div class="st">' + '★★★★★'.slice(0, r.estrellas) + '</div>' : '') + '<p>“' + hEsc(r.texto) + '”</p><div class="qn">' + (r.nombre ? '<b>' + hEsc(r.nombre) + '</b>' : '') + (r.detalle ? '<small>' + hEsc(r.detalle) + '</small>' : '') + '</div></div></div>';
           }).join('') + '</div>' + (RI.length > 1 ? '<div class="fk-rsd">' + RI.map(function (r, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div>' : '') + '</div></section>';
       }
@@ -5301,7 +5302,13 @@
       }
       // Video de la sección de calidad: se carga y reproduce cuando aparece
       var rr = wrap.querySelector('.fk-rsr'), rd = wrap.querySelectorAll('.fk-rsd i');
-      if (rr && rd.length) rr.addEventListener('scroll', function () { var c = rr.firstChild, w = c ? c.offsetWidth + 12 : 1, k = Math.min(rd.length - 1, Math.round(rr.scrollLeft / w)); [].forEach.call(rd, function (d, i) { d.className = i === k ? 'on' : ''; }); }, { passive: true });
+      if (rr && rd.length) {
+        var rk = function () { var c = rr.firstChild, w = c ? c.offsetWidth + 12 : 1; return rr.scrollLeft >= rr.scrollWidth - rr.clientWidth - 4 ? rd.length - 1 : Math.min(rd.length - 1, Math.round(rr.scrollLeft / w)); };
+        rr.addEventListener('scroll', function () { var k = rk(); [].forEach.call(rd, function (d, i) { d.className = i === k ? 'on' : ''; }); }, { passive: true });
+        // Pasan solas cada 4 s mientras se ven (como los beneficios); si la persona las toca, esperan 8 s
+        var rq = 0; ['touchstart', 'pointerdown', 'wheel'].forEach(function (e) { rr.addEventListener(e, function () { rq = Date.now() + 8000; }, { passive: true }); });
+        setInterval(function () { var b = rr.getBoundingClientRect(); if (Date.now() < rq || b.bottom < 80 || b.top > innerHeight - 80) return; var n = (rk() + 1) % rd.length; rr.scrollTo({ left: rr.children[n].offsetLeft - rr.children[0].offsetLeft, behavior: 'smooth' }); }, 4000);
+      }
       var cv = wrap.querySelector('.fk-cal video');
       if (cv) cv.parentNode._fk = function () { cv.src = cv.getAttribute('data-src'); var pr = cv.play(); if (pr && pr.catch) pr.catch(function () {}); };
       // Números: cuentan desde 0 cuando aparecen; "contar" = cantidad real de productos de esa página de la tienda
