@@ -122,3 +122,41 @@ pedir antes del martes 15/12 a las 18 h. Marcelo trabaja con dropshipping: confi
   - **Preguntas:** 1211-1, 1211-2, 1214-2, 1214-3
   - **Envíos:** 1212-1, 1212-2, 1212-3, 1214-1 (el calendario de Nochebuena: sacarlo de la destacada después del 24/12)
   - **Garantía:** 1213-1, 1213-2, 1213-3
+
+### Calendario de diciembre (armado el 05/12, `matero-diciembre.js` → `public/ig/hd/dic/`)
+
+Carrusel todos los días a las 19:48 y 3 historias (10:12 · 14:42 · 21:12). Historias: las del 4 y del 7 al 14 son las de las destacadas
+(`matero-historias.js`); el resto, `public/ig/hd/historias/12DD-1..3.jpg` (encuesta · dato del equipo · aviso del post).
+
+| Día | Carrusel |
+|---|---|
+| Sáb 5 | La mateada perfecta en 5 pasos |
+| Dom 6 | ¿Amargo o dulce? |
+| Lun 7 | 5 motivos para regalar un equipo matero |
+| Mar 8 | Cómo curar un mate de calabaza |
+| Mié 9 | Este equipo vs. armarlo barato |
+| Jue 10 | ¿A quién se lo regalo? |
+| Vie 11 | 4 errores que arruinan tu mate |
+| Sáb 12 | Quedan 3 días para pedirlo a tiempo |
+| Dom 13 | Todo entra en el bolso |
+| Lun 14 | Mañana es el último día (Nochebuena) |
+| Mar 15 | Hoy es el último día (hasta las 18 h) |
+| Mié 16 | ¿No llegaste para Navidad? Regalá igual |
+| Jue 17 | Este año, el regalo es para vos |
+| Vie 18 | Las preguntas que más nos hacen |
+| Sáb 19 | Cómo cuidar tu equipo matero |
+| Dom 20 | Los detalles que hacen la diferencia |
+| Lun 21 | La ronda de las fiestas |
+| Mar 22 | Cómo comprar en 3 pasos |
+| Mié 23 | Un regalo que se usa todo el año |
+| Jue 24 | ¡Feliz Nochebuena! |
+| Vie 25 | ¡Feliz Navidad! |
+| Sáb 26 | ¿Te regalaron plata? Date este gusto |
+| Dom 27 | Mateadas de verano |
+| Lun 28 | El precio, claro |
+| Mar 29 | Año nuevo, equipo nuevo |
+| Mié 30 | 6 razones para elegirlo |
+| Jue 31 | ¡Feliz año nuevo! |
+
+Después del 15/12 no se promete fecha de llegada: solo "llega en 5 a 6 días hábiles". Si Marcelo cambia el precio o el envío, hay que
+regenerar (`node scripts/instagram/hd/matero.js matero-diciembre`).
