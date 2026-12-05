@@ -46,7 +46,7 @@ const cfg = fs.readFileSync(R + 'docs/prospectos/thelma-louise/config.json', 'ut
   await W(2500);
   await cdp.send('Page.stopScreencast'); await ctx.close(); await b.close();
   // Las pausas entre tramos (recargas) quedan cortas
-  fs.writeFileSync(D + 'frames.txt', lista.map((x, i) => "file '" + x[0] + "'\nduration " + Math.min(1.5, (lista[i + 1] ? lista[i + 1][1] : x[1] + 0.04) - x[1]).toFixed(4)).join('\n') + "\nfile '" + lista[lista.length - 1][0] + "'");
+  fs.writeFileSync(D + 'frames.txt', lista.map((x, i) => "file '" + x[0] + "'\nduration " + Math.max(0.033, Math.min(1.5, (lista[i + 1] ? lista[i + 1][1] : x[1] + 0.04) - x[1])).toFixed(4)).join('\n') + "\nfile '" + lista[lista.length - 1][0] + "'");
   execSync(`ffmpeg -y -loglevel error -f concat -safe 0 -i "${D}frames.txt" -an -vf "fps=30,scale=540:1168:flags=lanczos" -c:v libx264 -crf 26 -preset slow -maxrate 1300k -bufsize 2600k -pix_fmt yuv420p -movflags +faststart "${D}vista-previa.mp4"`);
-  console.log('ok', n);
+  console.log('ok', n, 'saltos hacia atrás:', lista.filter((x, i) => i && x[1] < lista[i - 1][1]).length);
 })();
