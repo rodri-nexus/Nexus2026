@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo · estilo perfumería (movimientos de Altessa) con Perfumez</title>
+<!-- Demo hecha desde cero con las fotos de Perfumez. Medidas en docs/referencias/altessa.md. Sin precios: en la tienda salen de Tiendanube. -->
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pa:#171717;--cd:#201F1D;--ink:#F2EDE3;--soft:#A8A296;--ln:#3A3732;--au:#C5A04B;--au2:#D6B766;--ch:#B69A6A;--br:#E9D79B;--D:'Cormorant Garamond',Georgia,serif;--B:'Hanken Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}html,body{margin:0;background:var(--pa);color:var(--ink);font-family:var(--B);-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+/* ---------- Portada en franjas ---------- */
+.px-h{position:relative;height:100vh;min-height:540px;overflow:hidden;background:var(--pa)}
+.px-st,.px-f{position:absolute;inset:0}
+.px-s{--from:100%;position:absolute;top:0;bottom:0;left:calc(var(--i) * 100% / var(--n));width:calc(100% / var(--n) + 1px);overflow:hidden;transform:translateY(var(--from));transition:transform .75s cubic-bezier(.76,0,.2,1);transition-delay:calc(var(--i) * 45ms)}
+.px-s:nth-child(even){--from:-100%}
+.px-s i{position:absolute;top:0;bottom:0;left:calc(var(--i) * (1px - 100%));width:calc(var(--n) * (100% - 1px));background:var(--im) 50% 40% / cover no-repeat}
+.px-f.on .px-s{transform:none}
+.px-sh{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity 1.1s ease;background:linear-gradient(to top,#171717 0%,rgba(23,23,23,.94) 31%,rgba(23,23,23,0) 62%),linear-gradient(to bottom,rgba(23,23,23,.78),rgba(23,23,23,0) 26%)}
+.px-ld{position:absolute;z-index:2;left:50%;top:46%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;object-fit:cover;animation:pxLoad 1.4s ease-in-out infinite;transition:opacity .3s}
+.px-h.go .px-ld{opacity:0;animation:none}
+@keyframes pxLoad{0%,100%{transform:scale(.94);opacity:.45}50%{transform:scale(1);opacity:.95}}
+.px-br{position:absolute;z-index:3;top:20px;left:0;right:0;text-align:center;opacity:0;transition:opacity .9s ease .15s}
+.px-br img{width:56px;height:56px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 6px}
+.px-w{margin:0;font:600 clamp(26px,7.4vw,34px)/1.1 var(--D);letter-spacing:.2em;padding-left:.2em;background:linear-gradient(100deg,#B69A6A 0%,#E9D79B 22%,#C5A04B 42%,#F2EDE3 52%,#C5A04B 62%,#B69A6A 100%);background-size:250% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.px-h.fin .px-w{animation:pxWord 1.5s cubic-bezier(.2,.7,.2,1) .15s both,pxShine 3.6s ease-in-out 1.6s infinite}
+@keyframes pxWord{from{letter-spacing:.7em;opacity:0}to{letter-spacing:.2em;opacity:1}}
+@keyframes pxShine{from{background-position:100% 0}to{background-position:0 0}}
+.px-cp{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:0 20px max(26px,4vh);text-align:center}
+.px-cp>*{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.px-h.fin .px-cp>*{opacity:1;transform:none}
+.px-h.fin .px-hk{transition-delay:.25s}.px-h.fin .px-sb{transition-delay:.5s}.px-h.fin .px-cta{transition-delay:.75s}.px-h.fin .px-tr{transition-delay:.95s}
+.px-hk{margin:0 0 10px;font:500 clamp(26px,8.6vw,42px)/1.06 var(--D);letter-spacing:-.01em;text-wrap:balance}
+.px-sb{margin:0 0 18px;font-size:16.5px;color:rgba(242,237,227,.92)}
+.px-cta{position:relative;display:block;width:100%;max-width:380px;height:58px;margin:0 auto;border:0;border-radius:14px;background:var(--au);color:#171717;font-weight:700;font-size:18px}
+.px-cta::after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(233,215,155,.85);opacity:0;pointer-events:none}
+.px-h.fin .px-cta::after{animation:pxRing 2.2s ease-out 1.8s infinite}
+@keyframes pxRing{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.1,1.34)}}
+.px-tr{margin:14px 0 0;font-size:13px;color:var(--soft)}
+.px-sp{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity 1.2s ease .6s}.px-h.fin .px-sp{opacity:1}
+.px-sp i{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--br);box-shadow:0 0 8px 2px rgba(233,215,155,.7);opacity:0;animation:pxTw 4.2s ease-in-out infinite}
+@keyframes pxTw{0%,100%{opacity:0;transform:translateY(0) scale(.6)}45%{opacity:.95;transform:translateY(-14px) scale(1)}70%{opacity:0}}
+/* ---------- Cabecera y marcas ---------- */
+.px-top{position:sticky;top:0;z-index:20;background:rgba(23,23,23,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;border-image:linear-gradient(90deg,transparent,var(--ch) 25%,var(--au) 50%,var(--ch) 75%,transparent) 1}
+.px-ti{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.px-ti img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.px-ti input{flex:1;min-width:0;height:42px;padding:0 16px;border:1px solid var(--ln);border-radius:999px;background:var(--cd);color:var(--ink);font:inherit}
+.px-cart{position:relative;width:42px;height:42px;border:0;background:none;color:var(--ink)}
+.px-cart b{position:absolute;top:2px;right:0;min-width:18px;height:18px;border-radius:9px;background:var(--au);color:#171717;font-size:11px;line-height:18px}
+.px-cart b.bump{animation:pxBump .3s ease}@keyframes pxBump{50%{transform:scale(1.25)}}
+.px-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 16px 10px}.px-tabs::-webkit-scrollbar{display:none}
+.px-tabs a{flex:none;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ln);background:var(--cd);color:var(--ink);font-size:14px;font-weight:500;display:flex;align-items:center;text-decoration:none}
+.px-tabs a.on{background:var(--au);border-color:var(--au);color:#171717}
+/* ---------- Destacado ---------- */
+.px-d{padding:14px 16px 24px;overflow-x:hidden;--d:1;--fs:10.1vw}.px-d[data-dir="-1"]{--d:-1}
+.px-di{transition:opacity .26s ease,transform .26s ease}
+.px-d.sal .px-di{opacity:0;transform:translateX(calc(var(--d) * -24px))}
+.px-da{position:relative;width:80vw;max-width:420px;margin:0 auto}
+.px-da .a{aspect-ratio:1/1;border-radius:16px;overflow:hidden;border:1px solid var(--ch);outline:1px solid rgba(197,160,75,.6);outline-offset:6px;box-shadow:0 0 60px rgba(197,160,75,.10)}
+.px-da img{width:100%;height:100%;object-fit:cover;display:block}
+.px-tag{position:absolute;z-index:2;top:12px;left:12px;height:34px;line-height:34px;padding:0 14px;font-size:18px;font-weight:700;color:var(--au);border-radius:999px;background:rgba(23,23,23,.36);border:1px solid rgba(197,160,75,.35);backdrop-filter:blur(3px)}
+.px-ar{position:absolute;z-index:2;top:calc(50% - 20px);width:40px;height:40px;border-radius:50%;border:1px solid rgba(197,160,75,.45);color:var(--au);background:rgba(23,23,23,.3);backdrop-filter:blur(3px);display:grid;place-items:center;padding:0}
+.px-ar.p{left:8px}.px-ar.n{right:8px}
+.px-nm{margin:14px 0 0;font:500 var(--fs)/1.02 var(--D);letter-spacing:-.02em}
+.px-mr{display:flex;justify-content:space-between;align-items:baseline;margin-top:2px}
+.px-mr b{font-size:24px;font-weight:600;color:var(--ch)}.px-mr span{font-size:16px;color:var(--soft)}
+.px-ad{display:block;width:100%;height:58px;margin-top:14px;border:0;border-radius:12px;background:var(--au);color:#171717;font-weight:700;font-size:16px}
+.px-d.entra .px-tx>*{animation:pxTxt .75s cubic-bezier(.2,.7,.2,1) both}
+.px-d.entra .px-tx>*:nth-child(2){animation-delay:.05s}.px-d.entra .px-tx>*:nth-child(3){animation-delay:.1s}
+.px-d.entra .px-da{animation:pxArt .95s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pxTxt{from{opacity:0;transform:translateX(calc(var(--d) * 32px))}to{opacity:1;transform:none}}
+@keyframes pxArt{from{opacity:0;transform:translateX(calc(var(--d) * 40px))}to{opacity:1;transform:none}}
+/* ---------- Catálogo ---------- */
+.px-cat{padding:8px 16px 120px}
+.px-cat h2{margin:10px 0 4px;font:500 34px/1.1 var(--D)}.px-cat>p{margin:0 0 16px;color:var(--soft)}
+.px-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.px-c{background:linear-gradient(155deg,rgba(242,237,227,.07),rgba(242,237,227,0) 45%),rgba(30,29,27,.92);border:1px solid rgba(182,154,106,.28);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.px-c .a{aspect-ratio:1/1;border-bottom:1px solid rgba(182,154,106,.4)}.px-c img{width:100%;height:100%;object-fit:cover;display:block}
+.px-c .t{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.px-c small{color:var(--ch);font-weight:600;font-size:13px}.px-c h3{margin:0;font:500 20px/1.08 var(--D)}
+.px-c button{margin-top:auto;height:42px;border:0;border-radius:10px;background:var(--au);color:#171717;font-weight:700}
+.px-c button:active,.px-ad:active,.px-cta:active{background:var(--au2)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<section class="px-h" id="h">
+  <div class="px-st" id="st"></div>
+  <div class="px-sh"></div>
+  <img class="px-ld" src="../../../public/clientes/perfumez/logo-z-chico.png" alt="">
+  <div class="px-sp"><i style="left:12%;top:30%;animation-delay:.2s"></i><i style="left:82%;top:24%;animation-delay:1.1s;width:3px;height:3px"></i><i style="left:24%;top:48%;animation-delay:2.3s;width:3px;height:3px"></i><i style="left:90%;top:44%;animation-delay:.7s"></i><i style="left:8%;top:62%;animation-delay:3s;width:5px;height:5px"></i><i style="left:70%;top:36%;animation-delay:1.8s;width:3px;height:3px"></i><i style="left:40%;top:20%;animation-delay:2.7s;width:3px;height:3px"></i><i style="left:94%;top:60%;animation-delay:.4s;width:3px;height:3px"></i><i style="left:55%;top:52%;animation-delay:3.4s;width:3px;height:3px"></i><i style="left:18%;top:18%;animation-delay:1.5s;width:3px;height:3px"></i><i style="left:76%;top:56%;animation-delay:2.1s;width:5px;height:5px"></i><i style="left:32%;top:36%;animation-delay:3.8s;width:3px;height:3px"></i></div>
+  <div class="px-br"><img src="../../../public/clientes/perfumez/logo-z-chico.png" alt=""><p class="px-w">PERFUMEZ</p></div>
+  <div class="px-cp">
+    <h1 class="px-hk">Perfumes árabes y de diseñador</h1>
+    <p class="px-sb">Armaf, Afnan y Lattafa</p>
+    <button class="px-cta" id="cta">Ver catálogo</button>
+    <p class="px-tr">Texto de ejemplo: en la tienda va con sus datos reales</p>
+  </div>
+</section>
+<header class="px-top" id="top">
+  <div class="px-ti"><img src="../../../public/clientes/perfumez/logo-z-chico.png" alt=""><input placeholder="Buscar perfume o marca"><button class="px-cart" id="cart" aria-label="Carrito">🛒<b id="cc">0</b></button></div>
+  <nav class="px-tabs"><a class="on" href="#">Todas</a><a href="#">Armaf</a><a href="#">Afnan</a><a href="#">Lattafa</a></nav>
+</header>
+<section class="px-d" id="d"></section>
+<section class="px-cat"><h2>Catálogo</h2><p>Precios y stock: los de la tienda.</p><div class="px-g" id="g"></div></section>
+<script>
+var I='../../../public/clientes/perfumez/';
+var P=[['Odyssey Mandarin Sky','Armaf','p-odyssey-mandarin-sky.jpg'],['Club de Nuit Untold','Armaf','p-club-de-nuit-untold.jpg'],['Badee Al Oud Sublime','Lattafa','p-badee-al-oud-sublime.jpg'],['9PM Rebel','Afnan','p-9pm-rebel.jpg'],['Khamrah Qahwa','Lattafa','p-khamrah-qahwa.jpg'],['Odyssey Pink Pop','Armaf','p-odyssey-pink-pop.jpg'],['Odyssey Spectra','Armaf','p-odyssey-spectra.jpg'],['Club de Nuit Urban Elixir','Armaf','p-club-de-nuit-urban-elixir.jpg']];
+var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* Portada: 4 fotos en 7 franjas cada una (impares desde abajo, pares desde arriba), a los 150, 1050, 1950 y 2850 ms; texto a los 4100 ms */
+(function(){var h=document.getElementById('h'),st=document.getElementById('st'),N=7,fr=[];
+  function alto(){if(scrollY>40)return;var v=window.visualViewport,x=Math.round((v&&v.height)||innerHeight);if(x>300)h.style.height=Math.max(x,540)+'px'}
+  alto();addEventListener('resize',alto);[300,900,2000,4000].forEach(function(t){setTimeout(alto,t)});
+  document.getElementById('cta').onclick=function(){document.getElementById('top').scrollIntoView({behavior:'smooth'})};
+  for(var k=1;k<=4;k++){var f=document.createElement('div');f.className='px-f';f.style.setProperty('--im','url('+I+'hero-'+k+'v.webp)');
+    for(var i=0;i<N;i++){var s=document.createElement('div');s.className='px-s';s.style.cssText='--i:'+i+';--n:'+N;var e=document.createElement('i');e.style.cssText='--i:'+i+';--n:'+N;s.appendChild(e);f.appendChild(s)}st.appendChild(f);fr.push(f)}
+  var ya=false;function go(){if(ya)return;ya=true;h.classList.add('go');
+    if(red){fr.forEach(function(f){f.classList.add('on')});h.classList.add('fin');return}
+    [150,1050,1950,2850].forEach(function(t,n){setTimeout(function(){fr[n].classList.add('on')},t)});
+    setTimeout(function(){h.classList.add('fin')},4100);
+    setTimeout(function(){[0,1,2].forEach(function(n){fr[n].remove()})},4600)}
+  var pend=4;function una(){if(--pend===0)go()}
+  for(var k2=1;k2<=4;k2++){var im=new Image();im.src=I+'hero-'+k2+'v.webp';im.decode?im.decode().then(una,una):(im.onload=im.onerror=una)}
+  setTimeout(go,4000)})();
+/* Destacado: pasa solo cada 5 s; sale 260 ms hacia el costado y entra el siguiente */
+var di=0,dT=null,box=document.getElementById('d');
+function pintar(anim){var p=P[(di%P.length+P.length)%P.length];
+  box.innerHTML='<div class="px-di"><div class="px-da"><div class="a"><img src="'+I+p[2]+'" alt=""></div><span class="px-tag">Destacado</span><button class="px-ar p" data-d="-1">‹</button><button class="px-ar n" data-d="1">›</button></div><div class="px-tx"><h2 class="px-nm">'+p[0]+'</h2><div class="px-mr"><b>'+p[1]+'</b></div><button class="px-ad">Ver el perfume</button></div></div>';
+  if(anim){box.classList.add('entra');setTimeout(function(){box.classList.remove('entra')},1100)}}
+function ir(dir){box.dataset.dir=dir;if(red){di+=dir;pintar();return}if(box.classList.contains('sal'))return;box.classList.add('sal');setTimeout(function(){di+=dir;box.classList.remove('sal');pintar(true)},260)}
+function reloj(){clearTimeout(dT);if(red)return;dT=setTimeout(function(){if(!document.hidden)ir(1);reloj()},5000)}
+box.addEventListener('click',function(e){var b=e.target.closest('[data-d]');if(b)ir(+b.dataset.d);reloj()});
+pintar();reloj();
+/* Catálogo */
+document.getElementById('g').innerHTML=P.map(function(p){return '<div class="px-c"><div class="a"><img src="'+I+p[2]+'" alt="" loading="lazy"></div><div class="t"><small>'+p[1]+'</small><h3>'+p[0]+'</h3><button class="add">Agregar</button></div></div>'}).join('');
+document.addEventListener('click',function(e){if(e.target.classList.contains('add')){var c=document.getElementById('cc');c.textContent=+c.textContent+1;c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}});
+</script>
+</body>
+</html>
