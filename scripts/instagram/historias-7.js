@@ -37,5 +37,17 @@ module.exports = {
       pie: "🎄 La ficha" },
     { ...N, archivo: "1209-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
       titulo: '¿En qué parte <span class="oro">estás vos</span>?', img: "capturas/reel-zigzag.jpg", pie: "Comentá TIENDA 👇" },
+
+    // Jue 10 · carrusel: 6 cosas que tiene que tener la página de tu negocio
+    { ...N, archivo: "1210-1", tipo: "portada", eyebrow: "Pregunta rápida 🎄",
+      titulo: '¿Cuántas veces por día <span class="oro">te preguntan el precio</span>?',
+      sub: "Contestame con la encuesta 👇 A las 19:30 te muestro cómo dejar de responder lo mismo." },
+    { ...N, archivo: "1210-2", tipo: "punto", num: "PSICOLOGÍA DE VENTA",
+      titulo: 'Si tiene que preguntar, <span class="oro">ya dudó</span>',
+      texto: "Precio, horario, dónde estás: si no está a la vista, te escribe… o se va con otro.<br><br><b>Una página clara responde antes</b>.",
+      pie: "🎄 Claridad" },
+    { ...N, archivo: "1210-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
+      titulo: '6 cosas que tiene que tener <span class="oro">la página de tu negocio</span>',
+      texto: "Guardalo y revisá la tuya 📌", boton: "Miralo en el perfil", pie: "Comentá WEB 👇" },
   ],
 };
