@@ -15,7 +15,7 @@ const T_ = (x, y, t, s = 30, c = "#fff", f = "I", a = "middle") => `<text x="${x
 // [id de la escena, rótulo, altura (0 abajo · 1 arriba), cara]
 const PUNTOS = [["p1", "ABRÍ MI TIENDA", .62, "feliz"], ["p2", "NADIE COMPRA", .25, "shock"], ["p3", "¡PRIMERA VENTA!", .72, "risa"], ["p4", "ME RECLAMARON UN ENVÍO", .35, "duda"],
   ["p5", "BLACK FRIDAY", .88, "canchero"], ["p6", "DICIEMBRE… NADA", .05, "enojo"], ["p7", "ARREGLÉ LA FICHA", .55, "feliz"], ["p8", "AHORA VENDE", 1, "estrellas"]];
-const X0 = 120, X1 = 960, Y0 = 1420, Y1 = 640;
+const X0 = 140, X1 = 900, Y0 = 1420, Y1 = 640;
 const pos = (i) => [X0 + (X1 - X0) * i / (PUNTOS.length - 1), Y0 + (Y1 - Y0) * PUNTOS[i][2]];
 function cara(x, y, tipo, s) {
   const col = tipo === "enojo" ? "#ef4444" : "#facc15";
