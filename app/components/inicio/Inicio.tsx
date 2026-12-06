@@ -7,12 +7,11 @@
 import { useEffect, useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
 import { ArrowRight, Check, Store, Globe, Sparkles, Wrench, Search, MessageCircle, X, Crown, RotateCw } from "lucide-react";
-import { Glow, Reveal, Tilt } from "@/app/components/landing/fx";
+import { Glow, LazyVideo, Reveal, Tilt } from "@/app/components/landing/fx";
 import { PLANES, precioTexto } from "@/lib/planes";
 import { trackWhatsApp } from "@/app/components/landing/cta";
 import { BotonWA, Cabecera, Celular, PieGeneral, Titulo, WA_GENERAL, WA_TIENDA, WA_WEB, PLANES_WEB, waLink } from "./comun";
 import PlanesFlip from "./PlanesFlip";
-import Carrusel from "./Carrusel";
 import Escena from "@/app/components/navidad/Escena";
 import { CuentaNavidad, FIN_NAVIDAD, Nieve, Regalo } from "@/app/components/navidad/piezas";
 
@@ -38,26 +37,34 @@ const DUDAS = [
 
 
 // Casos reales. Para sumar uno nuevo: grabar el recorrido en celular (public/casos/<id>/recorrido.mp4 y .jpg) y agregarlo acá.
-type Caso = { id: string; etiqueta: string; nombre: string; texto: string; url?: string; video: string; poster: string };
+type Caso = { id: string; etiqueta: string; nombre: string; rubro?: string; texto: string; url?: string; video: string; poster: string };
 const CASOS_WEB: Caso[] = [
-  { id: "power-gym", etiqueta: "Sitio web · Premium", nombre: "Power Gym · Diamante", texto: "Ficha de cada profe, videos, horarios, planes y reservas por WhatsApp.", url: "https://powergym.net.ar", video: "/casos/power-gym/recorrido.mp4", poster: "/casos/power-gym/recorrido.jpg" },
-  { id: "cherry", etiqueta: "Sitio web · Catálogo", nombre: "Cherry · Ropa informal", texto: "Catálogo completo por categoría, cada prenda con talle, color y precio, y pedido armado por WhatsApp.", url: "https://cherry-ropa.vercel.app", video: "/casos/cherry/recorrido.mp4", poster: "/casos/cherry/recorrido.jpg" },
+  { id: "power-gym", rubro: "Gimnasio", etiqueta: "Sitio web · Premium", nombre: "Power Gym · Diamante", texto: "Ficha de cada profe, videos, horarios, planes y reservas por WhatsApp.", url: "https://powergym.net.ar", video: "/casos/power-gym/recorrido.mp4", poster: "/casos/power-gym/recorrido.jpg" },
+  { id: "cherry", rubro: "Ropa informal", etiqueta: "Sitio web · Catálogo", nombre: "Cherry · Ropa informal", texto: "Catálogo completo por categoría, cada prenda con talle, color y precio, y pedido armado por WhatsApp.", url: "https://cherry-ropa.vercel.app", video: "/casos/cherry/recorrido.mp4", poster: "/casos/cherry/recorrido.jpg" },
 ];
 const CASOS_TIENDAS: Caso[] = [
-  { id: "hogar-digital", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Hogar Digital", texto: "Su Equipo Matero en una página que vende: ficha completa con fotos y videos, llega antes de Nochebuena, comparativa, preguntas y carrito.", url: "https://hogardigital.com.ar", video: "/casos/hogar-digital/recorrido.mp4", poster: "/casos/hogar-digital/recorrido.jpg" },
-  { id: "gema-sport", etiqueta: "Tiendanube · Premium", nombre: "Gema Sport · Camisetas importadas", texto: "Portada en video, precio por transferencia y cuotas en cada camiseta, probador de talles interactivo, ficha completa y carrito con sugeridos.", url: "https://gemasport90.mitiendanube.com", video: "/casos/gema-sport/recorrido.mp4", poster: "/casos/gema-sport/recorrido.jpg" },
-  { id: "perfumez", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Perfumez · Perfumes árabes", texto: "Negro y dorado sobre mármol, portada animada, ficha con fotos y video de cada perfume, notas olfativas y carrito.", video: "/casos/perfumez/recorrido.mp4", poster: "/casos/perfumez/recorrido.jpg" },
+  { id: "hogar-digital", rubro: "Equipos materos", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Hogar Digital", texto: "Su Equipo Matero en una página que vende: ficha completa con fotos y videos, llega antes de Nochebuena, comparativa, preguntas y carrito.", url: "https://hogardigital.com.ar", video: "/casos/hogar-digital/recorrido.mp4", poster: "/casos/hogar-digital/recorrido.jpg" },
+  { id: "gema-sport", rubro: "Camisetas importadas", etiqueta: "Tiendanube · Premium", nombre: "Gema Sport · Camisetas importadas", texto: "Portada en video, precio por transferencia y cuotas en cada camiseta, probador de talles interactivo, ficha completa y carrito con sugeridos.", url: "https://gemasport90.mitiendanube.com", video: "/casos/gema-sport/recorrido.mp4", poster: "/casos/gema-sport/recorrido.jpg" },
+  { id: "perfumez", rubro: "Perfumes árabes", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Perfumez · Perfumes árabes", texto: "Negro y dorado sobre mármol, portada animada, ficha con fotos y video de cada perfume, notas olfativas y carrito.", video: "/casos/perfumez/recorrido.mp4", poster: "/casos/perfumez/recorrido.jpg" },
 ];
 
+// Trabajo en la grilla: celular chico con el recorrido y, abajo, el nombre y el rubro (como una vitrina)
 function CasoCel({ caso, delay }: { caso: Caso; delay: number }) {
+  const nombre = caso.nombre.split(" · ");
   return (
     <Reveal delay={delay}>
-      <Celular src={caso.video} poster={caso.poster} titulo={`Recorrido de ${caso.nombre}`} />
-      <div className="mt-5 text-center">
-        <span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">{caso.etiqueta}</span>
-        <p className="mt-1 text-lg font-bold">{caso.nombre}</p>
-        <p className="mx-auto max-w-[300px] text-sm text-neutral-400">{caso.texto}</p>
-        {caso.url && <a href={caso.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold text-emerald-300 hover:text-emerald-200">Visitar →</a>}
+      <div className="relative w-full rounded-[1.7rem] bg-[#0c0d10] p-[5px] ring-1 ring-white/15 shadow-[0_24px_50px_-18px_rgba(0,0,0,.95)]">
+        <div className="relative overflow-hidden rounded-[1.4rem] bg-black" style={{ aspectRatio: "390 / 844" }}>
+          <LazyVideo src={caso.video} poster={caso.poster} label={`Recorrido de ${caso.nombre}`} className="absolute inset-0 h-full w-full object-cover object-top" />
+        </div>
+      </div>
+      <div className="mt-3 px-1">
+        {caso.url ? (
+          <a href={caso.url} target="_blank" rel="noopener noreferrer" className="block text-[17px] font-extrabold leading-tight tracking-[-0.01em] hover:text-emerald-200 sm:text-xl">{nombre[0]}</a>
+        ) : (
+          <p className="text-[17px] font-extrabold leading-tight tracking-[-0.01em] sm:text-xl">{nombre[0]}</p>
+        )}
+        <p className="mt-0.5 text-[13px] leading-snug text-neutral-400 sm:text-sm">{caso.rubro || nombre[1] || caso.etiqueta}</p>
       </div>
     </Reveal>
   );
@@ -66,13 +73,22 @@ function CasoCel({ caso, delay }: { caso: Caso; delay: number }) {
 function Proximo({ texto, detalle, origen }: { texto: string; detalle: string; origen: string }) {
   return (
     <Reveal delay={0.16}>
-      <div className="mx-auto flex h-full min-h-[420px] w-full max-w-[280px] flex-col items-center justify-center rounded-[2.4rem] border border-dashed border-emerald-300/30 bg-emerald-300/[0.03] p-8 text-center">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-emerald-400/15 text-2xl text-emerald-300">+</span>
-        <p className="mt-5 text-lg font-extrabold">{texto}</p>
-        <p className="mt-2 text-sm text-neutral-400">{detalle}</p>
-        <div className="mt-6"><BotonWA href={WA_GENERAL} origen={origen}>Quiero la mía</BotonWA></div>
+      <div className="flex w-full flex-col items-center justify-center rounded-[1.7rem] border border-dashed border-emerald-300/30 bg-emerald-300/[0.03] p-4 text-center" style={{ aspectRatio: "390 / 844" }}>
+        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-400/15 text-xl text-emerald-300">+</span>
+        <p className="mt-4 text-[15px] font-extrabold leading-tight sm:text-lg">{texto}</p>
+        <p className="mt-2 text-[12.5px] leading-snug text-neutral-400 sm:text-sm">{detalle}</p>
+        <div className="mt-5 [&_a]:px-4 [&_a]:py-2.5 [&_a]:text-[13px]"><BotonWA href={WA_GENERAL} origen={origen}>Quiero la mía</BotonWA></div>
       </div>
     </Reveal>
+  );
+}
+
+// Dos columnas escalonadas en el celular (cuatro en computadora): la segunda columna arranca más abajo
+function Grilla({ children, etiqueta }: { children: React.ReactNode; etiqueta: string }) {
+  return (
+    <div role="list" aria-label={etiqueta} className="grid grid-cols-2 gap-x-4 gap-y-7 pb-10 sm:gap-x-6 lg:grid-cols-4 [&>*:nth-child(even)]:mt-12">
+      {children}
+    </div>
   );
 }
 
@@ -188,10 +204,10 @@ export default function Inicio() {
                 </div>
                 <a href="/sitios-web" className="shrink-0 text-sm font-bold text-emerald-300 hover:text-emerald-200">Ver el servicio →</a>
               </div>
-              <Carrusel etiqueta="Páginas web">
+              <Grilla etiqueta="Páginas web">
                 {CASOS_WEB.map((c, i) => <CasoCel key={c.id} caso={c} delay={i * 0.08} />)}
                 <Proximo texto="Tu página puede ser la próxima" detalle="Con tu marca, tus fotos y tus videos. Te armo una muestra sin cargo." origen="casos-web-proximo" />
-              </Carrusel>
+              </Grilla>
             </div>
 
             {/* Rediseños de tiendas */}
@@ -203,10 +219,10 @@ export default function Inicio() {
                 </div>
                 <a href="/tiendanube" className="shrink-0 text-sm font-bold text-emerald-300 hover:text-emerald-200">Ver el servicio →</a>
               </div>
-              <Carrusel etiqueta="Rediseños de tiendas">
+              <Grilla etiqueta="Rediseños de tiendas">
                 {CASOS_TIENDAS.map((c, i) => <CasoCel key={c.id} caso={c} delay={i * 0.08} />)}
                 <Proximo texto="Tu tienda puede ser la próxima" detalle="Pasame el link de tu Tiendanube y te muestro cómo quedaría." origen="casos-tiendas-proximo" />
-              </Carrusel>
+              </Grilla>
             </div>
           </div>
         </section>
