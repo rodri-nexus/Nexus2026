@@ -103,6 +103,25 @@ GUIONES = {
       dict(id="mensaje", voz="Puede que estés a un día de que tu tienda empiece a vender. No largues ahora."),
       dict(id="cierre", voz="¿Querés que tu ficha te ayude a llegar? Comentá tienda, y te digo qué le falta."),
     ]),
+  # Estructura del Reel "Así es la vida del emprendedor" (06/12): zigzag de subidas y bajadas con caritas.
+  "zigzag": dict(
+    html="zigzag.html", piezas=0,
+    portada=["La vida de una", "tienda online"],
+    cierre=dict(palabra="TIENDA", resto="y te digo qué le falta"),
+    claves=[],
+    escenas=[
+      dict(id="gancho", voz="Así es la vida de una tienda online."),
+      dict(id="p1", voz="Abrís tu tienda: estás emocionado."),
+      dict(id="p2", voz="Pasa una semana… y nadie compra."),
+      dict(id="p3", voz="¡Primera venta! Ya está: esto funciona."),
+      dict(id="p4", voz="Te reclaman un envío. Nadie te avisó de esta parte."),
+      dict(id="p5", voz="Black Friday: vendés como nunca."),
+      dict(id="p6", voz="Diciembre… y nada. Pensás en cerrar."),
+      dict(id="p7", voz="Arreglás la ficha: precio, envío y dudas, a la vista."),
+      dict(id="p8", voz="Y la tienda empieza a vender, sin depender del Black Friday."),
+      dict(id="final", voz="Subidas y bajadas hay siempre. Lo que cambia es la ficha."),
+      dict(id="cierre", voz="¿En qué parte estás vos? Comentá tienda, y te digo qué le falta a la tuya."),
+    ]),
 }
 
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())

@@ -26,5 +26,16 @@ module.exports = {
     { ...N, archivo: "1208-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
       titulo: '6 cosas que aprendí <span class="oro">rediseñando tiendas</span>',
       texto: "Lecciones reales de este año, para arrancar el 2027 📌", boton: "Miralo en el perfil", pie: "Comentá TIENDA 👇" },
+
+    // Mié 9 · reel animado: la vida de una tienda online (zigzag)
+    { ...N, archivo: "1209-1", tipo: "portada", eyebrow: "Pregunta rápida 🎄",
+      titulo: '¿Cómo viene <span class="oro">diciembre</span> en tu tienda?',
+      sub: "Contestame con la encuesta 👇 A las 19:30 te muestro la vida de una tienda en un gráfico." },
+    { ...N, archivo: "1209-2", tipo: "punto", num: "LO QUE PASA DESPUÉS DEL CLIC",
+      titulo: 'Las ventas suben y bajan. <span class="oro">La ficha queda.</span>',
+      texto: "Un Black Friday no se repite todos los meses.<br><br>Una ficha que responde precio, envío y dudas <b>trabaja todos los días</b>.",
+      pie: "🎄 La ficha" },
+    { ...N, archivo: "1209-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
+      titulo: '¿En qué parte <span class="oro">estás vos</span>?', img: "capturas/reel-zigzag.jpg", pie: "Comentá TIENDA 👇" },
   ],
 };

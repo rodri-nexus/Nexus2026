@@ -1,0 +1,78 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Reel animado "La vida de una tienda online" (@nevux.app). Estructura del Reel "Así es la vida del emprendedor" que mandó Rodrigo (06/12):
+     una línea en zigzag que se va dibujando, con una carita y un rótulo en cada subida y bajada. Caritas dibujadas acá (sin emojis de sistema). -->
+<style>
+@font-face { font-family: M; src: url(../hd/fuentes/mont900.ttf); }
+@font-face { font-family: I; src: url(../hd/fuentes/inter800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0d; }
+svg { display: block; }
+</style></head>
+<body><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="comun.js"></script>
+<script>
+const T_ = (x, y, t, s = 30, c = "#fff", f = "I", a = "middle") => `<text x="${x}" y="${y}" font-family="${f}" font-size="${s}" fill="${c}" text-anchor="${a}">${esc(t)}</text>`;
+// [id de la escena, rótulo, altura (0 abajo · 1 arriba), cara]
+const PUNTOS = [["p1", "ABRÍ MI TIENDA", .62, "feliz"], ["p2", "NADIE COMPRA", .25, "shock"], ["p3", "¡PRIMERA VENTA!", .72, "risa"], ["p4", "ME RECLAMARON UN ENVÍO", .35, "duda"],
+  ["p5", "BLACK FRIDAY", .88, "canchero"], ["p6", "DICIEMBRE… NADA", .05, "enojo"], ["p7", "ARREGLÉ LA FICHA", .55, "feliz"], ["p8", "AHORA VENDE", 1, "estrellas"]];
+const X0 = 120, X1 = 960, Y0 = 1420, Y1 = 640;
+const pos = (i) => [X0 + (X1 - X0) * i / (PUNTOS.length - 1), Y0 + (Y1 - Y0) * PUNTOS[i][2]];
+function cara(x, y, tipo, s) {
+  const col = tipo === "enojo" ? "#ef4444" : "#facc15";
+  let o = `<g transform="translate(${x} ${y}) scale(${s.toFixed(3)})"><circle r="46" fill="${col}" stroke="#a16207" stroke-width="4"/>`;
+  const ojos = { feliz: `<circle cx="-15" cy="-10" r="6" fill="#3f2a05"/><circle cx="15" cy="-10" r="6" fill="#3f2a05"/>`, shock: `<circle cx="-15" cy="-10" r="9" fill="#fff" stroke="#3f2a05" stroke-width="3"/><circle cx="15" cy="-10" r="9" fill="#fff" stroke="#3f2a05" stroke-width="3"/><circle cx="-15" cy="-10" r="3" fill="#3f2a05"/><circle cx="15" cy="-10" r="3" fill="#3f2a05"/>`,
+    risa: `<path d="M-24 -10 q9 -10 18 0 M6 -10 q9 -10 18 0" stroke="#3f2a05" stroke-width="5" fill="none"/>`, duda: `<circle cx="-15" cy="-8" r="6" fill="#3f2a05"/><circle cx="15" cy="-12" r="6" fill="#3f2a05"/>`,
+    canchero: `<rect x="-34" y="-22" width="68" height="20" rx="8" fill="#111"/>`, enojo: `<path d="M-26 -22 l18 8 M26 -22 l-18 8" stroke="#3f2a05" stroke-width="5"/><circle cx="-15" cy="-6" r="6" fill="#3f2a05"/><circle cx="15" cy="-6" r="6" fill="#3f2a05"/>`,
+    estrellas: `<path d="M-15 -24 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z M15 -24 l4 9 10 1 -8 6 3 10 -9 -6 -9 6 3 -10 -8 -6 10 -1z" fill="#ea580c"/>` };
+  const boca = { feliz: `<path d="M-20 12 q20 22 40 0" stroke="#3f2a05" stroke-width="5" fill="none"/>`, shock: `<ellipse cx="0" cy="20" rx="10" ry="12" fill="#3f2a05"/>`,
+    risa: `<path d="M-24 8 q24 34 48 0z" fill="#3f2a05"/>`, duda: `<path d="M-16 20 q16 -8 32 4" stroke="#3f2a05" stroke-width="5" fill="none"/>`, canchero: `<path d="M-18 16 q18 14 36 0" stroke="#3f2a05" stroke-width="5" fill="none"/>`,
+    enojo: `<path d="M-18 24 q18 -14 36 0" stroke="#3f2a05" stroke-width="5" fill="none"/>`, estrellas: `<path d="M-24 8 q24 34 48 0z" fill="#3f2a05"/>` };
+  return o + ojos[tipo] + boca[tipo] + `</g>`;
+}
+function render(T, portada) {
+  const e = G.escenas.find((x) => T >= x.ini && T < x.fin) || G.escenas[G.escenas.length - 1];
+  const lt = T - e.ini;
+  let o = `<defs><radialGradient id="g" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#1f1f24"/><stop offset="1" stop-color="#07070a"/></radialGradient><filter id="bl"><feGaussianBlur stdDeviation="8"/></filter></defs><rect width="1080" height="1920" fill="url(#g)"/>`;
+  o += nieve(T) + guirnalda(T);
+  o += T_(540, 300, "LA VIDA DE UNA", 84, "#fff", "M") + T_(540, 395, "TIENDA ONLINE", 84, C.oro, "M");
+  // cuántos puntos van (según la escena) y avance del tramo actual
+  const ids = PUNTOS.map((p) => p[0]);
+  let n = 0, k = 1;
+  const idx = ids.indexOf(e.id);
+  if (idx >= 0) { n = idx + 1; k = cl(lt / .55); } else if (["final", "cierre"].includes(e.id)) { n = PUNTOS.length; k = 1; } else { n = 0; }
+  // línea
+  if (n > 0) {
+    let d = "";
+    for (let i = 0; i < n; i++) {
+      const [x, y] = pos(i);
+      if (i === 0) { d += `M${x} ${y}`; continue; }
+      const [xa, ya] = pos(i - 1), kk = i === n - 1 ? ease(k) : 1;
+      d += ` L${(xa + (x - xa) * kk).toFixed(1)} ${(ya + (y - ya) * kk).toFixed(1)}`;
+    }
+    o += `<path d="${d}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  for (let i = 0; i < n; i++) {
+    const [x, y] = pos(i), p = PUNTOS[i];
+    const a = i === n - 1 ? cl((k - .7) / .3) : 1;
+    if (a <= 0) continue;
+    const s = i === n - 1 ? pop(a) : 1, arriba = i === 0 ? true : PUNTOS[i][2] >= PUNTOS[i - 1][2];
+    o += cara(x, y, p[3], s * (i === n - 1 && n < PUNTOS.length ? 1.15 : .95));
+    const ly = arriba ? y - 80 : y + 100, palabras = p[1].split(" ");
+    const l1 = palabras.length > 2 ? palabras.slice(0, Math.ceil(palabras.length / 2)).join(" ") : p[1], l2 = palabras.length > 2 ? palabras.slice(Math.ceil(palabras.length / 2)).join(" ") : "";
+    o += `<g opacity="${a.toFixed(2)}">${T_(x, ly - (l2 ? 32 : 0), l1, 31, p[3] === "enojo" ? "#fca5a5" : "#fff", "M")}${l2 ? T_(x, ly + 6, l2, 31, p[3] === "enojo" ? "#fca5a5" : "#fff", "M") : ""}</g>`;
+  }
+  if (e.id === "final" || e.id === "cierre") { const [x, y] = pos(PUNTOS.length - 1); o += `<circle cx="${x}" cy="${y}" r="${80 + 10 * Math.sin(T * 5)}" fill="none" stroke="${C.oro}" stroke-width="6"/>`; }
+  if (e.id === "final") o += confeti(lt).replace(/fill="/g, 'fill="');
+  if (e.id === "cierre") {
+    const c = G.cierre, letras = c.palabra.slice(0, cl(Math.floor((lt - 1) / .16), 0, c.palabra.length));
+    o += T_(540, 1600, "¿En qué parte estás vos?", 60, "#fff", "M");
+    o += `<g transform="translate(540 1730)"><rect x="-400" y="-56" width="800" height="112" rx="56" fill="#fff"/>
+      <text x="-350" y="16" font-family="I" font-size="44" fill="${letras ? "#18181b" : "#a1a1aa"}">${letras || "Agregá un comentario…"}${letras && Math.floor(lt * 3) % 2 ? "|" : ""}</text>
+      <rect x="140" y="-38" width="230" height="76" rx="38" fill="${letras === c.palabra ? "#0095f6" : "#b2dffc"}"/>${T_(255, 13, "Publicar", 34, "#fff")}</g>`;
+    o += T_(540, 1840, `Comentá ${c.palabra} ${c.resto}`, 34, "#d4d4d8");
+  } else o += T_(540, 1860, "@nevux.app", 32, "#71717a");
+  if (portada) o += `<g transform="translate(540 1700)"><rect x="-480" y="-130" width="960" height="260" rx="36" fill="#18181b" stroke="${C.oro}" stroke-width="4"/>${T_(0, -20, portada[0], 76, "#fff", "M")}${T_(0, 80, portada[1], 76, C.oro, "M")}</g>`;
+  document.getElementById("s").innerHTML = o;
+}
+function cargar(g) { G = g; }
+</script></body></html>
