@@ -5779,7 +5779,7 @@
     traer(CT.url || '/productos/', tope).then(function (lst) {
       if (!lst.length) return;
       pintarGrid(lst);
-      var dl = (DS.url ? null : lst.filter(function (p) { return !p.sin && p.precio; }).slice(0, DS.cantidad || 6));
+      var dl = (DS.url ? null : lst.filter(function (p) { return !p.sin; }).slice(0, DS.cantidad || 6));
       return (dl ? Promise.resolve(dl) : traer(DS.url, DS.cantidad || 6).then(function (x) { return x.filter(function (p) { return !p.sin; }); })).then(function (dst) {
         if (!dst.length) return;
         box.hidden = false;
