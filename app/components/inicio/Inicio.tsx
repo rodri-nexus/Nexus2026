@@ -37,20 +37,19 @@ const DUDAS = [
 
 
 // Casos reales. Para sumar uno nuevo: grabar el recorrido en celular (public/casos/<id>/recorrido.mp4 y .jpg) y agregarlo acá.
-type Caso = { id: string; etiqueta: string; nombre: string; rubro?: string; texto: string; url?: string; video: string; poster: string };
+type Caso = { id: string; etiqueta: string; nombre: string; texto: string; url?: string; video: string; poster: string };
 const CASOS_WEB: Caso[] = [
-  { id: "power-gym", rubro: "Gimnasio", etiqueta: "Sitio web · Premium", nombre: "Power Gym · Diamante", texto: "Ficha de cada profe, videos, horarios, planes y reservas por WhatsApp.", url: "https://powergym.net.ar", video: "/casos/power-gym/recorrido.mp4", poster: "/casos/power-gym/recorrido.jpg" },
-  { id: "cherry", rubro: "Ropa informal", etiqueta: "Sitio web · Catálogo", nombre: "Cherry · Ropa informal", texto: "Catálogo completo por categoría, cada prenda con talle, color y precio, y pedido armado por WhatsApp.", url: "https://cherry-ropa.vercel.app", video: "/casos/cherry/recorrido.mp4", poster: "/casos/cherry/recorrido.jpg" },
+  { id: "power-gym", etiqueta: "Sitio web · Premium", nombre: "Power Gym · Diamante", texto: "Ficha de cada profe, videos, horarios, planes y reservas por WhatsApp.", url: "https://powergym.net.ar", video: "/casos/power-gym/recorrido.mp4", poster: "/casos/power-gym/recorrido.jpg" },
+  { id: "cherry", etiqueta: "Sitio web · Catálogo", nombre: "Cherry · Ropa informal", texto: "Catálogo completo por categoría, cada prenda con talle, color y precio, y pedido armado por WhatsApp.", url: "https://cherry-ropa.vercel.app", video: "/casos/cherry/recorrido.mp4", poster: "/casos/cherry/recorrido.jpg" },
 ];
 const CASOS_TIENDAS: Caso[] = [
-  { id: "hogar-digital", rubro: "Equipos materos", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Hogar Digital", texto: "Su Equipo Matero en una página que vende: ficha completa con fotos y videos, llega antes de Nochebuena, comparativa, preguntas y carrito.", url: "https://hogardigital.com.ar", video: "/casos/hogar-digital/recorrido.mp4", poster: "/casos/hogar-digital/recorrido.jpg" },
-  { id: "gema-sport", rubro: "Camisetas importadas", etiqueta: "Tiendanube · Premium", nombre: "Gema Sport · Camisetas importadas", texto: "Portada en video, precio por transferencia y cuotas en cada camiseta, probador de talles interactivo, ficha completa y carrito con sugeridos.", url: "https://gemasport90.mitiendanube.com", video: "/casos/gema-sport/recorrido.mp4", poster: "/casos/gema-sport/recorrido.jpg" },
-  { id: "perfumez", rubro: "Perfumes árabes", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Perfumez · Perfumes árabes", texto: "Negro y dorado sobre mármol, portada animada, ficha con fotos y video de cada perfume, notas olfativas y carrito.", video: "/casos/perfumez/recorrido.mp4", poster: "/casos/perfumez/recorrido.jpg" },
+  { id: "hogar-digital", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Hogar Digital", texto: "Su Equipo Matero en una página que vende: ficha completa con fotos y videos, llega antes de Nochebuena, comparativa, preguntas y carrito.", url: "https://hogardigital.com.ar", video: "/casos/hogar-digital/recorrido.mp4", poster: "/casos/hogar-digital/recorrido.jpg" },
+  { id: "gema-sport", etiqueta: "Tiendanube · Premium", nombre: "Gema Sport · Camisetas importadas", texto: "Portada en video, precio por transferencia y cuotas en cada camiseta, probador de talles interactivo, ficha completa y carrito con sugeridos.", url: "https://gemasport90.mitiendanube.com", video: "/casos/gema-sport/recorrido.mp4", poster: "/casos/gema-sport/recorrido.jpg" },
+  { id: "perfumez", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Perfumez · Perfumes árabes", texto: "Negro y dorado sobre mármol, portada animada, ficha con fotos y video de cada perfume, notas olfativas y carrito.", video: "/casos/perfumez/recorrido.mp4", poster: "/casos/perfumez/recorrido.jpg" },
 ];
 
-// Trabajo en la grilla: celular chico con el recorrido y, abajo, el nombre y el rubro (como una vitrina)
+// Trabajo en la grilla: celular chico con el recorrido y, abajo, la etiqueta, el nombre, qué se hizo y el link
 function CasoCel({ caso, delay }: { caso: Caso; delay: number }) {
-  const nombre = caso.nombre.split(" · ");
   return (
     <Reveal delay={delay}>
       <div className="relative w-full rounded-[1.7rem] bg-[#0c0d10] p-[5px] ring-1 ring-white/15 shadow-[0_24px_50px_-18px_rgba(0,0,0,.95)]">
@@ -58,13 +57,11 @@ function CasoCel({ caso, delay }: { caso: Caso; delay: number }) {
           <LazyVideo src={caso.video} poster={caso.poster} label={`Recorrido de ${caso.nombre}`} className="absolute inset-0 h-full w-full object-cover object-top" />
         </div>
       </div>
-      <div className="mt-3 px-1">
-        {caso.url ? (
-          <a href={caso.url} target="_blank" rel="noopener noreferrer" className="block text-[17px] font-extrabold leading-tight tracking-[-0.01em] hover:text-emerald-200 sm:text-xl">{nombre[0]}</a>
-        ) : (
-          <p className="text-[17px] font-extrabold leading-tight tracking-[-0.01em] sm:text-xl">{nombre[0]}</p>
-        )}
-        <p className="mt-0.5 text-[13px] leading-snug text-neutral-400 sm:text-sm">{caso.rubro || nombre[1] || caso.etiqueta}</p>
+      <div className="mt-5 text-center">
+        <span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">{caso.etiqueta}</span>
+        <p className="mt-1 text-lg font-bold">{caso.nombre}</p>
+        <p className="mx-auto max-w-[300px] text-sm text-neutral-400">{caso.texto}</p>
+        {caso.url && <a href={caso.url} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block text-sm font-bold text-emerald-300 hover:text-emerald-200">Visitar →</a>}
       </div>
     </Reveal>
   );
