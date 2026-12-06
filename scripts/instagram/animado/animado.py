@@ -85,6 +85,24 @@ GUIONES = {
       dict(id="giro", voz="Una página bien hecha ya viene con las seis. Y el portero, te deja pasar."),
       dict(id="cierre", voz="¿Tu negocio no aparece en Google? Comentá web, y te armo una muestra gratis."),
     ]),
+  # Estructura del Reel "motivado vs. disciplinado" (06/12): dos cavan buscando diamantes; el motivado se cansa justo arriba.
+  "constante": dict(
+    html="cava.html", piezas=0,
+    portada=["El motivado", "vs. el constante"],
+    cierre=dict(palabra="TIENDA", resto="y te digo qué le falta"),
+    claves=[],
+    escenas=[
+      dict(id="intro", voz="Dos emprendedores abren su tienda el mismo día."),
+      dict(id="motivado", voz="El motivado arranca a full: reels, anuncios, sorteos. Todo junto."),
+      dict(id="constante", voz="El constante va más lento: un post, una historia, una ficha mejor."),
+      dict(id="ganando", voz="Día cuarenta: el motivado va ganando."),
+      dict(id="cansa", voz="Pero no vende… y se cansa. Saca el celular, y mira cómo les va a otros."),
+      dict(id="sigue", voz="El constante sigue: un post, una respuesta, una ficha más. Todos los días."),
+      dict(id="llega", voz="Día noventa: llega. Primera venta… y otra… y otra."),
+      dict(id="unDia", voz="¿Y el motivado? Estaba justo arriba. A un día."),
+      dict(id="mensaje", voz="Puede que estés a un día de que tu tienda empiece a vender. No largues ahora."),
+      dict(id="cierre", voz="¿Querés que tu ficha te ayude a llegar? Comentá tienda, y te digo qué le falta."),
+    ]),
 }
 
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())
