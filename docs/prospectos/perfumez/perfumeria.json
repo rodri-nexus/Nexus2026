@@ -1,0 +1,29 @@
+{
+  "color": "#C5A04B",
+  "whatsapp": "5493492324502",
+  "ventas": false,
+  "urgencia": null,
+  "packs": [],
+  "credito": { "texto": "Tienda diseñada por", "marca": "@nevux.app", "url": "https://www.instagram.com/nevux.app/" },
+  "perfumeria": {
+    "nombre": "PERFUMEZ",
+    "logo": "https://nevux.ar/clientes/perfumez/logo-z-chico.png",
+    "fotos": [
+      "https://nevux.ar/clientes/perfumez/hero-1v.webp",
+      "https://nevux.ar/clientes/perfumez/hero-2v.webp",
+      "https://nevux.ar/clientes/perfumez/hero-3v.webp",
+      "https://nevux.ar/clientes/perfumez/hero-4v.webp"
+    ],
+    "frase": "Perfumes árabes de 100 ml",
+    "bajada": "Armaf, Afnan y Lattafa",
+    "boton": "Ver catálogo",
+    "confianza": "Envíos a todo el país por Correo Argentino",
+    "marcas": [
+      { "nombre": "Armaf", "url": "/search/?q=armaf" },
+      { "nombre": "Afnan", "url": "/search/?q=afnan" },
+      { "nombre": "Lattafa", "url": "/search/?q=lattafa" }
+    ],
+    "destacados": { "etiqueta": "Destacado", "boton": "Ver el perfume", "cantidad": 6 },
+    "catalogo": { "titulo": "Catálogo", "url": "/productos/", "cantidad": 60 }
+  }
+}
