@@ -8,7 +8,7 @@ Carpeta: `public/clientes/perfumez/<perfume>/` (foto-N.jpg, video.mp4 web 540 px
 | Armaf Odyssey Pink Pop | pink-pop | 3 (la 3 tiene el sello de otra tienda: "Palacio del Sultán") | 14 s | Nombre del video: "fragancia femenina de la familia olfativa Floral Frutal Gourmand lanzada en 2026. Es muy popular en la perfumería árabe por…" |
 | Armaf Odyssey Spectra | spectra | 4 (caja y frasco en mano) | unboxing oficial de Armaf 25 s | Nombre del video (en inglés): "Unboxing a rainbow in a bottle… sleek, colorful and absolutely addictive. From fruity highs to coz…" |
 | Armaf Club de Nuit Untold | untold | 4 (caja y frasco al sol) | 39 s: recortado, el original (48 s) termina llenando un decant y con el logo de Fragancias Fiord | — |
-| Armaf Club de Nuit Urban Elixir | | | | |
+| Armaf Club de Nuit Urban Elixir | urban-elixir | 3 (estudio, fondo claro) | unboxing 12 s, limpio (el nombre del archivo trae un precio en nairas de otra tienda: no va) | — |
 | Afnan 9PM Rebel | | | | |
 | Lattafa Khamrah Qahwa | | | | |
 | Lattafa Badee Al Oud Sublime | | | | |
