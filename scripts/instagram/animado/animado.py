@@ -122,6 +122,25 @@ GUIONES = {
       dict(id="final", voz="Subidas y bajadas hay siempre. Lo que cambia es la ficha."),
       dict(id="cierre", voz="¿En qué parte estás vos? Comentá tienda, y te digo qué le falta a la tuya."),
     ]),
+  # Estructura del Reel "Mentiras de emprendedores cuando empezamos" (06/12): frase y la verdad entre paréntesis. Remate propio.
+  "mentiras": dict(
+    html="mentiras.html", piezas=0,
+    portada=["Mentiras piadosas", "de las tiendas online"],
+    cierre=dict(palabra="TIENDA", resto="y te digo qué mostrar"),
+    claves=[],
+    escenas=[
+      dict(id="gancho", voz="Mentiras piadosas de las tiendas online. Las que todos dijimos alguna vez."),
+      dict(id="m1", no="hace", voz="¡Últimas unidades! … Hace tres meses."),
+      dict(id="m2", no="si", voz="Envío en veinticuatro horas. … Si el correo quiere."),
+      dict(id="m3", no="mi", voz="Más de mil clientes felices. … Mi vieja y mi tía."),
+      dict(id="m4", no="a", voz="Respondemos al instante. … A los tres días."),
+      dict(id="m5", no="es", voz="Precio especial por hoy. … Es el mismo desde marzo."),
+      dict(id="m6", no="no", voz="Producto de excelente calidad. … No sabía qué más poner."),
+      dict(id="m7", no="ni", voz="Consultá precio por privado. … Ni yo me acuerdo."),
+      dict(id="giro", no="Spoiler", voz="No son mentiras: son estrategias de marketing. Spoiler: el cliente se da cuenta."),
+      dict(id="verdad", voz="Lo que vende es la verdad, bien mostrada: stock real, plazos reales, el precio a la vista y las dudas respondidas."),
+      dict(id="cierre", voz="Comentá tienda, y te digo qué mostrar en la tuya."),
+    ]),
 }
 
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())

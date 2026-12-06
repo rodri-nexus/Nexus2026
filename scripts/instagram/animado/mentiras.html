@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Reel animado "Mentiras piadosas de las tiendas online" (@nevux.app). Estructura del Reel "Mentiras de emprendedores" que mandó Rodrigo (06/12):
+     cada frase aparece y después "(la verdad)" entre paréntesis. Remate propio: el cliente se da cuenta; lo que vende es la verdad bien mostrada. -->
+<style>
+@font-face { font-family: M; src: url(../hd/fuentes/mont900.ttf); }
+@font-face { font-family: I; src: url(../hd/fuentes/inter800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0b0d; }
+svg { display: block; }
+</style></head>
+<body><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="comun.js"></script>
+<script>
+const T_ = (x, y, t, s = 30, c = "#fff", f = "I", a = "middle") => `<text x="${x}" y="${y}" font-family="${f}" font-size="${s}" fill="${c}" text-anchor="${a}">${esc(t)}</text>`;
+// [escena, mentira, (verdad), ícono]
+const M = { m1: ["¡ÚLTIMAS UNIDADES!", "(hace 3 meses)", "fuego"], m2: ["ENVÍO EN 24 H", "(si el correo quiere)", "camion"], m3: ["+1.000 CLIENTES FELICES", "(mi vieja y mi tía)", "estrellas"],
+  m4: ["RESPONDEMOS AL INSTANTE", "(a los 3 días)", "chat"], m5: ["PRECIO ESPECIAL POR HOY", "(es el mismo desde marzo)", "etiqueta"], m6: ["PRODUCTO DE EXCELENTE CALIDAD", "(no sabía qué más poner)", "texto"],
+  m7: ["CONSULTÁ PRECIO POR PRIVADO", "(ni yo me acuerdo)", "candado"] };
+function icono(tipo) {
+  const I = { fuego: `<path d="M0 -70 C40 -20 50 10 30 50 C20 70 -20 70 -30 50 C-50 10 -20 -10 -10 -30 C-5 -10 5 0 10 -10 C15 -30 5 -50 0 -70z" fill="#f97316"/>`,
+    camion: `<rect x="-80" y="-40" width="100" height="70" rx="8" fill="#60a5fa"/><path d="M20 -15 h35 l25 25 v20 h-60z" fill="#3b82f6"/><circle cx="-50" cy="38" r="16" fill="#1e293b"/><circle cx="50" cy="38" r="16" fill="#1e293b"/>`,
+    estrellas: [-70, 0, 70].map((x) => `<path transform="translate(${x} 0)" d="M0 -32 l9 20 22 2 -17 14 6 22 -20 -12 -20 12 6 -22 -17 -14 22 -2z" fill="${C.oro}"/>`).join(""),
+    chat: `<rect x="-80" y="-55" width="160" height="100" rx="24" fill="#22c55e"/><path d="M-40 45 l-10 30 35 -30z" fill="#22c55e"/><circle cx="-35" cy="-5" r="10" fill="#fff"/><circle cx="0" cy="-5" r="10" fill="#fff"/><circle cx="35" cy="-5" r="10" fill="#fff"/>`,
+    etiqueta: `<path d="M-70 -40 h90 l50 40 -50 40 h-90z" fill="${C.rojo}"/><circle cx="20" cy="0" r="10" fill="#fff"/>${T_(-25, 14, "%", 44, "#fff", "M")}`,
+    texto: [0, 1, 2, 3].map((i) => `<rect x="-90" y="${-50 + i * 30}" width="${i === 3 ? 110 : 180}" height="14" rx="7" fill="#a1a1aa"/>`).join(""),
+    candado: `<rect x="-55" y="-10" width="110" height="80" rx="14" fill="${C.oro}"/><path d="M-32 -10 v-25 a32 32 0 0 1 64 0 v25" fill="none" stroke="${C.oro}" stroke-width="16"/>` };
+  return I[tipo];
+}
+function lineas(txt, max) { const w = txt.split(" "), out = []; let cur = ""; for (const p of w) { if ((cur + " " + p).trim().length > max) { out.push(cur.trim()); cur = p; } else cur += " " + p; } out.push(cur.trim()); return out; }
+function render(T, portada) {
+  const e = G.escenas.find((x) => T >= x.ini && T < x.fin) || G.escenas[G.escenas.length - 1];
+  const lt = T - e.ini, d = e.fin - e.ini;
+  let o = `<defs><radialGradient id="g" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#22141a"/><stop offset="1" stop-color="#07070a"/></radialGradient><filter id="bl"><feGaussianBlur stdDeviation="8"/></filter></defs><rect width="1080" height="1920" fill="url(#g)"/>`;
+  o += nieve(T) + guirnalda(T);
+  o += T_(540, 270, "MENTIRAS PIADOSAS", 76, "#fff", "M") + T_(540, 355, "DE LAS TIENDAS ONLINE", 54, C.oro, "M");
+  if (M[e.id]) {
+    const [mentira, verdad, ic] = M[e.id];
+    const a = pop(cl(lt / .4)), v = cl((lt - (e.marcas.__no ?? d * .5)) / .3);
+    o += `<g transform="translate(540 820) scale(${a.toFixed(3)})"><rect x="-300" y="-230" width="600" height="460" rx="40" fill="#fff"/><g transform="translate(0 -60)">${icono(ic)}</g>`;
+    lineas(mentira, 16).forEach((l, i, arr) => o += T_(0, 110 + i * 64 - (arr.length - 1) * 32, l, 54, "#18181b", "M"));
+    o += `</g>`;
+    if (v > 0) {
+      o += `<g transform="translate(540 1290) scale(${pop(v).toFixed(3)})">${lineas(verdad, 20).map((l, i) => T_(0, i * 84, l, 72, C.oro, "M")).join("")}</g>`;
+      o += `<g transform="translate(800 590) rotate(-12) scale(${pop(v).toFixed(2)})"><circle r="56" fill="#facc15" stroke="#a16207" stroke-width="4"/><circle cx="-18" cy="-12" r="7" fill="#3f2a05"/><circle cx="18" cy="-12" r="7" fill="#3f2a05"/><path d="M-22 22 q22 -14 44 0" stroke="#3f2a05" stroke-width="6" fill="none"/><path d="M30 -40 q10 10 0 20" stroke="#60a5fa" stroke-width="8" fill="none"/></g>`;
+    }
+    const n = +e.id[1]; o += T_(540, 1600, `${n} / 7`, 36, "#71717a", "M");
+  } else if (e.id === "gancho") {
+    const a = pop(cl(lt / .5));
+    o += `<g transform="translate(540 950) scale(${a.toFixed(3)})">${T_(0, -40, "Las que todos", 70, "#fff", "M")}${T_(0, 50, "dijimos alguna vez", 70, "#fff", "M")}${T_(0, 170, "🤫", 110, "#fff", "I")}</g>`;
+  } else if (e.id === "giro") {
+    o += `<g transform="translate(540 900)">${T_(0, -60, "No son mentiras…", 76, "#fff", "M")}${T_(0, 40, "son estrategias", 76, "#a1a1aa", "M")}${T_(0, 130, "de marketing 😏", 76, "#a1a1aa", "M")}</g>`;
+    const v = cl((lt - (e.marcas.__no ?? d * .55)) / .3);
+    if (v > 0) o += `<g transform="translate(540 1250) rotate(-4) scale(${pop(v).toFixed(3)})"><rect x="-420" y="-70" width="840" height="140" rx="24" fill="${C.rojo}"/>${T_(0, 22, "Spoiler: el cliente se da cuenta", 50, "#fff", "M")}</g>`;
+  } else if (e.id === "verdad" || e.id === "cierre") {
+    o += `<g transform="translate(540 760)">${T_(0, -50, "Lo que vende", 84, "#fff", "M")}${T_(0, 50, "es la verdad,", 84, C.oro, "M")}${T_(0, 150, "bien mostrada.", 84, C.oro, "M")}</g>`;
+    const items = ["Stock real", "Plazos reales", "Precio a la vista", "Dudas respondidas"];
+    items.forEach((t, i) => { const a = cl((lt - .4 - i * .3) / .3) || (e.id === "cierre" ? 1 : 0); if (a > 0) o += `<g transform="translate(540 ${1060 + i * 90}) scale(${pop(a).toFixed(2)})"><rect x="-260" y="-36" width="520" height="72" rx="36" fill="${C.verde}"/>${T_(0, 14, "✓ " + t, 38, "#fff", "M")}</g>`; });
+    if (e.id === "cierre") {
+      const c = G.cierre, letras = c.palabra.slice(0, cl(Math.floor((lt - 1) / .16), 0, c.palabra.length));
+      o += `<g transform="translate(540 1520)"><rect x="-400" y="-56" width="800" height="112" rx="56" fill="#fff"/>
+        <text x="-350" y="16" font-family="I" font-size="44" fill="${letras ? "#18181b" : "#a1a1aa"}">${letras || "Agregá un comentario…"}${letras && Math.floor(lt * 3) % 2 ? "|" : ""}</text>
+        <rect x="140" y="-38" width="230" height="76" rx="38" fill="${letras === c.palabra ? "#0095f6" : "#b2dffc"}"/>${T_(255, 13, "Publicar", 34, "#fff")}</g>`;
+      o += T_(540, 1630, `Comentá ${c.palabra} ${c.resto}`, 36, "#d4d4d8");
+    }
+  }
+  o += T_(540, 1860, "@nevux.app", 32, "#71717a");
+  if (portada) o += `<g transform="translate(540 1700)"><rect x="-480" y="-130" width="960" height="260" rx="36" fill="#18181b" stroke="${C.oro}" stroke-width="4"/>${T_(0, -20, portada[0], 72, "#fff", "M")}${T_(0, 80, portada[1], 72, C.oro, "M")}</g>`;
+  document.getElementById("s").innerHTML = o;
+}
+function cargar(g) { G = g; }
+</script></body></html>

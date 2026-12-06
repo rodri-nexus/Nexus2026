@@ -49,5 +49,16 @@ module.exports = {
     { ...N, archivo: "1210-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
       titulo: '6 cosas que tiene que tener <span class="oro">la página de tu negocio</span>',
       texto: "Guardalo y revisá la tuya 📌", boton: "Miralo en el perfil", pie: "Comentá WEB 👇" },
+
+    // Vie 11 · reel animado: mentiras piadosas de las tiendas online
+    { ...N, archivo: "1211-1", tipo: "portada", eyebrow: "Confesá 🤫",
+      titulo: '¿Alguna vez pusiste <span class="oro">“¡últimas unidades!”</span> sin que fuera cierto?',
+      sub: "Contestame con la encuesta 👇 (nadie se entera). A las 19:30, el reel." },
+    { ...N, archivo: "1211-2", tipo: "punto", num: "PSICOLOGÍA DE VENTA",
+      titulo: 'La urgencia falsa <span class="oro">se nota</span>',
+      texto: "Un “quedan 2” que nunca se termina espanta más de lo que vende.<br><br>Una fecha real, en cambio, <b>da un motivo de verdad para comprar hoy</b>.",
+      pie: "🎄 Urgencia real" },
+    { ...N, archivo: "1211-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
+      titulo: '¿Cuál <span class="oro">dijiste vos</span>?', img: "capturas/reel-mentiras.jpg", pie: "Comentá TIENDA 👇" },
   ],
 };
