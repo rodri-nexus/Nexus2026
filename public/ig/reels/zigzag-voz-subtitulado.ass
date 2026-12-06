@@ -1,0 +1,48 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Montserrat Black,84,&H00FFFFFF,&H00FFFFFF,&H00180D07,&H64000000,0,0,0,0,100,100,0,0,1,9,3,8,60,60,445,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.29,0:00:00.93,Sub,,0,0,0,,ASÍ ES LA
+Dialogue: 0,0:00:00.93,0:00:01.28,Sub,,0,0,0,,VIDA DE UNA
+Dialogue: 0,0:00:01.28,0:00:02.34,Sub,,0,0,0,,TIENDA ONLINE
+Dialogue: 0,0:00:03.96,0:00:04.37,Sub,,0,0,0,,ABRÍS TU TIENDA
+Dialogue: 0,0:00:04.37,0:00:05.28,Sub,,0,0,0,,ESTÁS EMOCIONADO
+Dialogue: 0,0:00:05.46,0:00:06.18,Sub,,0,0,0,,PASA UNA SEMANA
+Dialogue: 0,0:00:06.18,0:00:08.04,Sub,,0,0,0,,Y NADIE COMPRA
+Dialogue: 0,0:00:08.15,0:00:09.85,Sub,,0,0,0,,¡PRIMERA VENTA!
+Dialogue: 0,0:00:10.21,0:00:11.04,Sub,,0,0,0,,YA ESTÁ
+Dialogue: 0,0:00:11.04,0:00:12.13,Sub,,0,0,0,,ESTO FUNCIONA
+Dialogue: 0,0:00:12.24,0:00:12.83,Sub,,0,0,0,,TE RECLAMAN UN
+Dialogue: 0,0:00:12.83,0:00:13.81,Sub,,0,0,0,,ENVÍO
+Dialogue: 0,0:00:13.81,0:00:14.16,Sub,,0,0,0,,NADIE TE AVISÓ
+Dialogue: 0,0:00:14.16,0:00:15.16,Sub,,0,0,0,,DE ESTA PARTE
+Dialogue: 0,0:00:15.61,0:00:17.34,Sub,,0,0,0,,BLACK FRIDAY
+Dialogue: 0,0:00:18.08,0:00:19.13,Sub,,0,0,0,,VENDÉS COMO NUNCA
+Dialogue: 0,0:00:19.57,0:00:19.92,Sub,,0,0,0,,DICIEMBRE
+Dialogue: 0,0:00:19.92,0:00:20.63,Sub,,0,0,0,,Y NADA
+Dialogue: 0,0:00:20.63,0:00:21.87,Sub,,0,0,0,,PENSÁS EN CERRAR
+Dialogue: 0,0:00:23.20,0:00:24.09,Sub,,0,0,0,,ARREGLÁS LA FICHA
+Dialogue: 0,0:00:24.09,0:00:24.65,Sub,,0,0,0,,PRECIO
+Dialogue: 0,0:00:24.65,0:00:25.55,Sub,,0,0,0,,ENVÍO Y DUDAS
+Dialogue: 0,0:00:25.55,0:00:27.30,Sub,,0,0,0,,A LA VISTA
+Dialogue: 0,0:00:27.30,0:00:28.13,Sub,,0,0,0,,Y LA TIENDA
+Dialogue: 0,0:00:28.13,0:00:29.39,Sub,,0,0,0,,EMPIEZA A VENDER
+Dialogue: 0,0:00:29.39,0:00:29.74,Sub,,0,0,0,,SIN DEPENDER DEL
+Dialogue: 0,0:00:29.74,0:00:30.18,Sub,,0,0,0,,BLACK FRIDAY
+Dialogue: 0,0:00:30.18,0:00:31.08,Sub,,0,0,0,,SUBIDAS Y BAJADAS
+Dialogue: 0,0:00:31.08,0:00:32.59,Sub,,0,0,0,,HAY SIEMPRE
+Dialogue: 0,0:00:32.59,0:00:33.57,Sub,,0,0,0,,LO QUE CAMBIA
+Dialogue: 0,0:00:33.57,0:00:35.00,Sub,,0,0,0,,ES LA FICHA
+Dialogue: 0,0:00:35.00,0:00:36.39,Sub,,0,0,0,,¿EN QUÉ PARTE
+Dialogue: 0,0:00:36.39,0:00:37.96,Sub,,0,0,0,,ESTÁS VOS?
+Dialogue: 0,0:00:37.96,0:00:39.08,Sub,,0,0,0,,COMENTÁ TIENDA
+Dialogue: 0,0:00:39.08,0:00:39.51,Sub,,0,0,0,,Y TE DIGO
+Dialogue: 0,0:00:39.51,0:00:40.00,Sub,,0,0,0,,QUÉ LE FALTA
+Dialogue: 0,0:00:40.00,0:00:41.45,Sub,,0,0,0,,A LA TUYA
