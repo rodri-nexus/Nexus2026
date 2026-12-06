@@ -2,9 +2,12 @@
   "color": "#C5A04B",
   "whatsapp": "5493492324502",
   "ventas": false,
-  "urgencia": null,
   "packs": [],
-  "credito": { "texto": "Tienda diseñada por", "marca": "@nevux.app", "url": "https://www.instagram.com/nevux.app/" },
+  "credito": {
+    "texto": "Tienda diseñada por",
+    "marca": "@nevux.app",
+    "url": "https://www.instagram.com/nevux.app/"
+  },
   "perfumeria": {
     "nombre": "PERFUMEZ",
     "logo": "https://nevux.ar/clientes/perfumez/logo-z-chico.png",
@@ -19,11 +22,48 @@
     "boton": "Ver catálogo",
     "confianza": "Envíos a todo el país por Correo Argentino",
     "marcas": [
-      { "nombre": "Armaf", "url": "/search/?q=armaf" },
-      { "nombre": "Afnan", "url": "/search/?q=afnan" },
-      { "nombre": "Lattafa", "url": "/search/?q=lattafa" }
+      {
+        "nombre": "Armaf",
+        "url": "/search/?q=armaf"
+      },
+      {
+        "nombre": "Afnan",
+        "url": "/search/?q=afnan"
+      },
+      {
+        "nombre": "Lattafa",
+        "url": "/search/?q=lattafa"
+      }
     ],
-    "destacados": { "etiqueta": "Destacado", "boton": "Ver el perfume", "cantidad": 6 },
-    "catalogo": { "titulo": "Catálogo", "url": "/productos/", "cantidad": 60 }
+    "destacados": {
+      "etiqueta": "Destacado",
+      "boton": "Ver el perfume",
+      "cantidad": 6
+    },
+    "catalogo": {
+      "titulo": "Catálogo",
+      "url": "/productos/",
+      "cantidad": 60
+    },
+    "ficha": {
+      "confianza": [
+        {
+          "icono": "envio",
+          "titulo": "Envíos a todo el país",
+          "texto": "Por Correo Argentino"
+        },
+        {
+          "icono": "chat",
+          "titulo": "Te asesoramos",
+          "texto": "Por WhatsApp"
+        },
+        {
+          "icono": "caja",
+          "titulo": "100 ml",
+          "texto": "Llega en su caja"
+        }
+      ],
+      "whatsappTexto": "¿Dudas? Te asesoramos por WhatsApp"
+    }
   }
 }

@@ -884,6 +884,8 @@
     });
     // Estilo fábrica: la ficha la arma initFabrica (sin packs, urgencia ni secciones extra)
     if (NEVUX.fabrica && NEVUX.fabrica.ficha) return;
+    // Estilo perfumería: la ficha la arma initPerfumeria (sin urgencia, packs ni barra extra)
+    if (NEVUX.perfumeria) return;
     var root = document.querySelector('#single-product, .js-product-detail');
     if (!root || root.getAttribute('data-nevux')) return;
     // En la home, si el cliente ocultó el producto principal de la plantilla (ocultar), no se arma la ficha ni su barra fija
@@ -5499,7 +5501,8 @@
     var bolsa = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
 
     hCss('nvx-px-css',
-      'body.px-on{--pa:#171717;--cd:#201F1D;--ink:#F2EDE3;--soft:#A8A296;--ln:#3A3732;--au:#C5A04B;--au2:#D6B766;--ch:#B69A6A;--br:#E9D79B;background:#171717!important;color:#F2EDE3}' +
+      'body.px-on{background-image:url("' + (P.fondo || 'https://nevux.ar/media/perfumeria/marmol.webp') + '")!important;background-size:900px auto!important;background-repeat:repeat!important}' +
+      'body.px-on{--pa:#171717;--cd:#201F1D;--ink:#F2EDE3;--soft:#A8A296;--ln:#3A3732;--au:#C5A04B;--au2:#D6B766;--ch:#B69A6A;--br:#E9D79B;background-color:#171717!important;color:#F2EDE3}' +
       '.px *{box-sizing:border-box}.px{font-family:' + B + ';color:var(--ink);-webkit-font-smoothing:antialiased}.px a{text-decoration:none!important}' +
       '.px button{font-family:inherit;cursor:pointer;text-transform:none;letter-spacing:0}' +
       // La cabecera de la plantilla se reemplaza por la propia (el carrito de la plantilla sigue funcionando)
@@ -5573,6 +5576,8 @@
       '@keyframes pxArt{from{opacity:0;transform:translateX(calc(var(--d) * 40px))}to{opacity:1;transform:none}}' +
       // ---------- Catálogo ----------
       '.px-cat{padding:8px 16px 40px;max-width:1200px;margin:0 auto}' +
+      '.px-dv{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px auto 22px;max-width:260px}.px-dv:before,.px-dv:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--ch))}.px-dv:after{background:linear-gradient(90deg,var(--ch),transparent)}.px-dv i{width:8px;height:8px;background:var(--au);transform:rotate(45deg)}' +
+      '.px-cat .px-dv{margin:8px 0 14px;max-width:none;width:70%}' +
       '.px-cat h2{margin:10px 0 4px;font:500 34px/1.1 ' + D + ';color:var(--ink)}.px-cat>p{margin:0 0 16px;color:var(--soft);font-size:15px}' +
       '.px-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}' +
       '@media(min-width:700px){.px-g{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1000px){.px-g{grid-template-columns:repeat(4,minmax(0,1fr))}}' +
@@ -5649,9 +5654,7 @@
     if ('MutationObserver' in window) [].forEach.call(document.querySelectorAll('.js-cart-widget-amount'), function (e) { new MutationObserver(leerCant).observe(e, { childList: true, characterData: true, subtree: true }); });
     setInterval(leerCant, 1500);
 
-    if (!esHome) return;
-
-    // ---------- Productos reales de la tienda ----------
+    // Marca del perfume: se reconoce por el nombre (+ claves de la config)
     var marcaDe = function (nombre) {
       var n = (nombre || '').toLowerCase();
       for (var i = 0; i < marcas.length; i++) {
@@ -5660,6 +5663,118 @@
       }
       return '';
     };
+    // ---------- Ficha del perfume ----------
+    if (LS.template === 'product') {
+      var FP = P.ficha || {};
+      var root = document.querySelector('#single-product, .js-product-detail');
+      hCss('nvx-px-ficha',
+        // Foto con marco dorado separado y halo, como el destacado
+        'body.px-on [data-store^="product-image"]{border-radius:16px}' +
+        'body.px-on [data-store^="product-image"] .js-swiper-product,body.px-on [data-store^="product-image"] .swiper-container,body.px-on [data-store^="product-image"]>div:first-child{border-radius:16px;border:1px solid var(--ch);outline:1px solid rgba(197,160,75,.6);outline-offset:6px;box-shadow:0 0 60px rgba(197,160,75,.10);overflow:hidden;background:var(--cd)}' +
+        'body.px-on [data-store^="product-image"] img{background:var(--cd)}' +
+        'body.px-on [data-store^="product-image"]{padding:8px}' +
+        '.px-fb{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 0;font-family:' + B + '}.px-fb b{font-size:20px;font-weight:600;color:var(--ch)}.px-fb span{font-size:14px;color:var(--soft)}' +
+        'body.px-on .js-product-name,body.px-on [data-store^="product-name"]{font-size:clamp(32px,9.4vw,44px)!important;line-height:1.02!important;letter-spacing:-.015em!important;text-align:left!important;margin:6px 0 10px!important}' +
+        'body.px-on [data-store^="product-price"]{text-align:left!important}body.px-on #price_display{font-size:30px!important}' +
+        '.px-off{display:inline-block;margin-left:8px;background:var(--au);color:#171717;border-radius:6px;padding:2px 7px;font:700 13px ' + B + ';vertical-align:middle}' +
+        'body.px-on [data-store="product-buy-button"] .js-addtocart,body.px-on .js-addtocart.js-prod-submit-form{height:58px!important;font-size:17px!important;text-transform:none!important;letter-spacing:0!important;box-shadow:0 10px 26px -12px rgba(197,160,75,.7)}' +
+        'body.px-on #single-product .page-header,body.px-on #single-product [data-store="page-title"]{text-align:left!important}' +
+        // Confianza y WhatsApp
+        '.px-cf{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px;margin:18px 0 4px;font-family:' + B + '}' +
+        '.px-cf div{background:rgba(32,31,29,.86);border:1px solid rgba(182,154,106,.28);border-radius:12px;padding:12px 8px;text-align:center}' +
+        '.px-cf i{display:block;font-style:normal;color:var(--au);margin-bottom:6px}.px-cf i svg{width:22px;height:22px}' +
+        '.px-cf b{display:block;font-size:12.5px;line-height:1.2;color:var(--ink)}.px-cf small{display:block;margin-top:3px;font-size:11.5px;line-height:1.3;color:var(--soft)}' +
+        '.px-wa{display:flex;align-items:center;justify-content:center;gap:8px;height:50px;margin:12px 0 0;border:1px solid var(--ch);border-radius:12px;color:var(--ink)!important;font:600 15px ' + B + '}.px-wa svg{color:var(--au)}' +
+        // Descripción rediseñada
+        '.px-fd{margin:30px 0 10px;font-family:' + B + ';text-align:left;color:var(--ink)}' +
+        '.px-fd .ey{display:block;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ch);text-align:center}' +
+        '.px-fd h2.tt{margin:6px 0 0!important;font:500 34px/1.05 ' + D + '!important;text-align:center!important;color:var(--ink)!important}' +
+        '.px-fd .in{margin:0 0 22px;font:500 21px/1.35 ' + D + ';color:rgba(242,237,227,.92)!important;text-align:center}' +
+        '.px-fd .bk{background:linear-gradient(155deg,rgba(242,237,227,.06),rgba(242,237,227,0) 45%),rgba(30,29,27,.9);border:1px solid rgba(182,154,106,.28);border-radius:16px;padding:18px 16px;margin:0 0 14px}' +
+        '.px-fd .bk>small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ch);margin:0 0 12px}' +
+        '.px-ac{display:flex;flex-wrap:wrap;gap:8px}.px-ac span{border:1px solid rgba(197,160,75,.45);border-radius:999px;padding:7px 13px;font-size:14px;color:var(--ink);background:rgba(197,160,75,.08)}' +
+        '.px-pi{position:relative;padding-left:22px}.px-pi:before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:1px;background:linear-gradient(var(--au),var(--ch),transparent)}' +
+        '.px-pi>div{position:relative;padding:0 0 14px}.px-pi>div:last-child{padding:0}.px-pi>div:before{content:"";position:absolute;left:-21px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--au);box-shadow:0 0 10px rgba(197,160,75,.7)}' +
+        '.px-pi b{display:block;font:500 20px/1.1 ' + D + ';color:var(--ink)}.px-pi p{margin:3px 0 0!important;font-size:14.5px!important;line-height:1.45!important;color:var(--soft)!important}' +
+        '.px-sp2{display:grid;gap:0}.px-sp2>div{display:grid;grid-template-columns:38% 1fr;gap:12px;padding:12px 0;border-top:1px solid rgba(182,154,106,.18)}.px-sp2>div:first-child{border-top:0;padding-top:0}.px-sp2>div:last-child{padding-bottom:0}' +
+        '.px-sp2 span{font-size:13px;font-weight:600;letter-spacing:.04em;color:var(--ch)}.px-sp2 p{margin:0!important;font-size:14.5px!important;line-height:1.45!important;color:var(--ink)!important}' +
+        '.px-fd .tx p{margin:0 0 10px!important;font-size:15px!important;line-height:1.55!important;color:var(--soft)!important}.px-fd .tx p:last-child{margin:0!important}' +
+        '.px-rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.px-rv.on{opacity:1;transform:none}' +
+        '@media (prefers-reduced-motion:reduce){.px-rv{opacity:1;transform:none;transition:none}}'
+      );
+      var io2 = 'IntersectionObserver' in window && !reduce ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io2.unobserve(e.target); } }); }, { threshold: .15 }) : null;
+      var mostrar = function (sc) { [].forEach.call(sc.querySelectorAll('.px-rv'), function (el) { if (io2) io2.observe(el); else el.classList.add('on'); }); };
+      var nmEl = document.querySelector('.js-product-name, [data-store^="product-name"]');
+      var nombreP = nmEl ? nmEl.textContent.trim() : (LS.product && LS.product.name) || '';
+      // Marca (por el nombre) y presentación arriba del nombre
+      var mrc = marcaDe(nombreP), ml = (nombreP.match(/(\d{2,3})\s?ml/i) || [])[1];
+      if (nmEl && (mrc || ml) && !document.querySelector('.px-fb')) nmEl.insertAdjacentHTML('beforebegin', '<div class="px-fb"><b>' + hEsc(mrc) + '</b><span>' + (ml ? ml + ' ml' : '') + '</span></div>');
+      // −X % solo si la tienda tiene precio anterior
+      var v0 = window.LS && LS.variants && LS.variants[0];
+      var cmpE = document.querySelector('#compare_price_display'), prE = document.querySelector('#price_display');
+      if (prE && cmpE && !document.querySelector('.px-off')) {
+        var pv = hNum(prE.textContent), cv = hNum(cmpE.textContent);
+        if (cv > pv && pv && getComputedStyle(cmpE).display !== 'none') prE.insertAdjacentHTML('afterend', '<span class="px-off">−' + Math.round((1 - pv / cv) * 100) + ' %</span>');
+      }
+      // Confianza (solo datos reales, desde la config) y WhatsApp
+      var bb = document.querySelector('[data-store="product-buy-button"]') || document.querySelector('.js-addtocart');
+      var ancB = bb && (bb.closest('form') || bb.parentNode);
+      var iconos = {
+        envio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>',
+        caja: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg>',
+        chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+        pago: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>'
+      };
+      if (ancB && !document.querySelector('.px-cf')) {
+        var CF = FP.confianza || [];
+        var waN = NEVUX.whatsapp;
+        ancB.insertAdjacentHTML('afterend', (CF.length ? '<div class="px-cf" style="--n:' + CF.length + '">' + CF.map(function (c) { return '<div><i>' + (iconos[c.icono] || iconos.caja) + '</i><b>' + hEsc(c.titulo) + '</b>' + (c.texto ? '<small>' + hEsc(c.texto) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '') +
+          (waN ? '<a class="px-wa" href="https://wa.me/' + waN + '?text=' + encodeURIComponent('Hola! Tengo una consulta por ' + nombreP) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>' + hEsc(FP.whatsappTexto || '¿Dudas? Te asesoramos por WhatsApp') + '</a>' : ''));
+      }
+      // Descripción: se lee la de la tienda y se arma por bloques (acordes, notas, ficha y texto). Nada inventado.
+      var dsc = document.querySelector('[data-store^="product-description"] .user-content, [data-store^="product-description"], .product-description, .js-product-description');
+      if (dsc && !document.querySelector('.px-fd') && dsc.textContent.trim().length > 20) {
+        var html = dsc.innerHTML.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|li|div|h\d)>/gi, '\n');
+        var tmp = document.createElement('div'); tmp.innerHTML = html;
+        var lineas = tmp.textContent.split('\n').map(function (l) { return l.replace(/^[\s•·\-–—*✓✔►▪●]+/, '').replace(/\s+/g, ' ').trim(); }).filter(Boolean);
+        var acordes = [], notas = [], specs = [], textos = [];
+        var NOTAS = [[/salida|cabeza|top/i, 'Salida'], [/coraz[oó]n|medio/i, 'Corazón'], [/fondo|base/i, 'Fondo']];
+        lineas.forEach(function (l) {
+          var m = l.match(/^([A-Za-zÁÉÍÓÚáéíóúÑñ][A-Za-zÁÉÍÓÚáéíóúÑñ ./()]{1,34})\s*:\s*(.+)$/);
+          if (!m) { if (l.length > 2) textos.push(l); return; }
+          var et = m[1].trim(), va = m[2].trim();
+          if (/^(acordes?|familia( olfativa)?)/i.test(et)) { acordes = acordes.concat(va.replace(/\.$/, '').split(/\s*[,;\/]\s*|\s+y\s+/).filter(Boolean)); return; }
+          if (/^descripci[oó]n|^sobre|^rese[nñ]a/i.test(et)) { textos.push(va); return; }
+          if (/nota/i.test(et) || /^(salida|coraz[oó]n|fondo|base|cabeza)$/i.test(et)) {
+            for (var i = 0; i < NOTAS.length; i++) if (NOTAS[i][0].test(et)) { notas.push([NOTAS[i][1], va]); return; }
+          }
+          specs.push([et.charAt(0).toUpperCase() + et.slice(1), va]);
+        });
+        if (acordes.length || notas.length || specs.length) {
+          // Primera oración grande (con serifa); el resto del texto va en su tarjeta, sin repetir
+          var intro = textos.length ? textos[0] : '', resto = textos.slice(1);
+          if (intro.length > 220) { var corte = intro.search(/\.\s/); if (corte > 40) { resto.unshift(intro.slice(corte + 2)); intro = intro.slice(0, corte + 1); } else { resto.unshift(intro); intro = ''; } }
+          var out = '<section class="px-fd"><span class="ey px-rv">' + hEsc(FP.etiqueta || 'Sobre el perfume') + '</span><h2 class="tt px-rv">' + hEsc(nombreP.replace(/\s*\d{2,3}\s?ml\b/i, '')) + '</h2><div class="px-dv px-rv"><i></i></div>' +
+            (intro ? '<p class="in px-rv">' + hEsc(intro) + '</p>' : '') +
+            (acordes.length ? '<div class="bk px-rv"><small>Acordes</small><div class="px-ac">' + acordes.map(function (a) { return '<span>' + hEsc(a.charAt(0).toUpperCase() + a.slice(1)) + '</span>'; }).join('') + '</div></div>' : '') +
+            (notas.length ? '<div class="bk px-rv"><small>Notas</small><div class="px-pi">' + notas.map(function (n) { return '<div><b>' + n[0] + '</b><p>' + hEsc(n[1]) + '</p></div>'; }).join('') + '</div></div>' : '') +
+            (specs.length ? '<div class="bk px-rv"><small>' + hEsc(FP.fichaTitulo || 'Ficha') + '</small><div class="px-sp2">' + specs.map(function (s) { return '<div><span>' + hEsc(s[0]) + '</span><p>' + hEsc(s[1]) + '</p></div>'; }).join('') + '</div></div>' : '');
+          if (resto.length) out += '<div class="bk px-rv"><small>' + hEsc(FP.textoTitulo || 'Descripción') + '</small><div class="tx">' + resto.map(function (t) { return '<p>' + hEsc(t) + '</p>'; }).join('') + '</div></div>';
+          out += '</section>';
+          dsc.style.display = 'none';
+          dsc.insertAdjacentHTML('afterend', out);
+          mostrar(dsc.parentNode);
+        } else {
+          // Sin datos para separar: la misma descripción, con la tipografía y la tarjeta del estilo
+          dsc.classList.add('px-dsc-l');
+          hCss('nvx-px-dl', '.px-dsc-l{background:rgba(30,29,27,.9);border:1px solid rgba(182,154,106,.28);border-radius:16px;padding:18px 16px;text-align:left}.px-dsc-l *{color:var(--soft)!important;font:15px/1.55 ' + B + '!important}.px-dsc-l strong,.px-dsc-l b{color:var(--ink)!important;font-weight:700!important}');
+        }
+      }
+    }
+
+    if (!esHome) return;
+
+    // ---------- Productos reales de la tienda ----------
     var leer = function (doc) {
       return [].slice.call(doc.querySelectorAll('.js-item-product')).map(function (c) {
         var a = c.querySelector('a[href*="/productos/"]'), nm = c.querySelector('.js-item-name, .item-name');
@@ -5708,7 +5823,7 @@
       '<div class="px-cp">' + (P.frase ? '<h1 class="px-hk">' + hEsc(P.frase) + '</h1>' : '') + (P.bajada ? '<p class="px-sb">' + hEsc(P.bajada) + '</p>' : '') +
       '<button type="button" class="px-cta">' + hEsc(P.boton || 'Ver catálogo') + '</button>' + (P.confianza ? '<p class="px-tr">' + hEsc(P.confianza) + '</p>' : '') + '</div></section>' : '') +
       '<section class="px-d" hidden></section>' +
-      '<section class="px-cat" id="catalogo"><h2>' + hEsc(CT.titulo || 'Catálogo') + '</h2>' + (CT.texto ? '<p>' + hEsc(CT.texto) + '</p>' : '') + '<div class="px-g"></div>' +
+      '<section class="px-cat" id="catalogo"><h2>' + hEsc(CT.titulo || 'Catálogo') + '</h2><div class="px-dv"><i></i></div>' + (CT.texto ? '<p>' + hEsc(CT.texto) + '</p>' : '') + '<div class="px-g"></div>' +
       '<a class="px-mas" href="' + hEsc(CT.url || '/productos/') + '">' + hEsc(CT.boton || 'Ver todo el catálogo') + '</a></section>';
     var ancla = document.querySelector('[data-store^="home-"]');
     // La portada va arriba de la cabecera fija: la cabecera aparece al bajar, como en la referencia
