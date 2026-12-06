@@ -25,3 +25,10 @@ perfumeria: {
 ```
 
 Con este estilo la ficha la arma `initPerfumeria` (no se suman urgencia ni packs) y conviene `ventas: false` (son datos que no salen de la tienda). Config de Perfumez: [prospectos/perfumez/perfumeria.json](prospectos/perfumez/perfumeria.json).
+
+## Ficha: galería, video y relacionados
+
+- La galería de la ficha toma las fotos que la tienda tiene cargadas en el producto y suma el video del perfume desde `ficha.medios`: `[{ "claves": ["9pm rebel"], "video": "https://…/video.mp4", "poster": "https://…/video-poster.jpg" }]`. El video va como segunda imagen, mudo y con botón de sonido.
+- Cuando el botón de compra queda fuera de la pantalla, aparece abajo una barra con la foto, el nombre y "Agregar al carrito" (`ficha.botonBarra`), que toca el botón real de la tienda.
+- Abajo de la descripción, "Te puede interesar" (`ficha.relacionados`): perfumes del catálogo real, primero los de la misma marca.
+- El carrito lateral de la plantilla (`#modal-cart`) toma la misma paleta, el mármol y el botón dorado.

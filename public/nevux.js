@@ -5592,6 +5592,33 @@
       '.px-c:active .bt,.px-ad:active,.px-cta:active{background:var(--au2)}' +
       '.px-c.oc{display:none}.px-vac{grid-column:1/-1;text-align:center;color:var(--soft);padding:30px 0}' +
       '.px-mas{display:grid;place-items:center;height:50px;margin:18px auto 0;max-width:380px;border:1px solid var(--ch);border-radius:12px;color:var(--ink)!important;font-weight:600}' +
+      // ---------- Brillo dorado: botones con degradé y reflejo que pasa, marcos con halo ----------
+      '@keyframes pxGl{0%{transform:translateX(-160%) skewX(-20deg)}55%,100%{transform:translateX(420%) skewX(-20deg)}}' +
+      '@keyframes pxHalo{0%,100%{box-shadow:0 0 34px rgba(197,160,75,.12),0 0 0 rgba(197,160,75,0)}50%{box-shadow:0 0 70px rgba(197,160,75,.34),0 0 18px rgba(233,215,155,.18)}}' +
+      '.px-ad,.px-c .bt,.px-bar,.px-cta,.px-sb2 button{background:linear-gradient(180deg,#E2C46E 0%,#C5A04B 52%,#A9852F 100%)!important;box-shadow:inset 0 1px 0 rgba(255,244,205,.55),0 10px 28px -10px rgba(197,160,75,.75)}' +
+      '.px-ad,.px-c .bt,.px-bar,.px-sb2 button{position:relative;overflow:hidden}' +
+      '.px-ad::before,.px-c .bt::before,.px-bar::before,.px-sb2 button::before,.px-da .a::after,.px-c .a::after{content:"";position:absolute;top:0;bottom:0;left:0;width:34%;pointer-events:none;background:linear-gradient(90deg,rgba(255,248,220,0),rgba(255,248,220,.55),rgba(255,248,220,0));animation:pxGl 3.6s ease-in-out infinite}' +
+      '.px-da .a::after,.px-c .a::after{background:linear-gradient(90deg,rgba(255,248,220,0),rgba(255,248,220,.16),rgba(255,248,220,0));animation-duration:5.5s}' +
+      '.px-c .a{overflow:hidden}.px-c:nth-child(2n) .a::after,.px-c:nth-child(2n) .bt::before{animation-delay:1.3s}.px-c:nth-child(3n) .a::after,.px-c:nth-child(3n) .bt::before{animation-delay:2.4s}' +
+      '.px-da .a{position:relative;animation:pxHalo 3.4s ease-in-out infinite}' +
+      '.px-c{box-shadow:0 16px 34px -20px rgba(197,160,75,.55),inset 0 1px 0 rgba(233,215,155,.14)}' +
+      '.px-cat h2,.px-fd h2.tt,.px-rel h2{text-shadow:0 0 26px rgba(197,160,75,.28)}' +
+      '.px-dv i{box-shadow:0 0 12px rgba(233,215,155,.8)}' +
+      '.px-tabs a.on{background:linear-gradient(180deg,#E2C46E,#C5A04B 55%,#A9852F)!important;box-shadow:0 0 16px rgba(197,160,75,.45)}' +
+      '.px-cart b{box-shadow:0 0 10px rgba(197,160,75,.7)}' +
+      // ---------- Carrito lateral de la plantilla en la misma paleta ----------
+      'body.px-on #modal-cart,body.px-on .js-modal-cart{background:#191817 url("' + (P.fondo || 'https://nevux.ar/media/perfumeria/marmol.webp') + '") 0 0/900px auto!important;color:var(--ink)!important;border-left:1px solid var(--ch)!important;box-shadow:-20px 0 60px rgba(0,0,0,.55),-1px 0 24px rgba(197,160,75,.18)!important;font-family:' + B + '}' +
+      'body.px-on #modal-cart .modal-header,body.px-on #modal-cart .modal-head{border-bottom:1px solid transparent!important;border-image:linear-gradient(90deg,transparent,var(--ch),var(--au),var(--ch),transparent) 1!important;background:rgba(23,23,23,.8)!important}' +
+      'body.px-on #modal-cart .modal-header *,body.px-on #modal-cart h2,body.px-on #modal-cart h3,body.px-on #modal-cart .h4{color:var(--ink)!important}' +
+      'body.px-on #modal-cart .js-cart-item,body.px-on #modal-cart .cart-item{background:linear-gradient(155deg,rgba(242,237,227,.07),rgba(242,237,227,0) 45%),rgba(30,29,27,.94)!important;border:1px solid rgba(182,154,106,.32)!important;border-radius:14px!important;padding:10px!important;margin:0 0 10px!important;box-shadow:0 12px 26px -18px rgba(197,160,75,.6)}' +
+      'body.px-on #modal-cart .js-cart-item img,body.px-on #modal-cart .cart-item img{border-radius:10px!important;border:1px solid rgba(182,154,106,.45)!important;background:var(--cd)}' +
+      'body.px-on #modal-cart .js-cart-item *,body.px-on #modal-cart .cart-item *{color:var(--ink)}body.px-on #modal-cart .js-cart-item small,body.px-on #modal-cart .cart-item small{color:var(--soft)!important}' +
+      'body.px-on #modal-cart .js-cart-item .js-cart-item-name,body.px-on #modal-cart .cart-item-name{font:500 19px/1.1 ' + D + '!important;color:var(--ink)!important}' +
+      'body.px-on #modal-cart .js-cart-quantity-btn,body.px-on #modal-cart .form-quantity button,body.px-on #modal-cart .js-cart-quantity-input{background:var(--cd)!important;color:var(--au)!important;border-color:rgba(197,160,75,.45)!important}' +
+      'body.px-on #modal-cart .js-cart-subtotal,body.px-on #modal-cart .js-ajax-cart-total,body.px-on #modal-cart .js-cart-total{color:var(--au)!important;font-weight:700!important}' +
+      'body.px-on #modal-cart .js-ajax-cart-submit,body.px-on #modal-cart .btn-primary,body.px-on #modal-cart [type=submit]{height:56px!important;border:0!important;border-radius:12px!important;background:linear-gradient(180deg,#E2C46E,#C5A04B 52%,#A9852F)!important;color:#171717!important;font:700 17px ' + B + '!important;box-shadow:inset 0 1px 0 rgba(255,244,205,.55),0 10px 28px -10px rgba(197,160,75,.8)!important}' +
+      'body.px-on #modal-cart .modal-footer,body.px-on #modal-cart .js-cart-footer{background:rgba(23,23,23,.88)!important;border-top:1px solid rgba(182,154,106,.3)!important}' +
+      'body.px-on #modal-cart a:not(.btn){color:var(--au)!important}' +
       // ---------- Barra del carrito ----------
       '.px-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:999;height:54px;border:0;border-radius:14px;background:var(--au);color:#171717;font:700 16px ' + B + ';box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .3s ease;max-width:520px;margin:0 auto}' +
       '.px-bar.on{transform:none}' +
@@ -5663,6 +5690,7 @@
       }
       return '';
     };
+    var relacionados = null;
     // ---------- Ficha del perfume ----------
     if (LS.template === 'product') {
       var FP = P.ficha || {};
@@ -5731,6 +5759,104 @@
         ancB.insertAdjacentHTML('afterend', (CF.length ? '<div class="px-cf" style="--n:' + CF.length + '">' + CF.map(function (c) { return '<div><i>' + (iconos[c.icono] || iconos.caja) + '</i><b>' + hEsc(c.titulo) + '</b>' + (c.texto ? '<small>' + hEsc(c.texto) + '</small>' : '') + '</div>'; }).join('') + '</div>' : '') +
           (waN ? '<a class="px-wa" href="https://wa.me/' + waN + '?text=' + encodeURIComponent('Hola! Tengo una consulta por ' + nombreP) + '" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>' + hEsc(FP.whatsappTexto || '¿Dudas? Te asesoramos por WhatsApp') + '</a>' : ''));
       }
+      // Galería propia: las fotos que la tienda tiene cargadas + el video del perfume (config ficha.medios), dentro del marco dorado
+      var imgBox = document.querySelector('[data-store^="product-image"]');
+      var gImg = [], gVis = {};
+      var clave = function (u) { return u.replace(/^https?:/, '').replace(/-\d+-\d+(\.\w+)$/, '$1').replace(/\?.*$/, ''); };
+      if (imgBox) [].forEach.call(imgBox.querySelectorAll('img'), function (im) {
+        var ss = im.getAttribute('data-srcset') || im.getAttribute('srcset') || '';
+        var u = ss ? ss.split(',').pop().trim().split(' ')[0] : (im.getAttribute('data-src') || im.getAttribute('src') || '');
+        if (!u || /data:image|empty-placeholder/.test(u)) return;
+        u = u.replace(/^\/\//, 'https://');
+        if (gVis[clave(u)]) return; gVis[clave(u)] = 1; gImg.push(u);
+      });
+      var nmLow = nombreP.toLowerCase();
+      var MD = (FP.medios || []).filter(function (m) { return (m.claves || []).some(function (k) { return nmLow.indexOf(String(k).toLowerCase()) > -1; }); })[0] || {};
+      (MD.fotos || []).forEach(function (u) { if (!gVis[clave(u)]) { gVis[clave(u)] = 1; gImg.push(u); } });
+      var SL = gImg.map(function (u) { return { v: 0, u: u }; });
+      if (MD.video) SL.splice(Math.min(1, SL.length), 0, { v: 1, u: MD.video, p: MD.poster || '' });
+      if (imgBox && SL.length && !document.querySelector('.px-gal')) {
+        hCss('nvx-px-gal',
+          '.px-gh>*:not(.px-gal){display:none!important}body.px-on .px-gh{padding:8px!important}' +
+          '.px-gal{font-family:' + B + '}' +
+          '.px-gal .st{position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid var(--ch);outline:1px solid rgba(197,160,75,.65);outline-offset:6px;background:var(--cd);animation:pxHalo 3.4s ease-in-out infinite;touch-action:pan-y}' +
+          '.px-gal .st::after{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(255,248,220,0),rgba(255,248,220,.14),rgba(255,248,220,0));animation:pxGl 5.5s ease-in-out infinite}' +
+          '.px-gal .tr{display:flex;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1)}' +
+          '.px-gal .sl{flex:0 0 100%;height:100%;position:relative}.px-gal .sl img,.px-gal .sl video{width:100%;height:100%;object-fit:cover;display:block;background:var(--cd)}' +
+          '.px-gal .ct{position:absolute;z-index:4;right:12px;bottom:12px;padding:5px 11px;border-radius:999px;background:rgba(23,23,23,.55);border:1px solid rgba(197,160,75,.4);color:var(--br);font-size:13px;font-weight:600;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}' +
+          '.px-gal .vb{position:absolute;z-index:4;left:12px;top:12px;padding:6px 12px;border-radius:999px;background:rgba(23,23,23,.55);border:1px solid rgba(197,160,75,.45);color:var(--au);font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:0;transition:opacity .3s}.px-gal .st.vid .vb{opacity:1}' +
+          '.px-gal .snd{position:absolute;z-index:4;left:12px;bottom:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(197,160,75,.5);background:rgba(23,23,23,.55);color:var(--au);display:none;place-items:center;padding:0}.px-gal .st.vid .snd{display:grid}' +
+          '.px-gal .ar{position:absolute;z-index:4;top:calc(50% - 20px);width:40px;height:40px;border-radius:50%;border:1px solid rgba(197,160,75,.45);color:var(--au);background:rgba(23,23,23,.35);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:grid;place-items:center;padding:0;font-size:26px;line-height:1}.px-gal .ar.p{left:10px}.px-gal .ar.n{right:10px}' +
+          '.px-gal .th{display:flex;gap:8px;margin:18px 0 0;overflow-x:auto;scrollbar-width:none;padding:2px}.px-gal .th::-webkit-scrollbar{display:none}' +
+          '.px-gal .th button{position:relative;flex:none;width:62px;height:62px;padding:0;border-radius:10px;overflow:hidden;border:1px solid var(--ln);background:var(--cd);opacity:.55;transition:opacity .25s,border-color .25s,box-shadow .25s}' +
+          '.px-gal .th button.on{opacity:1;border-color:var(--au);box-shadow:0 0 14px rgba(197,160,75,.55)}.px-gal .th img{width:100%;height:100%;object-fit:cover;display:block}' +
+          '.px-gal .th i{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.25);font-style:normal}'
+        );
+        var ply = '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>';
+        var sOff = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="m17 9 4 6m0-6-4 6"/></svg>';
+        var sOn = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 8.5a5 5 0 0 1 0 7M19.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+        var g = document.createElement('div'); g.className = 'px px-gal';
+        g.innerHTML = '<div class="st"><div class="tr">' + SL.map(function (x, i) {
+            return '<div class="sl">' + (x.v ? '<video src="' + hEsc(x.u) + '"' + (x.p ? ' poster="' + hEsc(x.p) + '"' : '') + ' muted playsinline loop preload="metadata"></video>' : '<img src="' + hEsc(x.u) + '" alt="' + hEsc(nombreP) + '"' + (i ? ' loading="lazy"' : '') + '>') + '</div>';
+          }).join('') + '</div>' +
+          (MD.video ? '<span class="vb">Video</span><button type="button" class="snd" aria-label="Sonido">' + sOff + '</button>' : '') +
+          (SL.length > 1 ? '<button type="button" class="ar p" aria-label="Anterior">‹</button><button type="button" class="ar n" aria-label="Siguiente">›</button><span class="ct">1 / ' + SL.length + '</span>' : '') + '</div>' +
+          (SL.length > 1 ? '<div class="th">' + SL.map(function (x, i) { return '<button type="button" data-i="' + i + '"' + (i ? '' : ' class="on"') + '><img src="' + hEsc(x.v ? (x.p || gImg[0] || '') : x.u) + '" alt="">' + (x.v ? '<i>' + ply + '</i>' : '') + '</button>'; }).join('') + '</div>' : '');
+        imgBox.appendChild(g); imgBox.classList.add('px-gh');
+        var gst = g.querySelector('.st'), gtr = g.querySelector('.tr'), gi = 0, sonido = false;
+        var vids = [].slice.call(g.querySelectorAll('video'));
+        var ir2 = function (n) {
+          gi = (n + SL.length) % SL.length;
+          gtr.style.transform = 'translateX(' + (-100 * gi) + '%)';
+          var ct = g.querySelector('.ct'); if (ct) ct.textContent = (gi + 1) + ' / ' + SL.length;
+          [].forEach.call(g.querySelectorAll('.th button'), function (b, i) { b.classList.toggle('on', i === gi); if (i === gi && b.scrollIntoView) b.parentNode.scrollTo({ left: b.offsetLeft - 60, behavior: 'smooth' }); });
+          var es = SL[gi].v; gst.classList.toggle('vid', !!es);
+          vids.forEach(function (v) { if (es && v === gtr.children[gi].querySelector('video')) { v.muted = !sonido; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); } else v.pause(); });
+        };
+        g.addEventListener('click', function (e) {
+          var t = e.target.closest('button'); if (!t) return;
+          if (t.classList.contains('p')) ir2(gi - 1); else if (t.classList.contains('n')) ir2(gi + 1);
+          else if (t.classList.contains('snd')) { sonido = !sonido; t.innerHTML = sonido ? sOn : sOff; vids.forEach(function (v) { v.muted = !sonido; }); }
+          else if (t.hasAttribute('data-i')) ir2(+t.getAttribute('data-i'));
+        });
+        var x0 = null;
+        gst.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        gst.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) ir2(gi + (dx < 0 ? 1 : -1)); }, { passive: true });
+        window.pxGal = ir2;
+      }
+      // Barra de compra abajo cuando el botón queda fuera de la pantalla (toca el botón real de la tienda)
+      if (bb && !document.querySelector('.px-sb2') && 'IntersectionObserver' in window) {
+        hCss('nvx-px-sb2', '.px-sb2{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:998;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:16px;background:rgba(23,23,23,.92);border:1px solid rgba(197,160,75,.45);box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 22px rgba(197,160,75,.15);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transform:translateY(160%);transition:transform .35s cubic-bezier(.2,.7,.2,1);max-width:540px;margin:0 auto;font-family:' + B + '}' +
+          '.px-sb2.on{transform:none}.px-sb2 img{width:42px;height:42px;border-radius:9px;object-fit:cover;border:1px solid rgba(182,154,106,.5)}.px-sb2 b{flex:1;min-width:0;font:500 17px/1.1 ' + D + ';color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+          '.px-sb2 button{flex:none;height:46px;padding:0 18px;border:0;border-radius:12px;color:#171717;font:700 15px ' + B + '}');
+        var sb2 = document.createElement('div'); sb2.className = 'px px-sb2';
+        sb2.innerHTML = (gImg[0] ? '<img src="' + hEsc(gImg[0]) + '" alt="">' : '') + '<b>' + hEsc(nombreP.replace(/\s*\d{2,3}\s?ml\b/i, '')) + '</b><button type="button">' + hEsc(FP.botonBarra || 'Agregar al carrito') + '</button>';
+        document.body.appendChild(sb2);
+        var btnReal = bb.querySelector ? (bb.querySelector('.js-addtocart') || bb) : bb;
+        sb2.querySelector('button').addEventListener('click', function () { btnReal.click(); });
+        var fuera = false;
+        new IntersectionObserver(function (es) { fuera = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; sb2.classList.toggle('on', fuera && !bar.classList.contains('on')); }).observe(bb);
+        setInterval(function () { sb2.classList.toggle('on', fuera && !bar.classList.contains('on')); }, 500);
+      }
+      // Otros perfumes de la tienda (misma marca primero): se arma con el catálogo real, abajo de la descripción
+      relacionados = function () {
+        var CTr = P.catalogo || {};
+        traer(CTr.url || '/productos/', 40).then(function (lst) {
+          var aca = location.pathname.replace(/\/$/, '');
+          lst = lst.filter(function (p) { return p.url.replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '') !== aca && !p.sin; });
+          lst.sort(function (a, b) { return (b.marca === mrc) - (a.marca === mrc); });
+          lst = lst.slice(0, 8);
+          if (!lst.length || document.querySelector('.px-rel')) return;
+          hCss('nvx-px-rel', '.px-rel{margin:30px -18px 10px;padding:0 0 6px;font-family:' + B + '}.px-rel h2{margin:0 18px!important;font:500 30px/1.1 ' + D + '!important;color:var(--ink)!important;text-align:left!important}.px-rel .px-dv{margin:8px 18px 16px;max-width:none;width:60%}' +
+            '.px-rel .rw{display:grid;grid-auto-flow:column;grid-auto-columns:46%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 18px 4px}.px-rel .rw::-webkit-scrollbar{display:none}.px-rel .px-c{scroll-snap-align:start}');
+          var sec = document.createElement('section'); sec.className = 'px px-rel';
+          sec.innerHTML = '<h2>' + hEsc(FP.relacionados || 'Te puede interesar') + '</h2><div class="px-dv"><i></i></div><div class="rw">' + lst.map(function (p) {
+            return '<a class="px-c" href="' + hEsc(p.url) + '"><div class="a"><img src="' + hEsc(p.foto) + '" alt="' + hEsc(p.nombre) + '" loading="lazy"></div><div class="t">' + (p.marca ? '<small>' + hEsc(p.marca) + '</small>' : '') + '<h3>' + hEsc(p.nombre) + '</h3>' + precioHtml(p) + '<span class="bt">' + hEsc(CTr.botonTarjeta || 'Ver') + '</span></div></a>';
+          }).join('') + '</div>';
+          var ref = document.querySelector('.px-fd') || dsc || root;
+          if (ref) (ref.closest('[data-store^="product-description"]') || ref).insertAdjacentElement('afterend', sec);
+        });
+      };
       // Descripción: se lee la de la tienda y se arma por bloques (acordes, notas, ficha y texto). Nada inventado.
       var dsc = document.querySelector('[data-store^="product-description"] .user-content, [data-store^="product-description"], .product-description, .js-product-description');
       if (dsc && !document.querySelector('.px-fd') && dsc.textContent.trim().length > 20) {
@@ -5772,7 +5898,6 @@
       }
     }
 
-    if (!esHome) return;
 
     // ---------- Productos reales de la tienda ----------
     var leer = function (doc) {
@@ -5811,6 +5936,9 @@
       return cls === 'd' ? '<div class="px-pr"><b>' + hMoney(p.precio) + '</b>' + (p.antes ? '<s>' + hMoney(p.antes) + '</s>' + (off > 0 ? '<em>−' + off + ' %</em>' : '') : '') + '</div>'
         : '<div class="pp">' + hMoney(p.precio) + (p.antes ? '<s>' + hMoney(p.antes) + '</s>' : '') + '</div>';
     };
+
+    if (relacionados) relacionados();
+    if (!esHome) return;
 
     // ---------- Portada ----------
     var fotos = (P.fotos || []).slice(0, 4), N = P.franjas || 7;

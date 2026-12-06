@@ -63,7 +63,66 @@
           "texto": "Llega en su caja"
         }
       ],
-      "whatsappTexto": "¿Dudas? Te asesoramos por WhatsApp"
+      "whatsappTexto": "¿Dudas? Te asesoramos por WhatsApp",
+      "medios": [
+        {
+          "claves": [
+            "mandarin sky"
+          ],
+          "video": "https://nevux.ar/clientes/perfumez/mandarin-sky/video.mp4",
+          "poster": "https://nevux.ar/clientes/perfumez/mandarin-sky/video-poster.jpg"
+        },
+        {
+          "claves": [
+            "pink pop"
+          ],
+          "video": "https://nevux.ar/clientes/perfumez/pink-pop/video.mp4",
+          "poster": "https://nevux.ar/clientes/perfumez/pink-pop/video-poster.jpg"
+        },
+        {
+          "claves": [
+            "spectra"
+          ],
+          "video": "https://nevux.ar/clientes/perfumez/spectra/video.mp4",
+          "poster": "https://nevux.ar/clientes/perfumez/spectra/video-poster.jpg"
+        },
+        {
+          "claves": [
+            "untold"
+          ],
+          "video": "https://nevux.ar/clientes/perfumez/untold/video.mp4",
+          "poster": "https://nevux.ar/clientes/perfumez/untold/video-poster.jpg"
+        },
+        {
+          "claves": [
+            "urban elixir"
+          ],
+          "video": "https://nevux.ar/clientes/perfumez/urban-elixir/video.mp4",
+          "poster": "https://nevux.ar/clientes/perfumez/urban-elixir/video-poster.jpg"
+        },
+        {
+          "claves": [
+            "9pm rebel",
+            "9 pm rebel"
+          ],
+          "video": "https://nevux.ar/clientes/perfumez/9pm-rebel/video.mp4",
+          "poster": "https://nevux.ar/clientes/perfumez/9pm-rebel/video-poster.jpg"
+        },
+        {
+          "claves": [
+            "khamrah qahwa"
+          ],
+          "video": "https://nevux.ar/clientes/perfumez/khamrah-qahwa/video.mp4",
+          "poster": "https://nevux.ar/clientes/perfumez/khamrah-qahwa/video-poster.jpg"
+        },
+        {
+          "claves": [
+            "sublime"
+          ],
+          "video": "https://nevux.ar/clientes/perfumez/badee-sublime/video.mp4",
+          "poster": "https://nevux.ar/clientes/perfumez/badee-sublime/video-poster.jpg"
+        }
+      ]
     }
   }
 }
