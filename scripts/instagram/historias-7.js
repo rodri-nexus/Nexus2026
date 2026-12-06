@@ -14,5 +14,17 @@ module.exports = {
       pie: "🎄 Constancia" },
     { ...N, archivo: "1207-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
       titulo: '¿Motivado <span class="oro">o constante</span>?', img: "capturas/reel-constante.jpg", pie: "Comentá TIENDA 👇" },
+
+    // Mar 8 · carrusel: 6 cosas que aprendí rediseñando tiendas
+    { ...N, archivo: "1208-1", tipo: "portada", eyebrow: "Pregunta rápida 🎄",
+      titulo: '¿Qué aprendiste <span class="oro">de tu tienda</span> este año?',
+      sub: "Contame en la caja de preguntas 👇 A las 19:30 te cuento lo que aprendí yo." },
+    { ...N, archivo: "1208-2", tipo: "punto", num: "LO QUE APRENDÍ",
+      titulo: 'Lo que no tenés, <span class="oro">no se muestra</span>',
+      texto: "Reseñas inventadas, “el más vendido”, “quedan 2” eterno…<br><br>El cliente se da cuenta. <b>La confianza se pierde una sola vez.</b>",
+      pie: "🎄 Confianza" },
+    { ...N, archivo: "1208-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
+      titulo: '6 cosas que aprendí <span class="oro">rediseñando tiendas</span>',
+      texto: "Lecciones reales de este año, para arrancar el 2027 📌", boton: "Miralo en el perfil", pie: "Comentá TIENDA 👇" },
   ],
 };
