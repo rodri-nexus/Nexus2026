@@ -1,0 +1,14 @@
+# Material de Perfumez para la ficha de cada perfume
+
+Carpeta: `public/clientes/perfumez/<perfume>/` (foto-N.jpg, video.mp4 web 540 px con sonido, video-poster.jpg). Foto de catálogo: `p-<perfume>.jpg`.
+
+| Perfume | Carpeta | Fotos | Video | Datos que mandó |
+|---|---|---|---|---|
+| Armaf Odyssey Mandarin Sky | mandarin-sky | 3 (la 1/4 no llegó) | reseña 32 s (muestra el JPG Scandal como comparación) | — |
+| Armaf Odyssey Pink Pop | pink-pop | 3 (la 3 tiene el sello de otra tienda: "Palacio del Sultán") | 14 s | Nombre del video: "fragancia femenina de la familia olfativa Floral Frutal Gourmand lanzada en 2026. Es muy popular en la perfumería árabe por…" |
+| Armaf Odyssey Spectra | | | | |
+| Armaf Club de Nuit Untold | | | | |
+| Armaf Club de Nuit Urban Elixir | | | | |
+| Afnan 9PM Rebel | | | | |
+| Lattafa Khamrah Qahwa | | | | |
+| Lattafa Badee Al Oud Sublime | | | | |
