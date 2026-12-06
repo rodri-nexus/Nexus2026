@@ -7,12 +7,11 @@
 import { useEffect, useState } from "react";
 import { MotionConfig, motion } from "framer-motion";
 import { ArrowRight, Check, Store, Globe, Sparkles, Wrench, Search, MessageCircle, X, Crown, RotateCw } from "lucide-react";
-import { Glow, Reveal, Tilt } from "@/app/components/landing/fx";
+import { Glow, LazyVideo, Reveal, Tilt } from "@/app/components/landing/fx";
 import { PLANES, precioTexto } from "@/lib/planes";
 import { trackWhatsApp } from "@/app/components/landing/cta";
 import { BotonWA, Cabecera, Celular, PieGeneral, Titulo, WA_GENERAL, WA_TIENDA, WA_WEB, PLANES_WEB, waLink } from "./comun";
 import PlanesFlip from "./PlanesFlip";
-import Carrusel from "./Carrusel";
 import Escena from "@/app/components/navidad/Escena";
 import { CuentaNavidad, FIN_NAVIDAD, Nieve, Regalo } from "@/app/components/navidad/piezas";
 
@@ -49,10 +48,15 @@ const CASOS_TIENDAS: Caso[] = [
   { id: "perfumez", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Perfumez · Perfumes árabes", texto: "Negro y dorado sobre mármol, portada animada, ficha con fotos y video de cada perfume, notas olfativas y carrito.", video: "/casos/perfumez/recorrido.mp4", poster: "/casos/perfumez/recorrido.jpg" },
 ];
 
+// Trabajo en la grilla: celular chico con el recorrido y, abajo, la etiqueta, el nombre, qué se hizo y el link
 function CasoCel({ caso, delay }: { caso: Caso; delay: number }) {
   return (
     <Reveal delay={delay}>
-      <Celular src={caso.video} poster={caso.poster} titulo={`Recorrido de ${caso.nombre}`} />
+      <div className="relative w-full rounded-[1.7rem] bg-[#0c0d10] p-[5px] ring-1 ring-white/15 shadow-[0_24px_50px_-18px_rgba(0,0,0,.95)]">
+        <div className="relative overflow-hidden rounded-[1.4rem] bg-black" style={{ aspectRatio: "390 / 844" }}>
+          <LazyVideo src={caso.video} poster={caso.poster} label={`Recorrido de ${caso.nombre}`} className="absolute inset-0 h-full w-full object-cover object-top" />
+        </div>
+      </div>
       <div className="mt-5 text-center">
         <span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">{caso.etiqueta}</span>
         <p className="mt-1 text-lg font-bold">{caso.nombre}</p>
@@ -66,13 +70,22 @@ function CasoCel({ caso, delay }: { caso: Caso; delay: number }) {
 function Proximo({ texto, detalle, origen }: { texto: string; detalle: string; origen: string }) {
   return (
     <Reveal delay={0.16}>
-      <div className="mx-auto flex h-full min-h-[420px] w-full max-w-[280px] flex-col items-center justify-center rounded-[2.4rem] border border-dashed border-emerald-300/30 bg-emerald-300/[0.03] p-8 text-center">
-        <span className="grid h-14 w-14 place-items-center rounded-2xl bg-emerald-400/15 text-2xl text-emerald-300">+</span>
-        <p className="mt-5 text-lg font-extrabold">{texto}</p>
-        <p className="mt-2 text-sm text-neutral-400">{detalle}</p>
-        <div className="mt-6"><BotonWA href={WA_GENERAL} origen={origen}>Quiero la mía</BotonWA></div>
+      <div className="flex w-full flex-col items-center justify-center rounded-[1.7rem] border border-dashed border-emerald-300/30 bg-emerald-300/[0.03] p-4 text-center" style={{ aspectRatio: "390 / 844" }}>
+        <span className="grid h-11 w-11 place-items-center rounded-2xl bg-emerald-400/15 text-xl text-emerald-300">+</span>
+        <p className="mt-4 text-[15px] font-extrabold leading-tight sm:text-lg">{texto}</p>
+        <p className="mt-2 text-[12.5px] leading-snug text-neutral-400 sm:text-sm">{detalle}</p>
+        <div className="mt-5 [&_a]:px-4 [&_a]:py-2.5 [&_a]:text-[13px]"><BotonWA href={WA_GENERAL} origen={origen}>Quiero la mía</BotonWA></div>
       </div>
     </Reveal>
+  );
+}
+
+// Dos columnas escalonadas en el celular (cuatro en computadora): la segunda columna arranca más abajo
+function Grilla({ children, etiqueta }: { children: React.ReactNode; etiqueta: string }) {
+  return (
+    <div role="list" aria-label={etiqueta} className="grid grid-cols-2 gap-x-4 gap-y-7 pb-10 sm:gap-x-6 lg:grid-cols-4 [&>*:nth-child(even)]:mt-12">
+      {children}
+    </div>
   );
 }
 
@@ -188,10 +201,10 @@ export default function Inicio() {
                 </div>
                 <a href="/sitios-web" className="shrink-0 text-sm font-bold text-emerald-300 hover:text-emerald-200">Ver el servicio →</a>
               </div>
-              <Carrusel etiqueta="Páginas web">
+              <Grilla etiqueta="Páginas web">
                 {CASOS_WEB.map((c, i) => <CasoCel key={c.id} caso={c} delay={i * 0.08} />)}
                 <Proximo texto="Tu página puede ser la próxima" detalle="Con tu marca, tus fotos y tus videos. Te armo una muestra sin cargo." origen="casos-web-proximo" />
-              </Carrusel>
+              </Grilla>
             </div>
 
             {/* Rediseños de tiendas */}
@@ -203,10 +216,10 @@ export default function Inicio() {
                 </div>
                 <a href="/tiendanube" className="shrink-0 text-sm font-bold text-emerald-300 hover:text-emerald-200">Ver el servicio →</a>
               </div>
-              <Carrusel etiqueta="Rediseños de tiendas">
+              <Grilla etiqueta="Rediseños de tiendas">
                 {CASOS_TIENDAS.map((c, i) => <CasoCel key={c.id} caso={c} delay={i * 0.08} />)}
                 <Proximo texto="Tu tienda puede ser la próxima" detalle="Pasame el link de tu Tiendanube y te muestro cómo quedaría." origen="casos-tiendas-proximo" />
-              </Carrusel>
+              </Grilla>
             </div>
           </div>
         </section>
