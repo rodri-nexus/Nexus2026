@@ -1,0 +1,58 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Montserrat Black,84,&H00FFFFFF,&H00FFFFFF,&H00180D07,&H64000000,0,0,0,0,100,100,0,0,1,9,3,8,60,60,405,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.07,0:00:01.53,Sub,,0,0,0,,MENTIRAS PIADOSAS DE
+Dialogue: 0,0:00:01.53,0:00:02.93,Sub,,0,0,0,,LAS TIENDAS ONLINE
+Dialogue: 0,0:00:02.93,0:00:03.84,Sub,,0,0,0,,LAS QUE TODOS
+Dialogue: 0,0:00:03.84,0:00:04.99,Sub,,0,0,0,,DIJIMOS ALGUNA VEZ
+Dialogue: 0,0:00:05.24,0:00:06.90,Sub,,0,0,0,,¡ÚLTIMAS UNIDADES!
+Dialogue: 0,0:00:06.98,0:00:08.42,Sub,,0,0,0,,HACE TRES MESES
+Dialogue: 0,0:00:08.50,0:00:09.82,Sub,,0,0,0,,ENVÍO EN VEINTICUATRO
+Dialogue: 0,0:00:09.82,0:00:10.63,Sub,,0,0,0,,HORAS
+Dialogue: 0,0:00:10.63,0:00:11.25,Sub,,0,0,0,,SI EL CORREO
+Dialogue: 0,0:00:11.25,0:00:12.31,Sub,,0,0,0,,QUIERE
+Dialogue: 0,0:00:12.39,0:00:13.10,Sub,,0,0,0,,MÁS DE MIL
+Dialogue: 0,0:00:13.10,0:00:14.84,Sub,,0,0,0,,CLIENTES FELICES
+Dialogue: 0,0:00:14.89,0:00:15.62,Sub,,0,0,0,,MI VIEJA Y
+Dialogue: 0,0:00:15.62,0:00:16.74,Sub,,0,0,0,,MI TÍA
+Dialogue: 0,0:00:16.82,0:00:18.85,Sub,,0,0,0,,RESPONDEMOS AL INSTANTE
+Dialogue: 0,0:00:18.89,0:00:19.30,Sub,,0,0,0,,A LOS TRES
+Dialogue: 0,0:00:19.30,0:00:20.28,Sub,,0,0,0,,DÍAS
+Dialogue: 0,0:00:20.45,0:00:21.49,Sub,,0,0,0,,PRECIO ESPECIAL POR
+Dialogue: 0,0:00:21.49,0:00:22.28,Sub,,0,0,0,,HOY
+Dialogue: 0,0:00:22.28,0:00:22.92,Sub,,0,0,0,,ES EL MISMO
+Dialogue: 0,0:00:22.92,0:00:24.20,Sub,,0,0,0,,DESDE MARZO
+Dialogue: 0,0:00:24.20,0:00:25.52,Sub,,0,0,0,,PRODUCTO DE EXCELENTE
+Dialogue: 0,0:00:25.52,0:00:26.72,Sub,,0,0,0,,CALIDAD
+Dialogue: 0,0:00:26.72,0:00:27.28,Sub,,0,0,0,,NO SABÍA QUÉ
+Dialogue: 0,0:00:27.28,0:00:28.34,Sub,,0,0,0,,MÁS PONER
+Dialogue: 0,0:00:28.46,0:00:28.91,Sub,,0,0,0,,CONSULTÁ PRECIO POR
+Dialogue: 0,0:00:28.91,0:00:29.26,Sub,,0,0,0,,PRIVADO
+Dialogue: 0,0:00:29.26,0:00:31.00,Sub,,0,0,0,,NI YO ME
+Dialogue: 0,0:00:31.00,0:00:32.17,Sub,,0,0,0,,ACUERDO
+Dialogue: 0,0:00:32.28,0:00:33.29,Sub,,0,0,0,,NO SON MENTIRAS
+Dialogue: 0,0:00:33.29,0:00:34.02,Sub,,0,0,0,,SON ESTRATEGIAS DE
+Dialogue: 0,0:00:34.02,0:00:34.93,Sub,,0,0,0,,MARKETING
+Dialogue: 0,0:00:34.93,0:00:35.72,Sub,,0,0,0,,SPOILER
+Dialogue: 0,0:00:35.72,0:00:36.60,Sub,,0,0,0,,EL CLIENTE SE
+Dialogue: 0,0:00:36.60,0:00:37.47,Sub,,0,0,0,,DA CUENTA
+Dialogue: 0,0:00:37.47,0:00:38.37,Sub,,0,0,0,,LO QUE VENDE
+Dialogue: 0,0:00:38.37,0:00:39.60,Sub,,0,0,0,,ES LA VERDAD
+Dialogue: 0,0:00:39.60,0:00:41.09,Sub,,0,0,0,,BIEN MOSTRADA
+Dialogue: 0,0:00:41.09,0:00:42.09,Sub,,0,0,0,,STOCK REAL
+Dialogue: 0,0:00:42.09,0:00:44.41,Sub,,0,0,0,,PLAZOS REALES
+Dialogue: 0,0:00:44.41,0:00:45.10,Sub,,0,0,0,,EL PRECIO A
+Dialogue: 0,0:00:45.10,0:00:46.70,Sub,,0,0,0,,LA VISTA Y
+Dialogue: 0,0:00:46.70,0:00:47.05,Sub,,0,0,0,,LAS DUDAS RESPONDIDAS
+Dialogue: 0,0:00:47.05,0:00:48.50,Sub,,0,0,0,,COMENTÁ TIENDA
+Dialogue: 0,0:00:48.50,0:00:48.85,Sub,,0,0,0,,Y TE DIGO
+Dialogue: 0,0:00:48.85,0:00:49.20,Sub,,0,0,0,,QUÉ MOSTRAR EN
+Dialogue: 0,0:00:49.20,0:00:49.78,Sub,,0,0,0,,LA TUYA
