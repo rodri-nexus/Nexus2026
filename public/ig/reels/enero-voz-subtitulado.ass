@@ -1,0 +1,66 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Montserrat Black,84,&H00FFFFFF,&H00FFFFFF,&H00180D07,&H64000000,0,0,0,0,100,100,0,0,1,9,3,2,60,60,250,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.37,0:00:02.30,Sub,,0,0,0,,DOS EMPRENDEDORES QUIEREN
+Dialogue: 0,0:00:02.30,0:00:02.89,Sub,,0,0,0,,QUE SU TIENDA
+Dialogue: 0,0:00:02.89,0:00:03.28,Sub,,0,0,0,,VENDA EN EL
+Dialogue: 0,0:00:03.28,0:00:04.28,Sub,,0,0,0,,AÑO NUEVO
+Dialogue: 0,0:00:04.28,0:00:05.42,Sub,,0,0,0,,EL PRIMERO DICE
+Dialogue: 0,0:00:05.42,0:00:05.79,Sub,,0,0,0,,EL UNO DE
+Dialogue: 0,0:00:05.79,0:00:06.94,Sub,,0,0,0,,ENERO ARRANCO
+Dialogue: 0,0:00:06.94,0:00:07.36,Sub,,0,0,0,,Y SE QUEDA
+Dialogue: 0,0:00:07.36,0:00:08.77,Sub,,0,0,0,,MIRANDO EL CELULAR
+Dialogue: 0,0:00:08.77,0:00:09.30,Sub,,0,0,0,,EL SEGUNDO ARRANCA
+Dialogue: 0,0:00:09.30,0:00:09.72,Sub,,0,0,0,,HOY
+Dialogue: 0,0:00:09.72,0:00:10.97,Sub,,0,0,0,,CATORCE DE DICIEMBRE
+Dialogue: 0,0:00:10.99,0:00:12.29,Sub,,0,0,0,,UN POST
+Dialogue: 0,0:00:13.74,0:00:14.67,Sub,,0,0,0,,UNA FICHA MEJOR
+Dialogue: 0,0:00:14.67,0:00:16.24,Sub,,0,0,0,,UNA RESPUESTA
+Dialogue: 0,0:00:16.24,0:00:17.47,Sub,,0,0,0,,PASAN LAS FIESTAS
+Dialogue: 0,0:00:17.47,0:00:18.42,Sub,,0,0,0,,UNO ESPERA
+Dialogue: 0,0:00:18.42,0:00:19.07,Sub,,0,0,0,,EL OTRO
+Dialogue: 0,0:00:19.07,0:00:19.51,Sub,,0,0,0,,TODOS LOS DÍAS
+Dialogue: 0,0:00:19.51,0:00:20.90,Sub,,0,0,0,,UN POCO
+Dialogue: 0,0:00:21.10,0:00:22.19,Sub,,0,0,0,,UNO DE ENERO
+Dialogue: 0,0:00:22.19,0:00:22.95,Sub,,0,0,0,,EL PRIMERO
+Dialogue: 0,0:00:22.95,0:00:23.89,Sub,,0,0,0,,RECIÉN EMPIEZA A
+Dialogue: 0,0:00:23.89,0:00:24.89,Sub,,0,0,0,,CAVAR
+Dialogue: 0,0:00:25.62,0:00:26.49,Sub,,0,0,0,,DESDE CERO
+Dialogue: 0,0:00:26.49,0:00:27.56,Sub,,0,0,0,,EL SEGUNDO YA
+Dialogue: 0,0:00:27.56,0:00:28.14,Sub,,0,0,0,,LLEVA TRES SEMANAS
+Dialogue: 0,0:00:28.14,0:00:28.86,Sub,,0,0,0,,Y SIGUE
+Dialogue: 0,0:00:28.86,0:00:29.77,Sub,,0,0,0,,SIN PARAR
+Dialogue: 0,0:00:29.89,0:00:30.65,Sub,,0,0,0,,TREINTA Y UNO
+Dialogue: 0,0:00:30.65,0:00:31.58,Sub,,0,0,0,,DE ENERO
+Dialogue: 0,0:00:31.58,0:00:32.39,Sub,,0,0,0,,LLEGA
+Dialogue: 0,0:00:32.39,0:00:33.24,Sub,,0,0,0,,PRIMERA VENTA
+Dialogue: 0,0:00:33.24,0:00:34.38,Sub,,0,0,0,,Y OTRA
+Dialogue: 0,0:00:34.38,0:00:35.49,Sub,,0,0,0,,Y OTRA
+Dialogue: 0,0:00:35.49,0:00:35.84,Sub,,0,0,0,,¿Y EL DE
+Dialogue: 0,0:00:35.84,0:00:36.47,Sub,,0,0,0,,ENERO?
+Dialogue: 0,0:00:36.47,0:00:36.84,Sub,,0,0,0,,VA POR LA
+Dialogue: 0,0:00:36.84,0:00:37.59,Sub,,0,0,0,,MITAD
+Dialogue: 0,0:00:37.59,0:00:38.47,Sub,,0,0,0,,LE FALTA TODO
+Dialogue: 0,0:00:38.47,0:00:38.82,Sub,,0,0,0,,LO QUE EL
+Dialogue: 0,0:00:38.82,0:00:39.17,Sub,,0,0,0,,OTRO HIZO EN
+Dialogue: 0,0:00:39.17,0:00:40.03,Sub,,0,0,0,,DICIEMBRE
+Dialogue: 0,0:00:40.59,0:00:41.10,Sub,,0,0,0,,NO ESPERES A
+Dialogue: 0,0:00:41.10,0:00:41.70,Sub,,0,0,0,,ENERO
+Dialogue: 0,0:00:41.70,0:00:42.41,Sub,,0,0,0,,ARRANCÁ HOY
+Dialogue: 0,0:00:42.41,0:00:43.79,Sub,,0,0,0,,LO QUE HAGAS
+Dialogue: 0,0:00:43.79,0:00:44.26,Sub,,0,0,0,,HOY
+Dialogue: 0,0:00:44.26,0:00:45.18,Sub,,0,0,0,,EN ENERO YA
+Dialogue: 0,0:00:45.18,0:00:46.34,Sub,,0,0,0,,SE NOTA
+Dialogue: 0,0:00:46.34,0:00:47.07,Sub,,0,0,0,,¿QUERÉS ARRANCAR CON
+Dialogue: 0,0:00:47.07,0:00:47.93,Sub,,0,0,0,,TU TIENDA?
+Dialogue: 0,0:00:47.93,0:00:49.24,Sub,,0,0,0,,COMENTÁ TIENDA
+Dialogue: 0,0:00:49.24,0:00:49.60,Sub,,0,0,0,,Y TE DIGO
+Dialogue: 0,0:00:49.60,0:00:50.68,Sub,,0,0,0,,POR DÓNDE
