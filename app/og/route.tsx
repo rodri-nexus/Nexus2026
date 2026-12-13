@@ -2,7 +2,7 @@ import { readFile } from "fs/promises";
 import { join } from "path";
 import { ImageResponse } from "next/og";
 import { CLIENTES } from "@/lib/clientes";
-import { planDe, precioTexto, PLANES, PROMO, promoActiva, promoCliente } from "@/lib/planes";
+import { planDe, precioTexto, PLANES, PROMO, promoActiva, promoCliente, SITIO_WEB } from "@/lib/planes";
 
 // Imagen de vista previa (1200x630) que muestran WhatsApp, Instagram y Facebook al compartir un link de nevux.ar.
 // /og?v=suscripcion&c=<cliente> → "Activá Nevux en <tienda>" con el precio. Sin parámetros → imagen general de Nevux.
@@ -34,10 +34,11 @@ export async function GET(req: Request) {
   const suscripcion = q.get("v") === "suscripcion";
   const cliente = q.get("c") ? CLIENTES[q.get("c") as string] : undefined;
   const tienda = cliente?.nombre.replace(/\s*\(.*\)\s*$/, "");
-  const plan = planDe(q.get("plan") || undefined, cliente?.plan);
+  const sitio = cliente?.servicio === "sitio";
+  const plan = sitio ? SITIO_WEB : planDe(q.get("plan") || undefined, cliente?.plan);
 
   const etiqueta = suscripcion ? "SUSCRIPCIÓN MENSUAL" : "OPTIMIZACIÓN DE FICHAS PARA TIENDANUBE";
-  const titulo = suscripcion ? (tienda ? `Activá Nevux en ${tienda}` : "Activá Nevux en tu tienda") : "No te faltan visitas.";
+  const titulo = suscripcion ? (sitio ? `Tu página de ${tienda}` : tienda ? `Activá Nevux en ${tienda}` : "Activá Nevux en tu tienda") : "No te faltan visitas.";
   const destacado = suscripcion ? plan.nombre : "Te faltan ventas.";
 
   const navidad = suscripcion && ((!cliente && plan === PLANES.premium && promoActiva()) || promoCliente(cliente));
@@ -97,7 +98,7 @@ export async function GET(req: Request) {
             <div style={{ display: "flex", alignItems: "baseline", gap: 14 }}>
               {navidad && <div style={{ fontSize: 34, color: "#fda4af", textDecoration: "line-through" }}>{precioTexto(plan.precio)}</div>}
               <div style={{ fontSize: 58, fontWeight: 800 }}>{precioTexto(cliente?.cobro.tipo === "transferencia" ? cliente.cobro.precio : (!cliente && plan === PLANES.premium && promoActiva()) || promoCliente(cliente) ? PROMO.precio : plan.precio)}</div>
-              <div style={{ fontSize: 28, color: navidad ? "#fecdd3" : "#a1a1aa" }}>{navidad ? "/ mes · fijo para siempre" : "/ mes · Garantía de 7 días"}</div>
+              <div style={{ fontSize: 28, color: navidad ? "#fecdd3" : "#a1a1aa" }}>{navidad ? "/ mes · fijo para siempre" : sitio ? "/ mes" : "/ mes · Garantía de 7 días"}</div>
             </div>
           ) : (
             <div style={{ fontSize: 30, color: "#a1a1aa" }}>Packs, urgencia, envío y botón de compra fijo. Sin apps.</div>

@@ -50,6 +50,25 @@ export const PLANES: Record<"basico" | "premium", Plan> = {
   },
 };
 
+// Plan de sitio web (clientes con servicio: "sitio" en lib/clientes.ts). Mismo texto que el Premium de nevux.ar/sitios-web (PLANES_WEB en app/components/inicio/comun.tsx)
+export const SITIO_WEB: Plan = {
+  nombre: "Sitio web Premium",
+  nombreMp: "",
+  precio: 47900,
+  link: "",
+  bajada: "La experiencia completa: video, tu equipo uno por uno y pedidos o turnos que te llegan armados a tu WhatsApp.",
+  incluye: [
+    "Portada con video de tu marca",
+    "Ficha de cada persona del equipo, con sus videos y horarios",
+    "Pedidos o turnos que te llegan armados a tu WhatsApp",
+    "Secciones de novedades, promos y sorteos",
+    "Efectos y animaciones premium",
+    "Preparada para Google y ayuda con tu perfil de Google Maps",
+    "Cambios cuando quieras, sin límite",
+    "Velocidad, actualizaciones y copia de seguridad",
+  ],
+};
+
 // Promo de Navidad 2026 (pedido de Rodrigo, 01/12): el Premium baja de $69.900 a $54.000 hasta Nochebuena.
 // Quien se suscribe en ese plazo queda con $54.000 para siempre: su plan de Mercado Pago ("Nevux Premium · Precio Navidad")
 // se crea con ese monto y no cambia. Después de "hasta", todo vuelve solo al precio de lista.
