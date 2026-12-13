@@ -35,6 +35,8 @@ export type Cliente = {
   dominios: string[];
   // Plan de suscripción (lib/planes.ts). Sin plan = básico
   plan?: "basico" | "premium";
+  // "sitio": cliente de sitio web (no Tiendanube). Su página de pago muestra el plan Sitio web (SITIO_WEB en lib/planes.ts)
+  servicio?: "sitio";
   // Precio Navidad: paga $54.000 (PROMO en lib/planes.ts) si se suscribe antes de Nochebuena
   promo?: boolean;
   config: Record<string, unknown>;
@@ -1959,5 +1961,15 @@ export const CLIENTES: Record<string, Cliente> = {
         "logo": "https://nevux.ar/clientes/valmont/logo-dorado.png"
       }
     }
+  },
+  "power-gym": {
+    nombre: "Power Gym (Leila)",
+    activo: true,
+    // Sitio web powergym.net.ar (no es Tiendanube: no usa el script). Paga por transferencia al alias nevux.ar, $47.900 por mes.
+    // Link de pago: nevux.ar/pagar/power-gym. Primer mes cumplido el 13/12/2026.
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 47900, pagadoHasta: "2026-12-13", gracia: 3 },
+    dominios: [],
+    servicio: "sitio",
+    config: {}
   }
 };

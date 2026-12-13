@@ -4,7 +4,7 @@ import NevuxLogo from "@/app/components/landing/NevuxLogo";
 import { CLIENTES } from "@/lib/clientes";
 import BotonPago from "./BotonPago";
 import PagoTransferencia from "./PagoTransferencia";
-import { planDe, precioTexto, PLANES, PROMO, promoActiva, promoCliente } from "@/lib/planes";
+import { planDe, precioTexto, PLANES, PROMO, promoActiva, promoCliente, SITIO_WEB } from "@/lib/planes";
 import { CuentaPromo } from "@/app/components/PrecioPremium";
 
 export const dynamic = "force-dynamic";
@@ -18,13 +18,14 @@ const WHATSAPP = "5493434163999";
 export function generateMetadata({ searchParams }: { searchParams: { c?: string; plan?: string } }): Metadata {
   const c = searchParams.c && CLIENTES[searchParams.c] ? searchParams.c : undefined;
   const tienda = c ? CLIENTES[c].nombre.replace(/\s*\(.*\)\s*$/, "") : undefined;
-  const titulo = tienda ? `Activá Nevux en ${tienda}` : "Activá Nevux en tu tienda";
-  const plan = planDe(searchParams.plan, c ? CLIENTES[c].plan : undefined);
+  const sitio = !!c && CLIENTES[c].servicio === "sitio";
+  const titulo = sitio ? `Tu página de ${tienda}` : tienda ? `Activá Nevux en ${tienda}` : "Activá Nevux en tu tienda";
+  const plan = sitio ? SITIO_WEB : planDe(searchParams.plan, c ? CLIENTES[c].plan : undefined);
   const promo = (!c && plan === PLANES.premium && promoActiva()) || (!!c && promoCliente(CLIENTES[c]));
   const cobroT = c ? CLIENTES[c].cobro : undefined;
   const tr = cobroT?.tipo === "transferencia" ? cobroT : undefined;
   const descripcion = tr
-    ? `${plan.nombre} · ${precioTexto(tr.precio)} por mes, pagando por transferencia al alias ${tr.alias}. Garantía de 7 días.`
+    ? `${plan.nombre} · ${precioTexto(tr.precio)} por mes, pagando por transferencia al alias ${tr.alias}.${sitio ? "" : " Garantía de 7 días."}`
     : promo
     ? `${plan.nombre} · ${PROMO.nombre}: ${precioTexto(PROMO.precio)} por mes (antes ${precioTexto(plan.precio)}), fijo para siempre si te suscribís antes de Navidad. Cobro automático por Mercado Pago.`
     : `${plan.nombre} · ${precioTexto(plan.precio)} por mes con cobro automático por Mercado Pago. Cancelás cuando quieras. Garantía de 7 días.`;
@@ -56,7 +57,9 @@ const PASOS = [
 
 export default function SuscribirmePage({ searchParams }: { searchParams: { c?: string; plan?: string } }) {
   const cliente = searchParams.c ? CLIENTES[searchParams.c] : undefined;
-  const plan = planDe(searchParams.plan, cliente?.plan);
+  // Cliente de sitio web (no Tiendanube): plan Sitio web y textos de su página
+  const sitio = cliente?.servicio === "sitio";
+  const plan = sitio ? SITIO_WEB : planDe(searchParams.plan, cliente?.plan);
   // Cliente con plan propio: el botón pasa por /pagar/<id>/ir, que busca o crea su plan en Mercado Pago y redirige.
   // Así la página carga sin esperar a Mercado Pago (WhatsApp arma bien la vista previa).
   const link =
@@ -69,7 +72,13 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
   const precio = tr ? tr.precio : promo ? PROMO.precio : plan.precio;
   // El tachado solo cuando el precio que paga es menor al de lista
   const tachado = precio < plan.precio;
-  const pasos = tr
+  const pasos = tr && sitio
+    ? [
+        { ...PASOS[0], t: "Transferís", d: `Transferís ${precioTexto(tr.precio)} al alias ${tr.alias} y nos mandás el comprobante por WhatsApp. Se paga una vez por mes.` },
+        { icon: Wrench, t: "Confirmamos el pago", d: "Te avisamos por WhatsApp y tu página sigue activa un mes más." },
+        { icon: Rocket, t: "Seguimos mejorándola", d: "Pedime los cambios que quieras por WhatsApp: están incluidos en el mes." },
+      ]
+    : tr
     ? [{ ...PASOS[0], d: `Transferís ${precioTexto(tr.precio)} al alias ${tr.alias} y nos mandás el comprobante por WhatsApp. Se paga una vez por mes.` }, ...PASOS.slice(1)]
     : PASOS;
   const tienda = cliente?.nombre.replace(/\s*\(.*\)\s*$/, "");
@@ -123,9 +132,13 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
           </section>
         ) : (
           <>
-        <p className="text-xs font-bold text-[#e6c47a] uppercase tracking-[0.18em] mb-3">Suscripción mensual · Premium</p>
+        <p className="text-xs font-bold text-[#e6c47a] uppercase tracking-[0.18em] mb-3">{sitio ? "Mensualidad · Sitio web" : "Suscripción mensual · Premium"}</p>
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mb-3">
-            {tienda ? (
+            {sitio ? (
+              <>
+                Tu página de <span className="bg-gradient-to-r from-[#f6e2ae] via-[#dcb46a] to-[#b98a3e] bg-clip-text text-transparent">{tienda}</span>
+              </>
+            ) : tienda ? (
               <>
                 Activá Nevux en <span className="bg-gradient-to-r from-[#f6e2ae] via-[#dcb46a] to-[#b98a3e] bg-clip-text text-transparent">{tienda}</span>
               </>
@@ -186,20 +199,20 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
           )}
           <p className="text-[11px] text-neutral-500 text-center mt-3">
             {tr
-              ? "Apenas confirmamos la transferencia, tu tienda queda activa por un mes."
+              ? `Apenas confirmamos la transferencia, tu ${sitio ? "página" : "tienda"} queda activa por un mes.`
               : "Vas a ir a Mercado Pago para cargar tu tarjeta de forma segura. Nevux nunca ve los datos de tu tarjeta."}
           </p>
 
-          <div className="mt-6 pt-5 border-t border-white/5 flex items-start gap-3">
+          {!sitio && <div className="mt-6 pt-5 border-t border-white/5 flex items-start gap-3">
             <ShieldCheck className="w-6 h-6 text-[#e6c47a] shrink-0" />
             <p className="text-xs text-neutral-400 leading-relaxed">
               <b className="text-white">Garantía de 7 días.</b> Si en los primeros 7 días no te convence cómo quedó tu tienda, te devolvemos
               el 100% de lo que pagaste.
             </p>
-          </div>
+          </div>}
         </div>
 
-        <h2 className="text-xl font-extrabold mt-12 mb-5">Qué pasa después de suscribirte</h2>
+        <h2 className="text-xl font-extrabold mt-12 mb-5">{sitio ? "Cómo pagar" : "Qué pasa después de suscribirte"}</h2>
         <div className="space-y-3">
           {pasos.map((p, i) => (
             <div key={p.t} className="flex gap-4 bg-[#101114] border border-white/[0.07] rounded-2xl p-5">
