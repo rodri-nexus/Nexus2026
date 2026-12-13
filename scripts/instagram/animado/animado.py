@@ -141,6 +141,24 @@ GUIONES = {
       dict(id="verdad", voz="Lo que vende es la verdad, bien mostrada: stock real, plazos reales, el precio a la vista y las dudas respondidas."),
       dict(id="cierre", voz="Comentá tienda, y te digo qué mostrar en la tuya."),
     ]),
+  # Segunda parte de "constante" (el Reel con más alcance, 13/12): el que espera a enero vs. el que arranca hoy.
+  "enero": dict(
+    html="cava2.html", piezas=0,
+    portada=["El que espera a enero", "vs. el que arranca hoy"],
+    cierre=dict(palabra="TIENDA", resto="y te digo por dónde arrancar"),
+    claves=[],
+    escenas=[
+      dict(id="intro", voz="Dos emprendedores quieren que su tienda venda en el año nuevo."),
+      dict(id="enero", voz="El primero dice: el uno de enero arranco. Y se queda mirando el celular."),
+      dict(id="hoy", voz="El segundo arranca hoy, catorce de diciembre: un post, una ficha mejor, una respuesta."),
+      dict(id="fiestas", voz="Pasan las fiestas. Uno espera… el otro, todos los días un poco."),
+      dict(id="arranca", voz="Uno de enero: el primero, recién empieza a cavar. Desde cero."),
+      dict(id="sigue", voz="El segundo ya lleva tres semanas. Y sigue, sin parar."),
+      dict(id="llega", voz="Treinta y uno de enero: llega. Primera venta… y otra… y otra."),
+      dict(id="mitad", voz="¿Y el de enero? Va por la mitad. Le falta todo lo que el otro hizo en diciembre."),
+      dict(id="mensaje", voz="No esperes a enero. Arrancá hoy: lo que hagas hoy, en enero ya se nota."),
+      dict(id="cierre", voz="¿Querés arrancar con tu tienda? Comentá tienda, y te digo por dónde."),
+    ]),
 }
 
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())
