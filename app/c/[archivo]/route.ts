@@ -111,7 +111,7 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
   window.NEVUX_CFG = CFG;
   
   var s = document.createElement('script');
-  s.src = 'https://nevux.ar/nevux.js';
+  s.src = ${JSON.stringify(cliente.motor || 'https://nevux.ar/nevux.js')};
   s.async = true;
   (document.head || document.documentElement).appendChild(s);
 })();
