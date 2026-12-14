@@ -1,10 +1,10 @@
 {
  "color": "#ff00e5",
  "marca": {
-  "oscuro": "#daf2f4",
-  "noche": "#00c1ff",
-  "pie": "#efabe7",
-  "fondo": "#daf2f4"
+  "oscuro": "#24123d",
+  "noche": "#2e1650",
+  "pie": "#24123d",
+  "fondo": "#eef9fa"
  },
  "premium": {
   "titulos": "Domine",
@@ -51,7 +51,7 @@
  "efecto3d": true,
  "carrito": {
   "estilo": "hogar",
-  "acento": "#e6007e",
+  "acento": "#ff00e5",
   "sugeridos": true,
   "sugeridosTitulo": "Sumá y llegá a tu próxima meta",
   "niveles": [
@@ -222,27 +222,27 @@
   "puntos": {
    "estilo": "wess",
    "titulo": "Cada detalle, pensado para revender.",
-   "url": "/productos/collar-triple-cuadraditos-acero-dorado/",
-   "boton": "Ver el collar triple",
-   "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8028-ff5c7e55384267d63917960027478040-1024-1024.webp",
+   "url": "/productos/collar-girasol-giratorio-acero-dorado-rdwfm/",
+   "boton": "Ver el collar girasol",
+   "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/untitled-design-854f0f7f447d1b13b317706155923783-1024-1024.webp",
    "items": [
     {
      "titulo": "Acero dorado",
-     "texto": "No se oxida ni se pone negro.",
-     "x": 48,
-     "y": 32
+     "texto": "Acero quirúrgico bañado en oro.",
+     "x": 45.5,
+     "y": 22
     },
     {
-     "titulo": "Triple cadena",
-     "texto": "Se usa sola o combinada.",
-     "x": 55,
-     "y": 55
+     "titulo": "Dije girasol",
+     "texto": "Giratorio, se mueve con vos.",
+     "x": 58,
+     "y": 46
     },
     {
-     "titulo": "Cierre firme",
-     "texto": "Mosquetón regulable.",
-     "x": 40,
-     "y": 78
+     "titulo": "Hojas verdes",
+     "texto": "El detalle de color del dije.",
+     "x": 56,
+     "y": 63
     }
    ]
   },
@@ -355,7 +355,7 @@
   "MP"
  ],
  "transferencia": 0,
- "css": ":root{--main-background:#daf2f4!important;--main-foreground:#000000!important;--accent-color:#ff00e5!important;--button-background:#000000!important;--button-foreground:#ffffff!important;--label-background:#ffffff!important;--label-foreground:#ea4dcb!important;--header-background:#00c1ff!important;--header-foreground:#ff00b0!important;--adbar-background:#ec00b6!important;--adbar-foreground:#ffffff!important;--footer-background:#efabe7!important;--footer-foreground:#ffffff!important;--newsletter-background:#f9c2f4!important;--newsletter-foreground:#000000!important;--services-background:#daf2f4!important;--services-foreground:#000000!important}",
+ "css": ":root{--main-background:#eef9fa!important;--main-foreground:#1a1030!important;--accent-color:#ff00e5!important;--button-background:#1a1030!important;--button-foreground:#ffffff!important;--label-background:#ffffff!important;--label-foreground:#c4129a!important;--header-background:#00c1ff!important;--header-foreground:#1a1030!important;--adbar-background:#24123d!important;--adbar-foreground:#ffffff!important;--footer-background:#24123d!important;--footer-foreground:#ffffff!important;--newsletter-background:#ff00e5!important;--newsletter-foreground:#ffffff!important;--services-background:#eef9fa!important;--services-foreground:#1a1030!important}",
  "cabecera": {
   "imagen": "https://acdn-us.mitiendanube.com/stores/005/861/943/themes/common/logo-3192528540338304754-1770050021-efc8f2da97fe0ddd021f2aec4a4bcd971770050021-640-0.webp",
   "nombre": "NAZARENA",
@@ -377,20 +377,39 @@
   "detallesEtiqueta": "Así trabajamos",
   "detallesTitulo": "Mirá cómo armamos tu pedido"
  },
- "colorTexto": "#ffffff",
  "nazarena": {
-  "fondo": "#daf2f4",
-  "cabecera": "#00c1ff",
-  "cabeceraTexto": "#ff00b0",
+  "tinta": "#1a1030",
+  "ciruela": "#24123d",
   "acento": "#ff00e5",
-  "etiqueta": "#ea4dcb",
-  "pie": "#efabe7",
+  "cabecera": "#00c1ff",
+  "fondo": "#eef9fa",
   "titulos": "Domine",
   "texto": "Roboto",
+  "ficha": {
+   "minimo": "$20.000",
+   "envio": "Envío gratis a sucursal desde $80.000 y a domicilio desde $110.000.",
+   "instagram": "https://www.instagram.com/nazarena.accesorios.mayorista/",
+   "clientas": [
+    "https://d1a9qnv764bsoo.cloudfront.net/stores/005/861/943/rte/Beige%20Minimalist%20Collage%20Instagram%20Post%20(2).jpg",
+    "https://d1a9qnv764bsoo.cloudfront.net/stores/005/861/943/rte/Beige%20Minimalist%20Collage%20Instagram%20Post%20(1)%20(1).jpg"
+   ]
+  },
   "navidad": {
    "desde": "2026-12-01T00:00:00-03:00",
    "hasta": "2026-12-26T23:59:59-03:00",
-   "frase": "Felices Fiestas"
+   "fecha": "2026-12-24T00:00:00-03:00",
+   "sello": "Edición Fiestas 2026",
+   "frase": "Felices Fiestas",
+   "firma": "Gracias por emprender con nosotras este año.",
+   "cuentaTexto": "Faltan para Nochebuena",
+   "estuche": {
+    "etiqueta": "Edición Fiestas",
+    "titulo": "Las fiestas se venden",
+    "destacado": "con brillo.",
+    "boton": "Armar mi pedido de fiestas",
+    "url": "/bijouterie-y-accesorios/lo-mas-vendido/",
+    "datos": "Compra mínima $20.000 · Envío gratis a sucursal desde $80.000"
+   }
   }
  }
 }
