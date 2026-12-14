@@ -20,3 +20,13 @@ Rediseño pedido con la estructura y el movimiento de damelosiempre.com.ar, escr
 ### Evento navideño (calle.navidad)
 
 Activo entre `desde` y `hasta`. Nieve fina con destellos dorados en la portada, guirnalda de luces bajo la marquesina, sección "Ofertas de Navidad" envuelta como regalo (se desata al quedar centrada en pantalla) con cuenta regresiva a Nochebuena, y sello "Especial Navidad" en la ficha. Textos tomados de la tienda ("Especial Navidad", "Ofertas de Navidad", "Liquidación especial Navidad").
+
+## Navidad completa (nevux-calle-nav.js)
+
+Módulo aparte que se carga después de `nevux-calle.js` y solo actúa entre `calle.navidad.desde` y `hasta`. Cada pantalla tiene su propio efecto, con la misma paleta (dorado #d9b779 y bordó #7a1f1f) y la letra Pinyon Script:
+
+- **Home, "Noche dorada"**: guirnalda de pino con luces y esferas MM que se hamacan con el scroll, "Feliz Navidad" escrito a mano, luces bokeh, trineo dorado que cruza el hero, nieve, lluvia de estrellas en Encontrá lo tuyo, estallido de estrellas al abrir el regalo, cielo estrellado en opiniones, etiquetas "Navidad" colgando en Mía Navidad y wordmark dorado.
+- **Producto, "Regalo dorado"**: cinta de raso en la esquina de la foto, esferas, polvo de estrellas, la caja de transferencia atada con cinta y moño, sello con cuenta regresiva en vivo y estallido de estrellas al agregar al carrito.
+- **Carrito, "Tu bolsa de Navidad"**: cabecera bordó con luces, foto del producto envuelta con cinta y moño, barra de envío gratis a rayas con un regalito, cuenta regresiva a Nochebuena, total dorado y nieve dentro del carrito.
+
+Opcional: `calle.navidad.frase` (por defecto "Feliz Navidad").

@@ -249,7 +249,7 @@
       '.cl-mv .tr{display:flex;gap:10px;width:max-content;animation:clMq 40s linear infinite;padding-left:12px}' +
       '.cl-mv video{width:150px;height:266px;object-fit:cover;border-radius:16px;background:#222;flex:none;display:block}' +
       // Marca gigante
-      '.cl-wm{padding:34px 8px 30px;text-align:center;background:#fff}.cl-wm b{display:block;font:italic 900 19.5vw/.8 ' + TIT + ';letter-spacing:-.05em;color:#111;text-transform:uppercase;white-space:nowrap}' +
+      '.cl-wm{padding:34px 8px 30px;text-align:center;background:#fff}.cl-wm b{display:block;font:italic 900 17vw/.8 ' + TIT + ';letter-spacing:-.05em;color:#111;text-transform:uppercase;white-space:nowrap}' +
       '.cl-wm b span{display:inline-block;transform:translateY(40%);opacity:0;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .8s}.cl-wm.cl-on b span{transform:none;opacity:1}'
     );
     var h = '';

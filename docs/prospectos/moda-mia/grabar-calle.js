@@ -1,7 +1,7 @@
 // Vista previa de Moda Mía: inicio entero, ficha de Malla Bali y carrito. Screencast 2x → vista-previa.mp4
 const { chromium } = require('playwright'); const { execSync } = require('child_process'); const fs = require('fs');
 const D = __dirname + '/';
-const cfg = fs.readFileSync(D + 'config-calle.json', 'utf8'), eng = fs.readFileSync(D + 'nevux-motor.js', 'utf8') + '\n;' + fs.readFileSync(D + 'nevux-calle.js', 'utf8');
+const cfg = fs.readFileSync(D + 'config-calle.json', 'utf8'), eng = fs.readFileSync(D + 'nevux-motor.js', 'utf8') + '\n;' + fs.readFileSync(D + 'nevux-calle.js', 'utf8') + '\n;' + fs.readFileSync(D + 'nevux-calle-nav.js', 'utf8');
 (async () => {
   const b = await chromium.launch(); const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true });
   await ctx.route(/nevux\.ar\/c\/.*\.js/, r => r.fulfill({ body: '', contentType: 'application/javascript' }));
