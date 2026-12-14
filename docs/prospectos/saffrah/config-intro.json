@@ -33,8 +33,8 @@
     "color2": "#7a4316",
     "acento": "#e6b872",
     "frasco": "https://nevux.ar/clientes/saffrah/khamrah-qahwa.webp",
-    "fondo": "",
-    "fondoMovil": ""
+    "fondo": "https://nevux.ar/clientes/saffrah/fondo-khamrah-qahwa.webp",
+    "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-khamrah-qahwa-m.webp"
    },
    {
     "url": "/productos/armaf-odyssey-pink-pop-100ml/",
@@ -71,8 +71,8 @@
     "color2": "#c2347a",
     "acento": "#ffb8d6",
     "frasco": "https://nevux.ar/clientes/saffrah/odyssey-pink-pop.webp",
-    "fondo": "",
-    "fondoMovil": ""
+    "fondo": "https://nevux.ar/clientes/saffrah/fondo-odyssey-pink-pop.webp",
+    "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-odyssey-pink-pop-m.webp"
    },
    {
     "url": "/productos/armaf-odyssey-spectra-100ml/",
@@ -105,8 +105,8 @@
     "color2": "#6a2d6e",
     "acento": "#f2b45c",
     "frasco": "https://nevux.ar/clientes/saffrah/odyssey-spectra.webp",
-    "fondo": "",
-    "fondoMovil": ""
+    "fondo": "https://nevux.ar/clientes/saffrah/fondo-odyssey-spectra.webp",
+    "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-odyssey-spectra-m.webp"
    },
    {
     "url": "/productos/armaf-odyssey-mandarin-sky-100ml/",
@@ -137,8 +137,8 @@
     "color2": "#d0621b",
     "acento": "#ffbd7a",
     "frasco": "https://nevux.ar/clientes/saffrah/odyssey-mandarin-sky.webp",
-    "fondo": "",
-    "fondoMovil": ""
+    "fondo": "https://nevux.ar/clientes/saffrah/fondo-odyssey-mandarin-sky.webp",
+    "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-odyssey-mandarin-sky-m.webp"
    },
    {
     "url": "/productos/armaf-club-de-nuit-untold-100ml/",
@@ -165,8 +165,8 @@
     "color2": "#a0326e",
     "acento": "#f4c27a",
     "frasco": "https://nevux.ar/clientes/saffrah/club-de-nuit-untold.webp",
-    "fondo": "",
-    "fondoMovil": ""
+    "fondo": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-untold.webp",
+    "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-untold-m.webp"
    },
    {
     "url": "/productos/afnan-9pm-rebel-100ml/",
@@ -197,8 +197,8 @@
     "color2": "#7a1c22",
     "acento": "#f0b4a4",
     "frasco": "https://nevux.ar/clientes/saffrah/9pm-rebel.webp",
-    "fondo": "",
-    "fondoMovil": ""
+    "fondo": "https://nevux.ar/clientes/saffrah/fondo-9pm-rebel.webp",
+    "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-9pm-rebel-m.webp"
    },
    {
     "url": "/productos/armaf-club-de-nuit-urban-man-elixir-100ml/",
@@ -234,8 +234,8 @@
     "color2": "#34424e",
     "acento": "#cfd8e0",
     "frasco": "https://nevux.ar/clientes/saffrah/club-de-nuit-urban-man-elixir.webp",
-    "fondo": "",
-    "fondoMovil": ""
+    "fondo": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-urban-man-elixir.webp",
+    "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-urban-man-elixir-m.webp"
    },
    {
     "url": "/productos/lattafa-badee-al-oud-sublime-100ml/",
@@ -264,8 +264,8 @@
     "color2": "#7c1d1d",
     "acento": "#e6c08a",
     "frasco": "https://nevux.ar/clientes/saffrah/badee-al-oud-sublime.webp",
-    "fondo": "",
-    "fondoMovil": ""
+    "fondo": "https://nevux.ar/clientes/saffrah/fondo-badee-al-oud-sublime.webp",
+    "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-badee-al-oud-sublime-m.webp"
    }
   ]
  }

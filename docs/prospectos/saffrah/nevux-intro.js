@@ -24,7 +24,7 @@
     '.sf-luz.go{animation:sfLuz 1s ease}@keyframes sfLuz{0%{opacity:0}35%{opacity:.85}100%{opacity:0}}' +
     '.sf-cv{position:absolute;inset:0;z-index:2;pointer-events:none}' +
     '.sf-wm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;font:500 clamp(90px,19vw,300px)/.8 ' + SER + ';letter-spacing:-.02em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.16);pointer-events:none;transition:opacity .6s}' +
-    '.sf-fr{position:absolute;left:57%;top:52%;z-index:3;width:min(30vw,400px);height:min(64svh,600px);transform:translate(-50%,-50%);pointer-events:none}' +
+    '.sf-fr{position:absolute;left:52%;top:52%;z-index:3;width:min(30vw,400px);height:min(64svh,600px);transform:translate(-50%,-50%);pointer-events:none}' +
     '.sf-fr img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55));opacity:0;transform:translateY(40px) scale(.92);transition:opacity .9s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}' +
     '.sf-fr img.on{opacity:1;transform:none;animation:sfFlota 6s ease-in-out 1.2s infinite}' +
     '@keyframes sfFlota{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}' +
