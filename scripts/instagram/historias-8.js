@@ -37,5 +37,15 @@ module.exports = {
       pie: "🎄 Seguí" },
     { ...N, archivo: "1216-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
       titulo: 'El iceberg <span class="oro">del emprendedor</span>', img: "capturas/reel-iceberg.jpg", pie: "Mandáselo a alguien 📤" },
+
+    // Jue 17 · carrusel: caso real, así preparamos la tienda de Hogar Digital para Navidad
+    { ...N, archivo: "1217-1", tipo: "portada", eyebrow: "Pregunta rápida 🎄",
+      titulo: '¿Te preguntan <span class="oro">“¿llega para Navidad?”</span>?',
+      sub: "Contestame con la encuesta 👇 A las 19:30 te muestro cómo lo resolvió una tienda real." },
+    { ...N, archivo: "1217-2", tipo: "foto", clase: "despues", etiqueta: "ADELANTO 🎄",
+      titulo: 'Se responde <span class="oro">sola</span>', img: "capturas/navidad-hd/calendario.jpg", pie: "Hoy 19:30 👀" },
+    { ...N, archivo: "1217-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
+      titulo: 'Así preparamos la tienda de <span class="oro">Hogar Digital</span> para Navidad',
+      texto: "Caso real, con capturas de su tienda.", boton: "Miralo en el perfil", pie: "Comentá TIENDA 👇" },
   ],
 };
