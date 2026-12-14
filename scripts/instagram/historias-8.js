@@ -14,5 +14,17 @@ module.exports = {
       pie: "🎄 Arrancá hoy" },
     { ...N, archivo: "1214-3", tipo: "foto", clase: "despues", etiqueta: "PARTE 2 🎄",
       titulo: '¿Esperás a enero <span class="oro">o arrancás hoy</span>?', img: "capturas/reel-enero.jpg", pie: "Comentá TIENDA 👇" },
+
+    // Mar 15 · carrusel: el plan de 2 semanas para llegar a enero vendiendo
+    { ...N, archivo: "1215-1", tipo: "portada", eyebrow: "Pregunta rápida 🎄",
+      titulo: '¿Arrancaste <span class="oro">hoy</span> o esperás a enero?',
+      sub: "Contestame con la encuesta 👇 A las 19:30 te paso el plan día por día." },
+    { ...N, archivo: "1215-2", tipo: "punto", num: "DÍA 1 DEL PLAN",
+      titulo: 'Elegí tus <span class="oro">5 productos</span> más visitados',
+      texto: "No arranques por toda la tienda: arrancá por los que más miran.<br><br>Si no sabés cuáles son, empezá por los que más te preguntan por WhatsApp. <b>Esos 5 son tu prioridad</b>.",
+      pie: "🎄 Día 1" },
+    { ...N, archivo: "1215-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
+      titulo: 'El plan de <span class="oro">2 semanas</span> para llegar a enero vendiendo',
+      texto: "Una cosa por día. Guardalo 📌", boton: "Miralo en el perfil", pie: "Comentá TIENDA 👇" },
   ],
 };
