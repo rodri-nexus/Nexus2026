@@ -17,7 +17,14 @@ const cfg = fs.readFileSync(D + 'config-calle.json', 'utf8'), eng = fs.readFileS
   const empezar = async () => { cdp = await ctx.newCDPSession(p); cdp.on('Page.screencastFrame', ({ data, metadata, sessionId }) => { const f = fr + String(n++).padStart(5, '0') + '.jpg'; fs.writeFileSync(f, Buffer.from(data, 'base64')); lista.push([f, metadata.timestamp]); cdp.send('Page.screencastFrameAck', { sessionId }).catch(() => {}); }); await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 86, maxWidth: 780, maxHeight: 1688 }); };
   // 1) Inicio
   await cargar('https://www.modamia.ar/');
+  // La precarga bajó toda la página y abrió el regalo: se vuelve a envolver para que se abra en el video
+  await p.evaluate(() => { const cj = document.querySelector('.cl-nv .cj'); if (!cj) return; cj.style.transition = 'none'; cj.querySelectorAll('*').forEach(x => x.style.transition = 'none'); cj.classList.remove('cl-on'); void cj.offsetWidth; cj.style.transition = ''; cj.querySelectorAll('*').forEach(x => x.style.transition = '');
+    const oc = new IntersectionObserver(es => { if (es[0].intersectionRatio >= .8) { setTimeout(() => cj.classList.add('cl-on'), 450); oc.disconnect(); } }, { threshold: [.8], rootMargin: '-22% 0px -22% 0px' }); oc.observe(cj); });
+  await W(300);
   await empezar(); await W(4500);
+  await suave(380, 1300); await W(900);
+  const yr = await p.evaluate(() => { const e = document.querySelector('.cl-nv .cj'); return e ? e.getBoundingClientRect().top + scrollY - (innerHeight - e.offsetHeight) / 2 - 40 : 0; });
+  if (yr) { await suave(yr, 1500); await W(4200); }
   await recorrer(380, 700); await W(1200);
   await cdp.send('Page.stopScreencast');
   // 2) Ficha

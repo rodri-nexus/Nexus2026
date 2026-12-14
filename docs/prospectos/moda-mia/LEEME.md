@@ -16,3 +16,7 @@ Rediseño pedido con la estructura y el movimiento de damelosiempre.com.ar, escr
 - Ficha: precio grande, barra de transferencia con lo que se ahorra, cuotas, caja con barra de envío gratis, talles en pestañas y productos similares.
 - `armar-calle.py` arma `config-calle.json` desde `config.json`. `ver-calle.js` saca capturas y `grabar-calle.js` graba `vista-previa-calle.mp4`.
 - Precios, talles y colores salen de la tienda en vivo. Las opiniones son las de clientas reales que pasó Rodrigo.
+
+### Evento navideño (calle.navidad)
+
+Activo entre `desde` y `hasta`. Nieve fina con destellos dorados en la portada, guirnalda de luces bajo la marquesina, sección "Ofertas de Navidad" envuelta como regalo (se desata al quedar centrada en pantalla) con cuenta regresiva a Nochebuena, y sello "Especial Navidad" en la ficha. Textos tomados de la tienda ("Especial Navidad", "Ofertas de Navidad", "Liquidación especial Navidad").
