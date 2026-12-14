@@ -1,0 +1,20 @@
+const { chromium } = require('playwright'); const fs = require('fs'); const D = __dirname + '/';
+const cfg = fs.readFileSync(D + 'config.json', 'utf8'); const js = fs.readFileSync(D + 'motor.js', 'utf8') + '\n;' + fs.readFileSync(D + 'nav.js', 'utf8');
+(async () => {
+  const b = await chromium.launch(); fs.rmSync(D + 'vid', { recursive: true, force: true });
+  const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, recordVideo: { dir: D + 'vid', size: { width: 390, height: 844 } } });
+  await ctx.route(/nevux\.ar\/media\/nazarena\//, r => { const n = new URL(r.request().url()).pathname.split('/').pop(); r.fulfill({ body: fs.readFileSync(D + 'media/' + n), contentType: n.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg' }); });
+  await ctx.route('https://nevux.ar/nevux-test.js', r => r.fulfill({ body: js, contentType: 'application/javascript' }));
+  await ctx.addInitScript(c => { window.NEVUX_CFG = JSON.parse(c); document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('script'); s.src = 'https://nevux.ar/nevux-test.js'; document.head.appendChild(s); }); }, cfg);
+  await ctx.addInitScript(() => setInterval(() => { document.querySelectorAll('body *').forEach(e => { if (e.__nz) return; const cs = getComputedStyle(e); if ((cs.position === 'fixed' || cs.position === 'absolute') && /jug[aá] y gan[aá]/i.test(e.textContent || '') && e.offsetHeight > 200) { let x = e; while (x.parentElement && x.parentElement !== document.body && getComputedStyle(x.parentElement).position !== 'static') x = x.parentElement; x.style.setProperty('display', 'none', 'important'); e.__nz = 1; } }); document.querySelectorAll('div').forEach(d => { const cs = getComputedStyle(d); if (cs.position === 'fixed' && d.offsetWidth >= innerWidth - 2 && d.offsetHeight >= innerHeight - 2 && /rgba\(0, 0, 0, 0\.[3-9]/.test(cs.backgroundColor)) d.style.setProperty('display', 'none', 'important'); }); }, 300));
+  const p = await ctx.newPage(); const W = ms => p.waitForTimeout(ms);
+  const suave = (y, ms) => p.evaluate(([y, ms]) => new Promise(r => { const y0 = scrollY, t = performance.now(); const f = n => { const q = Math.min(1, (n - t) / ms); scrollTo(0, y0 + (y - y0) * (q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2)); q < 1 ? requestAnimationFrame(f) : r(); }; requestAnimationFrame(f); }), [y, ms]);
+  const t0 = Date.now(); const marcas = [];
+  const cargar = async u => { await p.goto(u, { waitUntil: 'networkidle', timeout: 90000 }).catch(() => {}); await W(3500); await p.evaluate(() => [...document.querySelectorAll('a,button')].filter(x => /^\s*entendido\s*$/i.test(x.textContent)).forEach(x => x.click())); const H = await p.evaluate(() => document.body.scrollHeight); for (let y = 0; y < H; y += 500) { await p.evaluate(y => scrollTo(0, y), y); await W(120); } await p.evaluate(() => scrollTo(0, 0)); await W(1500); };
+  const recorrer = async (hasta, paso) => { const fin = Math.min(hasta, await p.evaluate(() => document.body.scrollHeight - innerHeight)); let y = 0; while (y < fin) { y = Math.min(fin, y + paso); await suave(y, 1200); await W(900); } };
+  await cargar('https://nazarenaaccesoriosmayorista.com/'); marcas.push((Date.now() - t0) / 1000);
+  await W(3500); await recorrer(99999, 520); await W(1500); marcas.push((Date.now() - t0) / 1000);
+  await cargar('https://nazarenaaccesoriosmayorista.com/productos/collar-girasol-giratorio-acero-dorado-rdwfm/'); marcas.push((Date.now() - t0) / 1000);
+  await W(3000); await recorrer(2600, 480); await W(1500); marcas.push((Date.now() - t0) / 1000);
+  fs.writeFileSync(D + 'marcas.json', JSON.stringify(marcas)); await ctx.close(); await b.close();
+})();
