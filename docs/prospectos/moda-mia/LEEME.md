@@ -27,6 +27,7 @@ Módulo aparte que se carga después de `nevux-calle.js` y solo actúa entre `ca
 
 - **Home, "Noche dorada"**: guirnalda de pino con luces y esferas MM que se hamacan con el scroll, "Feliz Navidad" escrito a mano, luces bokeh, trineo dorado que cruza el hero, nieve, lluvia de estrellas en Encontrá lo tuyo, estallido de estrellas al abrir el regalo, cielo estrellado en opiniones, etiquetas "Navidad" colgando en Mía Navidad y wordmark dorado.
 - **Producto, "Regalo dorado"**: cinta de raso en la esquina de la foto, esferas, polvo de estrellas, la caja de transferencia atada con cinta y moño, sello con cuenta regresiva en vivo y estallido de estrellas al agregar al carrito.
+- **Pie de la tienda**: sigue el fondo noche del wordmark, con una tira de luces, "Felices Fiestas", íconos y títulos en dorado, medios de pago sobre una tarjeta crema y nieve.
 - **Carrito, "Tu bolsa de Navidad"**: cabecera bordó con luces, foto del producto envuelta con cinta y moño, barra de envío gratis a rayas con un regalito, cuenta regresiva a Nochebuena, total dorado y nieve dentro del carrito.
 
 Opcional: `calle.navidad.frase` (por defecto "Feliz Navidad").

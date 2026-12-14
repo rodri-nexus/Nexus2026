@@ -275,4 +275,36 @@
     if ('MutationObserver' in window) new MutationObserver(function () { clearTimeout(abierto.t); abierto.t = setTimeout(abierto, 60); }).observe(m, { attributes: true, attributeFilter: ['class', 'style'], childList: true, subtree: true });
     envolver();
   }
+
+  // ---------- Pie de la tienda: noche navideña (sigue a la marca dorada) ----------
+  var pie = function () {
+    var ft = document.querySelector('[data-store="footer"]'); if (!ft || ft.classList.contains('cn-pie')) return;
+    ft.classList.add('cn-pie');
+    var luz = '', cols = [OR, BO2, '#fff3da', '#2f5a3c'];
+    for (var i = 0; i < 22; i++) luz += '<i style="background:' + cols[i % 4] + ';color:' + cols[i % 4] + ';animation-delay:' + (i % 5 * .35).toFixed(2) + 's"></i>';
+    css('cl-nav-pie',
+      'footer.cn-pie{position:relative;background:linear-gradient(#151010,#0b0b0b 55%,#120c0c)!important;color:#e9dcc6!important;padding-top:58px!important;overflow:hidden;border:0!important}' +
+      'footer.cn-pie>*{position:relative;z-index:2}footer.cn-pie>.cn-lluvia{position:absolute;inset:0;z-index:1;pointer-events:none}' +
+      '.cn-pie .cn-pl{position:absolute;left:0;right:0;top:0;height:26px;display:flex;justify-content:space-around;align-items:flex-start;z-index:3}' +
+      '.cn-pie .cn-pl:before{content:"";position:absolute;left:-2%;right:-2%;top:-14px;height:24px;border-bottom:1.5px solid #2c3b2f;border-radius:0 0 50% 50%/0 0 100% 100%}' +
+      '.cn-pie .cn-pl i{width:7px;height:11px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:9px;box-shadow:0 0 9px 2px currentColor;animation:cnPl 1.8s ease-in-out infinite alternate}' +
+      '.cn-pie .cn-pl i:nth-child(odd){margin-top:5px}@keyframes cnPl{from{opacity:.35;box-shadow:0 0 3px currentColor}to{opacity:1}}' +
+      '.cn-pie .cn-pt{text-align:center;margin:0 0 22px}.cn-pie .cn-pt span{display:block;font:400 32px/1 ' + SCR + ';color:' + OR2 + '}' +
+      '.cn-pie .cn-pt small{display:inline-flex;align-items:center;gap:8px;margin-top:8px;font:600 10px/1 ' + TXT + ';letter-spacing:.24em;text-transform:uppercase;color:' + OR + '}.cn-pie .cn-pt .cn-acebo{width:24px;height:14px}' +
+      '.cn-pie .social-icon{display:inline-flex!important;align-items:center;justify-content:center;width:42px;height:42px;margin:0 6px;border-radius:50%;border:1px solid rgba(217,183,121,.5);background:rgba(217,183,121,.08)}' +
+      '.cn-pie .social-icon svg,.cn-pie .js-accordion-toggle-mobile svg{fill:' + OR + '!important;color:' + OR + '!important}' +
+      '.cn-pie .js-accordion-container{border-top:1px solid rgba(217,183,121,.22);padding-top:16px;margin-bottom:0!important}.cn-pie .js-accordion-container+.js-accordion-container{border-bottom:1px solid rgba(217,183,121,.22);margin-bottom:28px!important}' +
+      '.cn-pie .subtitle{color:' + OR2 + '!important;font:700 12px/1.2 ' + TXT + '!important;letter-spacing:.2em}' +
+      '.cn-pie .footer-menu-link,.cn-pie .contact-link{color:#d8cbb4!important}' +
+      '.cn-pie .footer-payments-shipping-logos{background:#f6efe3;border-radius:18px;padding:16px 10px 10px;margin:0 4px 28px!important;box-shadow:0 0 0 1px rgba(217,183,121,.6),0 10px 30px rgba(0,0,0,.35)}' +
+      '.cn-pie .footer-legal{background:transparent!important;color:#bfb29c!important;border-top:1px solid rgba(217,183,121,.18);padding-top:20px}.cn-pie .footer-legal a{color:' + OR + '!important}' +
+      '.cn-pie .powered-by-logo svg,.cn-pie .powered-by-logo svg *{fill:#bfb29c!important}' +
+      '.cn-pie .nvx-fm{background:transparent!important;border-top:1px solid rgba(217,183,121,.18)!important}.cn-pie .nvx-fm *{color:#e9dcc6!important}.cn-pie .nvx-fm b{color:' + OR2 + '!important;background:none!important;-webkit-text-fill-color:' + OR2 + '!important}' +
+      '.cl-wm+footer.cn-pie,.cl-wm~footer.cn-pie{margin-top:0!important}'
+    );
+    ft.insertAdjacentHTML('afterbegin', '<div class="cn-pl" aria-hidden="true">' + luz + '</div><div class="cn-pt"><span>Felices Fiestas</span><small>' + ACEBO + esc(C.marca || 'Moda Mía') + ACEBO + '</small></div>');
+    lluvia(ft, 26, 'nieve');
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pie); else pie();
+  setTimeout(pie, 1500);
 })();
