@@ -1,0 +1,272 @@
+{
+ "intro": {
+  "marca": "Saffrah",
+  "duracion": 5600,
+  "perfumes": [
+   {
+    "url": "/productos/lattafa-khamrah-qahwa-100ml/",
+    "nombre": "Khamrah Qahwa",
+    "corto": "Khamrah Qahwa",
+    "marca": "Lattafa",
+    "genero": "Unisex",
+    "linea": "Café, canela y vainilla",
+    "notas": {
+     "salida": [
+      "Canela",
+      "Cardamomo",
+      "Jengibre"
+     ],
+     "corazon": [
+      "Praliné",
+      "Frutas confitadas",
+      "Flores blancas"
+     ],
+     "fondo": [
+      "Vainilla",
+      "Café",
+      "Haba tonka",
+      "Benjuí",
+      "Almizcle"
+     ]
+    },
+    "color": "#2a1408",
+    "color2": "#7a4316",
+    "acento": "#e6b872",
+    "frasco": "https://nevux.ar/clientes/saffrah/khamrah-qahwa.webp",
+    "fondo": "",
+    "fondoMovil": ""
+   },
+   {
+    "url": "/productos/armaf-odyssey-pink-pop-100ml/",
+    "nombre": "Odyssey Pink Pop",
+    "corto": "Pink Pop",
+    "marca": "Armaf",
+    "genero": "Mujer",
+    "linea": "Frutilla, durazno y vainilla",
+    "notas": {
+     "salida": [
+      "Durazno",
+      "Frutilla",
+      "Mandarina",
+      "Manzana",
+      "Ananá",
+      "Frambuesa"
+     ],
+     "corazon": [
+      "Azahar",
+      "Magnolia",
+      "Jazmín",
+      "Rosa",
+      "Coco",
+      "Ámbar"
+     ],
+     "fondo": [
+      "Almizcle",
+      "Sándalo",
+      "Ámbar",
+      "Vainilla"
+     ]
+    },
+    "color": "#4a0f2c",
+    "color2": "#c2347a",
+    "acento": "#ffb8d6",
+    "frasco": "https://nevux.ar/clientes/saffrah/odyssey-pink-pop.webp",
+    "fondo": "",
+    "fondoMovil": ""
+   },
+   {
+    "url": "/productos/armaf-odyssey-spectra-100ml/",
+    "nombre": "Odyssey Spectra",
+    "corto": "Spectra",
+    "marca": "Armaf",
+    "genero": "Unisex",
+    "linea": "Canela, lavanda y tabaco",
+    "notas": {
+     "salida": [
+      "Canela",
+      "Manzana",
+      "Bergamota"
+     ],
+     "corazon": [
+      "Lavanda",
+      "Canela",
+      "Azahar",
+      "Lirio del valle"
+     ],
+     "fondo": [
+      "Vainilla",
+      "Ámbar",
+      "Tabaco",
+      "Haba tonka",
+      "Pachulí"
+     ]
+    },
+    "color": "#1b1033",
+    "color2": "#6a2d6e",
+    "acento": "#f2b45c",
+    "frasco": "https://nevux.ar/clientes/saffrah/odyssey-spectra.webp",
+    "fondo": "",
+    "fondoMovil": ""
+   },
+   {
+    "url": "/productos/armaf-odyssey-mandarin-sky-100ml/",
+    "nombre": "Odyssey Mandarin Sky",
+    "corto": "Mandarin Sky",
+    "marca": "Armaf",
+    "genero": "Hombre",
+    "linea": "Mandarina, caramelo y haba tonka",
+    "notas": {
+     "salida": [
+      "Mandarina",
+      "Naranja",
+      "Azafrán",
+      "Salvia"
+     ],
+     "corazon": [
+      "Caramelo",
+      "Haba tonka",
+      "Caléndula"
+     ],
+     "fondo": [
+      "Ambroxan",
+      "Cedro",
+      "Vetiver"
+     ]
+    },
+    "color": "#3a1606",
+    "color2": "#d0621b",
+    "acento": "#ffbd7a",
+    "frasco": "https://nevux.ar/clientes/saffrah/odyssey-mandarin-sky.webp",
+    "fondo": "",
+    "fondoMovil": ""
+   },
+   {
+    "url": "/productos/armaf-club-de-nuit-untold-100ml/",
+    "nombre": "Club de Nuit Untold",
+    "corto": "Untold",
+    "marca": "Armaf",
+    "genero": "Unisex",
+    "linea": "Azafrán, jazmín y ámbar gris",
+    "notas": {
+     "salida": [
+      "Azafrán",
+      "Jazmín"
+     ],
+     "corazon": [
+      "Amberwood",
+      "Ámbar gris"
+     ],
+     "fondo": [
+      "Resina de abeto",
+      "Cedro"
+     ]
+    },
+    "color": "#2b0f2a",
+    "color2": "#a0326e",
+    "acento": "#f4c27a",
+    "frasco": "https://nevux.ar/clientes/saffrah/club-de-nuit-untold.webp",
+    "fondo": "",
+    "fondoMovil": ""
+   },
+   {
+    "url": "/productos/afnan-9pm-rebel-100ml/",
+    "nombre": "9PM Rebel",
+    "corto": "9PM Rebel",
+    "marca": "Afnan",
+    "genero": "Unisex",
+    "linea": "Ananá, manzana verde y caramelo",
+    "notas": {
+     "salida": [
+      "Ananá",
+      "Manzana verde",
+      "Mandarina"
+     ],
+     "corazon": [
+      "Musgo de roble",
+      "Cedro",
+      "Vainilla"
+     ],
+     "fondo": [
+      "Madera seca",
+      "Ámbar gris",
+      "Caramelo",
+      "Almizcle"
+     ]
+    },
+    "color": "#1d0a0c",
+    "color2": "#7a1c22",
+    "acento": "#f0b4a4",
+    "frasco": "https://nevux.ar/clientes/saffrah/9pm-rebel.webp",
+    "fondo": "",
+    "fondoMovil": ""
+   },
+   {
+    "url": "/productos/armaf-club-de-nuit-urban-man-elixir-100ml/",
+    "nombre": "Club de Nuit Urban Man Elixir",
+    "corto": "Urban Man Elixir",
+    "marca": "Armaf",
+    "genero": "Hombre",
+    "linea": "Bergamota, lavanda y cedro",
+    "notas": {
+     "salida": [
+      "Bergamota",
+      "Pimienta rosa",
+      "Azahar",
+      "Jazmín"
+     ],
+     "corazon": [
+      "Lavanda",
+      "Elemí",
+      "Geranio",
+      "Vetiver",
+      "Azafrán",
+      "Caléndula"
+     ],
+     "fondo": [
+      "Ambroxan",
+      "Ámbar",
+      "Cedro",
+      "Pachulí",
+      "Láudano"
+     ]
+    },
+    "color": "#0e1216",
+    "color2": "#34424e",
+    "acento": "#cfd8e0",
+    "frasco": "https://nevux.ar/clientes/saffrah/club-de-nuit-urban-man-elixir.webp",
+    "fondo": "",
+    "fondoMovil": ""
+   },
+   {
+    "url": "/productos/lattafa-badee-al-oud-sublime-100ml/",
+    "nombre": "Badee Al Oud Sublime",
+    "corto": "Badee Al Oud Sublime",
+    "marca": "Lattafa",
+    "genero": "Unisex",
+    "linea": "Manzana, ciruela y vainilla",
+    "notas": {
+     "salida": [
+      "Manzana",
+      "Lichi",
+      "Rosa"
+     ],
+     "corazon": [
+      "Ciruela",
+      "Jazmín"
+     ],
+     "fondo": [
+      "Musgo",
+      "Vainilla",
+      "Pachulí"
+     ]
+    },
+    "color": "#2a0b0b",
+    "color2": "#7c1d1d",
+    "acento": "#e6c08a",
+    "frasco": "https://nevux.ar/clientes/saffrah/badee-al-oud-sublime.webp",
+    "fondo": "",
+    "fondoMovil": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "fuente": "Fragrantica (notas públicas)",
+ "khamrah-qahwa": {"salida":["Canela","Cardamomo","Jengibre"],"corazon":["Praliné","Frutas confitadas","Flores blancas"],"fondo":["Vainilla","Café","Haba tonka","Benjuí","Almizcle"]},
+ "odyssey-spectra": {"salida":["Canela","Manzana","Bergamota"],"corazon":["Lavanda","Canela","Azahar","Lirio del valle"],"fondo":["Vainilla","Ámbar","Tabaco","Haba tonka","Pachulí"]},
+ "odyssey-mandarin-sky": {"salida":["Mandarina","Naranja","Azafrán","Salvia"],"corazon":["Caramelo","Haba tonka","Caléndula"],"fondo":["Ambroxan","Cedro","Vetiver"]},
+ "odyssey-pink-pop": {"salida":["Durazno","Frutilla","Mandarina","Manzana","Ananá","Frambuesa"],"corazon":["Azahar","Magnolia","Jazmín","Rosa","Coco","Ámbar"],"fondo":["Almizcle","Sándalo","Ámbar","Vainilla"]},
+ "club-de-nuit-untold": {"salida":["Azafrán","Jazmín"],"corazon":["Amberwood","Ámbar gris"],"fondo":["Resina de abeto","Cedro"]},
+ "club-de-nuit-urban-man-elixir": {"salida":["Bergamota","Pimienta rosa","Azahar","Jazmín"],"corazon":["Lavanda","Elemí","Geranio","Vetiver","Azafrán","Caléndula"],"fondo":["Ambroxan","Ámbar","Cedro","Pachulí","Láudano"]},
+ "9pm-rebel": {"salida":["Ananá","Manzana verde","Mandarina"],"corazon":["Musgo de roble","Cedro","Vainilla"],"fondo":["Madera seca","Ámbar gris","Caramelo","Almizcle"]},
+ "badee-al-oud-sublime": {"salida":["Manzana","Lichi","Rosa"],"corazon":["Ciruela","Jazmín"],"fondo":["Musgo","Vainilla","Pachulí"]}
+}
