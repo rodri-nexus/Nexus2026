@@ -2,6 +2,10 @@
 
 Pedido de Rodrigo (01/11/2026): **cuando venga un cliente nuevo o editemos una tienda, mostrarle el catálogo para que elija.** Cada diseño sale de una referencia que mandó Rodrigo (`docs/referencias/`) y está hecho con código propio en el motor (`public/nevux.js`), con los colores, los productos y los datos reales de cada cliente. Los efectos de cada uno están en `docs/efectos.md`.
 
+## Regla: cada tienda, su propio diseño (14/12)
+
+Ninguna tienda repite el diseño de otra, y los eventos (Navidad, Reyes, Día de la Madre, Día del Padre, Hot Sale, Black Friday, etc.) se diseñan aparte para cada tienda, con temática propia según su rubro y su marca. Nivel de marca seria, buen contraste, sin espacios vacíos y ficha completa. Detalle en `docs/estado.md` → "Cómo trabajamos".
+
 ## Cómo se usa con un cliente
 
 1. Mandarle **https://nevux.ar/disenos**: tres celulares en 3D, cada uno bajando solo por una demo. Abajo están los dos planes con su precio y el botón de pago.
