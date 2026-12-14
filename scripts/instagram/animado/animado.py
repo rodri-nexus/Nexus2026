@@ -159,6 +159,25 @@ GUIONES = {
       dict(id="mensaje", voz="No esperes a enero. Arrancá hoy: lo que hagas hoy, en enero ya se nota."),
       dict(id="cierre", voz="¿Querés arrancar con tu tienda? Comentá tienda, y te digo por dónde."),
     ]),
+  # Miércoles 16/12: el iceberg del emprendedor (emocional y para compartir, como el de más alcance).
+  "iceberg": dict(
+    html="iceberg.html", piezas=0,
+    portada=["El iceberg", "del emprendedor"],
+    cierre=dict(palabra="TIENDA", resto="si querés que tu tienda trabaje por vos"),
+    claves=[],
+    escenas=[
+      dict(id="gancho", voz="Esto es lo que la gente ve de tu tienda."),
+      dict(id="ven", voz="Una venta. Un post lindo. Un cliente contento."),
+      dict(id="abajo", voz="Y esto es lo que no ve."),
+      dict(id="l1", voz="Las noches cargando productos."),
+      dict(id="l2", voz="Las fichas que reescribiste diez veces."),
+      dict(id="l3", voz="Los mensajes que respondiste a las once de la noche."),
+      dict(id="l4", voz="Los pedidos que armaste vos, uno por uno."),
+      dict(id="l5", voz="Los días en que no vendiste nada… y seguiste igual."),
+      dict(id="giro", voz="La venta es la punta. Lo que la sostiene es todo lo de abajo."),
+      dict(id="mensaje", voz="Si hoy estás abajo, seguí: la punta se construye desde ahí."),
+      dict(id="cierre", voz="Mandáselo a un emprendedor que lo necesite. Y si querés que tu tienda trabaje un poco por vos, comentá tienda."),
+    ]),
 }
 
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())

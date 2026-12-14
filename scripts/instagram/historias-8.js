@@ -26,5 +26,16 @@ module.exports = {
     { ...N, archivo: "1215-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
       titulo: 'El plan de <span class="oro">2 semanas</span> para llegar a enero vendiendo',
       texto: "Una cosa por día. Guardalo 📌", boton: "Miralo en el perfil", pie: "Comentá TIENDA 👇" },
+
+    // Mié 16 · reel animado: el iceberg del emprendedor
+    { ...N, archivo: "1216-1", tipo: "portada", eyebrow: "Pregunta rápida 🎄",
+      titulo: '¿Alguien ve <span class="oro">todo lo que hacés</span> por tu tienda?',
+      sub: "Contestame con la encuesta 👇 A las 19:30, el reel." },
+    { ...N, archivo: "1216-2", tipo: "punto", num: "MENTALIDAD",
+      titulo: 'La venta es <span class="oro">la punta</span>',
+      texto: "Cada ficha que mejorás y cada mensaje que respondés suma, aunque hoy no se vea.<br><br><b>Lo de abajo es lo que sostiene todo</b>.",
+      pie: "🎄 Seguí" },
+    { ...N, archivo: "1216-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
+      titulo: 'El iceberg <span class="oro">del emprendedor</span>', img: "capturas/reel-iceberg.jpg", pie: "Mandáselo a alguien 📤" },
   ],
 };
