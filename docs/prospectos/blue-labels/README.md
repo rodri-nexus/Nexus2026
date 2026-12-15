@@ -7,3 +7,4 @@ Tienda: www.bluelabelssastreria.com (Tiendanube, tema recife).
 - media/: videos y fotos de su Instagram.
 
 A confirmar: talles del 6 al 60 (web) o hasta el 70 (Instagram).
+- bl-ficha.js: ficha de producto completa (ficha técnica, descripción editorial, comprar vs alquilar, completá el look, preguntas, garantía) y newsletter. Se concatena después de bluelabels.js.
