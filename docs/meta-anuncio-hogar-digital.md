@@ -59,3 +59,10 @@ Preparado el 15/12/2026. Video: el anuncio de 32 s (9:16) que eligió Marcelo (`
     - cambiamos el gancho de los primeros 3 segundos; o
     - pasamos a optimizar por **Agregar al carrito** o **Compras**, cuando haya datos.
 - No tocar nada los primeros 3 días, salvo que el anuncio sea rechazado. Cada cambio reinicia el aprendizaje.
+
+## Creada (15/12/2026, pausada)
+- Cuenta: Hogar Digital - ARS (1658143879259051). La cuenta está en **pesos**: presupuesto **$5.000/día** (no USD).
+- Campaña `52563970712833` · Conjunto `52563970754833` · Anuncio `52563970937233` (video `1485447992919648`).
+- Tráfico → visitas a la página de destino. Argentina, 25-65, Advantage+, Facebook + Instagram (sin Audience Network). Fin: 22/12 23:59.
+- Página hogardigital (1385479811320595) + Instagram @hogardigital.mate. Píxel Hogar Digital (2594849397653557).
+- Video: https://nevux.ar/ig/hd/anuncio-matero-meta.mp4
