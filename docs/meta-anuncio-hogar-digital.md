@@ -66,3 +66,6 @@ Preparado el 15/12/2026. Video: el anuncio de 32 s (9:16) que eligió Marcelo (`
 - Tráfico → visitas a la página de destino. Argentina, 25-65, Advantage+, Facebook + Instagram (sin Audience Network). Fin: 22/12 23:59.
 - Página hogardigital (1385479811320595) + Instagram @hogardigital.mate. Píxel Hogar Digital (2594849397653557).
 - Video: https://nevux.ar/ig/hd/anuncio-matero-meta.mp4
+
+## Activada (15/12/2026)
+- Campaña, conjunto y anuncio en ACTIVE. Empieza a entregar cuando Meta apruebe el anuncio (hasta 24 h). Revisar resultados el 18/12.
