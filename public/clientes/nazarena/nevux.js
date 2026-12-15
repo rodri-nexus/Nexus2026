@@ -5487,7 +5487,7 @@
       reflejo de luz sobre las fotos, estuche con lo más vendido y cuenta regresiva a Nochebuena. */
 (function () {
   var N = (window.NEVUX_CFG || {}).nazarena; if (!N || window.__nzOk) return; window.__nzOk = 1;
-  var TINTA = N.tinta || '#0b2a3c', CIRUELA = N.ciruela || '#0077b3', FUCSIA = N.acento || '#ff00e5', CELESTE = N.cabecera || '#00c1ff',
+  var TINTA = N.tinta || '#0b2a3c', CIRUELA = N.ciruela || '#0077b3', FUCSIA = N.acento || '#d65a92', CELESTE = N.cabecera || '#00c1ff',
     AGUA = N.fondo || '#eef9fa', ORO = '#e2c27a', ORO2 = '#b8923f';
   var TF = '"' + (N.titulos || 'Domine') + '",Georgia,serif', BF = '"' + (N.texto || 'Roboto') + '",Arial,sans-serif';
   var nav = N.navidad, ahora = Date.now();
@@ -5610,7 +5610,7 @@
     '.nz-b h3{margin:0 0 8px;font:700 24px/1.15 ' + TF + ';letter-spacing:-.01em;color:inherit}.nz-b h3 em{font-style:italic;color:' + FUCSIA + '}.nz-os h3 em{color:' + ORO + '}' +
     '.nz-l{margin:0 0 14px;color:#4f6672;font-size:15px}' +
     '.nz-g3{display:grid;gap:10px}.nz-c{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;padding:12px;border-radius:14px;background:' + AGUA + '}' +
-    '.nz-c i,.nz-pasos i{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:' + FUCSIA + ';box-shadow:0 4px 12px -6px rgba(255,0,229,.5)}' +
+    '.nz-c i,.nz-pasos i{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:' + FUCSIA + ';box-shadow:0 4px 12px -6px rgba(214,90,146,.5)}' +
     '.nz-fi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}' +
     '.nz-c b,.nz-pasos b{font-size:15px;color:' + TINTA + '}.nz-c span,.nz-pasos span{font-size:13.5px;color:#4f6672;line-height:1.4}' +
     '.nz-gan{display:grid;grid-template-columns:1fr auto 1.5fr;align-items:center;gap:8px;margin:14px 0 12px}.nz-gan small{display:block;font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.7);margin-bottom:4px}' +
@@ -5650,7 +5650,7 @@
     '.nz-es h2{margin:0 auto 10px;max-width:520px;font:700 clamp(30px,8.4vw,48px)/1.06 ' + TF + ';color:#fff}.nz-es h2 em{color:' + ORO + ';font-style:italic}' +
     '.nz-es p{margin:0 auto 22px;max-width:460px;color:rgba(255,255,255,.78);font:400 15px/1.5 ' + BF + '}' +
     '.nz-caja{position:relative;width:min(320px,86%);margin:0 auto 26px;perspective:900px}' +
-    '.nz-tapa{position:relative;z-index:3;height:46px;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#ff3df0,' + FUCSIA + ' 60%,#c400ae);box-shadow:0 10px 22px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35);transform-origin:50% 100%;transition:transform 1.3s cubic-bezier(.5,0,.2,1)}' +
+    '.nz-tapa{position:relative;z-index:3;height:46px;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#f28dbb,' + FUCSIA + ' 60%,#b23f74);box-shadow:0 10px 22px -10px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35);transform-origin:50% 100%;transition:transform 1.3s cubic-bezier(.5,0,.2,1)}' +
     '.nz-tapa:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;margin-left:-8px;background:linear-gradient(90deg,' + ORO2 + ',' + ORO + ',' + ORO2 + ')}' +
     '.nz-mo{position:absolute;left:50%;top:-24px;width:70px;height:34px;margin-left:-35px}.nz-mo svg{width:100%;height:100%}' +
     '.nz-es.nz-on .nz-tapa{transform:translateY(-30px) rotate(-7deg)}' +
@@ -5661,7 +5661,7 @@
     '.nz-cr{display:flex;justify-content:center;gap:8px;margin:0 0 8px}.nz-cr span{min-width:66px;padding:10px 4px 8px;border-radius:12px;border:1px solid rgba(226,194,122,.4);background:rgba(255,255,255,.05)}' +
     '.nz-cr b{display:block;font:700 26px/1 ' + TF + ';color:#fff;font-variant-numeric:tabular-nums}.nz-cr small{font:500 10px/1 ' + BF + ';letter-spacing:.16em;text-transform:uppercase;color:' + ORO + '}' +
     '.nz-crt{margin:0 0 20px;font:500 11px/1 ' + BF + ';letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.6)}' +
-    '.nz-bt{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;background:' + FUCSIA + ';color:#fff!important;font:700 14px/1 ' + BF + ';letter-spacing:.04em;text-decoration:none!important;box-shadow:0 12px 28px -10px rgba(255,0,229,.7)}' +
+    '.nz-bt{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;background:' + FUCSIA + ';color:#fff!important;font:700 14px/1 ' + BF + ';letter-spacing:.04em;text-decoration:none!important;box-shadow:0 12px 28px -10px rgba(214,90,146,.7)}' +
     '.nz-dat{margin:16px 0 0;font:400 12.5px/1.5 ' + BF + ';color:rgba(255,255,255,.62)}' +
     // Pie
     '.nz-pf{position:relative;padding:34px 18px 26px;text-align:center;background:' + CIRUELA + ';color:#fff;border-bottom:1px solid rgba(226,194,122,.25)}' +
@@ -5980,7 +5980,7 @@
 /* Contraste sobre el celeste profundo: el fucsia pasa a blanco donde el fondo es celeste */
 (function () {
   if (!(window.NEVUX_CFG || {}).nazarena || window.__nzCel) return; window.__nzCel = 1;
-  var CEL = /(0, 119, 179|0, 102, 154|0, 166, 230|0, 90, 136|0, 136, 199|0, 193, 255)/, FUC = /(255, 0, 229|255, 61, 240|196, 0, 174)/;
+  var CEL = /(0, 119, 179|0, 102, 154|0, 166, 230|0, 90, 136|0, 136, 199|0, 193, 255)/, FUC = /(214, 90, 146|242, 141, 187|178, 63, 116)/;
   var fondo = function (e) { while (e && e !== document.body) { var cs = getComputedStyle(e); var bc = cs.backgroundColor, al = bc.match(/rgba\([^)]*,\s*([\d.]+)\)/); if (bc !== 'rgba(0, 0, 0, 0)' && !(al && +al[1] < .5)) return bc; if (cs.backgroundImage !== 'none' && !/url\(/.test(cs.backgroundImage) && !(cs.webkitBackgroundClip === 'text')) return cs.backgroundImage; e = e.parentElement; } return ''; };
   function pasar() {
     [].forEach.call(document.querySelectorAll('body *:not(script):not(style):not(svg *)'), function (e) {
@@ -5995,4 +5995,22 @@
   }
   var k = 0, iv = setInterval(function () { pasar(); if (++k > 12) clearInterval(iv); }, 900);
   addEventListener('scroll', function () { if (k > 12) pasar(); }, { passive: true });
+})();
+
+/* Rosa de la marca: cualquier fucsia intenso que quede (apps de la tienda incluidas) pasa al rosa suave */
+(function () {
+  if (!(window.NEVUX_CFG || {}).nazarena || window.__nzRosa) return; window.__nzRosa = 1;
+  var fuerte = function (c) { var m = String(c).match(/rgba?\((\d+), (\d+), (\d+)/); return m && +m[1] > 200 && +m[2] < 60 && +m[3] > 140; };
+  function pasar() {
+    [].forEach.call(document.querySelectorAll('body *'), function (e) {
+      if (e.__nzr || e.closest('svg')) return; var cs = getComputedStyle(e), k = 0;
+      if (fuerte(cs.backgroundColor)) { e.style.setProperty('background-color', '#d65a92', 'important'); k = 1; }
+      if (/gradient/.test(cs.backgroundImage) && /rgb\(2[0-5]\d, [0-5]?\d, (1[4-9]\d|2\d\d)\)/.test(cs.backgroundImage)) { e.style.setProperty('background-image', cs.backgroundImage.replace(/rgb\(2[0-5]\d, [0-5]?\d, (1[4-9]\d|2\d\d)\)/g, 'rgb(214, 90, 146)'), 'important'); k = 1; }
+      if (fuerte(cs.color)) { e.style.setProperty('color', '#b23f74', 'important'); k = 1; }
+      if (fuerte(cs.borderTopColor) && cs.borderTopWidth !== '0px') { e.style.setProperty('border-color', '#d65a92', 'important'); k = 1; }
+      if (k) e.__nzr = 1;
+    });
+  }
+  var k = 0, iv = setInterval(function () { pasar(); if (++k > 15) clearInterval(iv); }, 800);
+  new MutationObserver(function () { clearTimeout(pasar.t); pasar.t = setTimeout(pasar, 300); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
