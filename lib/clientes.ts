@@ -52,7 +52,7 @@ export const CLIENTES: Record<string, Cliente> = {
     dominios: ["nazarenaaccesoriosmayorista.com", "nazarenaaccesoriosmayoris.mitiendanube.com"],
     motor: "https://nevux.ar/clientes/nazarena/nevux.js",
     config: {
-      "color": "#ff00e5",
+      "color": "#d65a92",
       "marca": {
         "oscuro": "#0077b3",
         "noche": "#00669a",
@@ -104,7 +104,7 @@ export const CLIENTES: Record<string, Cliente> = {
       "efecto3d": true,
       "carrito": {
         "estilo": "hogar",
-        "acento": "#ff00e5",
+        "acento": "#d65a92",
         "sugeridos": true,
         "sugeridosTitulo": "Sumá y llegá a tu próxima meta",
         "niveles": [
@@ -408,7 +408,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "MP"
       ],
       "transferencia": 0,
-      "css": ":root{--main-background:#eef9fa!important;--main-foreground:#0b2a3c!important;--accent-color:#ff00e5!important;--button-background:#0b2a3c!important;--button-foreground:#ffffff!important;--label-background:#ffffff!important;--label-foreground:#c4129a!important;--header-background:#00c1ff!important;--header-foreground:#0b2a3c!important;--adbar-background:#0077b3!important;--adbar-foreground:#ffffff!important;--footer-background:#0077b3!important;--footer-foreground:#ffffff!important;--newsletter-background:#ff00e5!important;--newsletter-foreground:#ffffff!important;--services-background:#eef9fa!important;--services-foreground:#0b2a3c!important}",
+      "css": ":root{--main-background:#eef9fa!important;--main-foreground:#0b2a3c!important;--accent-color:#d65a92!important;--button-background:#0b2a3c!important;--button-foreground:#ffffff!important;--label-background:#ffffff!important;--label-foreground:#c4129a!important;--header-background:#00c1ff!important;--header-foreground:#0b2a3c!important;--adbar-background:#0077b3!important;--adbar-foreground:#ffffff!important;--footer-background:#0077b3!important;--footer-foreground:#ffffff!important;--newsletter-background:#d65a92!important;--newsletter-foreground:#ffffff!important;--services-background:#eef9fa!important;--services-foreground:#0b2a3c!important}",
       "cabecera": {
         "imagen": "https://acdn-us.mitiendanube.com/stores/005/861/943/themes/common/logo-3192528540338304754-1770050021-efc8f2da97fe0ddd021f2aec4a4bcd971770050021-640-0.webp",
         "nombre": "NAZARENA",
@@ -433,7 +433,7 @@ export const CLIENTES: Record<string, Cliente> = {
       "nazarena": {
         "tinta": "#0b2a3c",
         "ciruela": "#0077b3",
-        "acento": "#ff00e5",
+        "acento": "#d65a92",
         "cabecera": "#00c1ff",
         "fondo": "#eef9fa",
         "titulos": "Domine",
