@@ -1,0 +1,134 @@
+{
+ "color": "#1f2266",
+ "marca": {
+  "oscuro": "#14163f",
+  "noche": "#1b1d52",
+  "pie": "#14163f",
+  "fondo": "#f6f2ec"
+ },
+ "whatsapp": "5491152570111",
+ "pie": {
+  "logo": "https://dcdn-us.mitiendanube.com/stores/004/816/165/themes/common/logo-263378988-1718060372-4a4bdf19d9d8eb0a6e597d65c56021ab1718060373-480-0.webp",
+  "titulo": "Blue Label's Sastrería",
+  "texto": "Sastrería & Etiqueta · Venta y alquiler de trajes",
+  "instagram": "https://www.instagram.com/bluelabelssastreria/",
+  "newsletter": "Registrate y enterate primero de los ingresos nuevos."
+ },
+ "credito": {
+  "texto": "Tienda diseñada por",
+  "marca": "Nevux",
+  "url": "https://nevux.ar"
+ },
+ "carrito": {
+  "estilo": "hogar",
+  "acento": "#1f2266",
+  "sugeridos": true,
+  "sugeridosTitulo": "Completá tu look",
+  "marcador": "BL",
+  "despacho": false
+ },
+ "ocultar": [
+  "[data-store=\"home-slider\"]",
+  "[data-store=\"home-categories-featured\"]",
+  "[data-store=\"home-products-featured\"]",
+  "[data-store=\"home-testimonials\"]",
+  "[data-store=\"home-products-new\"]",
+  "[data-store=\"home-banner-promotional\"]",
+  "[data-store=\"home-institutional-message\"]",
+  "[data-store=\"home-welcome-message\"]",
+  "[data-store=\"banner-services\"]",
+  "[data-store=\"home-newsletter\"]"
+ ],
+ "bluelabels": {
+  "media": "https://nevux.ar/media/blue-labels/",
+  "hero": "DOEzKkpj1EB",
+  "reels": [
+   [
+    "Dav5jklobN6",
+    "Venta y alquiler en Zona Sur",
+    "Dav5jklobN6"
+   ],
+   [
+    "DQvdBz6DDii",
+    "Venta y alquiler hasta el talle 70",
+    "DQvdBz6DDii"
+   ],
+   [
+    "Dg85yRJoU4L",
+    "El look del novio",
+    "Dg85yRJoU4L"
+   ],
+   [
+    "DfGjgPBo3lT",
+    "Ambo tres piezas",
+    "DfGjgPBo3lT"
+   ],
+   [
+    "DgV40g_IHH6",
+    "Todos los colores, en el local",
+    "DgV40g_IHH6"
+   ],
+   [
+    "DfXKgfEIDub",
+    "Smoking para la gran noche",
+    "DfXKgfEIDub"
+   ],
+   [
+    "DeqExlnoeRh",
+    "Nuestro local de Olivos",
+    "DeqExlnoeRh"
+   ]
+  ],
+  "sucursales": [
+   {
+    "zona": "CABA",
+    "dir": "Av. Pueyrredón 787",
+    "cita": false,
+    "mapa": "Av. Pueyrredón 787, CABA"
+   },
+   {
+    "zona": "Lomas de Zamora",
+    "dir": "Cornelio Saavedra 180",
+    "cita": true,
+    "mapa": "Cornelio Saavedra 180, Lomas de Zamora"
+   },
+   {
+    "zona": "Olivos",
+    "dir": "Av. del Libertador 2451",
+    "cita": true,
+    "mapa": "Av. del Libertador 2451, Olivos"
+   }
+  ],
+  "opiniones": [
+   [
+    "Victor A",
+    "Excelente atención por parte de Gerardo, las prendas en excelente estado. Mientras que otras sastrerías me pedían 30 días de anticipación, fui faltando pocos días para el evento y pude alquilar traje, camisa y zapatos sin problemas. Recomiendo 10/10."
+   ],
+   [
+    "Maximo Pavon",
+    "En cuestión de minutos resolvió lo que en otros lugares parecía imposible. Destaco su atención amable, experticia y sencillez. De aquí en más va a ser mi referencia en ropa de etiqueta y sastrería."
+   ],
+   [
+    "Blanca Acuna",
+    "Muy buenos trajes, calidad y buen precio, y los zapatos muy buenos. Mi hijo quedó súper contento, ya está listo para su egresado. El pantalón le quedó un poco suelto, le midieron y se lo achicaron. Lo recomiendo."
+   ],
+   [
+    "Javier Cabrera",
+    "Excelente experiencia, me recibieron y atendieron de manera maravillosa. Me resolvieron mi situación: ya tengo mi traje para la gran noche."
+   ]
+  ],
+  "seguidores": "70 mil",
+  "fiestas": {
+   "desde": "2026-12-01T00:00:00-03:00",
+   "hasta": "2027-01-01T23:59:00-03:00",
+   "nochebuena": "2026-12-24T21:00:00-03:00",
+   "anio": "2026-12-31T21:00:00-03:00"
+  }
+ },
+ "urgencia": {
+  "texto": "",
+  "porcentaje": 0
+ },
+ "packs": [],
+ "ventas": false
+}
