@@ -47,5 +47,16 @@ module.exports = {
     { ...N, archivo: "1217-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
       titulo: 'Así preparamos la tienda de <span class="oro">Hogar Digital</span> para Navidad',
       texto: "Caso real, con capturas de su tienda.", boton: "Miralo en el perfil", pie: "Comentá TIENDA 👇" },
+
+    // Vie 18 · reel animado: tu tienda está linda… pero nadie entra
+    { ...N, archivo: "1218-1", tipo: "portada", eyebrow: "Pregunta rápida 🎄",
+      titulo: '¿A tu tienda <span class="oro">le entra gente</span>?',
+      sub: "Contestame con la encuesta 👇 A las 19:30, el reel." },
+    { ...N, archivo: "1218-2", tipo: "punto", num: "LO QUE NADIE TE DICE",
+      titulo: 'Publicar sin pagar <span class="oro">no trae gente nueva</span>',
+      texto: "Lo que publicás sin pagar lo ve, sobre todo, quien ya te sigue.<br><br><b>Sirve para que confíen. Para que llegue gente nueva, hace falta publicidad</b>.",
+      pie: "🎄 Las dos cosas" },
+    { ...N, archivo: "1218-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
+      titulo: 'Tu tienda está linda… <span class="oro">pero nadie entra</span>', img: "capturas/reel-calle.jpg", pie: "Mandáselo a alguien 📤" },
   ],
 };

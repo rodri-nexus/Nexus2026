@@ -178,6 +178,23 @@ GUIONES = {
       dict(id="mensaje", voz="Si hoy estás abajo, seguí: la punta se construye desde ahí."),
       dict(id="cierre", voz="Mandáselo a un emprendedor que lo necesite. Y si querés que tu tienda trabaje un poco por vos, comentá tienda."),
     ]),
+  # Viernes 18/12: "Tu tienda está linda… pero nadie entra" (historia con giro; tienda lista en calle vacía → publicidad = cartel en la avenida).
+  "calle": dict(
+    html="calle.html", piezas=0,
+    portada=["Tu tienda está linda…", "pero nadie entra"],
+    cierre=dict(palabra="TIENDA", resto="y te digo qué le falta a la tuya"),
+    claves=[],
+    escenas=[
+      dict(id="gancho", voz="Armaste la tienda más linda del barrio. Fotos, precios, envíos. Todo."),
+      dict(id="vacia", voz="Abrís… y no entra nadie. Ni uno."),
+      dict(id="culpa", voz="Y pensás: algo hice mal. ¿Serán los precios? ¿Las fotos?"),
+      dict(id="giro", voz="Pero la tienda no era el problema. El problema es que está en una calle por la que no pasa nadie."),
+      dict(id="organico", voz="Publicar sin pagar es pegar un cartel en tu propia vidriera: lo ven los pocos que ya pasan por ahí."),
+      dict(id="anuncio", voz="La publicidad es poner ese cartel en la avenida, donde pasa la gente que todavía no te conoce."),
+      dict(id="llegan", voz="Ahí sí entra gente. Y como tu tienda ya está lista, tiene con qué venderles."),
+      dict(id="mensaje", voz="Primero, una tienda lista. Después, traer gente. Hacen falta las dos."),
+      dict(id="cierre", voz="Mandáselo a alguien con la tienda linda y vacía. Y si querés saber qué le falta a la tuya, comentá tienda."),
+    ]),
 }
 
 def norm(w): return re.sub(r"[^\wáéíóúñü]", "", w.lower())
