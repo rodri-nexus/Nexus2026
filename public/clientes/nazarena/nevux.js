@@ -5803,7 +5803,7 @@
   var st = document.createElement('style'); st.id = 'nv-css'; st.textContent =
     '.nz-hilo{display:none!important}' +
     // Lamparitas
-    '.nv-luces{position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;z-index:40;overflow:visible}.nv-luces svg{position:absolute;left:0;top:0}' +
+    '.nv-luces{position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;z-index:40;overflow:visible}body.template-category .js-category-controls,body.template-search .js-category-controls{margin-top:30px!important}.nv-luces svg{position:absolute;left:0;top:0}' +
     '.nv-l{position:absolute;width:8px;height:12px;margin:-1px 0 0 -4px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;animation:nvBr 1.8s ease-in-out infinite}' +
     '.nv-l:before{content:"";position:absolute;left:2px;top:-3px;width:4px;height:4px;border-radius:1px;background:#3b4a35}' +
     '.nv-r{background:#ff3347;box-shadow:0 0 8px 2px rgba(255,40,60,.75)}.nv-v{background:#2ee27a;box-shadow:0 0 8px 2px rgba(40,220,110,.7)}.nv-b{background:#fffbe9;box-shadow:0 0 9px 3px rgba(255,250,220,.85)}' +
