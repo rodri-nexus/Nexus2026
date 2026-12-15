@@ -464,10 +464,6 @@ export const CLIENTES: Record<string, Cliente> = {
             "datos": "Compra mínima $20.000 · Envío gratis a sucursal desde $80.000"
           }
         }
-      },
-      "llegaA": {
-        "fecha": "2026-12-24",
-        "nombre": "Nochebuena"
       }
     },
   },
