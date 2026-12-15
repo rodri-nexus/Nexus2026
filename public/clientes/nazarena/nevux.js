@@ -5487,7 +5487,7 @@
       reflejo de luz sobre las fotos, estuche con lo más vendido y cuenta regresiva a Nochebuena. */
 (function () {
   var N = (window.NEVUX_CFG || {}).nazarena; if (!N || window.__nzOk) return; window.__nzOk = 1;
-  var TINTA = N.tinta || '#1a1030', CIRUELA = N.ciruela || '#24123d', FUCSIA = N.acento || '#ff00e5', CELESTE = N.cabecera || '#00c1ff',
+  var TINTA = N.tinta || '#0b2a3c', CIRUELA = N.ciruela || '#0077b3', FUCSIA = N.acento || '#ff00e5', CELESTE = N.cabecera || '#00c1ff',
     AGUA = N.fondo || '#eef9fa', ORO = '#e2c27a', ORO2 = '#b8923f';
   var TF = '"' + (N.titulos || 'Domine') + '",Georgia,serif', BF = '"' + (N.texto || 'Roboto') + '",Arial,sans-serif';
   var nav = N.navidad, ahora = Date.now();
@@ -5529,13 +5529,13 @@
     box.appendChild(leg); box.classList.add('nz-pw');
   }
   css('nz-pw',
-    '.nz-pw>svg{display:none!important}.nz-pw .nvh-pw-f{margin:18px 0 0;border-radius:20px;overflow:hidden;box-shadow:0 20px 40px -26px rgba(26,16,48,.6)}' +
+    '.nz-pw>svg{display:none!important}.nz-pw .nvh-pw-f{margin:18px 0 0;border-radius:20px;overflow:hidden;box-shadow:0 20px 40px -26px rgba(11,42,60,.6)}' +
     '.nz-pw .nvh-pw-p{width:30px;height:30px;margin:-15px 0 0 -15px;background:' + CIRUELA + ';border:2px solid #fff;display:grid;place-items:center}' +
     '.nz-pw .nvh-pw-p:after{content:attr(data-n);position:static;width:auto;height:auto;margin:0;background:none;color:#fff;font:700 13px/1 ' + TF + '}' +
     '.nz-leg{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}' +
     '.nz-leg li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:' + AGUA + '}' +
     '.nz-leg li:before{content:attr(data-n);grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:' + CIRUELA + ';color:#fff;font:700 13px/1 ' + TF + '}' +
-    '.nz-leg b{font:700 17px/1.2 ' + TF + ';color:' + TINTA + '}.nz-leg span{font:400 13.5px/1.4 ' + BF + ';color:#5b5270}' +
+    '.nz-leg b{font:700 17px/1.2 ' + TF + ';color:' + TINTA + '}.nz-leg span{font:400 13.5px/1.4 ' + BF + ';color:#4f6672}' +
     '@media (min-width:768px){.nz-leg{grid-template-columns:repeat(3,1fr)}}');
 
   /* ---------- 2) Ficha mayorista ---------- */
@@ -5603,16 +5603,16 @@
   css('nz-ficha',
     '.nz-fi{margin:18px 0 8px;display:grid;gap:14px;text-align:left;font-family:' + BF + '}' +
     '.nz-b{border-radius:20px;padding:22px 18px;opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.nz-b.nz-on{opacity:1;transform:none}' +
-    '.nz-cl{background:#fff;color:' + TINTA + ';border:1px solid rgba(26,16,48,.08);box-shadow:0 14px 30px -22px rgba(26,16,48,.35)}' +
-    '.nz-os{background:radial-gradient(120% 90% at 100% 0%,#3a1a5c 0%,' + CIRUELA + ' 60%);color:#fff}' +
+    '.nz-cl{background:#fff;color:' + TINTA + ';border:1px solid rgba(11,42,60,.08);box-shadow:0 14px 30px -22px rgba(11,42,60,.35)}' +
+    '.nz-os{background:radial-gradient(120% 90% at 100% 0%,#00a6e6 0%,' + CIRUELA + ' 60%);color:#fff}' +
     '.nz-eb{display:flex;align-items:center;gap:10px;margin:0 0 8px;font:700 11px/1 ' + BF + ';letter-spacing:.22em;text-transform:uppercase;color:' + FUCSIA + '}.nz-eb:before{content:"";width:22px;height:1.5px;background:currentColor}' +
     '.nz-os .nz-eb{color:' + CELESTE + '}' +
     '.nz-b h3{margin:0 0 8px;font:700 24px/1.15 ' + TF + ';letter-spacing:-.01em;color:inherit}.nz-b h3 em{font-style:italic;color:' + FUCSIA + '}.nz-os h3 em{color:' + ORO + '}' +
-    '.nz-l{margin:0 0 14px;color:#5b5270;font-size:15px}' +
+    '.nz-l{margin:0 0 14px;color:#4f6672;font-size:15px}' +
     '.nz-g3{display:grid;gap:10px}.nz-c{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;padding:12px;border-radius:14px;background:' + AGUA + '}' +
     '.nz-c i,.nz-pasos i{grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:' + FUCSIA + ';box-shadow:0 4px 12px -6px rgba(255,0,229,.5)}' +
     '.nz-fi svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}' +
-    '.nz-c b,.nz-pasos b{font-size:15px;color:' + TINTA + '}.nz-c span,.nz-pasos span{font-size:13.5px;color:#5b5270;line-height:1.4}' +
+    '.nz-c b,.nz-pasos b{font-size:15px;color:' + TINTA + '}.nz-c span,.nz-pasos span{font-size:13.5px;color:#4f6672;line-height:1.4}' +
     '.nz-gan{display:grid;grid-template-columns:1fr auto 1.5fr;align-items:center;gap:8px;margin:14px 0 12px}.nz-gan small{display:block;font-size:11.5px;letter-spacing:.06em;color:rgba(255,255,255,.7);margin-bottom:4px}' +
     '.nz-gan b{font:700 22px/1.1 ' + TF + ';color:#fff}.nz-gan b em{font:italic 400 15px ' + TF + ';color:rgba(255,255,255,.7)}.nz-gan>div:last-child b{color:' + ORO + '}.nz-fl{color:' + CELESTE + ';font-size:20px}' +
     '.nz-bar{position:relative;height:6px;border-radius:9px;background:rgba(255,255,255,.12);margin:4px 0 22px}.nz-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,' + CELESTE + ',' + FUCSIA + ',' + ORO + ');transform-origin:left;transform:scaleX(0);transition:transform 1.4s .3s cubic-bezier(.2,.8,.2,1)}.nz-on .nz-bar i{transform:scaleX(1)}' +
@@ -5623,7 +5623,7 @@
     '.nz-fa{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:start;background:' + FUCSIA + ';color:#fff}.nz-fa .nz-eb{color:#fff}.nz-fa p{margin:0;font-size:14.5px;line-height:1.45;color:rgba(255,255,255,.92)}' +
     '.nz-fa-i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18)}.nz-fa-i svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8}' +
     '.nz-sw{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px -18px 0;padding:4px 18px 10px;scrollbar-width:none}.nz-sw::-webkit-scrollbar{display:none}' +
-    '.nz-sw img{flex:none;width:72%;max-width:300px;border-radius:14px;scroll-snap-align:start;box-shadow:0 10px 24px -14px rgba(26,16,48,.5);background:' + AGUA + '}' +
+    '.nz-sw img{flex:none;width:72%;max-width:300px;border-radius:14px;scroll-snap-align:start;box-shadow:0 10px 24px -14px rgba(11,42,60,.5);background:' + AGUA + '}' +
     '.nz-ig{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:11px 16px;border-radius:999px;background:' + TINTA + ';color:#fff!important;font:600 13.5px ' + BF + ';text-decoration:none!important}.nz-ig svg{stroke:#fff}' +
     '@media (min-width:768px){.nz-g3{grid-template-columns:repeat(3,1fr)}.nz-c{grid-template-columns:1fr}.nz-c i{grid-row:auto;margin-bottom:6px}}' +
     '@media (prefers-reduced-motion:reduce){.nz-b{opacity:1;transform:none;transition:none}.nz-bar i{transform:none}}');
@@ -5644,7 +5644,7 @@
     '.nz-rf{position:relative;overflow:hidden}.nz-rf:after{content:"";position:absolute;inset:-20%;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.55) 50%,transparent 60%);transform:translateX(-120%);animation:nzRf 7s ease-in-out infinite;animation-delay:var(--r,0s)}' +
     '@keyframes nzRf{0%,72%{transform:translateX(-120%)}86%,100%{transform:translateX(120%)}}' +
     // Estuche de fiestas
-    '.nz-es{position:relative;overflow:hidden;padding:46px 18px 40px;background:radial-gradient(90% 60% at 50% 0%,#40205f 0%,' + CIRUELA + ' 55%,#150a26 100%);color:#fff;text-align:center}' +
+    '.nz-es{position:relative;overflow:hidden;padding:46px 18px 40px;background:radial-gradient(90% 60% at 50% 0%,#00a6e6 0%,' + CIRUELA + ' 55%,#005a88 100%);color:#fff;text-align:center}' +
     '.nz-es:before{content:"";position:absolute;inset:12px;border:1px solid rgba(226,194,122,.35);border-radius:24px;pointer-events:none}' +
     '.nz-es .nz-ed{justify-content:center;color:' + ORO + '}.nz-es .nz-ed:before,.nz-es .nz-ed:after{background:linear-gradient(90deg,transparent,' + ORO + ')}' +
     '.nz-es h2{margin:0 auto 10px;max-width:520px;font:700 clamp(30px,8.4vw,48px)/1.06 ' + TF + ';color:#fff}.nz-es h2 em{color:' + ORO + ';font-style:italic}' +
@@ -5654,7 +5654,7 @@
     '.nz-tapa:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;margin-left:-8px;background:linear-gradient(90deg,' + ORO2 + ',' + ORO + ',' + ORO2 + ')}' +
     '.nz-mo{position:absolute;left:50%;top:-24px;width:70px;height:34px;margin-left:-35px}.nz-mo svg{width:100%;height:100%}' +
     '.nz-es.nz-on .nz-tapa{transform:translateY(-30px) rotate(-7deg)}' +
-    '.nz-fondo{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-radius:6px 6px 16px 16px;background:linear-gradient(180deg,#3b1d58,#2a1442);box-shadow:inset 0 2px 14px rgba(0,0,0,.5),0 24px 40px -20px rgba(0,0,0,.7);border:1px solid rgba(226,194,122,.35)}' +
+    '.nz-fondo{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;border-radius:6px 6px 16px 16px;background:linear-gradient(180deg,#0088c7,#2a1442);box-shadow:inset 0 2px 14px rgba(0,0,0,.5),0 24px 40px -20px rgba(0,0,0,.7);border:1px solid rgba(226,194,122,.35)}' +
     '.nz-fondo a{display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#fff;opacity:0;transform:translateY(14px) scale(.9);transition:opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}' +
     '.nz-es.nz-on .nz-fondo a{opacity:1;transform:none}.nz-es.nz-on .nz-fondo a:nth-child(1){transition-delay:.7s}.nz-es.nz-on .nz-fondo a:nth-child(2){transition-delay:.85s}.nz-es.nz-on .nz-fondo a:nth-child(3){transition-delay:1s}' +
     '.nz-fondo img{width:100%;height:100%;object-fit:cover;display:block}' +
@@ -5975,4 +5975,24 @@
     try { cabecera(); gorros(); portada(); regalosPorPrecio(); titulos(); bordes(); moños(); nieveBotones(); pie(); ficha(); carrito(); nieve(); } catch (e) { console.log('nv', e); }
     if (++n > 30) { clearInterval(iv); setInterval(function () { try { carrito(); moños(); gorros(); } catch (e) {} }, 1200); }
   }, 500);
+})();
+
+/* Contraste sobre el celeste profundo: el fucsia pasa a blanco donde el fondo es celeste */
+(function () {
+  if (!(window.NEVUX_CFG || {}).nazarena || window.__nzCel) return; window.__nzCel = 1;
+  var CEL = /(0, 119, 179|0, 102, 154|0, 166, 230|0, 90, 136|0, 136, 199|0, 193, 255)/, FUC = /(255, 0, 229|255, 61, 240|196, 0, 174)/;
+  var fondo = function (e) { while (e && e !== document.body) { var cs = getComputedStyle(e); var bc = cs.backgroundColor, al = bc.match(/rgba\([^)]*,\s*([\d.]+)\)/); if (bc !== 'rgba(0, 0, 0, 0)' && !(al && +al[1] < .5)) return bc; if (cs.backgroundImage !== 'none' && !/url\(/.test(cs.backgroundImage) && !(cs.webkitBackgroundClip === 'text')) return cs.backgroundImage; e = e.parentElement; } return ''; };
+  function pasar() {
+    [].forEach.call(document.querySelectorAll('body *:not(script):not(style):not(svg *)'), function (e) {
+      if (e.__nzc || !e.offsetParent || e.closest('#modal-cart,.nv-nav,.nz-ff,[class*="nv-nieve"]')) return;
+      var txt = [].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); }); if (!txt) return;
+      var cs = getComputedStyle(e), clip = cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text';
+      if (!(FUC.test(cs.color) || (clip && FUC.test(cs.backgroundImage)))) return;
+      var f = fondo(clip ? e.parentElement : e); if (!CEL.test(f)) return;
+      e.__nzc = 1; e.style.setProperty('color', '#fff', 'important');
+      if (clip) { e.style.setProperty('-webkit-text-fill-color', '#fff', 'important'); e.style.setProperty('background', 'none', 'important'); }
+    });
+  }
+  var k = 0, iv = setInterval(function () { pasar(); if (++k > 12) clearInterval(iv); }, 900);
+  addEventListener('scroll', function () { if (k > 12) pasar(); }, { passive: true });
 })();
