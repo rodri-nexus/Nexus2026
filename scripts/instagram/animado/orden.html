@@ -1,0 +1,136 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Reel animado "Así arma su tienda alguien que no vende vs. alguien que sí" (@nevux.app). Estructura del Reel viral de 1 millón
+     que mandó Rodrigo (03/12, búsqueda "emprendimiento sin ventas"): mismo punto de partida, el de rojo hace todo al revés,
+     el de verde hace lo contrario en 3 pasos numerados, y al final "mismas cosas, orden contrario" + "¿Vos cuál sos?".
+     Es una ilustración: no muestra datos de ningún cliente ni cifras de conversión. -->
+<style>
+@font-face { font-family: M; src: url(../hd/fuentes/mont900.ttf); }
+@font-face { font-family: I; src: url(../hd/fuentes/inter800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #07120d; }
+svg { display: block; }
+</style></head>
+<body><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="comun.js"></script>
+<script>
+const R = "#f43f5e", V = "#22c55e";
+const T_ = (x, y, t, s = 30, c = "#fff", f = "I", a = "middle") => `<text x="${x}" y="${y}" font-family="${f}" font-size="${s}" fill="${c}" text-anchor="${a}">${esc(t)}</text>`;
+const etq = (x, y, t, col, a = 1) => a <= 0 ? "" : `<g transform="translate(${x} ${y}) scale(${pop(a).toFixed(2)})"><rect x="${-(t.length * 13 + 26)}" y="-28" width="${t.length * 26 + 52}" height="56" rx="12" fill="${col}"/>${T_(0, 11, t, 30, "#fff", "M")}</g>`;
+const fondo = () => `<defs><radialGradient id="g" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#0f2a1e"/><stop offset="1" stop-color="#050b08"/></radialGradient><filter id="bl"><feGaussianBlur stdDeviation="8"/></filter></defs><rect width="1080" height="1920" fill="url(#g)"/>`;
+const titulo = (t, col = "#fff", y = 300, a = 1) => a <= 0 ? "" : `<g opacity="${cl(a * 2).toFixed(2)}">${T_(540, y, t, 64, col, "M")}</g>`;
+function paso(n, t, a) { if (a <= 0) return ""; return `<g transform="translate(90 300)" opacity="${cl(a * 2).toFixed(2)}"><circle cx="34" cy="0" r="34" fill="${V}"/>${T_(34, 13, String(n), 38, "#052e16", "M")}${T_(90, 14, t, 44, "#bbf7d0", "M", "start")}</g>`; }
+// personaje grande, con su cartel
+function pj(x, y, col, cartel, colCartel, o = {}) {
+  return persona(x, col, o.paso || 0, { y, esc: o.esc || 1.9, gorro: o.gorro, piel: o.piel || "#f2c9a0", bolsas: o.bolsas || 0, globo: o.globo, globoA: o.globoA, globoColor: o.globoColor })
+    + (cartel ? etq(x, y - 470 * (o.esc || 1.9) / 1.9, cartel, colCartel, o.cartelA ?? 1) : "");
+}
+function telefono(x, y, s, contenido) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-150" y="-270" width="300" height="540" rx="40" fill="#0b0b0d"/><rect x="-138" y="-258" width="276" height="516" rx="30" fill="#fafaf9"/><rect x="-40" y="-248" width="80" height="16" rx="8" fill="#0b0b0d"/>${contenido}</g>`;
+}
+const remera = (x, y, s = 1, c = "#f97316") => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-40" y="-46" width="80" height="100" rx="10" fill="${c}"/><path d="M-40 -46 l-24 28 16 14 8 -10z M40 -46 l24 28 -16 14 -8 -10z" fill="${c}"/><circle cy="-46" r="13" fill="#e7e5e4"/></g>`;
+function billetes(x, y, n, col = "#22c55e") { let o = ""; for (let i = 0; i < n; i++) o += `<g transform="translate(${x + (i % 5) * 26 - 52} ${y - Math.floor(i / 5) * 18}) rotate(${(i * 37) % 14 - 7})"><rect x="-44" y="-22" width="88" height="44" rx="6" fill="${col}" stroke="#14532d" stroke-width="3"/><circle r="12" fill="#14532d" opacity=".5"/></g>`; return o; }
+function gente(x0, y, n, k, sale, lt) {
+  // n personitas que entran (k: avance 0..1) y, si "sale", se van para la izquierda
+  let o = "";
+  for (let i = 0; i < n; i++) {
+    const kk = cl(k * 1.6 - i * .12);
+    let x = x0 - 320 + kk * 320 + (i % 4) * 34, yy = y + Math.floor(i / 4) * 40;
+    if (sale) { const s = cl((lt - 2.2 - i * .08) / 1.2); x -= s * 700; }
+    const col = ["#60a5fa", "#f59e0b", "#a78bfa", "#f472b6", "#34d399"][i % 5];
+    o += `<g transform="translate(${x} ${yy})" opacity="${cl(kk * 3).toFixed(2)}"><circle cy="-34" r="13" fill="#f2c9a0"/><rect x="-14" y="-20" width="28" height="36" rx="10" fill="${col}"/></g>`;
+  }
+  return o;
+}
+
+function escena(e, lt, T) {
+  let o = "";
+  const id = e.id, d = e.fin - e.ini;
+  const xR = 300, xV = 780, yP = 1250;
+  if (id === "gancho") {
+    o += titulo("Así arma su tienda…", "#fff", 300, cl(lt / .4));
+    const aR = cl((lt - .3) / .5), aV = cl((lt - (e.marcas["sí"] ?? 2.2) + .3) / .5);
+    if (aR > 0) o += `<g opacity="${aR}">${pj(xR, yP, R, "NO VENDE", R, { cartelA: aR })}</g>`;
+    if (aV > 0) o += `<line x1="540" y1="700" x2="540" y2="1300" stroke="#ffffff" stroke-opacity=".2" stroke-width="4" stroke-dasharray="14 14"/><g opacity="${aV}">${pj(xV, yP, V, "VENDE", V, { gorro: true, piel: "#d9a37a", cartelA: aV })}</g>`;
+  } else if (id === "igual") {
+    o += `<line x1="540" y1="700" x2="540" y2="1300" stroke="#fff" stroke-opacity=".2" stroke-width="4" stroke-dasharray="14 14"/>`;
+    const items = [["MISMA TIENDANUBE", 0], ["MISMOS PRODUCTOS", 1], ["MISMA PLATA", 2]];
+    const i = lt < (e.marcas["mismos"] ?? 1) ? 0 : lt < (e.marcas["misma"] ?? 2) + .1 ? 1 : 2;
+    const k = Math.min(2, Math.floor(lt / (d / 3)));
+    o += titulo(items[k][0], C.oro, 300, 1);
+    [xR, xV].forEach((x) => {
+      if (k === 0) o += telefono(x, 560, .55, `${T_(0, -120, "Tu tienda", 40, "#18181b", "M")}${remera(0, 20, 1.2)}`);
+      if (k === 1) o += remera(x - 60, 600, .9) + remera(x + 60, 600, .9, "#60a5fa");
+      if (k === 2) o += billetes(x, 640, 6);
+    });
+    o += pj(xR, yP, R, "NO VENDE", R) + pj(xV, yP, V, "VENDE", V, { gorro: true, piel: "#d9a37a" });
+  } else if (/^r\d$/.test(id)) {
+    const n = +id[1];
+    o += pj(250, yP + 60, R, "NO VENDE", R, { esc: 1.6 });
+    if (n === 1) {
+      o += titulo("Toda la plata en anuncios", R, 300, cl(lt / .4));
+      const k = cl(lt / (d * .85));
+      o += `<g transform="translate(700 700)"><rect x="-230" y="-40" width="460" height="80" rx="20" fill="#1f2937"/><rect x="-230" y="-40" width="${(460 * (1 - k)).toFixed(0)}" height="80" rx="20" fill="${V}"/>${T_(0, -70, "PRESUPUESTO", 30, "#a1a1aa")}</g>`;
+      for (let i = 0; i < 5; i++) { const a = cl((lt - .3 - i * .4) / 1); if (a > 0 && a < 1) o += `<g transform="translate(${700 + (i % 3 - 1) * 120} ${780 + a * 420})" opacity="${(1 - a).toFixed(2)}">${billetes(0, 0, 1)}</g>`; }
+      o += `<g transform="translate(720 1000)">${T_(0, 0, "−$$$", 96, R, "M")}</g>`;
+    } else if (n === 2) {
+      o += titulo("Entran visitas… y se van", R, 300, cl(lt / .4));
+      o += telefono(720, 820, .9, `${remera(0, -120, 1.2)}${T_(-110, 20, "Remera", 34, "#18181b", "M", "start")}${T_(-110, 70, "Producto de excelente", 22, "#71717a", "I", "start")}${T_(-110, 100, "calidad.", 22, "#71717a", "I", "start")}${[0, 1, 2].map((i) => `<g transform="translate(${-80 + i * 80} 190)" opacity="${cl(lt * 2 - 1 - i * .3).toFixed(2)}"><circle r="28" fill="#fff" stroke="#18181b" stroke-width="3"/>${T_(0, 12, "?", 34, "#18181b", "M")}</g>`).join("")}`);
+      o += gente(680, 1330, 8, cl(lt / 1.6), true, lt);
+    } else if (n === 3) {
+      o += titulo("¿No vende? Más anuncios", R, 300, cl(lt / .4));
+      ["DIC", "ENE", "FEB"].forEach((m, i) => { const a = cl(lt * 2 - .6 - i * .5); o += `<g transform="translate(${560 + i * 160} 820) scale(${pop(a).toFixed(2)})"><rect x="-64" y="-80" width="128" height="160" rx="16" fill="#1f2937" stroke="${R}" stroke-width="4"/>${T_(0, -36, m, 28, "#a1a1aa")}${T_(0, 30, "−$", 52, R, "M")}</g>`; });
+      o += `<g opacity="${cl(lt - 1.6).toFixed(2)}">${T_(720, 1010, "TODOS LOS MESES", 44, R, "M")}</g>`;
+    }
+  } else if (id === "contrario") {
+    o += pj(540, yP + 40, V, "VENDE", V, { gorro: true, piel: "#d9a37a" });
+    const a = cl(lt / .5);
+    o += `<g transform="translate(540 640) rotate(${(-200 * ease(a)).toFixed(0)}) scale(${pop(a).toFixed(2)})"><path d="M-110 0 a110 110 0 1 0 32 -78" fill="none" stroke="${V}" stroke-width="22" stroke-linecap="round"/><path d="M-112 -110 l40 34 -50 22z" fill="${V}"/></g>`;
+    o += titulo("Hace lo contrario", V, 300, cl(lt / .4));
+  } else if (/^v\d$/.test(id)) {
+    const n = +id[1];
+    o += pj(250, yP + 60, V, "VENDE", V, { esc: 1.6, gorro: true, piel: "#d9a37a", bolsas: n === 3 && lt > 1.8 ? 2 : 0 });
+    o += paso(n, ["Primero, la ficha", "Usa lo que ya tiene", "Recién ahí, anuncios"][n - 1], cl(lt / .4));
+    if (n === 1) {
+      o += telefono(720, 860, .95, `${remera(0, -150, 1.1)}${["Precio a la vista", "Envío antes de pagar", "Dudas respondidas"].map((t, i) => { const a = cl(lt * 1.8 - .5 - i * .5); return `<g opacity="${cl(a * 2).toFixed(2)}"><rect x="-120" y="${-50 + i * 84}" width="240" height="66" rx="14" fill="#ecfdf5"/>${T_(-100, -8 + i * 84, t, 22, "#065f46", "I", "start")}<circle cx="96" cy="${-17 + i * 84}" r="${16 * pop(a)}" fill="${V}"/></g>`; }).join("")}`);
+    } else if (n === 2) {
+      o += telefono(720, 820, .85, `${T_(0, -150, "Su Tiendanube", 34, "#18181b", "M")}${T_(0, -110, "de siempre", 26, "#71717a")}${remera(0, 0, 1.1)}`);
+      ["SIN APPS", "MISMA PLANTILLA"].forEach((t, i) => o += etq(720, 1180 + i * 80, t, "#065f46", cl(lt * 2 - .8 - i * .5)));
+    } else if (n === 3) {
+      o += telefono(720, 760, .7, `${T_(0, -150, "Ficha lista", 34, "#065f46", "M")}${remera(0, -20, 1.1)}<rect x="-110" y="100" width="220" height="60" rx="14" fill="${V}"/>${T_(0, 140, "Comprar", 28, "#fff", "M")}`);
+      o += gente(700, 1290, 8, cl(lt / 1.4), false, lt);
+      for (let i = 0; i < 4; i++) { const a = cl((lt - 1.6 - i * .3) * 2); if (a > 0) o += `<g transform="translate(${640 + i * 70} ${1130}) scale(${pop(a).toFixed(2)})"><rect x="-22" y="-26" width="44" height="52" rx="6" fill="${C.oro}"/><path d="M-12 -26 q12 -20 24 0" fill="none" stroke="#3f3f46" stroke-width="4"/></g>`; }
+    }
+  } else if (id === "orden") {
+    o += titulo("Mismas cosas", "#fff", 280, 1) + titulo("orden contrario", C.oro, 360, cl((lt - .5) / .4));
+    o += `<line x1="540" y1="460" x2="540" y2="1300" stroke="#fff" stroke-opacity=".2" stroke-width="4" stroke-dasharray="14 14"/>`;
+    const a1 = cl((lt - 1) / .4), a2 = cl((lt - 2.2) / .4), b1 = cl((lt - (e.marcas["otro"] ?? 3.4)) / .4), b2 = cl((lt - (e.marcas["otro"] ?? 3.4) - 1.2) / .4);
+    o += `<g opacity="${a1}">${T_(xR, 600, "1. Anuncios", 50, "#fecdd3", "M")}${T_(xR, 680, "↓", 60, R, "M")}</g><g opacity="${a2}">${T_(xR, 770, "2. ¿Vende?", 50, R, "M")}</g>`;
+    o += `<g opacity="${b1}">${T_(xV, 600, "1. La ficha", 50, "#bbf7d0", "M")}${T_(xV, 680, "↓", 60, V, "M")}</g><g opacity="${b2}">${T_(xV, 770, "2. Anuncios ✓", 50, V, "M")}</g>`;
+    o += pj(xR, yP + 50, R, null, null, { esc: 1.5 }) + pj(xV, yP + 50, V, null, null, { esc: 1.5, gorro: true, piel: "#d9a37a", bolsas: b2 > 0 ? 2 : 0 });
+  }
+  return o;
+}
+
+function cierre(e, lt, T) {
+  const c = G.cierre, letras = c.palabra.slice(0, cl(Math.floor((lt - 1.2) / .14), 0, c.palabra.length));
+  let o = titulo("¿Vos cuál", "#fff", 330, 1) + titulo("de los dos sos?", C.oro, 410, 1);
+  o += `<g opacity=".45">${pj(300, 1080, R, "NO VENDE", R, { esc: 1.5 })}</g>` + pj(780, 1080, V, "VENDE", V, { esc: 1.5, gorro: true, piel: "#d9a37a", bolsas: 2 });
+  o += `<g transform="translate(540 1300)"><rect x="-430" y="-62" width="860" height="124" rx="62" fill="#fff"/>
+    <text x="-380" y="18" font-family="I" font-size="48" fill="${letras ? "#18181b" : "#a1a1aa"}">${letras || "Agregá un comentario…"}${letras && Math.floor(lt * 3) % 2 ? "|" : ""}</text>
+    <rect x="160" y="-40" width="240" height="80" rx="40" fill="${letras === c.palabra ? "#0095f6" : "#b2dffc"}"/>${T_(280, 14, "Publicar", 36, "#fff")}</g>`;
+  o += T_(540, 1470, `Comentá ${c.palabra} ${c.resto}`, 44, "#e4e4e7");
+  o += T_(540, 1620, "@nevux.app · nevux.ar", 38, "#6ee7b7");
+  return o;
+}
+
+function render(T, portada) {
+  const e = G.escenas.find((x) => T >= x.ini && T < x.fin) || G.escenas[G.escenas.length - 1];
+  const lt = T - e.ini;
+  let o = fondo() + nieve(T) + guirnalda(T);
+  o += `<g transform="translate(0 210)">${e.id === "cierre" ? cierre(e, lt, T) : escena(e, lt, T)}</g>`;
+  if (portada) o += `<g transform="translate(540 1650)"><rect x="-480" y="-130" width="960" height="260" rx="36" fill="#18181b" stroke="${C.oro}" stroke-width="4"/>${T_(0, -20, portada[0], 76, "#fff", "M")}${T_(0, 80, portada[1], 76, C.oro, "M")}</g>`;
+  else if (e.id !== "cierre" && G.subtitulos) o += subtitulo(T);
+  document.getElementById("s").innerHTML = o;
+}
+function cargar(g) { G = g; }
+</script></body></html>

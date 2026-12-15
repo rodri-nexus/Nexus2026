@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Reel animado "¿Por qué tu negocio no aparece en Google?" (@nevux.app, sitios web). Estructura del Reel de 58 mil que mandó Rodrigo (05/12):
+     la entrada a Google es un boliche con un portero que te hace 6 preguntas; cada "no" es una cruz; repaso de las 6; y "Comentá WEB".
+     Le sumamos el giro: una página bien hecha ya trae las 6 y el portero te deja pasar. Ilustración propia (sin el logo de Google);
+     no promete posiciones en Google ni muestra datos de clientes. -->
+<style>
+@font-face { font-family: M; src: url(../hd/fuentes/mont900.ttf); }
+@font-face { font-family: I; src: url(../hd/fuentes/inter800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0c0a1d; }
+svg { display: block; }
+</style></head>
+<body><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="comun.js"></script>
+<script>
+const R = "#f43f5e", V = "#22c55e", NEON = "#e879f9";
+const T_ = (x, y, t, s = 30, c = "#fff", f = "I", a = "middle") => `<text x="${x}" y="${y}" font-family="${f}" font-size="${s}" fill="${c}" text-anchor="${a}">${esc(t)}</text>`;
+const PREG = ["Ficha de Google", "Página propia", "Indexada en Google", "Títulos que dicen qué hacés", "Rápida en el celular", "Dirección, horario y WhatsApp"];
+
+function boliche(T, abierto) {
+  let o = `<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e1b4b"/><stop offset="1" stop-color="#0c0a1d"/></linearGradient>
+    <radialGradient id="luz" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${NEON}" stop-opacity=".55"/><stop offset="1" stop-color="${NEON}" stop-opacity="0"/></radialGradient><filter id="bl"><feGaussianBlur stdDeviation="8"/></filter><filter id="neon"><feGaussianBlur stdDeviation="6"/></filter></defs>
+    <rect width="1080" height="1920" fill="url(#cielo)"/>`;
+  // edificios de fondo con ventanas
+  for (let i = 0; i < 9; i++) { const x = i * 130 - 20, h = 500 + rng(i) * 300; o += `<rect x="${x}" y="${1500 - h}" width="120" height="${h}" fill="#1a1736"/>`; for (let r = 0; r < 8; r++) for (let c = 0; c < 3; c++) if (rng(i * 31 + r * 5 + c) > .55) o += `<rect x="${x + 16 + c * 34}" y="${1500 - h + 30 + r * 56}" width="18" height="24" fill="#fde68a" opacity=".5"/>`; }
+  // boliche
+  o += `<rect x="190" y="880" width="700" height="620" fill="#2a1f4d"/><rect x="190" y="860" width="700" height="34" fill="#3b2d6b"/>`;
+  o += `<ellipse cx="560" cy="975" rx="330" ry="80" fill="url(#luz)"/>`;
+  o += `<g>${T_(560, 1000, "GOOGLE", 104, NEON, "M")}</g><g filter="url(#neon)" opacity=".8">${T_(560, 1000, "GOOGLE", 104, NEON, "M")}</g>`;
+  // puerta con cortina
+  o += `<rect x="440" y="1150" width="200" height="350" rx="8" fill="${abierto ? "#fde68a" : "#7e22ce"}"/>`;
+  if (!abierto) for (let i = 0; i < 6; i++) o += `<rect x="${448 + i * 32}" y="1158" width="22" height="334" rx="10" fill="#a855f7" opacity=".8"/>`;
+  o += `<circle cx="540" cy="1140" r="40" fill="none" stroke="#15803d" stroke-width="14"/><circle cx="540" cy="1178" r="8" fill="${C.rojo}"/>`;
+  o += `<rect y="1500" width="1080" height="420" fill="#151229"/><rect y="1500" width="1080" height="10" fill="#2e2a52"/>`;
+  return o;
+}
+function soga(abierta) {
+  let o = `<rect x="600" y="1390" width="14" height="110" fill="${C.oro}"/><circle cx="607" cy="1386" r="14" fill="${C.oro}"/><rect x="880" y="1390" width="14" height="110" fill="${C.oro}"/><circle cx="887" cy="1386" r="14" fill="${C.oro}"/>`;
+  o += abierta ? `<path d="M607 1400 q-10 60 0 90" fill="none" stroke="#dc2626" stroke-width="12"/>` : `<path d="M607 1400 Q747 1470 887 1400" fill="none" stroke="#dc2626" stroke-width="12"/>`;
+  return o;
+}
+function portero(x, cara) {
+  // grandote de traje, anteojos negros y planilla
+  return `<g transform="translate(${x} 1500)"><ellipse cy="6" rx="70" ry="14" fill="#000" opacity=".3"/>
+    <rect x="-36" y="-150" width="30" height="150" rx="12" fill="#111827"/><rect x="6" y="-150" width="30" height="150" rx="12" fill="#111827"/>
+    <rect x="-70" y="-360" width="140" height="230" rx="40" fill="#111827"/><path d="M-12 -360 l12 50 12 -50z" fill="#fff"/>
+    <circle cy="-410" r="50" fill="#8d5a3b"/><rect x="-40" y="-425" width="80" height="22" rx="10" fill="#000"/>
+    <path d="M-16 ${cara === "si" ? "-384 q16 14 32 0" : "-378 h32"}" fill="none" stroke="#3b2a20" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-52 -436 q52 -60 104 0 q-52 -24 -104 0z" fill="${C.rojo}"/><rect x="-56" y="-444" width="112" height="18" rx="9" fill="#fff"/><circle cx="60" cy="-470" r="12" fill="#fff"/>
+    <g transform="translate(70 -250) rotate(10)"><rect x="-6" y="-60" width="90" height="120" rx="8" fill="#f5f5f4"/><rect x="20" y="-68" width="38" height="16" rx="5" fill="#a1a1aa"/>${[0, 1, 2, 3].map((i) => `<rect x="8" y="${-36 + i * 24}" width="66" height="8" rx="4" fill="#d4d4d8"/>`).join("")}</g></g>`;
+}
+function marcador(hechas, estado) {
+  // 6 circulitos arriba: gris = falta, rojo con cruz = no, verde con tilde = sí
+  let o = "";
+  for (let i = 0; i < 6; i++) {
+    const x = 540 + (i - 2.5) * 96, y = 230, s = estado[i];
+    o += s === "no" ? `<circle cx="${x}" cy="${y}" r="34" fill="${R}"/><path d="M${x - 13} ${y - 13} l26 26 M${x + 13} ${y - 13} l-26 26" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`
+      : s === "si" ? `<circle cx="${x}" cy="${y}" r="34" fill="${V}"/><path d="M${x - 14} ${y} l9 10 19 -21" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`
+      : `<circle cx="${x}" cy="${y}" r="34" fill="#1f1b3a" stroke="#4c4680" stroke-width="4"/>${T_(x, y + 12, String(i + 1), 32, "#8b86c0", "M")}`;
+  }
+  return o;
+}
+function tarjeta(n, lt, a) {
+  // la "prueba" de cada pregunta, en una tarjeta blanca
+  const s = pop(cl(a));
+  let c = `<rect x="-330" y="-190" width="660" height="380" rx="30" fill="#fff"/>`;
+  if (n === 1) c += `${T_(-290, -120, "Perfil de empresa en Google", 34, "#18181b", "M", "start")}${[0, 1, 2].map((i) => `<rect x="${-290 + i * 200}" y="-80" width="180" height="120" rx="14" fill="#e4e4e7"/>`).join("")}${T_(-290, 90, "Sin fotos · sin horario · sin reseñas", 28, "#71717a", "I", "start")}${T_(-290, 140, "Reclamar este negocio", 28, "#2563eb", "I", "start")}`;
+  if (n === 2) c += `${T_(0, -110, "¿Tu página?", 40, "#18181b", "M")}<rect x="-120" y="-70" width="240" height="140" rx="20" fill="url(#ig)"/>${T_(0, 18, "Solo Instagram", 30, "#fff", "M")}${T_(0, 140, "Google tiene poco para mostrar", 30, "#71717a")}<defs><linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset=".5" stop-color="#ec4899"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>`;
+  if (n === 3) c += `${T_(-290, -110, "Páginas que encontró Google", 34, "#18181b", "M", "start")}${T_(-290, 60, "0", 160, R, "M", "start")}${T_(-120, 10, "Nunca se lo pediste", 30, "#71717a", "I", "start")}${T_(-120, 60, "(Search Console)", 28, "#a1a1aa", "I", "start")}`;
+  if (n === 4) c += `${T_(-290, -110, "Resultado en Google", 30, "#71717a", "I", "start")}${T_(-290, -40, "Inicio", 60, "#1d4ed8", "M", "start")}${T_(-290, 20, "Bienvenidos a nuestra página web.", 28, "#52525b", "I", "start")}<g transform="translate(150 110) rotate(-6)"><rect x="-150" y="-40" width="300" height="80" rx="18" fill="${R}"/>${T_(0, 12, "¿Y vos quién sos?", 32, "#fff", "M")}</g>`;
+  if (n === 5) { const seg = Math.min(9, Math.floor(lt * 2.2)); c += `${T_(0, -110, "Abriendo tu página…", 36, "#18181b", "M")}<g transform="translate(0 0) rotate(${(lt * 300) % 360})"><circle r="50" fill="none" stroke="#e4e4e7" stroke-width="12"/><path d="M0 -50 a50 50 0 0 1 50 50" fill="none" stroke="#6366f1" stroke-width="12" stroke-linecap="round"/></g>${T_(0, 120, `${seg} segundos…`, 36, R, "M")}`; }
+  if (n === 6) c += `${T_(-290, -110, "Contacto", 36, "#18181b", "M", "start")}${["Dirección", "Horario", "WhatsApp"].map((t, i) => `${T_(-290, -30 + i * 70, t, 32, "#52525b", "I", "start")}${T_(290, -30 + i * 70, "—", 40, R, "M", "end")}`).join("")}`;
+  return `<g transform="translate(540 640) scale(${s.toFixed(3)})">${c}</g>`;
+}
+function lista(estado, a, titulo, op = 1) {
+  if (a <= 0 || op <= 0) return "";
+  let c = `<rect x="-360" y="-330" width="720" height="660" rx="34" fill="#fff"/>${T_(-310, -255, titulo, 40, "#18181b", "M", "start")}`;
+  PREG.forEach((p, i) => { const y = -170 + i * 86, s = estado[i];
+    c += (s === "si" ? `<circle cx="-280" cy="${y}" r="26" fill="${V}"/><path d="M-292 ${y} l8 9 16 -18" fill="none" stroke="#fff" stroke-width="6"/>` : `<circle cx="-280" cy="${y}" r="26" fill="${R}"/><path d="M-290 ${y - 10} l20 20 M-270 ${y - 10} l-20 20" stroke="#fff" stroke-width="6"/>`) + T_(-236, y + 11, p, 34, "#27272a", "I", "start"); });
+  return `<g transform="translate(540 760) scale(${pop(a).toFixed(3)})" opacity="${op.toFixed(2)}">${c}</g>`;
+}
+
+function render(T, portada) {
+  const e = G.escenas.find((x) => T >= x.ini && T < x.fin) || G.escenas[G.escenas.length - 1];
+  const lt = T - e.ini, id = e.id;
+  const q = /^q\d$/.test(id) ? +id[1] : 0;
+  const idx = G.escenas.findIndex((x) => x.id === id);
+  // estado de las 6 preguntas: "no" cuando ya respondió que no (en su escena, después de la marca "no")
+  const estado = PREG.map((_, i) => {
+    const ei = G.escenas.findIndex((x) => x.id === "q" + (i + 1));
+    if (idx > ei) return id === "giro" ? (lt > .8 + i * .5 ? "si" : "no") : id === "cierre" ? "si" : "no";
+    if (idx === ei && lt >= (e.marcas.__no ?? 99)) return "no";
+    return "";
+  });
+  const abierto = id === "giro" && lt > 4.2 || id === "cierre";
+  let o = boliche(T, abierto) + nieve(T) + guirnalda(T);
+  o += marcador(0, estado);
+  // fila de gente detrás
+  for (let i = 0; i < 4; i++) o += persona(960 + i * 60, ["#a78bfa", "#f472b6", "#60a5fa", "#fbbf24"][i], 0, { y: 1500, esc: .8, piel: ["#f2c9a0", "#d9a37a", "#8d5a3b", "#f6d5b5"][i] });
+  o += soga(abierto);
+  o += portero(330, abierto ? "si" : "no");
+  // vos, esperando en la soga (y entrando al final)
+  const xv = id === "giro" && lt > 4.4 ? 750 - cl((lt - 4.4) / 1.4) * 210 : id === "cierre" ? -999 : 750;
+  if (xv > 0) o += persona(xv, V, id === "giro" && lt > 4.4 && lt < 5.8 ? lt * 11 : 0, { y: 1500, esc: 1.5, gorro: true, piel: "#d9a37a", globo: id === "gancho" && lt > 1 ? "¡Quiero entrar!" : null, globoA: cl((lt - 1) * 3) });
+  if (xv > 0) o += `<g transform="translate(${xv} 1150)"><rect x="-44" y="-22" width="88" height="44" rx="12" fill="#2563eb"/>${T_(0, 11, "VOS", 28, "#fff", "M")}</g>`;
+  if (id === "gancho") o += `<g opacity="${cl(lt / .4)}">${T_(540, 420, "¿Tu negocio no aparece", 64, "#fff", "M")}${T_(540, 500, "en Google?", 64, C.oro, "M")}</g>`;
+  if (q) {
+    o += `<g opacity="${cl(lt / .3)}">${T_(540, 380, PREG[q - 1], 52, "#fff", "M")}</g>`;
+    o += tarjeta(q, lt, cl((lt - .3) / .5));
+    const no = e.marcas.__no ?? 99;
+    if (lt >= no) { const a = cl((lt - no) / .25); o += `<g transform="translate(830 470) scale(${(2 - pop(a)).toFixed(2)})" opacity="${a}"><circle r="56" fill="${R}"/><path d="M-22 -22 l44 44 M22 -22 l-44 44" stroke="#fff" stroke-width="12" stroke-linecap="round"/></g>`; }
+  }
+  if (id === "repaso") o += lista(estado, cl(lt / .5), "Para entrar a Google");
+  if (id === "giro") { o += lista(estado, 1, "Una página bien hecha", 1 - cl((lt - 4.2) / .4));
+    if (lt > 4.4) o += `<g opacity="${cl((lt - 4.4) * 2)}">${T_(540, 520, "¡Pasá!", 120, V, "M")}</g>` + confeti(lt - 4.4); }
+  if (id === "cierre") {
+    const c = G.cierre, letras = c.palabra.slice(0, cl(Math.floor((lt - 1) / .16), 0, c.palabra.length));
+    o += `<rect x="90" y="330" width="900" height="560" rx="40" fill="#0c0a1d" opacity=".85"/>`;
+    o += T_(540, 450, "¿Tu negocio no", 70, "#fff", "M") + T_(540, 535, "aparece en Google?", 70, C.oro, "M");
+    o += `<g transform="translate(540 680)"><rect x="-400" y="-58" width="800" height="116" rx="58" fill="#fff"/>
+      <text x="-350" y="17" font-family="I" font-size="46" fill="${letras ? "#18181b" : "#a1a1aa"}">${letras || "Agregá un comentario…"}${letras && Math.floor(lt * 3) % 2 ? "|" : ""}</text>
+      <rect x="140" y="-38" width="230" height="76" rx="38" fill="${letras === c.palabra ? "#0095f6" : "#b2dffc"}"/>${T_(255, 13, "Publicar", 34, "#fff")}</g>`;
+    o += T_(540, 820, `Comentá ${c.palabra} ${c.resto}`, 40, "#e4e4e7");
+    o += T_(540, 1820, "@nevux.app · nevux.ar", 38, "#c4b5fd");
+  }
+  if (portada) o += `<g transform="translate(540 1720)"><rect x="-480" y="-130" width="960" height="260" rx="36" fill="#18181b" stroke="${C.oro}" stroke-width="4"/>${T_(0, -20, portada[0], 76, "#fff", "M")}${T_(0, 80, portada[1], 76, C.oro, "M")}</g>`;
+  document.getElementById("s").innerHTML = o;
+}
+function cargar(g) { G = g; }
+</script></body></html>

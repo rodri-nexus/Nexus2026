@@ -103,3 +103,60 @@ Catálogo revisado en vivo el 22/11 (36 productos, precio, stock y fotos de cada
 - Si vence Windsor (~29/11): publicación manual, después de la de @nevux.app (ver `docs/instagram.md`).
 - Perfil: nombre, bio y destacadas (lo cambia Rodrigo o Marcelo desde la app).
 - Semana 2 (9 al 13/11) con lo que funcione mejor de la semana 1.
+
+## Diciembre 2026: línea matera (pedido de Rodrigo, 04/12)
+
+La tienda vende un solo producto: **Equipo Matero Completo con Bolso** ($109.980; $98.982 con transferencia; 12 cuotas de $16.277,04, con
+interés). Envío a todo el país por Correo Argentino con seguimiento, con costo según el código postal (**ya no es gratis**). Para Nochebuena:
+pedir antes del martes 15/12 a las 18 h. Marcelo trabaja con dropshipping: confirmar con él los plazos de despacho.
+
+- **Sin videos: solo carruseles.** Plantilla propia con los colores y la letra de la tienda: `scripts/instagram/hd/matero.html`
+  (generador `matero.js`). Fotos: `public/clientes/hogar-digital/matero/` (las de la tienda) y `public/media/hogar-digital/combo2/`.
+- **3 fijados** (`matero-fijados.js`, `public/ig/hd/fijado-*`): conocé el equipo, comprá tranquilo y ¿llega antes de Nochebuena?
+  Se suben el sábado 5/12 (12:00, 16:00 y 19:48, en orden 3, 2, 1) y se fijan.
+- **Lunes 7 a lunes 14: un carrusel por día (19:48). Historias (10:12, 14:42, 21:12) desde el viernes 4.** Las historias rehacen las **destacadas**,
+  que todavía mostraban el combo viejo (`matero-historias.js`, `public/ig/hd/historias/12DD-N.jpg`; portadas `dest-*.jpg`):
+  - **Equipo:** 1204-1, 1204-2, 1204-3 (arrancan el viernes 4, con los fijados), 1207-1, 1207-2, 1207-3, 1209-1, 1209-2, 1209-3, 1211-3
+  - **Curado:** 1208-1, 1208-2, 1208-3
+  - **Precio:** 1210-1, 1210-2, 1210-3
+  - **Preguntas:** 1211-1, 1211-2, 1214-2, 1214-3
+  - **Envíos:** 1212-1, 1212-2, 1212-3, 1214-1 (el calendario de Nochebuena: sacarlo de la destacada después del 24/12)
+  - **Garantía:** 1213-1, 1213-2, 1213-3
+
+### Calendario de diciembre (armado el 05/12, `matero-diciembre.js` → `public/ig/hd/dic/`)
+
+Carrusel todos los días a las 19:48 y 3 historias (10:12 · 14:42 · 21:12). Historias: las del 4 y del 7 al 14 son las de las destacadas
+(`matero-historias.js`); el resto, `public/ig/hd/historias/12DD-1..3.jpg` (encuesta · dato del equipo · aviso del post).
+
+| Día | Carrusel |
+|---|---|
+| Sáb 5 | La mateada perfecta en 5 pasos |
+| Dom 6 | ¿Amargo o dulce? |
+| Lun 7 | 5 motivos para regalar un equipo matero |
+| Mar 8 | Cómo curar un mate de calabaza |
+| Mié 9 | Este equipo vs. armarlo barato |
+| Jue 10 | ¿A quién se lo regalo? |
+| Vie 11 | 4 errores que arruinan tu mate |
+| Sáb 12 | Quedan 3 días para pedirlo a tiempo |
+| Dom 13 | Todo entra en el bolso |
+| Lun 14 | Mañana es el último día (Nochebuena) |
+| Mar 15 | Hoy es el último día (hasta las 18 h) |
+| Mié 16 | ¿No llegaste para Navidad? Regalá igual |
+| Jue 17 | Este año, el regalo es para vos |
+| Vie 18 | Las preguntas que más nos hacen |
+| Sáb 19 | Cómo cuidar tu equipo matero |
+| Dom 20 | Los detalles que hacen la diferencia |
+| Lun 21 | La ronda de las fiestas |
+| Mar 22 | Cómo comprar en 3 pasos |
+| Mié 23 | Un regalo que se usa todo el año |
+| Jue 24 | ¡Feliz Nochebuena! |
+| Vie 25 | ¡Feliz Navidad! |
+| Sáb 26 | ¿Te regalaron plata? Date este gusto |
+| Dom 27 | Mateadas de verano |
+| Lun 28 | El precio, claro |
+| Mar 29 | Año nuevo, equipo nuevo |
+| Mié 30 | 6 razones para elegirlo |
+| Jue 31 | ¡Feliz año nuevo! |
+
+Después del 15/12 no se promete fecha de llegada: solo "llega en 5 a 6 días hábiles". Si Marcelo cambia el precio o el envío, hay que
+regenerar (`node scripts/instagram/hd/matero.js matero-diciembre`).

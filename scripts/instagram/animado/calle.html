@@ -1,0 +1,156 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Reel animado "Tu tienda está linda… pero nadie entra" (@nevux.app, viernes 18/12). Historia con giro, como "el motivado vs. el constante"
+     (el de más alcance): la tienda lista en una calle vacía; la cámara se aleja y aparece la avenida llena de gente.
+     Publicar sin pagar = cartel en tu vidriera; publicidad = cartel en la avenida. Es una ilustración, sin datos de clientes. -->
+<style>
+@font-face { font-family: M; src: url(../hd/fuentes/mont900.ttf); }
+@font-face { font-family: I; src: url(../hd/fuentes/inter800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b1222; }
+svg { display: block; }
+</style></head>
+<body><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="comun.js"></script>
+<script>
+const T_ = (x, y, t, s = 30, c = "#fff", f = "I", a = "middle") => `<text x="${x}" y="${y}" font-family="${f}" font-size="${s}" fill="${c}" text-anchor="${a}">${esc(t)}</text>`;
+const ORDEN = ["gancho", "vacia", "culpa", "giro", "organico", "anuncio", "llegan", "mensaje", "cierre"];
+const S1 = .46, X1 = 250, Y1 = 1450;       // cámara alejada: escala y dónde queda la puerta de la tienda en pantalla
+const AV0 = 1500, AV1 = 2420;              // la avenida (en el mundo)
+const CAJA = { x: 755, y: PISO };           // puerta
+const GENTE = 7;
+const colGente = ["#60a5fa", "#f97316", "#ec4899", "#a78bfa", "#34d399", "#f43f5e", "#facc15"];
+
+function zoom(e, lt) {
+  const ix = ORDEN.indexOf(e.id);
+  if (ix < ORDEN.indexOf("giro")) return 0;
+  if (e.id === "giro") return ease(cl((lt - .4) / 1.8));
+  return 1;
+}
+function avenida(T) {
+  let o = `<rect x="${AV0 - 60}" y="${PISO - 10}" width="${AV1 - AV0 + 120}" height="140" fill="#3f4656"/>`;
+  for (let x = AV0; x < AV1; x += 120) o += `<rect x="${x}" y="${PISO + 55}" width="60" height="12" fill="#fde68a" opacity=".7"/>`;
+  // edificios con ventanas prendidas
+  [[AV0 - 40, 760, 300], [AV0 + 290, 980, 260], [AV0 + 580, 840, 340]].forEach(([x, h, w], i) => {
+    o += `<rect x="${x}" y="${PISO - 10 - h}" width="${w}" height="${h}" fill="${["#1e293b", "#273449", "#1f2a3d"][i]}"/>`;
+    for (let r = 0; r < Math.floor((h - 80) / 90); r++) for (let c = 0; c < Math.floor(w / 80); c++) o += `<rect x="${x + 24 + c * 80}" y="${PISO - h + 30 + r * 90}" width="40" height="50" fill="#fde68a" opacity="${rng(i * 50 + r * 7 + c) > .3 ? .85 : .15}"/>`;
+  });
+  // faroles
+  for (let x = AV0; x <= AV1; x += 300) o += `<rect x="${x - 6}" y="${PISO - 520}" width="12" height="520" fill="#52525b"/><circle cx="${x}" cy="${PISO - 530}" r="70" fill="#fde68a" opacity=".25" filter="url(#bl)"/><circle cx="${x}" cy="${PISO - 530}" r="20" fill="#fef3c7"/>`;
+  o += `<g transform="translate(${(AV0 + AV1) / 2} ${PISO + 220})"><rect x="-300" y="-64" width="600" height="128" rx="14" fill="#16a34a"/>${T_(0, 26, "AVENIDA", 80, "#fff", "M")}</g>`;
+  // gente que pasa (siempre)
+  for (let i = 0; i < 12; i++) {
+    const dir = i % 2 ? 1 : -1, v = 70 + rng(i) * 50, base = rng(i + 20) * (AV1 - AV0);
+    const x = AV0 + ((base + dir * v * T) % (AV1 - AV0) + (AV1 - AV0)) % (AV1 - AV0);
+    o += persona(x, colGente[i % 7], T * 9 + i, { flip: dir < 0, esc: .95 + rng(i + 3) * .15, pelo: ["#3b2a20", "#111", "#a16207"][i % 3], gorro: i % 4 === 0 });
+  }
+  return o;
+}
+function calleVacia(T) {
+  // farol apagado y viento
+  let o = `<rect x="-560" y="${PISO - 10}" width="${AV0 - 600 + 560}" height="140" fill="#262b36"/>`;
+  o += `<rect x="1200" y="${PISO - 520}" width="12" height="520" fill="#3f3f46"/><circle cx="1206" cy="${PISO - 530}" r="18" fill="#52525b"/>`;
+  o += `<rect x="-200" y="${PISO - 520}" width="12" height="520" fill="#3f3f46"/><circle cx="-194" cy="${PISO - 530}" r="18" fill="#52525b"/>`;
+  return o;
+}
+function seguidores(lt) {
+  // dos personas pasan por la vereda, miran la vidriera y siguen
+  let o = "";
+  [0, 1].forEach((i) => {
+    const w = anda(lt, .3 + i * .5, 5 + i * .5, -500 - i * 140, 1350 - i * 140);
+    if (w.k <= 0 || w.k >= 1) return;
+    o += persona(w.x, ["#a78bfa", "#f97316"][i], w.paso, { pelo: "#3b2a20" });
+  });
+  return o;
+}
+function cartelAvenida(a) {
+  if (a <= 0) return "";
+  const k = pop(a), x = 1800, y = PISO - 620;
+  return `<g transform="translate(${x} ${y}) scale(${k.toFixed(2)})"><rect x="-14" y="120" width="28" height="500" fill="#52525b"/>
+    <rect x="-440" y="-230" width="880" height="380" rx="24" fill="#fff" stroke="${C.oro}" stroke-width="14"/>
+    ${T_(0, -110, "🎁 TU TIENDA", 110, "#18181b", "M")}${T_(0, 10, "a dos cuadras", 64, C.verde, "M")}
+    <path d="M-250 90 h330 v-30 l60 50 -60 50 v-30 h-330z" fill="${C.rojo}" transform="scale(-1 1)"/></g>`;
+}
+function llegan(lt) {
+  // la gente de la avenida camina hasta la tienda y entra
+  let o = "", n = 0;
+  for (let i = 0; i < GENTE; i++) {
+    const t0 = i * .45, w = anda(lt, t0, t0 + 3, AV0 + 60 + i * 110, CAJA.x);
+    if (w.k >= 1) { n++; continue; }
+    o += persona(w.x, colGente[i], w.paso, { flip: true, esc: 1, gorro: i % 3 === 0 });
+  }
+  return [o, n];
+}
+function mundo(T, e, lt) {
+  const ix = ORDEN.indexOf(e.id);
+  let o = calleVacia(T) + avenida(T);
+  const a = e.id === "gancho" ? cl(lt / 3.2) : 1;
+  o += tienda(T, a, { envio: e.id === "gancho" ? cl((lt - 3.3) / .4) : 1, sellos: e.id === "gancho" ? cl((lt - 3.6) / .6) : 1, precio: ix >= ORDEN.indexOf("culpa") && (e.id !== "culpa" || lt > 2.4) });
+  // cartel en la vidriera (lo que es publicar sin pagar)
+  if (ix >= ORDEN.indexOf("organico")) { const k = e.id === "organico" ? pop(cl((lt - .3) / .4)) : 1; o += `<g transform="translate(420 1000) scale(${k.toFixed(2)})"><rect x="-150" y="-80" width="300" height="160" rx="12" fill="${C.oro}" stroke="#18181b" stroke-width="6"/>${T_(0, -8, "📌 POST", 58, "#18181b", "M")}${T_(0, 50, "nuevo", 40, "#18181b", "M")}</g>`; }
+  if (e.id === "organico") o += seguidores(lt);
+  o += cartelAvenida(e.id === "anuncio" ? cl((lt - .4) / .5) : ix > ORDEN.indexOf("anuncio") ? 1 : 0);
+  let entraron = 0;
+  if (e.id === "llegan") { const [g, n] = llegan(lt); o += g; entraron = n; }
+  if (ix > ORDEN.indexOf("llegan")) {
+    entraron = GENTE;
+    [[260, 2], [-40, 1], [-320, 2]].forEach(([x, b], i) => o += persona(x + 30 * Math.sin(T + i), colGente[i + 2], 0, { bolsas: b, gorro: i === 1 }));
+  }
+  // la dueña (en la tienda, de cerca)
+  if (ix <= ORDEN.indexOf("culpa")) {
+    let globo = null, ga = 0;
+    if (e.id === "vacia") { globo = "¡Abierto!"; ga = cl(lt / .3); }
+    if (e.id === "culpa") { globo = lt < 2.4 ? "¿Los precios?" : "¿Las fotos?"; ga = cl(((lt < 2.4 ? lt : lt - 2.4)) / .3); }
+    if (e.id !== "gancho" || lt > 3) o += persona(430, C.verde, 0, { gorro: true, pelo: "#7c2d12", globo, globoA: ga, globoColor: e.id === "culpa" ? C.rojo : "#fff" });
+  }
+  return [o, entraron];
+}
+function render(T, portada) {
+  const e = G.escenas.find((x) => T >= x.ini && T < x.fin) || G.escenas[G.escenas.length - 1];
+  const lt = T - e.ini, ix = ORDEN.indexOf(e.id);
+  const z = zoom(e, lt), s = 1 + (S1 - 1) * z, px = 540 + (X1 - 540) * z, py = PISO + (Y1 - PISO) * z;
+  let o = `<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050a18"/><stop offset="1" stop-color="#1b2540"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="14"/></filter></defs>
+    <rect width="1080" height="1920" fill="url(#cielo)"/><rect y="${py}" width="1080" height="${1920 - py}" fill="#151a24"/>`;
+  const [m, entraron] = mundo(T, e, lt);
+  o += `<g transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${s.toFixed(4)}) translate(-540 ${-PISO})">${m}</g>`;
+  o += nieve(T) + guirnalda(T);
+  // contador de visitas
+  if (ix >= 1 && ix < ORDEN.indexOf("mensaje")) {
+    const v = entraron, col = v ? C.verde : C.rojo;
+    o += pill(`👀 VISITAS HOY: ${v}`, col, e.id === "vacia" ? cl((lt - .8) / .4) : 1, 160);
+  }
+  if (e.id === "vacia") o += `<g opacity="${cl((lt - 1.6) / .4)}">${T_(115, 640, "cri", 46, "#a1a1aa", "M")}${T_(985, 600, "cri…", 46, "#a1a1aa", "M")}</g>`;
+  // títulos: abajo cuando estamos de cerca, arriba cuando la cámara se aleja
+  const caja = (y, a, b, cb = C.oro, sa = 64, sb = 64) => `<rect x="70" y="${y}" width="940" height="210" rx="30" fill="#020617" opacity=".82"/>${T_(540, y + 88, a, sa, "#fff", "M")}${T_(540, y + 170, b, sb, cb, "M")}`;
+  const tit = {
+    gancho: [1480, "Tu tienda está linda…", "", .0], vacia: [1480, "…pero no entra", "nadie", .2], culpa: [1480, "Y pensás:", "“algo hice mal”", .1],
+    giro: [330, "La tienda no era el problema:", "nadie pasa por esa calle", 1.6, 46, 52], organico: [330, "Publicar sin pagar =", "un cartel en tu vidriera", .1, 54, 56],
+    anuncio: [330, "Publicidad =", "un cartel en la avenida", .1, 60, 60], llegan: [330, "Ahí sí", "entra gente", .1, 70, 70],
+  }[e.id];
+  if (tit && !portada) {
+    const al = cl((lt - tit[3]) / .35);
+    if (e.id === "gancho") o += `<g opacity="${cl((lt - .6) / .4)}"><rect x="70" y="1480" width="940" height="130" rx="30" fill="#020617" opacity=".82"/>${T_(540, 1568, tit[1], 66, "#fff", "M")}</g>`;
+    else o += `<g opacity="${al}">${caja(tit[0], tit[1], tit[2], C.oro, tit[4] || 64, tit[5] || 72)}</g>`;
+    if (e.id === "organico") o += `<g opacity="${cl((lt - 1.4) / .4)}">${T_(540, 600, "lo ven los pocos que ya pasan por ahí", 38, "#bae6fd", "M")}</g>`;
+    if (e.id === "anuncio") o += `<g opacity="${cl((lt - 1.4) / .4)}">${T_(540, 600, "lo ve la gente que todavía no te conoce", 38, "#bae6fd", "M")}</g>`;
+  }
+  if (e.id === "mensaje" || e.id === "cierre") {
+    o += `<rect x="70" y="170" width="940" height="${e.id === "cierre" ? 640 : 400}" rx="36" fill="#020617" opacity=".9"/>`;
+    const k1 = e.id === "cierre" ? 1 : cl((lt - .1) / .3), k2 = e.id === "cierre" ? 1 : cl((lt - 1.3) / .3), k3 = e.id === "cierre" ? 1 : cl((lt - 2.6) / .3);
+    o += `<g opacity="${k1}">${T_(160, 270, "1. Una tienda lista", 58, "#fff", "M", "start")}</g>`;
+    o += `<g opacity="${k2}">${T_(160, 360, "2. Traer gente", 58, "#fff", "M", "start")}</g>`;
+    o += `<g opacity="${k3}">${T_(540, 480, "Hacen falta las dos.", 64, C.oro, "M")}</g>`;
+    if (e.id === "cierre") {
+      const c = G.cierre, letras = c.palabra.slice(0, cl(Math.floor((lt - 2.5) / .16), 0, c.palabra.length));
+      o += T_(540, 580, "📤 Mandáselo a quien lo necesite", 40, "#fff", "M");
+      o += `<g transform="translate(540 680)"><rect x="-400" y="-56" width="800" height="112" rx="56" fill="#fff"/>
+        <text x="-350" y="16" font-family="I" font-size="44" fill="${letras ? "#18181b" : "#a1a1aa"}">${letras || "Agregá un comentario…"}${letras && Math.floor(lt * 3) % 2 ? "|" : ""}</text>
+        <rect x="140" y="-38" width="230" height="76" rx="38" fill="${letras === c.palabra ? "#0095f6" : "#b2dffc"}"/>${T_(255, 13, "Publicar", 34, "#fff")}</g>`;
+      o += T_(540, 775, `Comentá ${c.palabra} ${c.resto}`, 32, "#d4d4d8");
+    }
+  }
+  if (portada) o += `<g transform="translate(540 1700)"><rect x="-480" y="-130" width="960" height="260" rx="36" fill="#18181b" stroke="${C.oro}" stroke-width="4"/>${T_(0, -20, portada[0], 72, "#fff", "M")}${T_(0, 80, portada[1], 76, C.oro, "M")}</g>`;
+  else o += T_(540, 1880, "@nevux.app", 32, "#7dd3fc");
+  document.getElementById("s").innerHTML = o;
+}
+function cargar(g) { G = g; }
+</script></body></html>

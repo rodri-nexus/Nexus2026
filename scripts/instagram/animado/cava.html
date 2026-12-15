@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Reel animado "El motivado vs. el constante" (@nevux.app). Estructura del Reel "motivado vs. disciplinado" que mandó Rodrigo (06/12):
+     dos cavan buscando diamantes; el motivado arranca más rápido, se aburre y saca el celular justo arriba; el constante llega el día 90.
+     Acá cavan su tienda: cada palada es un post, una historia, una ficha. Ilustración propia; no promete ventas ni muestra clientes. -->
+<style>
+@font-face { font-family: M; src: url(../hd/fuentes/mont900.ttf); }
+@font-face { font-family: I; src: url(../hd/fuentes/inter800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #140d08; }
+svg { display: block; }
+</style></head>
+<body><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="comun.js"></script>
+<script>
+const T_ = (x, y, t, s = 30, c = "#fff", f = "I", a = "middle") => `<text x="${x}" y="${y}" font-family="${f}" font-size="${s}" fill="${c}" text-anchor="${a}">${esc(t)}</text>`;
+const SUELO = 560, FONDO = 1500, XM = 300, XC = 780, ANCHO = 220;
+// día según la escena (lineal dentro de cada escena)
+const RANGOS = { intro: [1, 1], motivado: [1, 22], constante: [22, 36], ganando: [36, 52], cansa: [52, 64], sigue: [64, 86], llega: [86, 90], unDia: [90, 90], mensaje: [90, 90], cierre: [90, 90] };
+function diaDe(T) {
+  const e = G.escenas.find((x) => T >= x.ini && T < x.fin) || G.escenas[G.escenas.length - 1];
+  const r = RANGOS[e.id] || [90, 90], k = cl((T - e.ini) / Math.max(.1, e.fin - e.ini - .3));
+  return { e, dia: r[0] + (r[1] - r[0]) * k };
+}
+const profM = (d) => d < 56 ? .93 * (1 - Math.pow(1 - d / 56, 2)) : .93;   // arranca rápido y frena en el día 56
+const profC = (d) => cl(d / 90);                                         // parejo hasta el fondo
+const TAREAS_M = ["reel", "anuncio", "sorteo", "reel", "post", "anuncio", "reel", "historia"];
+const TAREAS_C = ["post", "historia", "ficha", "responde DMs", "post", "ficha", "historia", "reel", "ficha"];
+
+function tierra() {
+  let o = `<defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3222"/><stop offset="1" stop-color="#22150c"/></linearGradient>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a2e"/><stop offset="1" stop-color="#1c2f4a"/></linearGradient>
+    <filter id="bl"><feGaussianBlur stdDeviation="8"/></filter><filter id="glow"><feGaussianBlur stdDeviation="22"/></filter></defs>
+    <rect width="1080" height="${SUELO}" fill="url(#cielo)"/><rect y="${SUELO}" width="1080" height="${1920 - SUELO}" fill="url(#t)"/>`;
+  for (let i = 0; i < 7; i++) o += `<rect y="${SUELO + 60 + i * 140}" width="1080" height="6" fill="#000" opacity=".12"/>`;
+  for (let i = 0; i < 60; i++) o += `<circle cx="${rng(i) * 1080}" cy="${SUELO + 30 + rng(i + 70) * 950}" r="${3 + rng(i + 3) * 7}" fill="#6b4a33" opacity=".5"/>`;
+  // capa de diamantes (las ventas)
+  o += `<rect y="${FONDO}" width="1080" height="${1920 - FONDO}" fill="#bfe9f5"/>`;
+  for (let i = 0; i < 46; i++) { const x = rng(i + 9) * 1080, y = FONDO + 20 + rng(i + 40) * 360, s = 18 + rng(i + 5) * 16;
+    o += `<path transform="translate(${x.toFixed(0)} ${y.toFixed(0)})" d="M0 ${-s} L${s * .8} ${-s * .2} L0 ${s} L${-s * .8} ${-s * .2}Z" fill="#7dd3fc" stroke="#38bdf8" stroke-width="3"/>`; }
+  // pasto con nieve y un arbolito
+  o += `<rect y="${SUELO - 16}" width="1080" height="22" fill="#e2e8f0"/>`;
+  o += `<g transform="translate(980 ${SUELO - 10})"><rect x="-8" y="-40" width="16" height="40" fill="#7c4a2a"/><path d="M-60 -40 L0 -170 L60 -40z" fill="#166534"/><path d="M-46 -100 L0 -210 L46 -100z" fill="#15803d"/><path d="M0 -232 l7 14 16 2 -12 11 3 16 -14 -8 -14 8 3 -16 -12 -11 16 -2z" fill="${C.oro}"/></g>`;
+  return o;
+}
+function pozo(x, prof) {
+  const y1 = SUELO + prof * (FONDO - SUELO);
+  return `<rect x="${x - ANCHO / 2}" y="${SUELO - 6}" width="${ANCHO}" height="${y1 - SUELO + 6}" fill="#0d0805"/>`
+    + `<rect x="${x - ANCHO / 2}" y="${SUELO - 6}" width="${ANCHO}" height="${y1 - SUELO + 6}" fill="none" stroke="#2b1c12" stroke-width="6"/>`;
+}
+// minero: x, y del piso, cavando (fase) o con el celular
+function minero(x, y, col, cava, celular, t, gorro) {
+  const a = cava ? Math.sin(t * 9) : 0;
+  let o = persona(x, col, 0, { y, esc: 1.3, piel: col === "#22c55e" ? "#d9a37a" : "#f2c9a0", gorro });
+  if (celular) {
+    o += `<rect x="${x + 6}" y="${y - 170}" width="26" height="42" rx="5" fill="#111"/><rect x="${x + 9}" y="${y - 166}" width="20" height="32" rx="3" fill="#60a5fa"/>`;
+    o += `<circle cx="${x + 18}" cy="${y - 150}" r="70" fill="#60a5fa" opacity=".25" filter="url(#glow)"/>`;
+    o += `<g transform="translate(${x - 70} ${y - 6}) rotate(-70)"><rect x="-4" y="-70" width="8" height="80" fill="#8b5a2b"/><path d="M-34 -70 q34 -22 68 0 l-6 6 q-28 -14 -56 0z" fill="#9ca3af"/></g>`;
+  } else {
+    o += `<g transform="translate(${x + 34} ${y - 120}) rotate(${(-40 + a * 60).toFixed(1)})"><rect x="-4" y="-6" width="8" height="96" fill="#8b5a2b"/><path d="M-38 88 q38 -26 76 0 l-6 6 q-32 -16 -64 0z" fill="#9ca3af"/></g>`;
+  }
+  return o;
+}
+function tarea(x, y, txt, k) {
+  if (k <= 0 || k >= 1) return "";
+  return `<g transform="translate(${x} ${y - 260 - k * 80})" opacity="${(1 - k).toFixed(2)}"><rect x="${-txt.length * 12 - 20}" y="-26" width="${txt.length * 24 + 40}" height="52" rx="14" fill="#fff"/>${T_(0, 11, txt, 30, "#18181b", "M")}</g>`;
+}
+
+function render(T, portada) {
+  const { e, dia } = diaDe(T), lt = T - e.ini;
+  const pm = profM(dia), pc = profC(dia);
+  // cámara: baja a medida que bajan (el pozo más hondo queda a la vista)
+  const yFondoVis = SUELO + Math.max(pm, pc) * (FONDO - SUELO);
+  const dy = Math.min(0, 1380 - yFondoVis) * 0; // escena fija: todo entra en 1920
+  let o = tierra();
+  o += pozo(XM, pm) + pozo(XC, pc);
+  const yM = SUELO + pm * (FONDO - SUELO), yC = SUELO + pc * (FONDO - SUELO);
+  const paroM = dia >= 56;
+  o += minero(XM, yM, "#f97316", !paroM, paroM, T, false) + minero(XC, yC, "#22c55e", dia < 90 || e.id === "llega", false, T + .5, true);
+  // tareas que saltan con cada palada
+  if (!paroM && dia > 1.5) { const f = (T * 1.6) % 1, i = Math.floor(T * 1.6) % TAREAS_M.length; o += tarea(XM, yM, TAREAS_M[i], f); }
+  if (dia > 1.5 && dia < 90) { const f = (T * 1.1 + .4) % 1, i = Math.floor(T * 1.1 + .4) % TAREAS_C.length; o += tarea(XC, yC, TAREAS_C[i], f); }
+  // ventas al llegar
+  if (dia >= 89.9) for (let i = 0; i < 3; i++) { const k = cl((T - (G.escenas.find((x) => x.id === "llega").ini + 1.2 + i * .6)) / 1.4); if (k > 0 && k < 1) o += `<g transform="translate(${XC + (i - 1) * 90} ${yC - 300 - k * 140})" opacity="${(1 - k * .8).toFixed(2)}"><rect x="-110" y="-30" width="220" height="60" rx="30" fill="${C.verde}"/>${T_(0, 11, "+1 venta", 32, "#fff", "M")}</g>`; }
+  // "a 1 día": marca entre el motivado y los diamantes
+  if (["unDia", "mensaje", "cierre"].includes(e.id)) {
+    const a = cl((e.id === "unDia" ? lt : 9) / .5);
+    o += `<g opacity="${a}"><rect x="${XM - 150}" y="${yM + 6}" width="300" height="${FONDO - yM - 6}" fill="none" stroke="#a3e635" stroke-width="6" stroke-dasharray="14 10"/>
+      <rect x="${XM - 110}" y="${(yM + FONDO) / 2 - 30}" width="220" height="60" rx="14" fill="#a3e635"/>${T_(XM, (yM + FONDO) / 2 + 12, "A 1 DÍA", 36, "#1a2e05", "M")}</g>`;
+  }
+  // rótulos de arriba
+  o += guirnalda(T) + nieve(T).replace(/<circle/g, '<circle').slice(0, 99999);
+  o += `<rect x="0" y="150" width="1080" height="210" fill="#000" opacity=".25"/>`;
+  o += T_(540, 250, `DÍA ${Math.round(dia)}`, 92, dia >= 90 ? "#a3e635" : "#fff", "M");
+  o += T_(XM, 330, "MOTIVADO", 40, "#fdba74", "M") + T_(XC, 330, "CONSTANTE", 40, "#86efac", "M");
+  if (e.id === "mensaje" || e.id === "cierre") {
+    o += `<rect x="60" y="400" width="960" height="${e.id === "cierre" ? 520 : 300}" rx="36" fill="#0b0705" opacity=".88"/>`;
+    o += T_(540, 500, "Puede que estés", 62, "#fff", "M") + T_(540, 590, "a 1 día", 92, "#a3e635", "M") + T_(540, 660, "de que tu tienda empiece a vender.", 42, "#fff", "M");
+    if (e.id === "cierre") {
+      const c = G.cierre, letras = c.palabra.slice(0, cl(Math.floor((lt - 1) / .16), 0, c.palabra.length));
+      o += `<g transform="translate(540 790)"><rect x="-400" y="-56" width="800" height="112" rx="56" fill="#fff"/>
+        <text x="-350" y="16" font-family="I" font-size="44" fill="${letras ? "#18181b" : "#a1a1aa"}">${letras || "Agregá un comentario…"}${letras && Math.floor(lt * 3) % 2 ? "|" : ""}</text>
+        <rect x="140" y="-38" width="230" height="76" rx="38" fill="${letras === c.palabra ? "#0095f6" : "#b2dffc"}"/>${T_(255, 13, "Publicar", 34, "#fff")}</g>`;
+      o += T_(540, 890, `Comentá ${c.palabra} ${c.resto}`, 36, "#e4e4e7");
+    }
+  }
+  if (portada) o += `<g transform="translate(540 1700)"><rect x="-480" y="-130" width="960" height="260" rx="36" fill="#18181b" stroke="${C.oro}" stroke-width="4"/>${T_(0, -20, portada[0], 76, "#fff", "M")}${T_(0, 80, portada[1], 76, C.oro, "M")}</g>`;
+  o += T_(540, 1880, "@nevux.app", 32, "#0c4a6e");
+  document.getElementById("s").innerHTML = o;
+}
+function cargar(g) { G = g; }
+</script></body></html>

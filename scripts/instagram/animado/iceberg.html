@@ -1,0 +1,95 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<!-- Reel animado "El iceberg del emprendedor" (@nevux.app, miércoles 16/12). Emocional y para compartir, como "el motivado vs. el constante"
+     (el de más alcance): arriba del agua lo que la gente ve de tu tienda; la cámara baja y aparece todo lo que no ve. -->
+<style>
+@font-face { font-family: M; src: url(../hd/fuentes/mont900.ttf); }
+@font-face { font-family: I; src: url(../hd/fuentes/inter800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #04111f; }
+svg { display: block; }
+</style></head>
+<body><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="comun.js"></script>
+<script>
+const T_ = (x, y, t, s = 30, c = "#fff", f = "I", a = "middle") => `<text x="${x}" y="${y}" font-family="${f}" font-size="${s}" fill="${c}" text-anchor="${a}">${esc(t)}</text>`;
+const AGUA = 820, ALTO = 2900;
+const ARRIBA = [["ven", "Una venta", 0, 540, 270], ["ven", "Un post lindo", 1, 540, 370], ["ven", "Un cliente contento", 2, 540, 470]];
+const ABAJO = [["l1", "Noches cargando productos", 1020, "luna"], ["l2", "Fichas reescritas 10 veces", 1270, "lapiz"], ["l3", "Mensajes a las 23 h", 1520, "chat"],
+  ["l4", "Pedidos armados uno por uno", 1770, "caja"], ["l5", "Días sin ventas… y seguiste", 2020, "fuerza"]];
+const ORDEN = ["gancho", "ven", "abajo", "l1", "l2", "l3", "l4", "l5", "giro", "mensaje", "cierre"];
+function icono(t) {
+  return { luna: `<path d="M8 -22 a24 24 0 1 0 14 40 a20 20 0 1 1 -14 -40z" fill="${C.oro}"/>`, lapiz: `<rect x="-26" y="-8" width="52" height="16" rx="4" fill="${C.oro}" transform="rotate(-35)"/>`,
+    chat: `<rect x="-26" y="-20" width="52" height="34" rx="10" fill="${C.verde2}"/><path d="M-12 14 l-6 12 16 -12z" fill="${C.verde2}"/>`, caja: `<rect x="-24" y="-20" width="48" height="40" rx="4" fill="#d6a46a"/><path d="M-24 -6 h48" stroke="#8a5a2b" stroke-width="4"/>`,
+    fuerza: `<path d="M-20 10 q0 -30 20 -30 q20 0 20 30z" fill="#f43f5e"/><rect x="-22" y="8" width="44" height="14" rx="6" fill="#f43f5e"/>` }[t];
+}
+function mundo(T, e, lt) {
+  const ix = ORDEN.indexOf(e.id);
+  let o = `<defs><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f3a"/><stop offset="1" stop-color="#1e4b7a"/></linearGradient>
+    <linearGradient id="mar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e4f7a"/><stop offset="1" stop-color="#020812"/></linearGradient>
+    <linearGradient id="hielo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0f9ff"/><stop offset="1" stop-color="#bae6fd"/></linearGradient>
+    <linearGradient id="hielo2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dd3fc" stop-opacity=".75"/><stop offset="1" stop-color="#0ea5e9" stop-opacity=".25"/></linearGradient>
+    <filter id="bl"><feGaussianBlur stdDeviation="8"/></filter></defs>
+    <rect width="1080" height="${AGUA}" fill="url(#cielo)"/><rect y="${AGUA}" width="1080" height="${ALTO - AGUA}" fill="url(#mar)"/>`;
+  // parte de abajo (grande) y punta
+  o += `<path d="M380 ${AGUA} L120 1200 L60 1700 L170 2250 L420 2650 L700 2600 L930 2200 L1020 1650 L940 1150 L700 ${AGUA} Z" fill="url(#hielo2)"/>`;
+  o += `<path d="M380 ${AGUA} L470 560 L540 470 L610 540 L700 ${AGUA} Z" fill="url(#hielo)"/><path d="M540 470 L610 540 L700 ${AGUA} L560 ${AGUA} Z" fill="#bae6fd"/>`;
+  // gorrito en la punta
+  o += `<g transform="translate(540 478) rotate(-10)"><path d="M-46 0 q30 -90 90 -60 q-34 14 -36 60z" fill="${C.rojo}"/><rect x="-54" y="-10" width="104" height="22" rx="11" fill="#fff"/><circle cx="46" cy="-62" r="13" fill="#fff"/></g>`;
+  // olas
+  for (let i = 0; i < 12; i++) o += `<path d="M${i * 100 - 50 + (T * 30) % 100} ${AGUA} q25 -14 50 0 q25 14 50 0" fill="none" stroke="#bae6fd" stroke-width="5" opacity=".6"/>`;
+  // rótulos de arriba (lo que se ve)
+  ARRIBA.forEach(([id, t, i, x, y]) => {
+    const ya = ix > ORDEN.indexOf("ven") ? 1 : ix === ORDEN.indexOf("ven") ? cl((lt - .2 - i * .9) / .35) : 0;
+    if (ya <= 0) return;
+    o += `<g transform="translate(${x} ${y - 120}) scale(${pop(ya).toFixed(2)})"><rect x="${-t.length * 13 - 30}" y="-34" width="${t.length * 26 + 60}" height="68" rx="34" fill="#fff"/>${T_(0, 12, "✨ " + t, 32, "#0b1f3a", "M")}</g>`;
+  });
+  // rótulos de abajo (lo que no se ve)
+  ABAJO.forEach(([id, t, y, ic], k) => {
+    const j = ORDEN.indexOf(id), a = ix > j ? 1 : ix === j ? cl((lt - .1) / .35) : 0;
+    if (a <= 0) return;
+    const x = 540;
+    o += `<g transform="translate(${x} ${y}) scale(${pop(a).toFixed(2)})"><rect x="-360" y="-60" width="720" height="120" rx="30" fill="#0b1f3a" opacity=".85" stroke="#7dd3fc" stroke-width="3"/>
+      <g transform="translate(-300 0)">${icono(ic)}</g>${T_(30, 14, t, 40, "#fff", "M")}</g>`;
+  });
+  return o;
+}
+function camara(e, lt) {
+  // y de la cámara (arriba de la pantalla en el mundo) y escala
+  const ix = ORDEN.indexOf(e.id), d = e.fin - e.ini;
+  const objetivo = { gancho: 0, ven: 0, abajo: 260, l1: 420, l2: 660, l3: 900, l4: 1150, l5: 1380 };
+  if (ix <= ORDEN.indexOf("l5")) {
+    const prev = ORDEN[Math.max(0, ix - 1)], y0 = objetivo[prev] ?? 0, y1 = objetivo[e.id];
+    return [y0 + (y1 - y0) * ease(cl(lt / Math.min(1.2, d))), 1];
+  }
+  // giro en adelante: se aleja para ver el iceberg entero
+  const k = e.id === "giro" ? ease(cl(lt / 1.4)) : 1, s = 1 - k * .36, y = 1380 * (1 - k) + 230 * k;
+  return [y, s];
+}
+function render(T, portada) {
+  const e = G.escenas.find((x) => T >= x.ini && T < x.fin) || G.escenas[G.escenas.length - 1];
+  const lt = T - e.ini;
+  const [cy, s] = camara(e, lt);
+  let o = `<g transform="translate(${540 - 540 * s} 0) scale(${s}) translate(0 ${-cy})">${mundo(T, e, lt)}</g>`;
+  o += nieve(T) + guirnalda(T);
+  const tit = { gancho: ["Lo que la gente", "ve de tu tienda"], ven: ["Lo que la gente", "ve de tu tienda"], abajo: ["Y lo que", "no ve"] }[e.id];
+  if (tit) o += `<g opacity="${cl(lt / .4)}"><rect x="140" y="1480" width="800" height="200" rx="30" fill="#020812" opacity=".7"/>${T_(540, 1560, tit[0], 66, "#fff", "M")}${T_(540, 1640, tit[1], 66, C.oro, "M")}</g>`;
+  if (/^l\d$/.test(e.id)) o += T_(540, 1800, "LO QUE NO VE", 54, "#7dd3fc", "M");
+  if (e.id === "giro") o += `<g opacity="${cl((lt - 1) / .4)}"><rect x="90" y="190" width="900" height="200" rx="30" fill="#020812" opacity=".8"/>${T_(540, 280, "La venta es la punta.", 60, "#fff", "M")}${T_(540, 355, "Lo que la sostiene, todo lo de abajo.", 40, "#bae6fd", "M")}</g>`;
+  if (e.id === "mensaje" || e.id === "cierre") {
+    o += `<rect x="70" y="180" width="940" height="${e.id === "cierre" ? 560 : 300}" rx="36" fill="#020812" opacity=".88"/>`;
+    o += T_(540, 280, "Si hoy estás abajo,", 62, "#fff", "M") + T_(540, 370, "seguí.", 92, C.oro, "M") + T_(540, 440, "La punta se construye desde ahí.", 40, "#bae6fd", "M");
+    if (e.id === "cierre") {
+      const c = G.cierre, letras = c.palabra.slice(0, cl(Math.floor((lt - 2) / .16), 0, c.palabra.length));
+      o += T_(540, 540, "📤 Mandáselo a un emprendedor", 40, "#fff", "M");
+      o += `<g transform="translate(540 640)"><rect x="-400" y="-56" width="800" height="112" rx="56" fill="#fff"/>
+        <text x="-350" y="16" font-family="I" font-size="44" fill="${letras ? "#18181b" : "#a1a1aa"}">${letras || "Agregá un comentario…"}${letras && Math.floor(lt * 3) % 2 ? "|" : ""}</text>
+        <rect x="140" y="-38" width="230" height="76" rx="38" fill="${letras === c.palabra ? "#0095f6" : "#b2dffc"}"/>${T_(255, 13, "Publicar", 34, "#fff")}</g>`;
+      o += T_(540, 730, `Comentá ${c.palabra} ${c.resto}`, 32, "#d4d4d8");
+    }
+  }
+  if (portada) o += `<g transform="translate(540 1700)"><rect x="-480" y="-130" width="960" height="260" rx="36" fill="#18181b" stroke="${C.oro}" stroke-width="4"/>${T_(0, -20, portada[0], 76, "#fff", "M")}${T_(0, 80, portada[1], 76, C.oro, "M")}</g>`;
+  else o += T_(540, 1880, "@nevux.app", 32, "#7dd3fc");
+  document.getElementById("s").innerHTML = o;
+}
+function cargar(g) { G = g; }
+</script></body></html>
