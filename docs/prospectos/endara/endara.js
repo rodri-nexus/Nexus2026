@@ -235,8 +235,31 @@
     var bt = $('.js-addtocart'); if (bt) new IntersectionObserver(function (es) { var v = !es[0].isIntersecting && es[0].boundingClientRect.top < 0; sb.classList.toggle('on', v); document.body.classList.toggle('ed-sbon', v); }).observe(bt);
   }
 
+  // Logo que gira en 3D como una pieza de metal (con canto y brillo), con el monograma real de la marca
+  function logo() {
+    css('ed-lg-css',
+      '.ed-lg{display:inline-block;perspective:600px;line-height:0;vertical-align:middle}' +
+      '.ed-lg-in{position:relative;display:block;width:62px;height:50px;transform-style:preserve-3d;animation:ed-gira 7s cubic-bezier(.65,0,.35,1) infinite}' +
+      '.ed-lg-in img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:contain;backface-visibility:hidden;-webkit-backface-visibility:hidden;margin:0!important;padding:0!important;background:none!important}' +
+      '.ed-lg-in .c{backface-visibility:visible;-webkit-backface-visibility:visible}' +
+      '.ed-lg-in .f{transform:translateZ(3px);filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}.ed-lg-in .b{transform:rotateY(180deg) translateZ(3px)}' +
+      '.ed-lg-sh{position:absolute;inset:0;transform:translateZ(3.2px);-webkit-mask:url(' + M + 'logo-ed.png) center/contain no-repeat;mask:url(' + M + 'logo-ed.png) center/contain no-repeat;background:linear-gradient(105deg,transparent 35%,rgba(255,250,235,.95) 50%,transparent 65%);background-size:300% 100%;background-position:120% 0;animation:ed-bri 7s ease-in-out infinite;pointer-events:none}' +
+      '@keyframes ed-gira{0%,48%{transform:rotateY(0)}78%,100%{transform:rotateY(360deg)}}' +
+      '@keyframes ed-bri{0%,12%{background-position:120% 0}34%,100%{background-position:-20% 0}}' +
+      '@media(prefers-reduced-motion:reduce){.ed-lg-in,.ed-lg-sh{animation:none}}' +
+      '.logo-img-container .ed-lg+img,.logo-img-container img.logo-img{display:none!important}');
+    $$('.logo-img-container a, .js-logo-container a').forEach(function (a) {
+      if (a.querySelector('.ed-lg') || !a.querySelector('img')) return;
+      var capas = '';
+      for (var i = -2.4; i <= 2.4; i += 0.6) capas += '<img class="c" alt="" src="' + M + 'logo-ed-canto.png" style="transform:translateZ(' + i.toFixed(1) + 'px)">';
+      var sp = document.createElement('span'); sp.className = 'ed-lg'; sp.setAttribute('aria-hidden', 'true');
+      sp.innerHTML = '<span class="ed-lg-in">' + capas + '<img class="b" alt="" src="' + M + 'logo-ed.png"><img class="f" alt="Endara Cueros" src="' + M + 'logo-ed.png"><i class="ed-lg-sh"></i></span>';
+      a.insertBefore(sp, a.firstChild);
+    });
+  }
+
   var n = 0, iv = setInterval(function () {
-    try { inicio(); ficha(); } catch (e) { console.log('ed', e); }
+    try { logo(); inicio(); ficha(); } catch (e) { console.log('ed', e); }
     if (++n > 30) clearInterval(iv);
   }, 400);
 })();
