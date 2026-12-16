@@ -95,12 +95,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "zona": "a todo el país"
       },
       "precios": true,
-      "tarjetas": {
-        "estilo": "cajas",
-        "quedan": 5,
-        "pagoTexto": "1 pago sin interés",
-        "boton": "Ver más"
-      },
+      // Nicol pidió tarjetas simples: foto, nombre, precio y "Agregar al carrito" (sin cuotas, medios de pago ni "quedan")
       "packs": [],
       "ventas": false,
       "efecto3d": true,
@@ -132,11 +127,8 @@ export const CLIENTES: Record<string, Cliente> = {
         "marcador": "NZ",
         "despacho": false
       },
-      "anuncios": [
-        "🛍️ Compra mínima $20.000",
-        "🚚 Envío gratis a sucursal desde $80.000",
-        "🏠 Envío gratis a domicilio desde $110.000"
-      ],
+      // La barra de arriba es la de su plantilla (fija en la cabecera, sin rotar), como la tenía antes
+      "anuncios": [],
       "cinta": [
         "Compra mínima $20.000",
         "Envío gratis a sucursal desde $80.000",
@@ -158,8 +150,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "[data-store=\"home-newsletter\"]",
         "[data-store=\"home-welcome-message\"]",
         "[data-store=\"home-institutional-message\"]",
-        "[data-store=\"home-instagram-feed\"]",
-        ".js-adbar.section-adbar"
+        "[data-store=\"home-instagram-feed\"]"
       ],
       "faq": [
         {
