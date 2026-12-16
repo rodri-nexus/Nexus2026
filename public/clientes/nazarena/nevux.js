@@ -5803,7 +5803,7 @@
   var st = document.createElement('style'); st.id = 'nv-css'; st.textContent =
     '.nz-hilo{display:none!important}' +
     // Lamparitas
-    '.nv-luces{position:absolute;left:0;right:0;top:100%;height:26px;pointer-events:none;z-index:40;overflow:visible}body.template-category .js-category-controls,body.template-search .js-category-controls{margin-top:30px!important}.nv-luces svg{position:absolute;left:0;top:0}' +
+    '.nv-luces{display:none!important}.nv-luces svg{position:absolute;left:0;top:0}' +
     '.nv-l{position:absolute;width:8px;height:12px;margin:-1px 0 0 -4px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;animation:nvBr 1.8s ease-in-out infinite}' +
     '.nv-l:before{content:"";position:absolute;left:2px;top:-3px;width:4px;height:4px;border-radius:1px;background:#3b4a35}' +
     '.nv-r{background:#ff3347;box-shadow:0 0 8px 2px rgba(255,40,60,.75)}.nv-v{background:#2ee27a;box-shadow:0 0 8px 2px rgba(40,220,110,.7)}.nv-b{background:#fffbe9;box-shadow:0 0 9px 3px rgba(255,250,220,.85)}' +
@@ -6072,7 +6072,7 @@
     '.nz-trf{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9990;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}' +
     '.nz-trf.min{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}' +
     '.nz-tr-chip{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9990;display:none;align-items:center;gap:8px;height:44px;padding:0 14px 0 8px;border:0;border-radius:999px;background:' + OSC + ';color:#fff;font:700 12px/1 ' + BF + ';box-shadow:0 10px 24px -8px rgba(6,30,45,.6)}' +
-    '.nz-tr-chip.on{display:inline-flex}.nz-tr-chip .nz-sv{width:52px;height:18px}' +
+    '.nz-tr-chip.on{display:inline-flex}.nz-tr-chip .nz-sv{width:24px;height:24px}' +
     '@media(min-width:768px){.nz-trf{left:auto;right:18px;width:420px}}' +
     // cielo: estrellas y nieve
     K + ' .st{position:absolute;inset:0;pointer-events:none}' + K + ' .st i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.2;animation:nzTw 2.6s ease-in-out infinite}' +
@@ -6115,6 +6115,10 @@
     '.nz-trc{margin:12px 0 4px}' + '.nz-trc' + ' .x{display:none}' +
     '#modal-cart .nvx-cg-eg{display:none!important}' +
     '.nz-tr-oc{display:none!important}' +
+    // Nicol: la barra flotante va más chica, sin el trineo ni las luces, para que se vea más la página
+    K + ' .lu{display:none!important}' +
+    '.nz-trf{padding:10px 14px 8px}.nz-trf .sl{display:none}.nz-trf .rc{height:50px;margin-top:2px}.nz-trf .ln,.nz-trf .ll{top:13px}.nz-trf .pt{top:1px}' +
+    '.nz-trf .hd{margin-top:0}.nz-trf .tx small{display:none}' +
     '@media(prefers-reduced-motion:reduce){' + K + ' *{animation:none!important;transition:none!important}}';
   document.head.appendChild(css);
 
@@ -6156,7 +6160,7 @@
   function flotante() {
     if (flot || !document.body) return;
     var w = document.createElement('div'); w.innerHTML = html('nz-trf'); flot = w.firstChild; document.body.appendChild(flot);
-    chip = document.createElement('button'); chip.type = 'button'; chip.className = 'nz-tr-chip'; chip.innerHTML = (esNav ? TRINEO : BOLSA) + '<span></span>'; document.body.appendChild(chip);
+    chip = document.createElement('button'); chip.type = 'button'; chip.className = 'nz-tr-chip'; chip.innerHTML = BOLSA + '<span></span>'; document.body.appendChild(chip);
     var cerrado = false; try { cerrado = sessionStorage.getItem('nzTr') === '0'; } catch (e) {}
     var set = function (v) { cerrado = v; flot.classList.toggle('min', v); chip.classList.toggle('on', v); try { sessionStorage.setItem('nzTr', v ? '0' : '1'); } catch (e) {} };
     flot.querySelector('.x').addEventListener('click', function () { set(true); });
@@ -6198,4 +6202,35 @@
   }
   var go = function () { tick(); setInterval(tick, 700); var mo = new MutationObserver(function () { clearTimeout(go.t); go.t = setTimeout(nuby, 60); }); mo.observe(document.body, { childList: true, subtree: true }); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(go, 600); }); else setTimeout(go, 600);
+})();
+
+/* Nazarena · pedidos de Nicol (16/12): barra de arriba de la plantilla fija y sin rotar, y tarjetas con
+   solo precio y "Agregar al carrito" (el botón de compra rápida de su plantilla, con el estilo de la marca). */
+(function () {
+  if (window.__nzTj) return; window.__nzTj = 1;
+  var ROSA = '#d65a92', AZ = '#0077b3';
+  var st = document.createElement('style'); st.id = 'nz-tj-css';
+  st.textContent =
+    '.section-adbar{display:block!important;background:' + AZ + '!important;color:#fff!important;padding:8px 10px!important;text-align:center}' +
+    '.section-adbar .swiper-slide{font:700 11px/1.35 Roboto,Arial,sans-serif!important;letter-spacing:.04em;text-transform:uppercase;color:#fff!important;white-space:normal!important}' +
+    '.section-adbar .swiper-wrapper{transform:none!important}' +
+    // la plantilla esconde la barra al bajar (sube la cabecera): queda siempre a la vista
+    'header.js-head-main.adbar-hidden{top:0!important}' +
+    '.js-item-product .item-actions{margin-top:10px!important;padding-top:0!important}' +
+    '.js-item-product .item-submit-container{display:block!important}' +
+    '.js-item-product input.btn-small-quickshop{display:block!important;width:100%!important;margin:0!important;padding:11px 8px!important;border:0!important;border-radius:999px!important;background:' + ROSA + '!important;color:#fff!important;' +
+      'font:800 11px/1.1 Roboto,Arial,sans-serif!important;letter-spacing:.08em!important;text-transform:uppercase!important;text-decoration:none!important;cursor:pointer;box-shadow:0 8px 18px -10px ' + ROSA + '}' +
+    '.js-item-product input.btn-small-quickshop:hover{background:' + AZ + '!important}' +
+    '.js-item-product .item-quickshop-icon{display:none!important}' +
+    '.js-item-product .js-addtocart-placeholder{width:100%;padding:11px 8px;border-radius:999px;background:' + ROSA + ';color:#fff;font:800 11px/1.1 Roboto,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}' +
+    '.js-item-product .js-addtocart-placeholder .btn-link{color:#fff!important;text-decoration:none!important}' +
+    '.js-item-product .item-price{font-weight:800!important;font-size:16px!important;color:#0b2a3c!important}';
+  document.head.appendChild(st);
+  var TXT = 'Agregar al carrito';
+  function poner() {
+    [].forEach.call(document.querySelectorAll('.js-item-product input.btn-small-quickshop'), function (b) { if (b.value !== TXT) { b.value = TXT; b.setAttribute('alt', TXT); } });
+    [].forEach.call(document.querySelectorAll('.js-item-product .js-addtocart-placeholder .btn-link'), function (e) { if (e.textContent.trim() !== TXT) e.textContent = TXT; });
+  }
+  var go = function () { poner(); setInterval(poner, 1200); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
