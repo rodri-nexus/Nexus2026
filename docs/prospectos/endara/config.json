@@ -1,0 +1,46 @@
+{
+ "color": "#4a2417",
+ "marca": {
+  "oscuro": "#21130c",
+  "noche": "#4a2417",
+  "pie": "#21130c",
+  "fondo": "#f5efe6"
+ },
+ "whatsapp": "5491151441501",
+ "pie": {
+  "logo": "https://dcdn-us.mitiendanube.com/stores/002/959/698/themes/common/logo-6270101656970740935-1794366163-8f259101eb6550f4205d54fd236276471794366163-480-0.webp",
+  "titulo": "Endara Cueros",
+  "texto": "Cinturones & accesorios de cuero · Hechos a mano en Argentina",
+  "instagram": "https://www.instagram.com/endaracueros/",
+  "newsletter": "Suscribite y enterate primero de los lanzamientos."
+ },
+ "credito": {
+  "texto": "Tienda diseñada por",
+  "marca": "Nevux",
+  "url": "https://nevux.ar"
+ },
+ "carrito": {
+  "estilo": "hogar",
+  "acento": "#4a2417",
+  "sugeridos": true,
+  "sugeridosTitulo": "Completá tu compra",
+  "marcador": "ED",
+  "despacho": false
+ },
+ "ocultar": [
+  "[data-store=\"home-slider\"]",
+  "[data-store=\"home-products-featured\"]",
+  "[data-store=\"home-banner-categories\"]"
+ ],
+ "urgencia": {
+  "texto": "",
+  "porcentaje": 0
+ },
+ "packs": [],
+ "ventas": false,
+ "endara": {
+  "media": "https://nevux.ar/media/endara/",
+  "lisos": "/cintos/cintos-lisos/",
+  "bordados": "/cintos/cintos-bordados/"
+ }
+}
