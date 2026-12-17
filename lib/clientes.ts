@@ -565,6 +565,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "cuotas": 6,
         "marquesina": [
           "Especial Navidad",
+          "Pack vestidos 3x2",
           "6 cuotas sin interés",
           "15% OFF por transferencia",
           "Envío gratis desde $94.999",
@@ -585,11 +586,12 @@ export const CLIENTES: Record<string, Cliente> = {
                 "url": "/mallas/"
               },
               {
-                "texto": "Ver todo",
-                "url": "/productos/"
+                "texto": "Pack vestidos 3x2",
+                "url": "/pack-vestido-3-x-2-qq6p1/"
               }
             ],
             "fotos": [
+              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/malla-bali10-567c3566f6ef2136b217858769383490-1024-1024.webp",
               "https://acdn-us.mitiendanube.com/stores/001/083/935/products/paisana4-f0bc84dc90847e8bf017858767674113-1024-1024.webp",
               "https://acdn-us.mitiendanube.com/stores/001/083/935/products/9ce254a4-da07-41b3-985e-5bb12b1fa733-decd0f3013d60a275417866234438258-1024-1024.webp",
               "https://acdn-us.mitiendanube.com/stores/001/083/935/products/dd043de7-120c-4121-8064-89954e31ff26-1a1938918a8a51648c17897368414994-1024-1024.webp",
@@ -625,7 +627,7 @@ export const CLIENTES: Record<string, Cliente> = {
               {
                 "nombre": "Mallas",
                 "url": "/mallas/",
-                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/25ad96f0-9b21-469b-9fe9-233015df6427-7a68095b0e59201b4f17890442029816-1024-1024.webp"
+                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/malla-bali10-567c3566f6ef2136b217858769383490-1024-1024.webp"
               },
               {
                 "nombre": "Vestidos",
@@ -638,14 +640,9 @@ export const CLIENTES: Record<string, Cliente> = {
                 "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/95a71a68-f3fe-4d26-9473-53613f8a4952-7c060c91cd0cef3cd217951899509832-1024-1024.webp"
               },
               {
-                "nombre": "Abrigos",
-                "url": "/abrigos/",
-                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/chatgpt-image-12-jun-2026-09_29_51-a-m-c066b1477ef2b2f6a217812674059696-1024-1024.webp"
-              },
-              {
-                "nombre": "Mía Deco",
-                "url": "/deco-home/",
-                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/9a13cd5d-cfc1-4cee-b3e0-58cd8a4b1829-4ac40bee135e47e25c17927813056042-1024-1024.webp"
+                "nombre": "Ropa de Navidad",
+                "url": "/ropa-navidad/",
+                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/primera_foto_mismo_tamano_que_segunda_completa-cafce43c0c1721b3fe17897361868528-1024-1024.webp"
               }
             ]
           },
@@ -653,7 +650,8 @@ export const CLIENTES: Record<string, Cliente> = {
             "etiqueta": "Verano 2026",
             "titulo": "Mallas",
             "url": "/mallas/",
-            "cantidad": 6
+            "cantidad": 8,
+            "primero": ["bali", "irene", "luna", "paisana negra"]
           },
           "look": {
             "etiqueta": "Elegí tu vestido",
@@ -674,9 +672,9 @@ export const CLIENTES: Record<string, Cliente> = {
           },
           "segunda": {
             "etiqueta": "Ofertas de Navidad",
-            "titulo": "Mía Navidad",
-            "url": "/navidad/",
-            "cantidad": 8
+            "titulo": "Ropa de Navidad",
+            "url": "/ropa-navidad/",
+            "cantidad": 12
           },
           "opiniones": {
             "etiqueta": "Clientas felices",
@@ -754,10 +752,6 @@ export const CLIENTES: Record<string, Cliente> = {
                 "poster": "https://nevux.ar/media/moda-mia/r5.jpg"
               },
               {
-                "video": "https://nevux.ar/media/moda-mia/r6.mp4",
-                "poster": "https://nevux.ar/media/moda-mia/r6.jpg"
-              },
-              {
                 "video": "https://nevux.ar/media/moda-mia/r2.mp4",
                 "poster": "https://nevux.ar/media/moda-mia/r2.jpg"
               }
@@ -807,10 +801,10 @@ export const CLIENTES: Record<string, Cliente> = {
               "Ofertas de",
               "Navidad"
             ],
-            "texto": "Liquidación especial de Navidad en ropa y en Mía Deco Home.",
+            "texto": "Liquidación especial de Navidad en vestidos y camisas.",
             "cuentaTexto": "Faltan para Nochebuena",
-            "boton": "Ver Mía Navidad",
-            "url": "/navidad/"
+            "boton": "Ver ofertas",
+            "url": "/ropa-navidad/"
           }
         }
       }

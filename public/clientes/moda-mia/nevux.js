@@ -6456,7 +6456,16 @@
 
     revelar(w);
 
-    if (DS) leer(DS.url, DS.cantidad || 6).then(function (ps) {
+    // destacados.primero: palabras del nombre de los productos que van adelante, en ese orden (ej. ["bali", "irene"])
+    var primero = function (ps, L, cant) {
+      if (!L || !L.length) return ps.slice(0, cant);
+      var sin = function (x) { return String(x).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+      var top = [], resto = ps.slice();
+      L.forEach(function (k) { var i = -1; resto.some(function (p, j) { if (sin(p.nombre).indexOf(sin(k)) >= 0) { i = j; return true; } }); if (i >= 0) top.push(resto.splice(i, 1)[0]); });
+      return top.concat(resto).slice(0, cant);
+    };
+    if (DS) leer(DS.url, DS.primero ? 60 : DS.cantidad || 6).then(function (ps) {
+      ps = primero(ps, DS.primero, DS.cantidad || 6);
       var g = w.querySelector('.cl-dst .cl-g2'); g.innerHTML = ps.map(tarjeta).join(''); revelar(g);
     });
     if (S2) leer(S2.url, S2.cantidad || 8).then(function (ps) {
