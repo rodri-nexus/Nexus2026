@@ -6340,6 +6340,12 @@
       '.cl-mv .tr{display:flex;gap:10px;width:max-content;animation:clMq 40s linear infinite;padding-left:12px}' +
       '.cl-mv video{width:150px;height:266px;object-fit:cover;border-radius:16px;background:#222;flex:none;display:block}' +
       // Marca gigante
+      '.cl-wa{padding:30px 12px 34px;background:#0b0b0b}.cl-wa .cj{position:relative;border-radius:22px;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#24553b,#123222 60%,#0c2417);box-shadow:0 0 0 1.5px #d9b779 inset,0 20px 50px -20px rgba(0,0,0,.7)}' +
+      '.cl-wa .rb{position:absolute;inset:0;pointer-events:none}.cl-wa .rb:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:16px;margin-left:-8px;background:linear-gradient(90deg,#7a1f1f,#b23a3a 50%,#7a1f1f);opacity:.92}' +
+      '.cl-wa .in{position:relative;z-index:3;padding:34px 20px 30px;text-align:center}.cl-wa .in:before{content:"";position:absolute;inset:18px 14px;border-radius:16px;background:rgba(10,24,16,.78);z-index:-1}' +
+      '.cl-wa .cl-eb{color:#f3dcb4;justify-content:center}.cl-wa h2{color:#fff;font-size:clamp(32px,10vw,54px);margin-top:8px}.cl-wa p{margin:12px auto 20px;max-width:320px;font:400 14px/1.55 ' + TXT + ';color:rgba(255,255,255,.88)}' +
+      '.cl-wa .go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:58px;border-radius:999px;background:#25d366;color:#0b2d17!important;font:800 14px/1 ' + TXT + ';letter-spacing:.06em;text-transform:uppercase;text-decoration:none!important;box-shadow:0 10px 26px -8px rgba(37,211,102,.7);animation:clWa 2.4s ease-in-out infinite}' +
+      '.cl-wa .go svg{width:24px;height:24px}@keyframes clWa{0%,100%{transform:none}50%{transform:scale(1.03)}}.cl-wa small{display:block;margin-top:12px;font:500 11.5px/1.3 ' + TXT + ';color:rgba(255,255,255,.7)}' +
       '.cl-wm{padding:34px 8px 30px;text-align:center;background:#fff}.cl-wm b{display:block;font:italic 900 17vw/.8 ' + TIT + ';letter-spacing:-.05em;color:#111;text-transform:uppercase;white-space:nowrap}' +
       '.cl-wm b span{display:inline-block;transform:translateY(40%);opacity:0;transition:transform 1s cubic-bezier(.16,1,.3,1),opacity .8s}.cl-wm.cl-on b span{transform:none;opacity:1}'
     );
@@ -6371,9 +6377,12 @@
     var LK = H.look;
     if (LK) h += '<section class="cl-look"><div class="cl-hd"><div><div class="cl-eb cl-rv">' + esc(LK.etiqueta || '') + '</div><h2 class="cl-t cl-rv">' + esc(LK.titulo) + '</h2></div><span class="cl-ln cn cl-rv">01 / 01</span></div>' +
       '<div class="stg"></div><div class="nav"><button class="pv" aria-label="Anterior">‹</button><b class="cn">01 / 01</b><button class="nx" aria-label="Siguiente">›</button></div><div class="cd cl-rv"></div></section>';
-    var PK = H.pack;
+    var DS3 = H.tercera;
+    if (DS3) h += '<section class="cl-sec cl-s3" style="padding-left:0;padding-right:0"><div class="cl-hd" style="padding:0 12px"><div><div class="cl-eb cl-rv">' + esc(DS3.etiqueta || '') + '</div><h2 class="cl-t cl-rv">' + esc(DS3.titulo) + '</h2></div><a class="cl-ln cl-rv" href="' + esc(DS3.url || DS3.urls[0]) + '">Ver todo</a></div><div class="cl-hs"></div></section>';
+    (H.packs || (H.pack ? [H.pack] : [])).forEach(function (PK) {
     if (PK) h += '<section class="cl-pk"><div class="md cl-rv">' + (PK.video ? '<video data-src="' + esc(PK.video) + '" poster="' + esc(PK.poster || '') + '" muted loop playsinline></video>' : '<img src="' + esc(PK.foto) + '" alt="">') +
       '<div class="tag"><b>' + PK.cartel + '</b></div></div><div class="bx cl-rv"><div class="cl-eb">' + esc(PK.etiqueta || '') + '</div><h3 class="cl-t">' + esc(PK.titulo) + '</h3><p>' + esc(PK.texto) + '</p><a class="cl-bt b" href="' + esc(PK.url) + '">' + esc(PK.boton) + ' ' + IC.flecha + '</a></div></section>';
+    });
     var S2 = H.segunda;
     if (S2) h += '<section class="cl-sec cl-s2" style="padding-left:0;padding-right:0"><div class="cl-hd" style="padding:0 12px"><div><div class="cl-eb cl-rv">' + esc(S2.etiqueta || '') + '</div><h2 class="cl-t cl-rv">' + esc(S2.titulo) + '</h2></div><a class="cl-ln cl-rv" href="' + esc(S2.url) + '">Ver todo</a></div><div class="cl-hs"></div></section>';
     var OP = H.opiniones;
@@ -6389,6 +6398,11 @@
       h += '<section class="cl-mv"><div class="hd cl-rv">' + (MV.logo ? '<img src="' + esc(MV.logo) + '" alt="">' : '') + '<h2 class="cl-t">' + esc(MV.titulo || 'en movimiento') + '</h2></div>' +
         '<a class="cl-ln" target="_blank" rel="noopener" href="' + esc(MV.instagram) + '">Ver en Instagram</a><div class="tr">' + vids + vids + '</div></section>';
     }
+    var WAH = H.whatsapp;
+    if (WAH && CFG.whatsapp) h += '<section class="cl-wa"><div class="cj cl-rv"><div class="rb" aria-hidden="true"></div><div class="in"><div class="cl-eb">' + esc(WAH.etiqueta || '') + '</div><h2 class="cl-t">' + esc(WAH.titulo) + '</h2>' +
+      (WAH.texto ? '<p>' + esc(WAH.texto) + '</p>' : '') + '<a class="go" target="_blank" rel="noopener" href="https://wa.me/' + esc(CFG.whatsapp) + '?text=' + encodeURIComponent(WAH.mensaje || 'Hola! Tengo una consulta') + '">' +
+      '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.7-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.3z"/></svg>' +
+      esc(WAH.boton || 'Escribinos por WhatsApp') + '</a>' + (WAH.nota ? '<small>' + esc(WAH.nota) + '</small>' : '') + '</div></div></section>';
     if (H.marca) h += '<section class="cl-wm cl-rv"><b>' + esc(H.marca).split('').map(function (ch, i) { return '<span style="transition-delay:' + (i * 45) + 'ms">' + (ch === ' ' ? '&nbsp;' : ch) + '</span>'; }).join('') + '</b></section>';
 
     if (NV) css('cl-nv-home',
@@ -6470,6 +6484,11 @@
     });
     if (S2) leer(S2.url, S2.cantidad || 8).then(function (ps) {
       var g = w.querySelector('.cl-s2 .cl-hs'); g.innerHTML = ps.map(tarjeta).join(''); [].forEach.call(g.children, function (c) { c.style.setProperty('--i', 0); }); revelar(g);
+    });
+    if (DS3) Promise.all((DS3.urls || [DS3.url]).map(function (u) { return leer(u, 40).catch(function () { return []; }); })).then(function (ls) {
+      var vistos = {}, F = (DS3.filtro || []).map(function (x) { return String(x).toLowerCase(); });
+      var ps = [].concat.apply([], ls).filter(function (p) { var n = p.nombre.toLowerCase(); if (vistos[p.url] || (F.length && !F.some(function (k) { return n.indexOf(k) >= 0; }))) return false; vistos[p.url] = 1; return true; }).slice(0, DS3.cantidad || 10);
+      var g = w.querySelector('.cl-s3 .cl-hs'); if (!ps.length) { g.parentNode.remove(); return; } g.innerHTML = ps.map(tarjeta).join(''); [].forEach.call(g.children, function (c) { c.style.setProperty('--i', 0); }); revelar(g);
     });
     if (LK) leer(LK.url, LK.cantidad || 8).then(function (ps) { look(w.querySelector('.cl-look'), ps, LK); });
   }
@@ -6750,6 +6769,7 @@
       var mo = new MutationObserver(function () { if (cj.classList.contains('cl-on')) { setTimeout(function () { var r = cj.getBoundingClientRect(); estallido(r.left + r.width / 2, r.top + r.height * .46, 26); }, 500); } });
       mo.observe(cj, { attributes: true, attributeFilter: ['class'] });
     }
+    var wab = w.querySelector('.cl-wa .cj'); if (wab) lluvia(wab, 28, 'nieve');
     // Marca: "Feliz Navidad" arriba y nieve
     var wm = w.querySelector('.cl-wm'); if (wm) { wm.insertAdjacentHTML('afterbegin', '<span class="fn">' + esc(NV.frase || 'Feliz Navidad') + '</span>'); lluvia(wm, 30, 'nieve'); }
     // Tarjetas que llegan después (destacados y Mía Navidad)
@@ -6884,9 +6904,16 @@
       '.cn-pie .footer-legal{background:transparent!important;color:#bfb29c!important;border-top:1px solid rgba(217,183,121,.18);padding-top:20px}.cn-pie .footer-legal a{color:' + OR + '!important}' +
       '.cn-pie .powered-by-logo svg,.cn-pie .powered-by-logo svg *{fill:#bfb29c!important}' +
       '.cn-pie .nvx-fm{background:transparent!important;border-top:1px solid rgba(217,183,121,.18)!important}.cn-pie .nvx-fm *{color:#e9dcc6!important}.cn-pie .nvx-fm b{color:' + OR2 + '!important;background:none!important;-webkit-text-fill-color:' + OR2 + '!important}' +
-      '.cl-wm+footer.cn-pie,.cl-wm~footer.cn-pie{margin-top:0!important}'
+      '.cl-wm+footer.cn-pie,.cl-wm~footer.cn-pie{margin-top:0!important}' +
+      '.cn-pie .cn-wm{text-align:center;margin:-6px 0 26px;overflow:hidden}.cn-pie .cn-wm b{display:inline-block;white-space:nowrap;font:italic 900 100px/.86 ' + TIT + ';letter-spacing:-.05em;text-transform:uppercase;padding:0 .06em;' +
+      'background:linear-gradient(100deg,#a8823f 0%,' + OR2 + ' 22%,#b88f47 40%,#fff3da 52%,#b88f47 64%,' + OR + ' 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent;animation:cnOroP 5s linear infinite}' +
+      '@keyframes cnOroP{to{background-position:-220% 0}}.cn-pie .cn-wm small{display:block;margin-top:12px;font:600 10.5px/1.4 ' + TXT + ';letter-spacing:.2em;text-transform:uppercase;color:#d8cbb4}'
     );
-    ft.insertAdjacentHTML('afterbegin', '<div class="cn-pl" aria-hidden="true">' + luz + '</div><div class="cn-pt"><span>Felices Fiestas</span><small>' + ACEBO + esc(C.marca || 'Moda Mía') + ACEBO + '</small></div>');
+    var lema = ((CFG.pie || {}).texto || '');
+    ft.insertAdjacentHTML('afterbegin', '<div class="cn-pl" aria-hidden="true">' + luz + '</div><div class="cn-pt"><span>Felices Fiestas</span><small>' + ACEBO + 'Gracias por elegirnos' + ACEBO + '</small></div>' +
+      '<div class="cn-wm"><b>' + esc(C.marca || 'Moda Mía') + '</b>' + (lema ? '<small>' + esc(lema) + '</small>' : '') + '</div>');
+    var wmb = ft.querySelector('.cn-wm b'), fit = function () { if (!wmb || !wmb.parentNode.clientWidth) return; wmb.style.fontSize = '100px'; wmb.style.fontSize = Math.min(220, 100 * (wmb.parentNode.clientWidth - 8) / wmb.scrollWidth) + 'px'; };
+    fit(); addEventListener('resize', fit); if (document.fonts) document.fonts.ready.then(fit); var nf = 0, itf = setInterval(function () { fit(); if (++nf > 12) clearInterval(itf); }, 500);
     lluvia(ft, 26, 'nieve');
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pie); else pie();
