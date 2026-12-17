@@ -4424,7 +4424,7 @@
       var t;
       if ('MutationObserver' in window) new MutationObserver(function (ms) {
         syncBar();
-        if (ms.every(function (m) { return m.target.closest && m.target.closest('.nvx-cg, .nvx-cg-d, .nvx-hg-pg, .nvx-hg-cnt'); })) return;
+        if (ms.every(function (m) { var tg = m.target.nodeType === 1 ? m.target : m.target.parentElement; return tg && tg.closest('.nvx-cg, .nvx-cg-d, .nvx-hg-pg, .nvx-hg-cnt, .cn-cc, .cn-env'); })) return;
         clearTimeout(t); t = setTimeout(function () { armar(modal); }, 150);
       }).observe(modal, { childList: true, subtree: true, characterData: true });
       return true;
@@ -6869,7 +6869,7 @@
       var tc = m.querySelector('.js-cart-total-container');
       if (tc && FIN && !m.querySelector('.cn-cc')) { tc.insertAdjacentHTML('beforebegin', '<div class="cn-cc">' + ESTRELLA4(OR) + '<span>Faltan <b class="cn-ccv"></b> para Nochebuena</span></div>'); }
     };
-    var tic = function () { var v = m.querySelector('.cn-ccv'); if (v) { var r = resta(); v.textContent = r.d + 'd ' + dos(r.h) + 'h ' + dos(r.m) + 'm ' + dos(r.s) + 's'; } };
+    var tic = function () { var v = m.querySelector('.cn-ccv'); if (v) { var r = resta(), x = r.d + 'd ' + dos(r.h) + 'h ' + dos(r.m) + 'm ' + dos(r.s) + 's'; if (v.textContent !== x) v.textContent = x; } };
     setInterval(tic, 1000);
     // Nieve dentro del carrito (solo cuando está abierto)
     var nev = false;
