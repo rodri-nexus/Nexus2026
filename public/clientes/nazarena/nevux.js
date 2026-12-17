@@ -5487,7 +5487,7 @@
       reflejo de luz sobre las fotos, estuche con lo más vendido y cuenta regresiva a Nochebuena. */
 (function () {
   var N = (window.NEVUX_CFG || {}).nazarena; if (!N || window.__nzOk) return; window.__nzOk = 1;
-  var TINTA = N.tinta || '#0b2a3c', CIRUELA = N.ciruela || '#0077b3', FUCSIA = N.acento || '#d65a92', CELESTE = N.cabecera || '#00c1ff',
+  var TINTA = N.tinta || '#0b2a3c', CIRUELA = N.ciruela || '#0077b3', FUCSIA = N.acento || '#ff009b', CELESTE = N.cabecera || '#00c1ff',
     AGUA = N.fondo || '#eef9fa', ORO = '#e2c27a', ORO2 = '#b8923f';
   var TF = '"' + (N.titulos || 'Domine') + '",Georgia,serif', BF = '"' + (N.texto || 'Roboto') + '",Arial,sans-serif';
   var nav = N.navidad, ahora = Date.now();
@@ -6010,7 +6010,7 @@
 /* Contraste sobre el celeste profundo: el fucsia pasa a blanco donde el fondo es celeste */
 (function () {
   if (!(window.NEVUX_CFG || {}).nazarena || window.__nzCel) return; window.__nzCel = 1;
-  var CEL = /(0, 119, 179|0, 102, 154|0, 166, 230|0, 90, 136|0, 136, 199|0, 193, 255)/, FUC = /(214, 90, 146|242, 141, 187|178, 63, 116)/;
+  var CEL = /(0, 119, 179|0, 102, 154|0, 166, 230|0, 90, 136|0, 136, 199|0, 193, 255)/, FUC = /(214, 90, 146|242, 141, 187|178, 63, 116|255, 0, 155|209, 0, 127)/;
   var fondo = function (e) { while (e && e !== document.body) { var cs = getComputedStyle(e); var bc = cs.backgroundColor, al = bc.match(/rgba\([^)]*,\s*([\d.]+)\)/); if (bc !== 'rgba(0, 0, 0, 0)' && !(al && +al[1] < .5)) return bc; if (cs.backgroundImage !== 'none' && !/url\(/.test(cs.backgroundImage) && !(cs.webkitBackgroundClip === 'text')) return cs.backgroundImage; e = e.parentElement; } return ''; };
   function pasar() {
     [].forEach.call(document.querySelectorAll('body *:not(script):not(style):not(svg *)'), function (e) {
@@ -6034,10 +6034,10 @@
   function pasar() {
     [].forEach.call(document.querySelectorAll('body *'), function (e) {
       if (e.__nzr || e.closest('svg')) return; var cs = getComputedStyle(e), k = 0;
-      if (fuerte(cs.backgroundColor)) { e.style.setProperty('background-color', '#d65a92', 'important'); k = 1; }
-      if (/gradient/.test(cs.backgroundImage) && /rgb\(2[0-5]\d, [0-5]?\d, (1[4-9]\d|2\d\d)\)/.test(cs.backgroundImage)) { e.style.setProperty('background-image', cs.backgroundImage.replace(/rgb\(2[0-5]\d, [0-5]?\d, (1[4-9]\d|2\d\d)\)/g, 'rgb(214, 90, 146)'), 'important'); k = 1; }
-      if (fuerte(cs.color)) { e.style.setProperty('color', '#b23f74', 'important'); k = 1; }
-      if (fuerte(cs.borderTopColor) && cs.borderTopWidth !== '0px') { e.style.setProperty('border-color', '#d65a92', 'important'); k = 1; }
+      if (fuerte(cs.backgroundColor)) { e.style.setProperty('background-color', '#ff009b', 'important'); k = 1; }
+      if (/gradient/.test(cs.backgroundImage) && /rgb\(2[0-5]\d, [0-5]?\d, (1[4-9]\d|2\d\d)\)/.test(cs.backgroundImage)) { e.style.setProperty('background-image', cs.backgroundImage.replace(/rgb\(2[0-5]\d, [0-5]?\d, (1[4-9]\d|2\d\d)\)/g, 'rgb(255, 0, 155)'), 'important'); k = 1; }
+      if (fuerte(cs.color)) { e.style.setProperty('color', '#d1007f', 'important'); k = 1; }
+      if (fuerte(cs.borderTopColor) && cs.borderTopWidth !== '0px') { e.style.setProperty('border-color', '#ff009b', 'important'); k = 1; }
       if (k) e.__nzr = 1;
     });
   }
@@ -6057,7 +6057,7 @@
   var $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   var plata = function (n) { return '$' + Math.round(n).toLocaleString('es-AR'); };
   var num = function (t) { t = String(t || '').replace(/[^\d,.]/g, ''); if (/,\d{1,2}$/.test(t)) t = t.replace(/,\d{1,2}$/, ''); return +t.replace(/[.,]/g, '') || 0; };
-  var ROSA = '#d65a92', CEL = '#00c1ff', OSC = '#0b2a3c', RJ = '#d0182f', VD = '#1d6b3c', ORO = '#e2c27a';
+  var ROSA = '#ff009b', CEL = '#00c1ff', OSC = '#0b2a3c', RJ = '#d0182f', VD = '#1d6b3c', ORO = '#e2c27a';
   var BF = '"Roboto",Arial,sans-serif', TF = '"Domine",Georgia,serif';
 
   /* Trineo con Papá Noel y dos renos (dibujo propio, SVG) */
@@ -6098,7 +6098,7 @@
   var K = '.nz-tr';
   var css = document.createElement('style'); css.id = 'nz-tr-css';
   css.textContent =
-    K + '{position:relative;overflow:hidden;border-radius:18px;padding:12px 14px 10px;color:#fff;font-family:' + BF + ';background:linear-gradient(160deg,' + OSC + ' 0%,#0a3f5c 55%,#0077b3 100%);box-shadow:0 18px 36px -14px rgba(6,30,45,.65),inset 0 0 0 1px rgba(255,255,255,.08)}' +
+    K + '{position:relative;overflow:hidden;border-radius:18px;padding:12px 14px 10px;color:#fff;font-family:' + BF + ';background:linear-gradient(160deg,#ff009b 0%,#e6008c 55%,#c80078 100%);box-shadow:0 18px 36px -14px rgba(200,0,120,.55),inset 0 0 0 1px rgba(255,255,255,.08)}' +
     '.nz-trf{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9990;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}' +
     '.nz-trf.min{transform:translateY(calc(100% + 30px));opacity:0;pointer-events:none}' +
     '.nz-tr-chip{position:fixed;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9990;display:none;align-items:center;gap:8px;height:44px;padding:0 14px 0 8px;border:0;border-radius:999px;background:' + OSC + ';color:#fff;font:700 12px/1 ' + BF + ';box-shadow:0 10px 24px -8px rgba(6,30,45,.6)}' +
@@ -6243,7 +6243,7 @@
    solo precio y "Agregar al carrito" (el botón de compra rápida de su plantilla, con el estilo de la marca). */
 (function () {
   if (window.__nzTj) return; window.__nzTj = 1;
-  var ROSA = '#d65a92', AZ = '#0077b3';
+  var ROSA = '#ff009b', AZ = '#0077b3';
   var st = document.createElement('style'); st.id = 'nz-tj-css';
   st.textContent =
     '.section-adbar{display:block!important;background:' + ROSA + '!important;color:#fff!important;padding:8px 10px!important;text-align:center}' +
@@ -6279,10 +6279,10 @@
   st.textContent = '@media (max-width:767px){' +
     'html.nz-bus header.js-head-main .js-search-utility{position:absolute!important;left:0!important;right:0!important;top:100%!important;width:100%!important;max-width:100%!important;flex:none!important;padding:10px 14px 12px!important;background:#00c1ff!important;z-index:60!important;box-shadow:0 10px 20px -12px rgba(11,42,60,.45)}' +
     'html.nz-bus header.js-head-main .js-search-utility .js-search-form,html.nz-bus header.js-head-main .js-search-utility span.position-relative,html.nz-bus header.js-head-main .js-search-utility .form-group{display:block!important;width:100%!important;position:relative!important}html.nz-bus header.js-head-main .js-search-utility .utilities-container{display:none!important}' +
-    'html.nz-bus header.js-head-main .js-search-input{display:block!important;width:100%!important;height:44px!important;padding:0 48px 0 16px!important;border-radius:999px!important;background:#fff!important;border:2px solid #d65a92!important;color:#0b2a3c!important;font-size:16px!important}' +
+    'html.nz-bus header.js-head-main .js-search-input{display:block!important;width:100%!important;height:44px!important;padding:0 48px 0 16px!important;border-radius:999px!important;background:#fff!important;border:2px solid #ff009b!important;color:#0b2a3c!important;font-size:16px!important}' +
     'html.nz-bus header.js-head-main .js-search-input::placeholder{color:#7a8f99!important}' +
-    'html.nz-bus header.js-head-main .js-search-input-submit{position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important}html.nz-bus header.js-head-main .js-search-input-submit svg{position:static!important;margin:0!important;width:20px!important;height:20px!important;stroke:#d65a92!important}' +
-    'html.nz-bus header.js-head-main .js-search-input-submit svg,html.nz-bus header.js-head-main .js-search-input-submit *{fill:#d65a92!important;color:#d65a92!important}}';
+    'html.nz-bus header.js-head-main .js-search-input-submit{position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important}html.nz-bus header.js-head-main .js-search-input-submit svg{position:static!important;margin:0!important;width:20px!important;height:20px!important;stroke:#ff009b!important}' +
+    'html.nz-bus header.js-head-main .js-search-input-submit svg,html.nz-bus header.js-head-main .js-search-input-submit *{fill:#ff009b!important;color:#ff009b!important}}';
   (document.head || document.documentElement).appendChild(st);
   var movil = function () { return window.innerWidth < 768; };
   var inp = function () { return document.querySelector('header.js-head-main .js-search-input'); };
@@ -6306,4 +6306,68 @@
     var f = e.target; if (!f || !f.classList || !f.classList.contains('js-search-form')) return;
     var i = f.querySelector('.js-search-input'); if (i && !i.value.trim()) { e.preventDefault(); i.focus(); }
   }, true);
+})();
+
+;/* Nazarena · paleta clara (pedido de Nicol): el azul oscuro pasa al celeste clarito #daf2f4 y el rosa es #ff009b.
+   Donde un texto claro queda sobre fondo claro pasa a tinta oscura; los botones que eran azules pasan a rosa. */
+(function () {
+  if (!(window.NEVUX_CFG || {}).nazarena || window.__nzClaro) return; window.__nzClaro = 1;
+  var TINTA = '#0b2a3c', SUAVE = '#3d5866', ROSA = '#ff009b', ORO = '#8a6a1f', CLARO = '#daf2f4', CLARO2 = '#c8eaee';
+  var st = document.createElement('style'); st.id = 'nz-claro-css';
+  st.textContent =
+    // Barra de compra mínima: rosa con textos blancos legibles
+    '.nz-tr .tx b{background:none!important;-webkit-text-fill-color:#fff!important;color:#fff!important;text-decoration:underline;text-underline-offset:3px}' +
+    '.nz-tr .tx small{color:#ffe3f2!important}.nz-tr .pt span{color:rgba(255,255,255,.9)!important}.nz-tr .ln{background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 6px,transparent 6px 11px)!important}' +
+    '.nz-tr .ll{background:linear-gradient(90deg,#fff6d6,#fff)!important}.nz-tr-chip{background:' + ROSA + '!important}' +
+    // "Quedan": etiqueta dorada clara (no rosa)
+    '.qd{background:#fbefd0!important;color:#6b4e12!important}' +
+    // Footer y secciones claras: separadores visibles
+    'footer.js-footer .footer-menu-link,footer.js-footer a:not(.nvx-ft-lg a){color:' + TINTA + '!important}footer.js-footer .nvx-ft-lg a{color:#fff!important}footer.js-footer .social-icon svg,footer.js-footer .social-icon svg *{fill:' + TINTA + '!important;color:' + TINTA + '!important}a[href*="/bijouterie-y-accesorios/"] em{color:#ffd1ec!important;-webkit-text-fill-color:#ffd1ec!important}footer.js-footer{color:' + TINTA + '}' +
+    'footer.js-footer [class*="nvx-ft"] *{border-color:rgba(11,42,60,.12)}';
+  (document.head || document.documentElement).appendChild(st);
+  var rgb = function (s) { var m = String(s).match(/[\d.]+/g); return m ? m.map(Number) : null; };
+  var lum = function (c) { var f = function (v) { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(c[0]) + .7152 * f(c[1]) + .0722 * f(c[2]); };
+  var AZUL = /rgb\((0, 166, 230|0, 119, 179|0, 90, 136|10, 63, 92|0, 136, 199|0, 102, 154)\)/g;
+  var fondo = function (e) {
+    for (var x = e; x && x.nodeType === 1; x = x.parentElement) {
+      var cs = getComputedStyle(x);
+      if (/url\(/.test(cs.backgroundImage) || x.tagName === 'IMG' || x.tagName === 'VIDEO') return null;
+      if (cs.backgroundImage !== 'none') { var m = cs.backgroundImage.match(/rgba?\([^)]+\)/); if (m) return rgb(m[0]); }
+      var c = rgb(cs.backgroundColor); if (c && (c[3] === undefined || c[3] > .5)) return c;
+    }
+    return [238, 249, 250];
+  };
+  function pasar() {
+    [].forEach.call(document.querySelectorAll('body *:not(script):not(style)'), function (e) {
+      if (e.__nzk || (listo && e.__nzv)) return; e.__nzv = 1;
+      if (e.closest('svg,#modal-cart,.nz-tr,.nz-trf,[id^="nubea"],.js-nubesdk-slot,#homepage-reviews-container')) return;
+      var cs = getComputedStyle(e);
+      // Degradés azules → celeste clarito
+      if (cs.backgroundImage !== 'none' && !/url\(/.test(cs.backgroundImage) && AZUL.test(cs.backgroundImage)) {
+        AZUL.lastIndex = 0; e.style.setProperty('background-image', cs.backgroundImage.replace(AZUL, function (m, k) { return k === '0, 166, 230' || k === '0, 136, 199' ? 'rgb(200, 234, 238)' : 'rgb(218, 242, 244)'; }), 'important');
+      }
+      AZUL.lastIndex = 0;
+      var bc = rgb(cs.backgroundColor);
+      // Botones que eran azules (ahora celeste clarito con texto blanco) → rosa
+      if (bc && bc[0] === 218 && bc[1] === 242 && bc[2] === 244 && /^(A|BUTTON|SPAN|INPUT)$/.test(e.tagName) && e.getBoundingClientRect().height < 80) {
+        var tc = rgb(cs.color); if (tc && lum(tc) > .6) { e.style.setProperty('background-color', ROSA, 'important'); e.style.setProperty('color', '#fff', 'important'); e.__nzk = 1; return; }
+      }
+      var txt = [].some.call(e.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+      if (!txt) return;
+      var col = rgb(cs.webkitTextFillColor && cs.webkitTextFillColor !== cs.color ? cs.webkitTextFillColor : cs.color); if (!col) return;
+      var f = fondo(e); if (!f || lum(f) < .55) return;
+      var L = lum(col), bajo = (Math.max(L, lum(f)) + .05) / (Math.min(L, lum(f)) + .05) < 3;
+      if (!bajo) return;
+      var dorado = col[0] > 180 && col[1] > 150 && col[2] < 150 && col[0] - col[2] > 60;
+      var tenue = (col[3] !== undefined && col[3] < .9) || /^(SMALL|P|LI|SPAN)$/.test(e.tagName) && parseFloat(cs.fontSize) < 15;
+      var nuevo = dorado ? ORO : tenue ? SUAVE : TINTA;
+      e.style.setProperty('color', nuevo, 'important');
+      if (cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text') { e.style.setProperty('-webkit-text-fill-color', nuevo, 'important'); e.style.setProperty('background', 'none', 'important'); }
+      else if (cs.webkitTextFillColor && cs.webkitTextFillColor !== cs.color) e.style.setProperty('-webkit-text-fill-color', nuevo, 'important');
+      e.__nzk = 1;
+    });
+  }
+  var listo = false, k = 0, iv = setInterval(function () { pasar(); if (++k > 16) { clearInterval(iv); listo = true; } }, 700);
+  new MutationObserver(function () { clearTimeout(pasar.t); pasar.t = setTimeout(pasar, 250); }).observe(document.documentElement, { childList: true, subtree: true });
+  addEventListener('scroll', function () { clearTimeout(pasar.s); pasar.s = setTimeout(pasar, 200); }, { passive: true });
 })();
