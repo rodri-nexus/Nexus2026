@@ -6378,3 +6378,20 @@
   new MutationObserver(function () { clearTimeout(pasar.t); pasar.t = setTimeout(pasar, 250); }).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener('scroll', function () { clearTimeout(pasar.s); pasar.s = setTimeout(pasar, 200); }, { passive: true });
 })();
+
+;/* Nazarena · en la compu: barra de búsqueda visible (no solo la lupa) y el logo gira siempre,
+   aunque la compu tenga las animaciones reducidas (Nicol lo ve quieto en la PC y girando en el celu). */
+(function () {
+  if (!(window.NEVUX_CFG || {}).nazarena || window.__nzPc) return; window.__nzPc = 1;
+  var st = document.createElement('style'); st.id = 'nz-pc-css';
+  st.textContent =
+    '@media (prefers-reduced-motion:reduce){html body .nvx-lg .r{animation:nvx-lgr 2.6s linear infinite!important}}' +
+    '@media (min-width:768px){' +
+            'header.js-head-main .js-search-utility .form-group{position:relative!important}' +
+      'html body header.js-head-main .js-search-input{width:100%!important;min-width:220px;height:40px!important;padding:0 44px 0 16px!important;border-radius:999px!important;background:#fff!important;border:2px solid #ff009b!important;color:#0b2a3c!important;font-size:14px!important;box-shadow:0 6px 16px -10px rgba(11,42,60,.45)!important}' +
+      'html body header.js-head-main .js-search-input::placeholder{color:#7a8f99!important}' +
+      'header.js-head-main .js-search-input-submit{position:absolute!important;right:6px!important;top:50%!important;transform:translateY(-50%)!important;width:32px!important;height:32px!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:0!important;margin:0!important}' +
+      'header.js-head-main .js-search-input-submit svg{position:static!important;margin:0!important;width:18px!important;height:18px!important}' +
+      'html body header.js-head-main .js-search-input-submit svg,html body header.js-head-main .js-search-input-submit svg *{fill:#ff009b!important;color:#ff009b!important}}';
+  (document.head || document.documentElement).appendChild(st);
+})();
