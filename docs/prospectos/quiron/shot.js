@@ -10,6 +10,7 @@ const OUT = process.env.OUT || D;
   ].filter(m => !process.env.SOLO || process.env.SOLO === m[0]);
   for (const [k, op] of modos) {
     const ctx = await b.newContext(op);
+    await ctx.route(/nevux\.ar\/media\/quiron\//, r => { const n = new URL(r.request().url()).pathname.split('/').pop(); try { r.fulfill({ body: fs.readFileSync(D + 'media/' + n), contentType: n.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg' }); } catch (e) { r.abort(); } });
     await ctx.route('https://nevux.ar/nevux-test.js', r => r.fulfill({ body: js, contentType: 'application/javascript' }));
     await ctx.addInitScript(c => { window.NEVUX_CFG = JSON.parse(c); document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('script'); s.src = 'https://nevux.ar/nevux-test.js'; document.head.appendChild(s); }); }, cfg);
     const p = await ctx.newPage(); p.on('pageerror', e => console.log('ERR', e.message));

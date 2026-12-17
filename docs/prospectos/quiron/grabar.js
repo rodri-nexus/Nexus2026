@@ -5,7 +5,8 @@ const V = process.env.OUT || D;
 (async () => {
   const b = await chromium.launch(); fs.rmSync(V + 'vid', { recursive: true, force: true });
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36', recordVideo: { dir: V + 'vid', size: { width: 390, height: 844 } } });
-  await ctx.route('https://nevux.ar/nevux-test.js', r => r.fulfill({ body: js, contentType: 'application/javascript' }));
+  await ctx.route(/nevux\.ar\/media\/quiron\//, r => { const n = new URL(r.request().url()).pathname.split('/').pop(); try { r.fulfill({ body: fs.readFileSync(D + 'media/' + n), contentType: n.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg' }); } catch (e) { r.abort(); } });
+    await ctx.route('https://nevux.ar/nevux-test.js', r => r.fulfill({ body: js, contentType: 'application/javascript' }));
   await ctx.addInitScript(c => { window.NEVUX_CFG = JSON.parse(c); document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('script'); s.src = 'https://nevux.ar/nevux-test.js'; document.head.appendChild(s); }); }, cfg);
   // sin el aviso de cookies tapando
   await ctx.addInitScript(() => { const s = document.createElement('style'); s.textContent = '.js-notification-cookie-banner,.notification-cookie,[data-component="cookie-banner"]{display:none!important}'; document.documentElement.appendChild(s); });

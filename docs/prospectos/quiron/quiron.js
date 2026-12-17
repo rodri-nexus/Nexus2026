@@ -9,6 +9,7 @@
   var P = location.pathname, esHome = P === '/' || P === '', esProd = /\/productos\/[^/]+/.test(P);
   var $ = function (s, c) { return (c || document).querySelector(s); }, $$ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var M = function (n) { return (Q.media || 'https://nevux.ar/media/quiron/') + n; };
   var wa = function (t) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(t); };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!document.getElementById('qr-fuentes')) { var lk = document.createElement('link'); lk.id = 'qr-fuentes'; lk.rel = 'stylesheet'; lk.href = 'https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Karla:ital,wght@0,400;0,500;0,700;1,400&display=swap'; document.head.appendChild(lk); }
@@ -33,7 +34,7 @@
   css('qr-css',
     'body{background:' + CR + '!important}.qr,.qr *{box-sizing:border-box}.qr{position:relative;font-family:' + BF + ';color:' + TX + '}.qr a{text-decoration:none!important}.qr svg{display:block}' +
     '.qr h1,.qr h2,.qr h3{font-family:' + TF + '!important;font-weight:600!important;letter-spacing:.02em!important;margin:0;text-transform:none!important}' +
-    '.qr-eb{display:inline-flex;align-items:center;gap:10px;font:700 11px/1 ' + BF + ';letter-spacing:.32em;text-transform:uppercase;color:' + CU + '}.qr-eb .qr-hr{width:20px;height:20px;color:' + OR + '}' +
+    '.qr-eb{display:inline-flex;align-items:center;gap:10px;font:700 12px/1.2 ' + BF + ';letter-spacing:.28em;text-transform:uppercase;color:' + BO + '}.qr-s.bo .qr-eb,.qr-s.os .qr-eb,.qr-dk .qr-eb{color:' + OR + '}.qr-s.bo .qr-eb .qr-hr{color:' + CR + '}.qr-eb .qr-hr{width:20px;height:20px;color:' + OR + '}' +
     '.qr-s{position:relative;padding:64px 22px}.qr-s.bo{background:' + BO + ';color:' + CR + '}.qr-s.os{background:#1a1210;color:' + CR + '}.qr-s.c2{background:' + CR2 + '}' +
     '.qr-s h2{margin:16px 0 12px;font-size:clamp(30px,8.6vw,54px)!important;line-height:1.04!important;color:inherit}.qr-s h2 em{font-style:normal;color:' + BO + '}.qr-s.bo h2 em,.qr-s.os h2 em{color:' + OR + '}' +
     '.qr-s .ld{margin:0 0 26px;max-width:560px;font:400 16px/1.65 ' + BF + ';color:' + GR + '}.qr-s.bo .ld,.qr-s.os .ld{color:rgba(239,232,220,.78)}' +
@@ -96,7 +97,7 @@
     '.qr-pc{display:block;color:' + TX + '!important}.qr-pc .f{position:relative;aspect-ratio:4/5;overflow:hidden;background:' + CR2 + ';border:1px solid rgba(91,20,36,.12)}' +
     '.qr-pc img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}.qr-pc:hover img{transform:scale(1.05)}' +
     '.qr-pc .sf{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:' + CU + '}.qr-pc .sf svg{width:46px;height:46px;opacity:.5}' +
-    '.qr-pc .nm{margin:12px 2px 4px;font:600 13.5px/1.3 ' + TF + ';letter-spacing:.04em}.qr-pc .co{margin:0 2px 6px;font:500 11px/1.3 ' + BF + ';letter-spacing:.08em;color:' + CU + ';text-transform:uppercase}' +
+    '.qr-pc .nm{margin:12px 2px 4px;font:600 13.5px/1.3 ' + TF + ';letter-spacing:.04em}.qr-pc .co{margin:0 2px 6px;font:500 11px/1.3 ' + BF + ';letter-spacing:.08em;color:' + GR + ';text-transform:uppercase}' +
     '.qr-pc .pr{margin:0 2px;font:700 16px/1 ' + BF + ';color:' + BO + '}.qr-pc .cu{margin:6px 2px 0;font:400 12px/1 ' + BF + ';color:' + GR + '}'
   );
 
@@ -109,7 +110,7 @@
     // Portada: fotos de su tienda, fuego del fogón y el escudo
     h += '<section class="qr-he">' + S.map(function (u, i) { return '<img class="sl' + (i ? '' : ' on') + '" src="' + esc(u) + '" alt=""' + (i ? ' loading="lazy"' : '') + '>'; }).join('') +
       '<canvas class="qr-fg"></canvas><div class="vel"></div><div class="tx">' +
-      '<div class="qr-eb" style="color:' + OR + '">' + HERR + '<span>Est. 2026 · Hecho en Argentina</span></div>' +
+      '<div class="qr-eb qr-ch" style="color:' + OR + '">' + HERR + '<span>Est. 2026 · Hecho en Argentina</span></div>' +
       '<h1><span>Vestir</span><span>el legado</span></h1><p>El idioma del caballo. Ropa con propósito, para el campo y para la ciudad.</p>' +
       '<div class="bts"><a class="qr-bt qr-b1" href="' + esc(Q.hombre.url) + '">Hombre</a><a class="qr-bt qr-b2" href="' + esc(Q.mujer.url) + '">Mujer</a></div></div>' +
       '<div class="pg">' + S.map(function (u, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('') + '</div></section>';
@@ -125,6 +126,11 @@
           '<p>' + esc(x.linea) + '</p><div class="pf"><b class="pr">&nbsp;</b><span class="ver">Ver campera ' + IC.fl + '</span></div></a>';
       }).join('') + '</div></div></section>';
     // Manifiesto
+    // Rituales de campo: su video de Instagram
+    h += '<section class="qr-s os qr-dk qr-ri"><div class="qr-in"><div class="vd qr-rv"><video src="' + M('rituales.mp4') + '" poster="' + M('rituales.jpg') + '" muted loop playsinline autoplay preload="metadata"></video><span class="tg">' + IC.ig + ' Del Instagram de QUIRON</span></div>' +
+      '<div class="tx">' + ETQ('Rituales de campo') + '<h2 class="qr-rv qr-fu">Cada jornada comienza mucho antes de <em>salir a caballo</em></h2>' +
+      '<p class="ld qr-rv">En el ensillado, el oficio y la tradición se encuentran.</p>' +
+      '<a class="qr-bt qr-b1 qr-rv" href="' + esc(Q.igReel || Q.instagram) + '" target="_blank" rel="noopener">' + IC.ig + ' Ver en Instagram</a></div></div></section>';
     h += '<section class="qr-s os qr-mf"><div class="qr-in">' + ETQ('Por qué QUIRON') + '<blockquote class="qr-rv"><span class="q">“</span>La ropa con propósito dura.</blockquote>' +
       '<p class="ld qr-rv">Cada corte, cada costura, cada detalle en una prenda QUIRON deriva de la funcionalidad original de la vestimenta de campo, estilizada para quien también habita la ciudad. No es moda efímera.</p>' +
       '<div class="pal">' + ['Días largos', 'el crepitar del fuego', 'el sabor del mate', 'el relincho del caballo'].map(function (t, i) { return '<span class="qr-rv" style="transition-delay:' + (i * 160) + 'ms">' + esc(t) + '</span>'; }).join('') + '</div></div></section>';
@@ -132,6 +138,9 @@
     h += '<section class="qr-s qr-de"><div class="qr-in"><div class="hd">' + ETQ('La colección') + '<a class="qr-ln" href="/productos/">Ver todo ' + IC.fl + '</a></div><h2 class="qr-rv qr-fu">Remeras, chombas <em>y boinas</em></h2>' +
       '<p class="ld qr-rv">Con el logo QUIRON bordado en el pecho.</p><div class="qr-g"></div></div></section>';
     // Hombre / Mujer
+    // Regalos (de su posteo de Navidad)
+    h += '<section class="qr-rg"><div class="f qr-rv"><img src="' + M('regala.jpg') + '" alt="Campera QUIRON" loading="lazy"></div><div class="t qr-rv">' + ETQ('Esta Navidad') + '<h2 class="qr-fu">Regalá algo que <em>realmente se use</em></h2>' +
+      '<p>Remeras, chombas, boinas y camperas con la identidad de QUIRON.</p><div class="bts"><a class="qr-bt qr-b3" href="/productos/">Ver regalos ' + IC.fl + '</a></div></div></section>';
     h += '<section class="qr-hm"><a class="c qr-rv" data-p="' + esc(Q.hombre.producto) + '" href="' + esc(Q.hombre.url) + '"><div class="f"></div><div class="t"><small>Colección</small><h3>Hombre</h3><span>Camperas · Boinas · Remeras · Chombas ' + IC.fl + '</span></div></a>' +
       '<a class="c qr-rv" data-p="' + esc(Q.mujer.producto) + '" href="' + esc(Q.mujer.url) + '" style="transition-delay:120ms"><div class="f"></div><div class="t"><small>Colección</small><h3>Mujer</h3><span>Camperas · Boinas · Remeras ' + IC.fl + '</span></div></a></section>';
     // El centauro
@@ -141,6 +150,12 @@
       '<p class="ld qr-rv">Diferentes culturas, un mismo idioma. Un estilo de vida que se comparte y se transmite de generación en generación.</p>' +
       '<a class="qr-bt qr-b1 qr-rv" href="/quienes-somos/">Nuestra historia ' + IC.fl + '</a></div></section>';
     // Compra tranquila
+    // Costumbres: galería de su Instagram
+    var GAL = [['mate.jpg', 'Mate'], ['legado.jpg', 'Vestir el legado'], ['costumbres.jpg', 'Riendas'], ['chomba.jpg', 'Chombas QUIRON'], ['boina-navidad.jpg', 'Boinas QUIRON']];
+    h += '<section class="qr-s qr-ig"><div class="qr-in">' + ETQ('@quiron_ok') + '<h2 class="qr-rv qr-fu">Hay costumbres que <em>nunca pasan de moda</em></h2>' +
+      '<p class="ld qr-rv">Compartir un mate. Madrugar. Respetar la tierra. Valorar la palabra.</p><div class="gl">' +
+      GAL.map(function (g, i) { return '<a class="qr-rv" style="transition-delay:' + ((i % 3) * 90) + 'ms" href="' + esc(Q.instagram) + '" target="_blank" rel="noopener"><img src="' + M(g[0]) + '" alt="' + esc(g[1]) + '" loading="lazy"><i>' + IC.ig + '</i></a>'; }).join('') +
+      '</div><a class="qr-bt qr-b4 qr-rv qr-sg" href="' + esc(Q.instagram) + '" target="_blank" rel="noopener">' + IC.ig + ' Seguinos en Instagram</a></div></section>';
     var BEN = [[IC.ar, 'Fabricada en Argentina', 'Diseño y confección nacional'], [IC.cu, '3 cuotas sin interés', 'Con tarjeta de crédito'], [IC.ca, 'Envíos a todo el país', 'Te lo llevamos hasta donde estés'], [IC.cb, 'Cambios en 30 días', 'Sin uso y con etiquetas']];
     h += '<section class="qr-s c2 qr-be"><div class="qr-in"><div class="g">' + BEN.map(function (b, i) { return '<div class="c qr-rv" style="transition-delay:' + (i * 90) + 'ms"><span class="ic">' + b[0] + '</span><b>' + b[1] + '</b><small>' + b[2] + '</small></div>'; }).join('') + '</div>' +
       '<div class="wa qr-rv"><div><h3>¿Dudas con tu talle?</h3><p>Escribinos y te asesoramos antes de comprar.</p></div><a class="qr-bt qr-bw" href="' + wa('Hola QUIRON! Tengo una consulta') + '" target="_blank" rel="noopener">' + IC.wa + ' WhatsApp</a></div></div></section>';
@@ -156,6 +171,7 @@
       '@media(min-width:768px){.qr-he{height:calc(100vh - 150px)}.qr-he .tx{padding-bottom:72px!important}}.qr-he .tx{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 24px 48px;max-width:1180px;margin:0 auto}' +
       
       '.qr-he h1{margin:14px 0 14px;font-size:clamp(46px,14vw,104px)!important;line-height:.92!important;color:' + CR + '!important}.qr-he h1 span{display:block;animation:qrIn 1.2s cubic-bezier(.2,.8,.2,1) both}.qr-he h1 span+span{animation-delay:.18s;color:' + OR + '}' +
+      '.qr-he .qr-ch{background:rgba(20,10,8,.62);padding:9px 12px;color:#e2c48f!important;animation:qrIn 1.2s .1s both}.qr-he .qr-ch .qr-hr{color:#e2c48f}.qr-he h1,.qr-he p{text-shadow:0 2px 18px rgba(0,0,0,.45)}' +
       '.qr-he p{margin:0 0 26px;max-width:420px;font:400 16px/1.55 ' + BF + ';color:rgba(239,232,220,.85);animation:qrIn 1.2s .35s both}.qr-he .bts{display:flex;gap:10px;flex-wrap:wrap;animation:qrIn 1.2s .5s both}.qr-he .bts a{flex:1;min-width:140px;max-width:220px}' +
       '@keyframes qrIn{from{opacity:0;transform:translateY(26px)}}' +
       '.qr-he .pg{position:absolute;z-index:2;right:22px;top:22px;display:flex;flex-direction:column;gap:6px}.qr-he .pg i{width:3px;height:22px;background:rgba(239,232,220,.35)}.qr-he .pg i.on{background:' + OR + '}' +
@@ -169,7 +185,7 @@
       '.qr-pe .ld2,.qr-hm .f:empty{display:block;position:absolute;inset:0;background:linear-gradient(100deg,' + CR2 + ' 30%,#efe6d6 50%,' + CR2 + ' 70%) 0 0/200% 100%;animation:qrSk 1.4s linear infinite}@keyframes qrSk{to{background-position:-200% 0}}' +
       '.qr-pe .bx{display:flex;align-items:flex-end;gap:14px;margin:-34px 8px 0;position:relative;z-index:2}' +
       '.qr-pe .sw{flex:none;width:66px;height:66px;border-radius:50%;border:4px solid #fff;box-shadow:0 8px 18px -6px rgba(0,0,0,.45)}' +
-      '.qr-pe .tt{padding-top:44px;min-width:0}.qr-pe .tt small{margin-bottom:5px}.qr-pe small{display:block;font:700 10px/1 ' + BF + ';letter-spacing:.3em;text-transform:uppercase;color:' + CU + '}.qr-pe h3{font-size:28px!important;line-height:1.1!important;color:' + BO + '}' +
+      '.qr-pe .tt{padding-top:44px;min-width:0}.qr-pe .tt small{margin-bottom:5px;color:' + BO + '!important;font-size:10.5px!important}.qr-pe small{display:block;font:700 10px/1 ' + BF + ';letter-spacing:.3em;text-transform:uppercase;color:' + CU + '}.qr-pe h3{font-size:28px!important;line-height:1.1!important;color:' + BO + '}' +
       '.qr-pe .it p{margin:12px 8px 14px;font:italic 400 15px/1.55 ' + BF + ';color:' + GR + '}' +
       '.qr-pe .pf{display:flex;align-items:center;justify-content:space-between;margin:0 8px;padding-top:14px;border-top:1px solid rgba(91,20,36,.12)}.qr-pe .pr{font:700 18px/1 ' + BF + ';color:' + BO + '}' +
       '.qr-pe .ver{display:inline-flex;align-items:center;gap:8px;font:700 11px/1 ' + BF + ';letter-spacing:.2em;text-transform:uppercase;color:' + TX + '}.qr-pe .ver svg{width:16px;height:16px}' +
@@ -182,11 +198,23 @@
       '.qr-hm{display:grid;grid-template-columns:1fr;gap:4px;background:' + CR + '}@media(min-width:700px){.qr-hm{grid-template-columns:1fr 1fr}}' +
       '.qr-hm .c{position:relative;display:block;height:min(78vh,640px);overflow:hidden;color:' + CR + '!important}.qr-hm .f{position:absolute;inset:0}.qr-hm .f img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}.qr-hm .c:hover img{transform:scale(1.05)}' +
       '.qr-hm .c:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(43,9,17,.88))}.qr-hm .t{position:absolute;left:24px;right:24px;bottom:28px;z-index:2}' +
-      '.qr-hm small{font:700 10.5px/1 ' + BF + ';letter-spacing:.32em;text-transform:uppercase;color:' + OR + '}.qr-hm h3{margin:8px 0 10px;font-size:clamp(40px,12vw,64px)!important;line-height:1!important;color:' + CR + '!important}' +
+      '.qr-hm small{display:inline-block;font:700 12px/1 ' + BF + ';letter-spacing:.28em;text-transform:uppercase;color:#e2c48f;background:rgba(20,10,8,.55);padding:7px 10px}.qr-hm h3{margin:8px 0 10px;font-size:clamp(40px,12vw,64px)!important;line-height:1!important;color:' + CR + '!important}' +
       '.qr-hm span{display:inline-flex;align-items:center;gap:8px;font:500 13px/1.3 ' + BF + ';letter-spacing:.06em}.qr-hm span svg{width:16px;height:16px}' +
       // Centauro
       '.qr-ce{overflow:hidden}.qr-ce .cz{position:absolute;right:-90px;top:-60px;width:340px;height:340px;color:rgba(195,154,92,.35);animation:qrGi 60s linear infinite}@keyframes qrGi{to{transform:rotate(360deg)}}' +
       '.qr-ce .qr-bt{margin-top:8px}.qr-ce .qr-in{position:relative}' +
+      // Rituales
+      '.qr-ri .qr-in{display:grid;gap:30px;align-items:center}@media(min-width:900px){.qr-ri .qr-in{grid-template-columns:420px 1fr;gap:70px}}' +
+      '.qr-ri .vd{position:relative;aspect-ratio:9/16;max-height:78vh;margin:0 auto;width:100%;max-width:420px;overflow:hidden;border:1px solid rgba(195,154,92,.45);box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}.qr-ri video{width:100%;height:100%;object-fit:cover;display:block}' +
+      '.qr-ri .tg{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:7px;padding:8px 11px;background:rgba(20,10,8,.72);color:' + CR + ';font:700 10.5px/1 ' + BF + ';letter-spacing:.14em;text-transform:uppercase}.qr-ri .tg svg{width:14px;height:14px}' +
+      '.qr-ri .qr-bt svg{width:18px;height:18px}' +
+      '.qr-rg{display:grid;background:' + CR2 + '}@media(min-width:900px){.qr-rg{grid-template-columns:1fr 1fr;align-items:center}}.qr-rg .f{aspect-ratio:4/5;overflow:hidden;max-height:760px}.qr-rg .f img{width:100%;height:100%;object-fit:cover}' +
+      '.qr-rg .t{padding:44px 22px 54px}@media(min-width:900px){.qr-rg .t{padding:60px}}.qr-rg h2{margin:16px 0 12px;font-size:clamp(30px,8.6vw,50px)!important;line-height:1.05!important;color:' + TX + '}.qr-rg h2 em{font-style:normal;color:' + BO + '}' +
+      '.qr-rg p{margin:0 0 24px;font:400 16px/1.6 ' + BF + ';color:' + GR + '}' +
+      '.qr-ig .gl{display:grid;grid-template-columns:1fr 1fr;gap:6px}@media(min-width:900px){.qr-ig .gl{grid-template-columns:repeat(3,1fr);gap:10px}}' +
+      '.qr-ig .gl a{position:relative;display:block;aspect-ratio:1;overflow:hidden;background:' + CR2 + '}.qr-ig .gl a:first-child{grid-row:span 2;aspect-ratio:auto}.qr-ig .gl img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s}.qr-ig .gl a:hover img{transform:scale(1.06)}' +
+      '.qr-ig .gl i{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(58,12,23,.8);color:' + CR + ';display:flex;align-items:center;justify-content:center}.qr-ig .gl i svg{width:15px;height:15px}' +
+      '.qr-sg{margin-top:22px;width:100%}.qr-sg svg{width:18px;height:18px}@media(min-width:900px){.qr-sg{width:auto}}' +
       // Compra tranquila
       '.qr-be .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:900px){.qr-be .g{grid-template-columns:repeat(4,1fr)}}' +
       '.qr-be .c{background:' + CR + ';border:1px solid rgba(91,20,36,.14);padding:20px 16px}.qr-be .ic{display:flex;width:42px;height:42px;border-radius:50%;background:' + BO + ';color:' + CR + ';align-items:center;justify-content:center;margin-bottom:14px}.qr-be .ic svg{width:21px;height:21px}' +
@@ -259,7 +287,7 @@
       argentina ? [IC.ar, 'Fabricada en Argentina', garantia ? 'Garantía incluida' : ''] : null
     ].filter(Boolean).map(function (b) { return '<div class="r"><span class="ic">' + b[0] + '</span><div><b>' + b[1] + '</b>' + (b[2] ? '<small>' + b[2] + '</small>' : '') + '</div></div>'; }).join('') + '</div>';
     if (mats.length) h += '<div class="qr-fm qr-rv"><div class="qr-eb">' + HERR + '<span>Materiales</span></div><dl>' + mats.map(function (m) { return '<div><dt>' + esc(m[0]) + '</dt><dd>' + esc(m[1]) + '</dd></div>'; }).join('') + '</dl></div>';
-    h += '<div class="qr-fc qr-rv"><div class="qr-eb" style="color:' + OR + '">' + HERR + '<span>Del campo a la ciudad</span></div><h3>La ropa con propósito dura</h3>' +
+    h += '<div class="qr-fc qr-rv"><video src="' + M('rituales.mp4') + '" muted loop playsinline autoplay preload="metadata"></video><div class="qr-eb" style="color:' + OR + '">' + HERR + '<span>Del campo a la ciudad</span></div><h3>La ropa con propósito dura</h3>' +
       '<p>Cada detalle de una prenda QUIRON deriva de la funcionalidad original de la vestimenta de campo, estilizada para quien también habita la ciudad.</p></div>';
     var FAQ = [
       ['¿Puedo cambiarla?', 'Sí. Tenés 30 días corridos desde que la recibís. Tiene que estar sin uso, en perfecto estado y con sus etiquetas. Los envíos por cambio de talle o color corren por tu cuenta.'],
@@ -283,18 +311,21 @@
       '.template-product [data-store="product-description"],.template-product .product-description{font:400 15px/1.65 ' + BF + '!important;color:' + GR + '!important}' +
       '.qr-fi{margin:22px 0 10px;display:flex;flex-direction:column;gap:14px}' +
       '.qr-fp{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid rgba(91,20,36,.14);padding:18px}.qr-fp .sw{flex:none;width:64px;height:64px;border-radius:50%;box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(91,20,36,.2)}' +
-      '.qr-fp small{font:700 10px/1 ' + BF + ';letter-spacing:.26em;text-transform:uppercase;color:' + CU + '}.qr-fp h3{margin:6px 0 4px;font-size:24px!important;color:' + BO + '}.qr-fp p{margin:0;font:italic 400 14.5px/1.5 ' + BF + ';color:' + GR + '}' +
+      '.qr-fp small{font:700 10.5px/1.2 ' + BF + ';letter-spacing:.22em;text-transform:uppercase;color:' + BO + '}.qr-fp h3{margin:6px 0 4px;font-size:24px!important;color:' + BO + '}.qr-fp p{margin:0;font:italic 400 14.5px/1.5 ' + BF + ';color:' + GR + '}' +
       '.qr-fb{background:#fff;border:1px solid rgba(91,20,36,.14);padding:4px 16px}.qr-fb .r{display:flex;gap:14px;align-items:center;padding:14px 0}.qr-fb .r+.r{border-top:1px solid rgba(91,20,36,.1)}' +
       '.qr-fb .ic{flex:none;display:flex;width:38px;height:38px;border-radius:50%;background:' + CR + ';color:' + BO + ';align-items:center;justify-content:center}.qr-fb .ic svg{width:19px;height:19px}' +
       '.qr-fb b{display:block;font:700 14px/1.3 ' + BF + ';color:' + TX + '}.qr-fb small{display:block;margin-top:3px;font:400 12.5px/1.35 ' + BF + ';color:' + GR + '}' +
       '.qr-fm{background:' + CR2 + ';padding:18px}.qr-fm dl{margin:14px 0 0}.qr-fm dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-top:1px dashed rgba(91,20,36,.25)}.qr-fm dt{font:700 12px/1.3 ' + BF + ';letter-spacing:.12em;text-transform:uppercase;color:' + BO + '}.qr-fm dd{margin:0;text-align:right;font:400 14px/1.4 ' + BF + ';color:' + TX + '}' +
-      '.qr-fc{background:' + BO + ';color:' + CR + ';padding:24px 20px}.qr-fc h3{margin:12px 0 8px;font-size:24px!important;color:' + CR + '!important}.qr-fc p{margin:0;font:400 14.5px/1.6 ' + BF + ';color:rgba(239,232,220,.8)}' +
+      '.qr-fc{position:relative;overflow:hidden;background:' + BO2 + ';color:' + CR + ';padding:170px 20px 24px;isolation:isolate}.qr-fc video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.qr-fc:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(26,8,12,.15) 0%,rgba(43,9,17,.88) 55%,rgba(43,9,17,.96) 100%)}.qr-fc h3{margin:12px 0 8px;font-size:24px!important;color:' + CR + '!important}.qr-fc p{margin:0;font:400 14.5px/1.6 ' + BF + ';color:rgba(239,232,220,.8)}' +
       '.qr-fq{background:#fff;border:1px solid rgba(91,20,36,.14);padding:18px 18px 6px}.qr-fq details{border-top:1px solid rgba(91,20,36,.12)}.qr-fq details:first-of-type{margin-top:12px}' +
       '.qr-fq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 0;cursor:pointer;font:600 15px/1.3 ' + TF + ';color:' + TX + '}.qr-fq summary::-webkit-details-marker{display:none}' +
       '.qr-fq summary i{flex:none;width:12px;height:12px;position:relative}.qr-fq summary i:before,.qr-fq summary i:after{content:"";position:absolute;left:0;top:5px;width:12px;height:2px;background:' + BO + ';transition:transform .3s}.qr-fq summary i:after{transform:rotate(90deg)}.qr-fq details[open] summary i:after{transform:none}' +
       '.qr-fq p{margin:0 0 15px;font:400 14.5px/1.6 ' + BF + ';color:' + GR + '}.qr-fw{width:100%}' +
+      '.template-product .breadcrumbs,.template-product .breadcrumbs a,.template-product .breadcrumb,.template-product .crumb,.template-product .breadcrumbs *{color:' + GR + '!important}.template-product .form-label,.template-product label,.template-product .js-accordion-toggle,.template-product .js-accordion-toggle *{color:' + TX + '!important}.template-product .js-max-installments-container,.template-product .js-max-installments-container *{color:' + GR + '!important}' +
       '#related-products{background:' + CR2 + '!important}#related-products h2{font-family:' + TF + '!important;color:' + BO + '!important;letter-spacing:.06em!important}'
     );
+    // el video arranca después del título del reel, para que no se cruce con el texto
+    var fv = $('.qr-fc video', w); if (fv) { var sal = function () { if (fv.currentTime < 7) fv.currentTime = 7; }; fv.addEventListener('loadedmetadata', sal); fv.addEventListener('timeupdate', sal); }
     revelar(w);
   }
 
@@ -315,7 +346,7 @@
       'footer.js-footer .footer-payments-shipping-logos img{background:#fff;border-radius:3px}footer.js-footer input{background:transparent!important}' +
       '.qr-pie{padding:56px 22px 10px;border-bottom:1px solid rgba(195,154,92,.3);margin-bottom:34px;overflow:hidden}.qr-pie .tp{display:flex;align-items:center;gap:16px}.qr-pie .em{flex:none;display:flex;width:60px;height:60px;border-radius:50%;border:1px solid ' + OR + ';align-items:center;justify-content:center}.qr-pie .em svg{width:30px;height:30px;color:' + OR + '!important}' +
       '.qr-pie .tp p{margin:0;font:400 14.5px/1.5 ' + BF + '}.qr-pie .ct{display:flex;flex-direction:column;gap:12px;margin:26px 0}.qr-pie .ct a{display:inline-flex;align-items:center;gap:10px;font:500 14.5px/1 ' + BF + '}.qr-pie .ct svg{width:19px;height:19px;color:' + OR + '!important}' +
-      '.qr-pie .wm{font:700 100px/.82 ' + TF + ';letter-spacing:.02em;color:' + BO + '!important;-webkit-text-stroke:1px rgba(195,154,92,.6);margin:10px 0 0;white-space:nowrap;display:inline-block}.qr-pie .lm{display:block}' +
+      '.qr-pie .wm{font:700 100px/.82 ' + TF + ';letter-spacing:.02em;color:#7d2539!important;-webkit-text-stroke:1px rgba(195,154,92,.85);margin:10px 0 0;white-space:nowrap;display:inline-block}.qr-pie .lm{display:block}' +
       '.qr-pie .lm{margin:14px 0 16px;font:700 11px/1 ' + BF + ';letter-spacing:.42em;text-transform:uppercase;color:' + OR + '!important}'
     );
   }
@@ -332,6 +363,7 @@
       '#modal-cart .cart-subtotal,#modal-cart .cart-total{font-family:' + BF + '!important;color:' + TX + '!important}#modal-cart .cart-total{font-family:' + TF + '!important;font-weight:600!important;padding-top:12px;border-top:1px dashed rgba(91,20,36,.3)}#modal-cart .cart-total-price{color:' + BO + '!important}' +
       '#modal-cart .js-ajax-cart-submit .btn-primary,#modal-cart input.btn-primary,#modal-cart .btn-primary{background:' + BO + '!important;border-color:' + BO + '!important;color:' + CR + '!important;min-height:54px;border-radius:2px!important;font:700 13px/1 ' + BF + '!important;letter-spacing:.22em!important;text-transform:uppercase!important}' +
       '#modal-cart .btn-primary:hover{background:' + BO2 + '!important}#modal-cart a.btn-link,#modal-cart .js-modal-close.btn-link{color:' + BO + '!important;text-decoration:underline!important}' +
+      '#modal-cart .opacity-40,#modal-cart .opacity-50{opacity:1!important;color:' + GR + '!important}#modal-cart .js-toggle-shipping,#modal-cart .js-toggle-shipping *{color:' + TX + '!important}#modal-cart .js-toggle-shipping svg{fill:' + BO + '!important}#modal-cart .cart-subtotal *,#modal-cart .cart-shipping-costs-label{color:' + TX + '!important}' +
       '#modal-cart .js-toggle-shipping{background:#fff;border:1px solid rgba(91,20,36,.14);padding:4px 12px}' +
       '.qr-cb{margin:18px 0 8px;display:flex;flex-direction:column;gap:8px}.qr-cb .r{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid rgba(91,20,36,.12);padding:11px 12px}' +
       '.qr-cb .ic{flex:none;display:flex;width:34px;height:34px;border-radius:50%;background:' + BO + ';color:' + CR + ';align-items:center;justify-content:center}.qr-cb .ic svg{width:17px;height:17px}' +
@@ -339,8 +371,8 @@
       '.qr-cb .wa{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;background:#1f7a46;color:#fff!important;font:700 12px/1 ' + BF + ';letter-spacing:.18em;text-transform:uppercase;text-decoration:none!important}.qr-cb .wa svg{width:18px;height:18px}' +
       '.qr-cb .fr{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:6px;font:700 10.5px/1 ' + BF + ';letter-spacing:.3em;text-transform:uppercase;color:' + CU + '}.qr-cb .fr svg{width:18px;height:18px;color:' + OR + '}' +
       // Ventana de promo que abre la tienda al agregar
-      '#js-cross-selling-modal{background:' + CR + '!important}#js-cross-selling-modal .modal-header{font:600 17px/1 ' + TF + '!important;color:' + BO + '!important;letter-spacing:.06em!important}#js-cross-selling-modal .btn-primary,#js-cross-selling-modal .js-addtocart{background:' + BO + '!important;color:' + CR + '!important;border-color:' + BO + '!important;min-height:50px;border-radius:2px!important;letter-spacing:.2em!important}' +
-      '.notification-cart{background:' + CR + '!important;border:1px solid rgba(91,20,36,.2)!important}.notification-cart .btn-primary{background:' + BO + '!important;color:' + CR + '!important;border-color:' + BO + '!important}'
+      '#js-cross-selling-modal{background:' + CR + '!important}#js-cross-selling-modal,#js-cross-selling-modal *{color:' + TX + '}#js-cross-selling-modal .price-compare{color:' + GR + '!important}#js-cross-selling-modal .js-price-display{color:' + BO + '!important}#js-cross-selling-modal .label,#js-cross-selling-modal [class*=label]{color:' + BO + '!important;font-weight:700!important}#js-cross-selling-modal .modal-header{font:600 17px/1 ' + TF + '!important;color:' + BO + '!important;letter-spacing:.06em!important}#js-cross-selling-modal .btn-primary,#js-cross-selling-modal .js-addtocart{background:' + BO + '!important;color:' + CR + '!important;border-color:' + BO + '!important;min-height:50px;border-radius:2px!important;letter-spacing:.2em!important}' +
+      '.notification-cart,.notification-cart *{color:' + TX + '}.notification-cart{background:' + CR + '!important;border:1px solid rgba(91,20,36,.2)!important}.notification-cart .btn-primary{background:' + BO + '!important;color:' + CR + '!important;border-color:' + BO + '!important}'
     );
     var pon = function () {
       var body = $('.modal-body', m); if (!body || $('.qr-cb', m)) return;
