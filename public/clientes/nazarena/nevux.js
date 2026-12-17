@@ -6270,3 +6270,40 @@
   var go = function () { poner(); setInterval(poner, 1200); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
+
+;/* Nazarena · buscador del encabezado: en el celular la lupa abre una barra para escribir
+   (antes el campo quedaba tapado por la lupa y se buscaba vacío). Con texto, busca normal. */
+(function () {
+  if (window.__nzBus) return; window.__nzBus = 1;
+  var st = document.createElement('style'); st.id = 'nz-bus-css';
+  st.textContent = '@media (max-width:767px){' +
+    'html.nz-bus header.js-head-main .js-search-utility{position:absolute!important;left:0!important;right:0!important;top:100%!important;width:100%!important;max-width:100%!important;flex:none!important;padding:10px 14px 12px!important;background:#00c1ff!important;z-index:60!important;box-shadow:0 10px 20px -12px rgba(11,42,60,.45)}' +
+    'html.nz-bus header.js-head-main .js-search-utility .js-search-form,html.nz-bus header.js-head-main .js-search-utility span.position-relative,html.nz-bus header.js-head-main .js-search-utility .form-group{display:block!important;width:100%!important;position:relative!important}html.nz-bus header.js-head-main .js-search-utility .utilities-container{display:none!important}' +
+    'html.nz-bus header.js-head-main .js-search-input{display:block!important;width:100%!important;height:44px!important;padding:0 48px 0 16px!important;border-radius:999px!important;background:#fff!important;border:2px solid #d65a92!important;color:#0b2a3c!important;font-size:16px!important}' +
+    'html.nz-bus header.js-head-main .js-search-input::placeholder{color:#7a8f99!important}' +
+    'html.nz-bus header.js-head-main .js-search-input-submit{position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;width:40px!important;height:40px!important;margin:0!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:center!important}html.nz-bus header.js-head-main .js-search-input-submit svg{position:static!important;margin:0!important;width:20px!important;height:20px!important;stroke:#d65a92!important}' +
+    'html.nz-bus header.js-head-main .js-search-input-submit svg,html.nz-bus header.js-head-main .js-search-input-submit *{fill:#d65a92!important;color:#d65a92!important}}';
+  (document.head || document.documentElement).appendChild(st);
+  var movil = function () { return window.innerWidth < 768; };
+  var inp = function () { return document.querySelector('header.js-head-main .js-search-input'); };
+  document.addEventListener('click', function (e) {
+    if (!movil()) return;
+    var bt = e.target.closest && e.target.closest('header.js-head-main .js-search-input-submit, header.js-head-main .js-search-input');
+    var h = document.documentElement;
+    if (bt) {
+      var i = inp(); if (!i) return;
+      if (!h.classList.contains('nz-bus') || !i.value.trim()) {
+        if (bt.classList.contains('js-search-input-submit') || !h.classList.contains('nz-bus')) { e.preventDefault(); e.stopPropagation(); }
+        h.classList.add('nz-bus'); setTimeout(function () { i.focus(); }, 30);
+      }
+      return;
+    }
+    // Tocar fuera del buscador lo cierra
+    if (h.classList.contains('nz-bus') && !(e.target.closest && e.target.closest('header.js-head-main .js-search-utility'))) h.classList.remove('nz-bus');
+  }, true);
+  // Enter con el campo vacío no manda una búsqueda vacía
+  document.addEventListener('submit', function (e) {
+    var f = e.target; if (!f || !f.classList || !f.classList.contains('js-search-form')) return;
+    var i = f.querySelector('.js-search-input'); if (i && !i.value.trim()) { e.preventDefault(); i.focus(); }
+  }, true);
+})();

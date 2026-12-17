@@ -180,7 +180,7 @@ export const CLIENTES: Record<string, Cliente> = {
           "titulo2": "por mayor.",
           "texto": "Collares, aros, pulseras y anillos para tu emprendimiento. Compra mínima $20.000 y envío a todo el país.",
           "boton": "Ver catálogo",
-          "url": "#nvx-grilla",
+          "url": "/bijouterie-y-accesorios/",
           "reemplazarBanner": true,
           "video": "https://nevux.ar/media/nazarena/portada.mp4",
           "poster": "https://nevux.ar/media/nazarena/portada.jpg"
@@ -378,7 +378,7 @@ export const CLIENTES: Record<string, Cliente> = {
           "poster": "https://nevux.ar/media/nazarena/pedidos.jpg",
           "sello": "Así trabajamos",
           "boton": "Armá tu pedido",
-          "url": "#nvx-grilla"
+          "url": "/bijouterie-y-accesorios/"
         },
         "numerosTitulo": "Ya emprenden con Nazarena",
         "numeros": [
