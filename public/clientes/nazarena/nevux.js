@@ -6423,3 +6423,13 @@
   window.addEventListener('resize', ajustar);
   window.addEventListener('load', ajustar);
 })();
+
+/* Nazarena · sin la caja de despacho/llegada en el producto (pedido de Rodrigo) */
+(function () {
+  if (window.__nzEnvio) return;
+  window.__nzEnvio = true;
+  var st = document.createElement('style');
+  st.id = 'nz-envio-css';
+  st.textContent = 'html body .nvx-wship{display:none!important}';
+  (document.head || document.documentElement).appendChild(st);
+})();
