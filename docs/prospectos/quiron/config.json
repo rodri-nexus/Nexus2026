@@ -1,0 +1,23 @@
+{
+  "whatsapp": "5491172521262",
+  "quiron": {
+    "logo": "https://dcdn-us.mitiendanube.com/stores/007/819/988/themes/common/logo-3615696823329363103-1780942353-8ffbe9a2f51e675488a3d88a3c4dffdf1780942353-480-0.webp",
+    "instagram": "https://www.instagram.com/quiron_ok/",
+    "email": "quiron@quiron-qrn.com",
+    "slides": [
+      "https://dcdn-us.mitiendanube.com/stores/007/819/988/themes/rio/2-slide-1788639304082-8977247949-99059027434a7e3162fead867ef11f091788639305-1920-1920.webp",
+      "https://dcdn-us.mitiendanube.com/stores/007/819/988/themes/rio/2-slide-1789740884176-7850546816-4f6e580dcd2100f39b782d55dcc7521d1789740907-1920-1920.webp",
+      "https://dcdn-us.mitiendanube.com/stores/007/819/988/themes/rio/2-slide-1789741080079-6234559739-793453f8148f4a78a6f3542c0d2c52801789741107-1920-1920.webp",
+      "https://dcdn-us.mitiendanube.com/stores/007/819/988/themes/rio/2-slide-1789741080079-5834272840-82ae49e4f1faaa33c9d950be6ff730a71789741106-1920-1920.webp"
+    ],
+    "cinta": ["Fabricada en Argentina", "3 cuotas sin interés", "Envíos a todo el país", "Cambios dentro de los 30 días"],
+    "valores": ["Respeto", "Honestidad", "Tradición", "Compañerismo", "Cultura de trabajo"],
+    "pelajes": [
+      { "nombre": "Bayo", "producto": "/productos/campera-bayo/", "linea": "El pelaje bayo es el del caballo dorado. Esta campera tiene la misma nobleza.", "tono": "linear-gradient(135deg,#e2bd76,#b98a45 60%,#8e6530)" },
+      { "nombre": "Zaino", "producto": "/productos/campera-zaino/", "linea": "El caballo de pelaje oscuro, sin marcas. Simple, firme, inconfundible.", "tono": "linear-gradient(135deg,#5a3626,#3a2118 60%,#24130d)" },
+      { "nombre": "Gateado", "producto": "/productos/campera-gateada/", "linea": "El pelaje rayado del caballo más salvaje. Para las que no pasan desapercibidas.", "tono": "repeating-linear-gradient(115deg,#c9a062 0 9px,#a27a42 9px 12px,#c9a062 12px 22px,#6b4a26 22px 24px)" }
+    ],
+    "hombre": { "url": "/hombre-nvxhx/", "producto": "/productos/campera-zaino/" },
+    "mujer": { "url": "/mujer-1fjgd/", "producto": "/productos/campera-gateada/" }
+  }
+}
