@@ -6338,9 +6338,14 @@
     return [238, 249, 250];
   };
   function pasar() {
-    [].forEach.call(document.querySelectorAll('body *:not(script):not(style)'), function (e) {
-      if (e.__nzk || (listo && e.__nzv)) return; e.__nzv = 1;
-      if (e.closest('svg,#modal-cart,.nz-tr,.nz-trf,[id^="nubea"],.js-nubesdk-slot,#homepage-reviews-container')) return;
+    [].forEach.call(document.querySelectorAll('body *:not(script):not(style):not(svg):not(svg *):not(img):not(video):not(source):not(picture):not(br)'), function (e) {
+      if (e.__nzk || e.__nzv) return;
+      // Filtro barato antes de leer estilos: solo textos, botones y secciones del diseño
+      var conTexto = false; for (var q = e.firstChild; q; q = q.nextSibling) if (q.nodeType === 3 && q.textContent.trim()) { conTexto = true; break; }
+      var cn = typeof e.className === 'string' ? e.className : '';
+      if (!conTexto && !/^(A|BUTTON|INPUT)$/.test(e.tagName) && !/(^|\s)(nv|nz)/.test(cn)) { if (listo) e.__nzv = 1; return; }
+      if (listo) e.__nzv = 1;
+      if (e.closest('#modal-cart,.nz-tr,.nz-trf,[id^="nubea"],.js-nubesdk-slot,#homepage-reviews-container')) return;
       var cs = getComputedStyle(e);
       // Degradés azules → celeste clarito
       if (cs.backgroundImage !== 'none' && !/url\(/.test(cs.backgroundImage) && AZUL.test(cs.backgroundImage)) {
@@ -6367,7 +6372,9 @@
       e.__nzk = 1;
     });
   }
-  var listo = false, k = 0, iv = setInterval(function () { pasar(); if (++k > 16) { clearInterval(iv); listo = true; } }, 700);
+  // Arranca enseguida (para que no se vea texto claro sobre claro) y después repasa unos segundos
+  var listo = false, k = 0, paso = function () { pasar(); if (++k > 14) { listo = true; return; } setTimeout(paso, k < 6 ? 200 : 900); };
+  setTimeout(paso, 60);
   new MutationObserver(function () { clearTimeout(pasar.t); pasar.t = setTimeout(pasar, 250); }).observe(document.documentElement, { childList: true, subtree: true });
   addEventListener('scroll', function () { clearTimeout(pasar.s); pasar.s = setTimeout(pasar, 200); }, { passive: true });
 })();

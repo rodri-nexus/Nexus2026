@@ -100,7 +100,7 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
           var node = added[j];
           if (node.nodeType === 1 && (node.className || '').indexOf('nvx-') >= 0 && completo()) {
             clearTimeout(timeout);
-            setTimeout(marcarListo, 120);
+            requestAnimationFrame(function () { requestAnimationFrame(marcarListo); });
             obs.disconnect();
             return;
           }
