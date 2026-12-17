@@ -5510,7 +5510,7 @@
     '.nvh-cats-t b{font-family:' + TF + '!important;text-transform:none!important;font-size:20px!important;letter-spacing:0!important}.nvh-cats-t small,.nvh-cats-t span{color:rgba(255,255,255,.88)!important}' +
     '.nvh-cats-t{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important}.nvh-cats-t>a{width:auto!important;aspect-ratio:4/5}' +
     // Detalles del collar: la línea y los puntos en el color de acento, sobre fondo claro
-    '.nvh-pw-s{background:#fff!important}.nvh-pw-i b{font-family:' + TF + '!important;text-transform:none!important;font-size:18px!important}');
+    'html body .nvh-ben,html body .nv-rp,html body .nvh-sec.nvh-gw-s,html body .nvh-sec.nvh-pw-s,html body .nvh-sec.nvh-cg-s,html body .nvx-rel{background-color:' + AGUA + '!important}.nvh-pw-i b{font-family:' + TF + '!important;text-transform:none!important;font-size:18px!important}');
   function letra() {
     $$('h1,h2').forEach(function (h) { h.style.setProperty('font-family', TF, 'important'); h.style.setProperty('text-transform', 'none', 'important'); h.style.setProperty('letter-spacing', '-.01em', 'important'); h.style.setProperty('font-weight', '700', 'important'); });
   }
@@ -5533,7 +5533,7 @@
     '.nz-pw .nvh-pw-p{width:30px;height:30px;margin:-15px 0 0 -15px;background:' + CIRUELA + ';border:2px solid #fff;display:grid;place-items:center}' +
     '.nz-pw .nvh-pw-p:after{content:attr(data-n);position:static;width:auto;height:auto;margin:0;background:none;color:#fff;font:700 13px/1 ' + TF + '}' +
     '.nz-leg{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}' +
-    '.nz-leg li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:' + AGUA + '}' +
+    '.nz-leg li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:start;padding:12px 14px;border-radius:14px;background:#fff}' +
     '.nz-leg li:before{content:attr(data-n);grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:' + CIRUELA + ';color:#fff;font:700 13px/1 ' + TF + '}' +
     '.nz-leg b{font:700 17px/1.2 ' + TF + ';color:' + TINTA + '}.nz-leg span{font:400 13.5px/1.4 ' + BF + ';color:#4f6672}' +
     '@media (min-width:768px){.nz-leg{grid-template-columns:repeat(3,1fr)}}');
