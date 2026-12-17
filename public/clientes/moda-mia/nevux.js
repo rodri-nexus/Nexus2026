@@ -4219,8 +4219,9 @@
         M + '.lg .nvx-lgp{display:inline-grid!important;place-items:center;height:26px;min-width:46px;padding:0 6px!important;background:#fff!important;border-radius:6px}' + M + '.lg .nvx-lgp svg{height:14px;width:auto}' +
         M + '.ajax-cart-table{float:none!important;width:100%!important}' + M + '.ajax-cart-table-header{display:none!important}' +
         M + '.js-ajax-cart-list{padding:0!important;background:transparent!important}' +
+        M + '.js-fullscreen-modal-close.btn-link{color:#f3dcb4!important;font:600 13px/1.2 ' + HSG + '!important;letter-spacing:.04em;text-decoration:underline!important;text-underline-offset:4px}' +
         M + '.js-ajax-cart-list .cart-item{display:grid!important;grid-template-columns:92px minmax(0,1fr);gap:14px;margin:0 0 10px!important;padding:12px!important;background:#fff;border-radius:18px;color:' + NOC + '}' +
-        M + '.cart-item-image-container{width:92px!important;min-width:92px}' + M + '.cart-item-image-container img{width:92px!important;height:92px!important;object-fit:cover;border-radius:12px}' +
+        M + '.cart-item-image-container,' + M + '.js-ajax-cart-list .cart-item>.col-2{width:92px!important;min-width:92px;max-width:none!important;flex:none!important;padding:0!important;position:relative}' + M + '.cart-item-image-container img,' + M + '.js-ajax-cart-list .cart-item>.col-2 img{width:92px!important;height:92px!important;max-width:none!important;object-fit:cover;border-radius:12px;display:block}' + M + '.js-ajax-cart-list .cart-item>.col-10{max-width:100%!important;flex:none!important;padding:0!important;min-width:0}' +
         M + '.cart-item-info-container{min-width:0;width:auto!important;max-width:100%!important;padding:0!important}' + M + '.js-ajax-cart-list .cart-item>*{min-width:0}' + M + '.cart-item-product-info{position:relative}' +
         M + '.cart-item-name-container{padding-right:52px;margin:0!important}' +
         M + '.cart-item-name{display:block;font:400 14.5px/1.2 ' + HDG + '!important;text-transform:uppercase;color:' + NOC + '!important;letter-spacing:-.2px}' +
@@ -4298,6 +4299,9 @@
     var armar = function (modal) {
       var lista = modal.querySelector('.js-ajax-cart-list');
       if (!lista) return;
+      // El carrito que se abre al agregar usa columnas .col-2/.col-10: se les da la estructura de foto e info
+      [].forEach.call(lista.querySelectorAll('.cart-item>.col-2'), function (c) { c.classList.add('cart-item-image-container'); });
+      [].forEach.call(lista.querySelectorAll('.cart-item>.col-10'), function (c) { c.classList.add('cart-item-info-container'); });
       var sub = modal.querySelector('.js-cart-subtotal, .js-ajax-cart-total');
       var total = sub ? hNum(sub.textContent) : 0;
       var vacio = !total || !lista.querySelector('*');
