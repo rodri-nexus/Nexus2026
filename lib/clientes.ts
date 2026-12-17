@@ -48,9 +48,9 @@ export const CLIENTES: Record<string, Cliente> = {
   "nazarena": {
     nombre: "Nazarena Accesorios",
     activo: true,
-    // Nicole: paga por transferencia al alias nevux.ar ($54.000 por mes). Queda prendida hasta el 18/12 para que pegue el código y vea el diseño;
-    // si no llega el pago, se pausa sola. Al llegar el comprobante, cargar pagadoHasta (un mes desde el pago).
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 54000, pagadoHasta: "2026-12-15", gracia: 3 },
+    // Nicole: paga por transferencia al alias nevux.ar ($54.000 por mes). El 17/12 Rodrigo pidió no apagarla: queda prendida hasta el 17/01
+    // (el mes que arranca el 17/12) con el pago todavía pendiente. Si paga otro día, ajustar pagadoHasta a un mes desde el pago.
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 54000, pagadoHasta: "2027-01-17", gracia: 3 },
     dominios: ["nazarenaaccesoriosmayorista.com", "nazarenaaccesoriosmayoris.mitiendanube.com"],
     motor: "https://nevux.ar/clientes/nazarena/nevux.js",
     config: {
