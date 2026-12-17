@@ -566,6 +566,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "marquesina": [
           "Especial Navidad",
           "Pack vestidos 3x2",
+          "Pack remerones 4x3",
           "6 cuotas sin interés",
           "15% OFF por transferencia",
           "Envío gratis desde $94.999",
@@ -660,7 +661,15 @@ export const CLIENTES: Record<string, Cliente> = {
             "cantidad": 8,
             "cardTitulo": "En este look"
           },
-          "pack": {
+          "tercera": {
+            "etiqueta": "Para estas fiestas",
+            "titulo": "Camisas y vestidos",
+            "url": "/vestido/",
+            "urls": ["/search/?q=camisa", "/vestido/"],
+            "filtro": ["camisa", "vestido"],
+            "cantidad": 12
+          },
+          "packs": [{
             "video": "https://nevux.ar/media/moda-mia/r2.mp4",
             "poster": "https://nevux.ar/media/moda-mia/r2.jpg",
             "cartel": "Vestidos <em>3x2</em>",
@@ -669,7 +678,16 @@ export const CLIENTES: Record<string, Cliente> = {
             "texto": "Elegí 3 vestidos del pack y pagás 2. Combiná modelos y colores como quieras.",
             "boton": "Armá tu pack",
             "url": "/pack-vestido-3-x-2-qq6p1/"
-          },
+          }, {
+            "video": "https://nevux.ar/media/moda-mia/r5.mp4",
+            "poster": "https://nevux.ar/media/moda-mia/r5.jpg",
+            "cartel": "Remerones <em>4x3</em>",
+            "etiqueta": "Promo",
+            "titulo": "Pack remerones 4x3",
+            "texto": "Comprás 3 y te llevás 4, con envío gratis a todo el país. Después de la compra elegís modelos y colores.",
+            "boton": "Quiero el pack",
+            "url": "/productos/pack-3-1-gratis-te-hacen-ver-mejor-al-instante-1stnj/"
+          }],
           "segunda": {
             "etiqueta": "Ofertas de Navidad",
             "titulo": "Ropa de Navidad",
@@ -757,7 +775,13 @@ export const CLIENTES: Record<string, Cliente> = {
               }
             ]
           },
-          "marca": "Moda Mía"
+          "whatsapp": {
+            "etiqueta": "Regalos de Navidad",
+            "titulo": "¿Te ayudamos a elegir?",
+            "texto": "Escribinos por WhatsApp y te asesoramos con talles, modelos y envíos.",
+            "boton": "Escribinos por WhatsApp",
+            "mensaje": "Hola Moda Mía! Quiero consultar por un regalo de Navidad"
+          }
         },
         "ficha": {
           "cajas": [
