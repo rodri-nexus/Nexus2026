@@ -2529,7 +2529,7 @@
     var pw = PT && PT.estilo === 'wess' && PT.foto && PT.items && PT.items.length ? puntosWess(PT) : '';
     var md = H.medidor ? medidorReloj(H.medidor) : '';
     GS.forEach(function (G, n) {
-      html += '<section class="nvh-sec nvh-gw-s"><div class="nvh-in">' + (G.titulo ? '<h2 class="nvh-gw-h">' + hEsc(G.titulo) + '</h2>' : '') +
+      html += '<section class="nvh-sec nvh-gw-s"' + (n ? '' : ' id="nvx-grilla"') + '><div class="nvh-in">' + (G.titulo ? '<h2 class="nvh-gw-h">' + hEsc(G.titulo) + '</h2>' : '') +
         (G.url ? '<div class="nvh-gw" data-g="' + n + '"></div>' + (G.boton ? '<div class="nvh-gw-b"><a class="nvh-gw-btn" href="' + hEsc(G.url) + '">' + hEsc(G.boton) + ' →</a></div>' : '') : '') +
         (G.categorias && G.categorias.length ? '<div class="nvh-gw-cats">' + G.categorias.map(function (c) {
           return '<a href="' + hEsc(c.url) + '">' + (c.foto ? '<img src="' + hEsc(c.foto) + '" alt="" loading="lazy">' : '') + '<span>' + hEsc(c.nombre) + '</span></a>';
@@ -6153,7 +6153,12 @@
     if (box.__t != null && box.__t !== t) { box.classList.add('mv'); clearTimeout(box.__m); box.__m = setTimeout(function () { box.classList.remove('mv'); }, 1400); }
     box.__t = t;
   }
-  function subtotal() { var e = $('.js-cart-subtotal') || $('.js-ajax-cart-total'); return e ? num(e.textContent) : 0; }
+  // Toma el mayor de los subtotales que muestra la plantilla (algunos vienen vacíos); si no hay ninguno, el del carrito guardado
+  function subtotal() {
+    var m = 0; $$('.js-cart-subtotal, .js-ajax-cart-total').forEach(function (e) { var v = num(e.textContent); if (v > m) m = v; });
+    if (!m) { try { if (window.LS && LS.cart && LS.cart.items && LS.cart.items.length) m = Math.round((+LS.cart.subtotal || 0) / 100); } catch (e) {} }
+    return m;
+  }
 
   // barra flotante (inicio, listas y ficha)
   var flot, chip;
@@ -6179,7 +6184,7 @@
   function nuby() {
     $$('body div').forEach(function (d) {
       if (d.classList.contains('nz-tr-oc')) { if (d.style.display !== 'none') d.style.setProperty('display', 'none', 'important'); return; } if (d.__nzn || d.closest('.nz-tr,.nvx-cg,.nz-tr-chip')) return; var t = d.textContent || '';
-      if (t.length > 400 || !/Te faltan/.test(t) || !/compra m[ií]nima/i.test(t) || !/domicilio/i.test(t)) return;
+      if (t.length > 400 || !/Te faltan\s*\$/.test(t) || !/(compra m[ií]nima|env[ií]o gratis)/i.test(t)) return;
       if (d.querySelector('.nz-tr,.nvx-cg,.js-ajax-cart-list')) return;
       var x = d; while (x.parentElement && x.parentElement !== document.body && (x.parentElement.textContent || '').length < t.length * 1.25 && !x.parentElement.querySelector('.js-ajax-cart-list,.nvx-cg')) x = x.parentElement;
       x.classList.add('nz-tr-oc'); x.style.setProperty('display', 'none', 'important'); d.__nzn = 1;
@@ -6211,11 +6216,12 @@
   var ROSA = '#d65a92', AZ = '#0077b3';
   var st = document.createElement('style'); st.id = 'nz-tj-css';
   st.textContent =
-    '.section-adbar{display:block!important;background:' + AZ + '!important;color:#fff!important;padding:8px 10px!important;text-align:center}' +
+    '.section-adbar{display:block!important;background:' + ROSA + '!important;color:#fff!important;padding:8px 10px!important;text-align:center}' +
     '.section-adbar .swiper-slide{font:700 11px/1.35 Roboto,Arial,sans-serif!important;letter-spacing:.04em;text-transform:uppercase;color:#fff!important;white-space:normal!important}' +
     '.section-adbar .swiper-wrapper{transform:none!important}' +
     // la plantilla esconde la barra al bajar (sube la cabecera): queda siempre a la vista
     'header.js-head-main.adbar-hidden{top:0!important}' +
+    '#nvx-grilla{scroll-margin-top:190px}' +
     '.js-item-product .item-actions{margin-top:10px!important;padding-top:0!important}' +
     '.js-item-product .item-submit-container{display:block!important}' +
     '.js-item-product input.btn-small-quickshop{display:block!important;width:100%!important;margin:0!important;padding:11px 8px!important;border:0!important;border-radius:999px!important;background:' + ROSA + '!important;color:#fff!important;' +
