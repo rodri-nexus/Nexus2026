@@ -6396,3 +6396,30 @@
       'html body header.js-head-main .js-search-input-submit svg,html body header.js-head-main .js-search-input-submit svg *{fill:#ff009b!important;color:#ff009b!important}}';
   (document.head || document.documentElement).appendChild(st);
 })();
+
+/* Nazarena · compu: reseñas sin huecos y foto del producto que acompaña el scroll */
+(function () {
+  if (window.__nzPc2) return;
+  window.__nzPc2 = true;
+  var st = document.createElement('style');
+  st.id = 'nz-pc2-css';
+  st.textContent =
+    '@media (min-width:768px){' +
+      '#homepage-reviews-container>div>div[style*="grid-template-columns"]{display:block!important;column-count:3;column-gap:16px}' +
+      '#homepage-reviews-container>div>div[style*="grid-template-columns"]>*{display:block!important;width:100%!important;margin:0 0 16px!important;break-inside:avoid;-webkit-column-break-inside:avoid}' +
+      '.template-product .col-md-7.nvx-3d-p>.row.nvx-3d{position:sticky!important;top:var(--nz-gt,190px);align-self:flex-start}' +
+    '}';
+  (document.head || document.documentElement).appendChild(st);
+  var ajustar = function () {
+    var g = document.querySelector('.template-product .col-md-7.nvx-3d-p>.row.nvx-3d');
+    if (!g) return;
+    var h = document.querySelector('header.js-head-main');
+    var hh = h ? Math.max(0, h.getBoundingClientRect().bottom) : 0;
+    var top = Math.min(hh + 12, window.innerHeight - g.offsetHeight - 12);
+    document.documentElement.style.setProperty('--nz-gt', Math.round(top) + 'px');
+  };
+  var n = 0;
+  var iv = setInterval(function () { ajustar(); if (++n > 20) clearInterval(iv); }, 500);
+  window.addEventListener('resize', ajustar);
+  window.addEventListener('load', ajustar);
+})();
