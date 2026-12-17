@@ -5890,7 +5890,7 @@
     '.nvx-la .ref span:nth-child(1) i{background:' + VD + '!important}.nvx-la .ref span:nth-child(2) i{background:#dff0e5!important}.nvx-la .ref span:nth-child(3) i{background:' + RJ + '!important}' +
     '.nvx-la .cd{background:#fff1f2!important;border-color:rgba(208,24,47,.35)!important}.nvx-la .cd span{color:' + RJ2 + '!important}.nvx-la .cd b{color:' + RJ + '!important}' +
     '.nv-cv{position:fixed;inset:0;z-index:9990;pointer-events:none}' +
-    '@media (prefers-reduced-motion:reduce){.nv-l,.nv-gl,.nv-cb,.nv-mn,.nv-est i{animation:none}.nv-cv{display:none}}';
+    '@media (prefers-reduced-motion:reduce){.nv-l,.nv-gl,.nv-cb,.nv-mn,.nv-est i{animation:none}}';
   document.head.appendChild(st);
 
   var BORDE = '<svg viewBox="0 0 400 16" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v6c-8 0-10 5-18 5s-9-6-19-6-12 8-22 8-10-6-19-6-11 4-20 4-10-6-20-6-12 9-23 9-10-7-19-7-11 5-21 5-9-5-18-5-12 8-22 8-11-7-20-7-10 4-19 4-11-6-21-6-12 8-22 8-9-5-18-5-11 6-21 6-10-6-19-6-12 7-22 7-9-4-18-4-10 5-20 5-9-5-18-5V0z" fill="#fff"/><path d="M58 10v4M141 11v3M236 13v3M311 12v4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>';
@@ -5983,7 +5983,8 @@
     $$('.modal-cart .btn-primary, .modal-cart [type=submit]').forEach(function (b) { if (b.offsetWidth > 120) b.classList.add('nv-cap'); });
   }
   function nieve() {
-    if ($('.nv-cv') || (window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches)) return;
+    // Nicol la quiere también en la compu, aunque tenga las animaciones reducidas
+    if ($('.nv-cv')) return;
     var cv = document.createElement('canvas'); cv.className = 'nv-cv'; document.body.appendChild(cv);
     var x = cv.getContext('2d'), W, H, dpr = Math.min(2, devicePixelRatio || 1), cs = [];
     var med = function () { W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
