@@ -308,7 +308,8 @@
     f.insertAdjacentHTML('afterbegin', h);
     // La palabra QUIRON ocupa justo el ancho, en celu y en compu
     var wm = $('.qr-pie .wm'), ajustar = function () { if (!wm || !wm.parentNode.clientWidth) return; wm.style.fontSize = '100px'; wm.style.fontSize = Math.min(320, 100 * wm.parentNode.clientWidth / wm.scrollWidth) + 'px'; };
-    ajustar(); addEventListener('resize', ajustar); if (document.fonts) document.fonts.ready.then(ajustar);
+    ajustar(); addEventListener('resize', ajustar); if (document.fonts) { document.fonts.ready.then(ajustar); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', ajustar); }
+    var nA = 0, iA = setInterval(function () { ajustar(); if (++nA > 20) clearInterval(iA); }, 500);
     css('qr-pie-css',
       'footer.js-footer,footer.js-footer .footer-legal{background:' + BO2 + '!important}footer.js-footer .footer-legal{border-top:1px solid rgba(239,232,220,.14)}footer.js-footer{color:' + CR + '!important;padding-top:0!important}footer.js-footer *{color:' + CR + '!important;border-color:rgba(239,232,220,.18)!important}footer.js-footer svg{fill:' + CR + '!important}' +
       'footer.js-footer .footer-payments-shipping-logos img{background:#fff;border-radius:3px}footer.js-footer input{background:transparent!important}' +
