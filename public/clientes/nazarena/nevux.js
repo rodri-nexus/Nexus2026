@@ -5558,15 +5558,42 @@
   function ficha() {
     if (!esProd || $('.nz-fi')) return;
     var desc = $('[data-store^="product-description"] .user-content, [data-store^="product-description"], .js-product-description');
-    if (!desc) return;
-    var texto = desc.textContent || '', titulo = ($('h1') || {}).textContent || '';
+    // Sin descripción cargada en Tiendanube igual se arma la ficha completa (debajo del formulario)
+    if (!desc && !$('.nz-ff, .js-product-form, form[data-store^="product-form"]')) return;
+    var texto = desc ? desc.textContent || '' : '', titulo = ($('h1') || {}).textContent || '';
     var mm = texto.match(/Material\s*:\s*([^\n\r]+?)(?:\s{2,}|¿|$)/i); var material = mm ? mm[1].trim() : '';
-    var fuente = (material + ' ' + titulo).toLowerCase();
+    var fuente = (material + ' ' + titulo + ' ' + texto.slice(0, 200)).toLowerCase();
     var tipo = /blanco|plata|plateado/.test(fuente) ? 'blanco' : /dorado|oro/.test(fuente) ? 'dorado' : /acero/.test(fuente) ? 'acero' : '';
     var M = N.ficha || {};
-    var matTxt = tipo === 'dorado' ? 'Acero quirúrgico bañado en una capa de oro.' : tipo === 'blanco' ? 'Acero quirúrgico bañado en plata.' : 'Acero quirúrgico.';
+    var matTxt = tipo === 'dorado' ? 'Acero quirúrgico bañado en una capa de oro.' : tipo === 'blanco' ? 'Acero quirúrgico bañado en plata.' : 'El material de todas nuestras piezas: firme y pensado para el uso de todos los días.';
     var p = precio(), fotos = (M.clientas || []);
     var h = '<div class="nz-fi">';
+    // La pieza: qué es, cómo se vende y sus fotos de cerca (las mismas de la tienda, más grandes)
+    var fte = (titulo + ' ' + $$('.breadcrumbs a, .breadcrumb a, [data-store^="breadcrumb"] a').map(function (a) { return a.textContent; }).join(' ')).toLowerCase();
+    var PZ = [
+      [/conjunto|set\b/, 'Conjunto', 'Un conjunto listo para regalar', 'Viene combinado: tu clienta se lleva el look completo sin tener que elegir. Es de lo más fácil de vender en fechas especiales.'],
+      [/tobiller/, 'Tobillera', 'El accesorio del verano', 'Se usa con sandalias, en la playa y en la pileta. Es una pieza que se vende sola en temporada.'],
+      [/anillo/, 'Anillo', 'Un anillo para combinar', 'Se usa solo o en capas con otros anillos. Ideal para armar combos en tu vidriera.'],
+      [/aro|argolla|abridor|colgante/, 'Aros', 'Los aros que completan el look', 'Un detalle que se nota y se regala fácil. Sumalos a tu pedido para ofrecer variedad a tus clientas.'],
+      [/pulsera|esclava|brazalete/, 'Pulsera', 'Una pulsera para usar todos los días', 'Va sola o en capas con otras pulseras. Es de las piezas que más se combinan.'],
+      [/dije/, 'Dije', 'Un dije con significado', 'Se suma a una cadena y queda listo para regalar. Ideal para tus clientas que buscan algo personal.'],
+      [/cadena/, 'Cadena', 'La base de cualquier look', 'Se usa sola o con un dije. Es un clásico que siempre tiene salida.'],
+      [/collar|gargantilla|choker/, 'Collar', 'Un collar que se luce', 'Se usa solo o en capas con otras cadenas. Es la pieza que más se ve, y la que más se regala.']
+    ];
+    var pz = null; for (var q = 0; q < PZ.length; q++) if (PZ[q][0].test(fte)) { pz = PZ[q]; break; }
+    var vistas = {}, fotosP = [];
+    $$('.js-product-slide img, [data-store^="product-image"] img').forEach(function (im) {
+      var ss = (im.getAttribute('data-srcset') || im.getAttribute('srcset') || '').split(',').map(function (x) { return x.trim().split(' ')[0]; }).filter(Boolean);
+      var u = ss.length ? ss[ss.length - 1] : (im.getAttribute('data-src') || im.getAttribute('src') || '');
+      if (!u || !/\/products\//.test(u)) return; if (u.indexOf('//') === 0) u = 'https:' + u;
+      var k = u.replace(/-\d+-\d+\.(webp|jpe?g|png)$/i, ''); if (vistas[k]) return; vistas[k] = 1; fotosP.push(u);
+    });
+    if (pz || fotosP.length > 1) {
+      h += '<section class="nz-b nz-cl nz-pz"><div class="nz-eb">' + esc(pz ? 'La pieza · ' + pz[1] : 'La pieza') + '</div><h3>' + esc(pz ? pz[2] : 'Mirala de cerca') + '</h3>' +
+        (pz ? '<p class="nz-l">' + esc(pz[3]) + '</p>' : '') +
+        (fotosP.length > 1 ? '<div class="nz-pz-g">' + fotosP.slice(0, 4).map(function (u, i) { return '<img src="' + esc(u) + '" alt="' + esc(titulo.trim()) + ' · foto ' + (i + 1) + '" loading="lazy">'; }).join('') + '</div>' : '') +
+        '<div class="nz-pz-t"><span>' + IC.brillo + 'Acero quirúrgico</span><span>' + IC.camion + 'Envíos a todo el país</span></div></section>';
+    }
     // Material + cuidados
     h += '<section class="nz-b nz-cl"><div class="nz-eb">El material</div><h3>' + esc(material || (tipo === 'blanco' ? 'Acero blanco' : tipo === 'dorado' ? 'Acero dorado' : 'Acero quirúrgico')) + '</h3><p class="nz-l">' + esc(matTxt) + '</p>' +
       '<div class="nz-g3">' +
@@ -5594,9 +5621,9 @@
     h += '</div>';
     var caja = document.createElement('div'); caja.innerHTML = h; var nodo = caja.firstChild;
     // La descripción original (texto en imagen y capturas sueltas) queda reemplazada por la versión diseñada
-    desc.style.display = 'none';
+    if (desc) desc.style.display = 'none';
     var tras = $('.nz-ff') || $('.js-product-form, form[data-store^="product-form"]');
-    if (tras && tras.parentNode) tras.parentNode.insertBefore(nodo, tras.nextSibling); else desc.parentNode.insertBefore(nodo, desc.nextSibling);
+    if (tras && tras.parentNode) tras.parentNode.insertBefore(nodo, tras.nextSibling); else if (desc) desc.parentNode.insertBefore(nodo, desc.nextSibling);
     var obs = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('nz-on'); obs.unobserve(e.target); } }); }, { threshold: .2 });
     $$('.nz-b', nodo).forEach(function (b) { obs.observe(b); });
   }
@@ -5624,6 +5651,9 @@
     '.nz-fa-i{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.18)}.nz-fa-i svg{width:26px;height:26px;fill:none;stroke:#fff;stroke-width:1.8}' +
     '.nz-sw{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px -18px 0;padding:4px 18px 10px;scrollbar-width:none}.nz-sw::-webkit-scrollbar{display:none}' +
     '.nz-sw img{flex:none;width:72%;max-width:300px;border-radius:14px;scroll-snap-align:start;box-shadow:0 10px 24px -14px rgba(11,42,60,.5);background:' + AGUA + '}' +
+    '.nz-pz-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}.nz-pz-g img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;background:' + AGUA + '}' +
+    '.nz-pz-g img:first-child:nth-last-child(odd),.nz-pz-g img:first-child:nth-last-child(3){grid-column:1/-1;aspect-ratio:4/3}' +
+    '.nz-pz-t{display:flex;flex-wrap:wrap;gap:8px}.nz-pz-t span{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:' + AGUA + ';color:' + TINTA + ';font:600 12.5px ' + BF + '}.nz-pz-t svg{width:15px;height:15px;color:' + FUCSIA + '}' +
     '.nz-ig{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:11px 16px;border-radius:999px;background:' + TINTA + ';color:#fff!important;font:600 13.5px ' + BF + ';text-decoration:none!important}.nz-ig svg{stroke:#fff}' +
     '@media (min-width:768px){.nz-g3{grid-template-columns:repeat(3,1fr)}.nz-c{grid-template-columns:1fr}.nz-c i{grid-row:auto;margin-bottom:6px}}' +
     '@media (prefers-reduced-motion:reduce){.nz-b{opacity:1;transform:none;transition:none}.nz-bar i{transform:none}}');
