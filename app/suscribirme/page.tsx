@@ -71,7 +71,8 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
   const tr = cliente?.cobro.tipo === "transferencia" ? cliente.cobro : undefined;
   const precio = tr ? tr.precio : promo ? PROMO.precio : plan.precio;
   // El tachado solo cuando el precio que paga es menor al de lista
-  const tachado = precio < plan.precio;
+  const lista = tr?.antes ?? plan.precio;
+  const tachado = precio < lista;
   const pasos = tr && sitio
     ? [
         { ...PASOS[0], t: "Transferís", d: `Transferís ${precioTexto(tr.precio)} al alias ${tr.alias} y nos mandás el comprobante por WhatsApp. Se paga una vez por mes.` },
@@ -163,7 +164,7 @@ export default function SuscribirmePage({ searchParams }: { searchParams: { c?: 
             </div>
           )}
           <div className="flex flex-wrap items-end gap-x-2 mb-1">
-            {tachado && <s className="text-xl font-bold text-neutral-500 mb-2">{precioTexto(plan.precio)}</s>}
+            {tachado && <s className="text-xl font-bold text-neutral-500 mb-2">{precioTexto(lista)}</s>}
             <span className="text-5xl font-black tracking-tight">{precioTexto(precio)}</span>
             <span className="text-neutral-400 text-sm font-semibold mb-2 whitespace-nowrap">ARS / mes</span>
           </div>
