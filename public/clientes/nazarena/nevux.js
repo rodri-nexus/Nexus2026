@@ -6435,7 +6435,7 @@
 })();
 
 /* Nazarena · Carrito simple (pedido de Nicol, 18/12): que el cliente compre sin interrupciones.
-   Fondo blanco, productos chicos con su foto, la barra de envío gratis compacta (sin trineo) y un solo botón
+   Fondo celeste clarito (#daf2f4, pedido de Nicol), productos chicos con su foto, la barra de envío gratis compacta (sin trineo) y un solo botón
    "Iniciar compra" en rosa fuerte (el de la plantilla, que respeta la compra mínima). Sin sugeridos, sin bloque
    de Fiestas, sin moños ni luces. Además pisa el texto de la barra de anuncios de la plantilla (config.adbar). */
 (function () {
@@ -6450,8 +6450,8 @@
   if (!(CF.carrito || {}).simple) { document.head.appendChild(st); return; }
   var P = 'html body #modal-cart.nvx-cart-hogar', ROSA = '#ff009b', OSC = '#0b2a3c', BF = '"Roboto",Arial,sans-serif';
   st.textContent +=
-    P + ',' + P + ' .modal-header,' + P + ' .modal-body,' + P + ' .modal-content{background:#fff!important;color:' + OSC + '!important}' +
-    P + ' .modal-header{border-bottom:1px solid #f3d3e7!important;padding:14px 16px!important}' +
+    P + ',' + P + ' .modal-header,' + P + ' .modal-body,' + P + ' .modal-content{background:#daf2f4!important;color:' + OSC + '!important}' +
+    P + ' .modal-header{border-bottom:1px solid #b9e3e7!important;padding:14px 16px!important}' +
     P + ' .modal-title,' + P + ' .modal-header *{color:' + OSC + '!important;font-family:' + BF + '!important}' + P + ' .modal-title{font-weight:800!important;font-size:17px!important;letter-spacing:.06em;text-transform:uppercase}' +
     P + ' .modal-close svg,' + P + ' .modal-header svg{fill:' + OSC + '!important;color:' + OSC + '!important}' +
     P + ' .modal-body{padding:12px 14px 20px!important}' +
@@ -6477,7 +6477,7 @@
     P + ' .nz-trc{margin:6px 0 10px!important;padding:10px 14px 8px!important}' + P + ' .nz-trc .sl,' + P + ' .nz-trc .st{display:none!important}' +
     P + ' .nz-trc .rc{height:50px!important;margin-top:2px!important}' + P + ' .nz-trc .ln,' + P + ' .nz-trc .ll{top:13px!important}' + P + ' .nz-trc .pt{top:1px!important}' + P + ' .nz-trc .hd{margin-top:0!important}' + P + ' .nz-trc .tx small{display:none!important}' +
     // Envío, cupón y totales legibles
-    P + ' .js-fulfillment-info,' + P + ' .js-fulfillment-info.cart-fulfillment-info{background:#fdf2f8!important;border:1px solid #f3d3e7!important;border-radius:12px!important}' +
+    P + ' .js-fulfillment-info,' + P + ' .js-fulfillment-info.cart-fulfillment-info{background:#fff!important;border:1px solid #f3d3e7!important;border-radius:12px!important}' +
     P + ' .js-shipping-calculator-head *,' + P + ' .js-fulfillment-info *,' + P + ' [data-store="coupon-input"] *,' + P + ' .cart-totals-container,' + P + ' .cart-totals-container *{color:' + OSC + '!important}' +
     P + ' .js-fulfillment-info .form-label,' + P + ' .js-fulfillment-info .font-small,' + P + ' .js-fulfillment-info span,' + P + ' .js-fulfillment-info strong{color:' + OSC + '!important}' + P + ' .js-fulfillment-info a.btn-link,' + P + ' .js-shipping-calculator-head a.btn-link{color:' + ROSA + '!important}' +
     P + ' .js-fulfillment-info a,' + P + ' .js-shipping-calculator-head a{color:' + ROSA + '!important}' + P + ' .js-shipping-cost-table{background:none!important;border:0!important}' + P + ' [data-store="coupon-input"]{border-color:#f3d3e7!important}' + P + ' [data-store="coupon-input"] svg{fill:' + OSC + '!important}' +
