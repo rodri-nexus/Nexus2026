@@ -593,11 +593,11 @@ export const CLIENTES: Record<string, Cliente> = {
             ],
             "fotos": [
               "https://acdn-us.mitiendanube.com/stores/001/083/935/products/malla-bali10-567c3566f6ef2136b217858769383490-1024-1024.webp",
+              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/a4b0c324-b7cd-4c6e-a45e-6c75030b5afa-5dab1f836ee8dcea4517918977700542-1024-1024.webp",
+              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/1-90efe7922fa08ca09f17952066045922-1024-1024.webp",
               "https://acdn-us.mitiendanube.com/stores/001/083/935/products/paisana4-f0bc84dc90847e8bf017858767674113-1024-1024.webp",
-              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/9ce254a4-da07-41b3-985e-5bb12b1fa733-decd0f3013d60a275417866234438258-1024-1024.webp",
               "https://acdn-us.mitiendanube.com/stores/001/083/935/products/dd043de7-120c-4121-8064-89954e31ff26-1a1938918a8a51648c17897368414994-1024-1024.webp",
-              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/sol9-0b29a8ecc74129cf3917858771129950-1024-1024.webp",
-              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/25ad96f0-9b21-469b-9fe9-233015df6427-7a68095b0e59201b4f17890442029816-1024-1024.webp"
+              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/sol9-0b29a8ecc74129cf3917858771129950-1024-1024.webp"
             ]
           },
           "beneficios": [
