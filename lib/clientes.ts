@@ -652,11 +652,11 @@ export const CLIENTES: Record<string, Cliente> = {
             ]
           },
           "destacados": {
-            "etiqueta": "Verano 2026",
-            "titulo": "Mallas",
-            "url": "/mallas/",
-            "cantidad": 8,
-            "primero": ["bali", "irene", "luna", "paisana negra"]
+            "etiqueta": "Elegidos para vos",
+            "titulo": "Destacados",
+            "nativo": true,
+            "url": "/productos/",
+            "cantidad": 8
           },
           "look": {
             "etiqueta": "Elegí tu vestido",
