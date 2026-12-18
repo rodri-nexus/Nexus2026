@@ -6459,7 +6459,7 @@
     P + ' .nv-cart,' + P + ' .nv-luces,' + P + ' .nv-mn,' + P + ' .cn-acebo,' + P + ' .nv-acebo,' + P + ' .nvx-cg-sg,' + P + ' .nvx-hg-tr,' + P + ' .nvx-hg-pg,' + P + ' .nvx-cg-d,' + P + ' .nvx-cg-r,' + P + ' .nvx-cg-info,' + P + ' .nvx-cg-pay{display:none!important}' +
     P + ' .modal-header svg.nv-acebo,' + P + ' .modal-header .nv-acebo{display:none!important}' +
     // Productos chicos, con foto
-    P + ' .js-ajax-cart-list .cart-item{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:10px;margin:0 0 8px!important;padding:8px 10px 8px 8px!important;background:#fff!important;border:1px solid #f3d3e7;border-radius:12px;color:' + OSC + '}' +
+    P + ' .js-ajax-cart-list .cart-item{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:10px;margin:0 0 8px!important;padding:8px 10px 8px 8px!important;background:transparent!important;border:1px solid #f3a6d4!important;border-radius:12px!important;box-shadow:none!important;color:' + OSC + '}' +
     P + ' .js-ajax-cart-list .cart-item>.col-auto:first-child{flex:0 0 62px!important;width:62px!important;max-width:62px!important;padding:0!important}' +
     P + ' .js-ajax-cart-list .cart-item>.col-auto:first-child>a{display:block!important;height:62px!important;padding:0!important;position:static!important}' +
     P + ' .js-ajax-cart-list .cart-item>.col{flex:1 1 0!important;width:auto!important;max-width:none!important}' +
@@ -6476,6 +6476,8 @@
     // Barra de envío gratis compacta, sin trineo
     P + ' .nz-trc{margin:6px 0 10px!important;padding:10px 14px 8px!important}' + P + ' .nz-trc .sl,' + P + ' .nz-trc .st{display:none!important}' +
     P + ' .nz-trc .rc{height:50px!important;margin-top:2px!important}' + P + ' .nz-trc .ln,' + P + ' .nz-trc .ll{top:13px!important}' + P + ' .nz-trc .pt{top:1px!important}' + P + ' .nz-trc .hd{margin-top:0!important}' + P + ' .nz-trc .tx small{display:none!important}' +
+    // Nicol: sin el cuadro de medios de envío ni la fila "Envío: Calculalo" (el envío se elige al finalizar la compra)
+    P + ' .js-fulfillment-info.cart-fulfillment-info,' + P + ' .js-shipping-calculator-head,' + P + ' .js-shipping-cost-table{display:none!important}' +
     // Envío, cupón y totales legibles
     P + ' .js-fulfillment-info,' + P + ' .js-fulfillment-info.cart-fulfillment-info{background:#fff!important;border:1px solid #f3d3e7!important;border-radius:12px!important}' +
     P + ' .js-shipping-calculator-head *,' + P + ' .js-fulfillment-info *,' + P + ' [data-store="coupon-input"] *,' + P + ' .cart-totals-container,' + P + ' .cart-totals-container *{color:' + OSC + '!important}' +
