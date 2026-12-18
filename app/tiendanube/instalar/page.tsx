@@ -3,7 +3,7 @@ import { CheckCircle2, MessageCircle, Sparkles, Smartphone, ShoppingBag, Wrench 
 import NevuxLogo from "@/app/components/landing/NevuxLogo";
 
 // Página a la que vuelve la tienda después de instalar la app Nevux desde la Tienda de aplicaciones de Tiendanube
-// (es la "URL de redirección" de la app en el Portal de Partners: https://nevux.ar/tiendanube/instalar).
+// (la app tiene cargadas https://nevux.ar/api/auth/install y /api/auth/callback, que redirigen acá con el mismo ?code).
 // Tiendanube manda ?code=...; si están cargadas TN_CLIENT_ID y TN_CLIENT_SECRET en Vercel, se canjea por el ID de la
 // tienda y se busca su nombre, para que el aviso por WhatsApp llegue con los datos. Cada instalación queda en los logs
 // de Vercel con la línea "[instalacion]". Si algo falla, la página se muestra igual.
