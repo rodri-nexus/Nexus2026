@@ -6362,12 +6362,13 @@
     if (H.beneficios) h += '<section class="cl-ben"><div class="g">' + H.beneficios.map(function (b, i) {
       return '<div class="c cl-rv" style="--i:' + i + '"><span class="ic">' + (IC[b.icono] || IC.escudo) + '</span><b>' + esc(b.titulo) + '</b><small>' + esc(b.texto) + '</small></div>';
     }).join('') + '</div></section>';
+    var h0 = h; h = '';
     if (NV && NV.seccion) {
       var SN = NV.seccion, moño = '<svg class="mo" viewBox="0 0 120 70"><path d="M60 38C44 14 14 8 10 22s22 20 50 16zM60 38c16-24 46-30 50-16S88 42 60 38z" style="fill:#7a1f1f"/><path d="M60 38c-8 10-16 22-26 30l10-2 4 6c4-12 8-22 12-34zm0 0c8 10 16 22 26 30l-10-2-4 6c-4-12-8-22-12-34z" style="fill:#5e1616"/><circle cx="60" cy="37" r="8" style="fill:#8e2626"/></svg>';
       h += '<section class="cl-nv"><div class="cj"><div class="in"><div class="cl-eb">' + esc(SN.etiqueta || '') + '</div><h2 class="cl-t">' + (SN.titulo || []).map(esc).join('<br>') + '</h2>' +
         (SN.texto ? '<p>' + esc(SN.texto) + '</p>' : '') + (FIN ? '<div class="cl-eb" style="margin:18px 0 8px">' + esc(SN.cuentaTexto || 'Termina en') + '</div><div class="cd"><div><b data-k="d">00</b><small>días</small></div><div><b data-k="h">00</b><small>horas</small></div><div><b data-k="m">00</b><small>min</small></div><div><b data-k="s">00</b><small>seg</small></div></div>' : '') +
         '<a class="cl-bt b" href="' + esc(SN.url || '/navidad/') + '">' + esc(SN.boton || 'Ver Navidad') + ' ' + IC.flecha + '</a></div>' +
-        '<div class="pa l"></div><div class="pa r"></div><div class="ci"></div>' + moño + '</div></section>';
+        '</div></section>';
     }
     var EN = H.encontra;
     if (EN && EN.items) {
@@ -6376,11 +6377,13 @@
         '<div class="bot"><div class="ls">' + EN.items.map(function (c, i) { return '<a href="' + esc(c.url) + '"' + (i ? '' : ' class="on"') + '>' + esc(c.nombre) + '</a>'; }).join('') + '</div>' +
         '<a class="cl-bt b vb" href="' + esc(EN.items[0].url) + '"><span>Ver ' + esc(EN.items[0].nombre.toLowerCase()) + '</span></a></div></div></section>';
     }
+    var hMid = h; h = h0;
     var DS = H.destacados;
     if (DS) h += '<section class="cl-sec cl-dst"><div class="cl-hd"><div><div class="cl-eb cl-rv">' + esc(DS.etiqueta || '') + '</div><h2 class="cl-t cl-rv">' + esc(DS.titulo) + '</h2></div><a class="cl-ln cl-rv" href="' + esc(DS.url) + '">Ver todos</a></div><div class="cl-g2"></div></section>';
     var LK = H.look;
     if (LK) h += '<section class="cl-look"><div class="cl-hd"><div><div class="cl-eb cl-rv">' + esc(LK.etiqueta || '') + '</div><h2 class="cl-t cl-rv">' + esc(LK.titulo) + '</h2></div><span class="cl-ln cn cl-rv">01 / 01</span></div>' +
       '<div class="stg"></div><div class="nav"><button class="pv" aria-label="Anterior">‹</button><b class="cn">01 / 01</b><button class="nx" aria-label="Siguiente">›</button></div><div class="cd cl-rv"></div></section>';
+    h += hMid;
     var DS3 = H.tercera;
     if (DS3) h += '<section class="cl-sec cl-s3" style="padding-left:0;padding-right:0"><div class="cl-hd" style="padding:0 12px"><div><div class="cl-eb cl-rv">' + esc(DS3.etiqueta || '') + '</div><h2 class="cl-t cl-rv">' + esc(DS3.titulo) + '</h2></div><a class="cl-ln cl-rv" href="' + esc(DS3.url || DS3.urls[0]) + '">Ver todo</a></div><div class="cl-hs"></div></section>';
     (H.packs || (H.pack ? [H.pack] : [])).forEach(function (PK) {
@@ -6417,14 +6420,7 @@
       '.cl-nv .cd{display:flex;justify-content:center;gap:8px;margin-bottom:20px}.cl-nv .cd div{width:62px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 0 8px}' +
       '.cl-nv .cd b{display:block;font:italic 900 26px/1 ' + TIT + ';font-variant-numeric:tabular-nums}.cl-nv .cd b.tk{animation:clTk .45s ' + EASE + '}@keyframes clTk{from{transform:translateY(-35%);opacity:.2}}' +
       '.cl-nv .cd small{display:block;margin-top:5px;font:600 8.5px/1 ' + TXT + ';letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}' +
-      // Papel de regalo que se abre: dos mitades, cinta y moño
-      '.cl-nv .pa{position:absolute;top:0;bottom:0;width:50.5%;z-index:6;background:var(--cl-a) repeating-linear-gradient(45deg,rgba(255,255,255,.08) 0 10px,transparent 10px 22px);transition:transform 1.6s cubic-bezier(.7,0,.2,1) .75s}' +
-      '.cl-nv .pa.l{left:0;transform-origin:0 50%;box-shadow:inset -9px 0 0 #8e2626}.cl-nv .pa.r{right:0;transform-origin:100% 50%;box-shadow:inset 9px 0 0 #8e2626}' +
-      '.cl-nv .ci{position:absolute;left:0;right:0;top:46%;height:18px;margin-top:-9px;background:#8e2626;z-index:7;transition:transform .7s cubic-bezier(.7,0,.2,1) .35s,opacity .4s .9s}' +
-      '.cl-nv .mo{position:absolute;left:50%;top:46%;width:120px;margin:-46px 0 0 -60px;z-index:8;transition:transform .7s cubic-bezier(.5,0,.75,0),opacity .5s .2s}' +
-      '.cl-nv .cj.cl-on .mo{transform:translateY(-60px) rotate(-25deg) scale(.4);opacity:0}.cl-nv .cj.cl-on .ci{transform:scaleX(0);opacity:0}' +
-      '.cl-nv .cj.cl-on .pa.l{transform:rotateY(-100deg)}.cl-nv .cj.cl-on .pa.r{transform:rotateY(100deg)}' +
-      '.cl-nv .cj.cl-on .in>*:not(canvas){animation:clUp .9s ' + EASE + ' both}.cl-nv .cj.cl-on .in>*:nth-child(2){animation-delay:1.15s}.cl-nv .cj.cl-on .in>*:nth-child(n+3){animation-delay:1.3s}.cl-nv .cj.cl-on .in>*:first-child{animation-delay:1s}' +
+      '.cl-nv .cj.cl-on .in>*:not(canvas):not(.cn-esf){animation:clUp .6s ' + EASE + ' both}.cl-nv .cj.cl-on .in>*:nth-child(2){animation-delay:.08s}.cl-nv .cj.cl-on .in>*:nth-child(n+3){animation-delay:.16s}' +
       '@keyframes clUp{from{opacity:0;transform:translateY(18px)}}'
     );
     var w = document.createElement('div'); w.className = 'cl-w'; w.innerHTML = h;
@@ -6438,7 +6434,7 @@
       if (nv) {
         nieve(nv.querySelector('.in'), 45);
         var cj = nv.querySelector('.cj');
-        if ('IntersectionObserver' in window && !reduce) { var oc = new IntersectionObserver(function (es) { if (es[0].intersectionRatio >= .8) { setTimeout(function () { cj.classList.add('cl-on'); }, 450); oc.disconnect(); } }, { threshold: [.8], rootMargin: '-22% 0px -22% 0px' }); oc.observe(cj); } else cj.classList.add('cl-on');
+        if ('IntersectionObserver' in window && !reduce) { var oc = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { cj.classList.add('cl-on'); oc.disconnect(); } }, { threshold: [.15] }); oc.observe(cj); } else cj.classList.add('cl-on');
         var cdb = nv.querySelectorAll('.cd b'), prev = {};
         var pintaCd = function () { var r = resta(); [].forEach.call(cdb, function (b) { var k = b.getAttribute('data-k'), v = dos(r[k]); if (prev[k] !== v) { b.textContent = v; b.classList.remove('tk'); void b.offsetWidth; b.classList.add('tk'); prev[k] = v; } }); };
         if (cdb.length) { pintaCd(); setInterval(pintaCd, 1000); }
@@ -6732,6 +6728,7 @@
       // Regalo: luz cálida detrás
       '.cl-nv .in:before{content:"";position:absolute;left:50%;top:-30%;width:120%;height:90%;margin-left:-60%;background:radial-gradient(closest-side,rgba(217,183,121,.28),transparent);z-index:1}' +
       '.cl-nv .in .cn-acebo{width:30px;height:18px}' +
+      '.cl-nv .in>.cn-esf{position:absolute;z-index:3}.cl-nv .in.cn-col{padding-top:96px;min-height:0}' +
       // Marca gigante dorada con nieve arriba
       '.cl-wm{position:relative;background:linear-gradient(#0b0b0b,#151010)!important;padding-top:44px!important;overflow:hidden}' +
       '.cl-wm b{background:linear-gradient(100deg,#a8823f 0%,' + OR2 + ' 22%,#b88f47 40%,#fff3da 52%,#b88f47 64%,' + OR + ' 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:cnOro 5s linear infinite}' +
@@ -6767,11 +6764,15 @@
     var st = w.querySelector('.cl-enc .st'); if (st) { lluvia(st, 26, 'oro'); st.insertAdjacentHTML('beforeend', esfera(BO2, 'MM', 34)); }
     // Acebo en las etiquetas de cada sección
     [].forEach.call(w.querySelectorAll('.cl-hd .cl-eb, .cl-nv .in>.cl-eb'), function (e) { if (e.textContent.trim()) e.insertAdjacentHTML('afterbegin', ACEBO); });
-    // Regalo: estallido de estrellas cuando se abre
+    // Tarjeta Navidad: esferas que cuelgan arriba (rojo, verde y dorado) y destellos cuando aparece
     var cj = w.querySelector('.cl-nv .cj');
-    if (cj && 'MutationObserver' in window) {
-      var mo = new MutationObserver(function () { if (cj.classList.contains('cl-on')) { setTimeout(function () { var r = cj.getBoundingClientRect(); estallido(r.left + r.width / 2, r.top + r.height * .46, 26); }, 500); } });
-      mo.observe(cj, { attributes: true, attributeFilter: ['class'] });
+    if (cj) {
+      var inn = cj.querySelector('.in'); inn.classList.add('cn-col');
+      [[8, BO2, 30], [22, '#2a4d38', 54], [78, '#b88f47', 40], [92, BO, 62]].forEach(function (e, n) { inn.insertAdjacentHTML('beforeend', esfera(e[1], n === 1 ? 'MM' : '', e[2]).replace('class="cn-esf"', 'class="cn-esf" style="left:' + e[0] + '%;top:0;margin-left:-17px;animation-delay:-' + n * .9 + 's"').replace('" style="--l', ';--l')); });
+      if ('MutationObserver' in window) {
+        var mo = new MutationObserver(function () { if (cj.classList.contains('cl-on')) { mo.disconnect(); var r = cj.getBoundingClientRect(); estallido(r.left + r.width / 2, r.top + r.height * .3, 18); } });
+        mo.observe(cj, { attributes: true, attributeFilter: ['class'] });
+      }
     }
     var wab = w.querySelector('.cl-wa .cj'); if (wab) lluvia(wab, 28, 'nieve');
     // Marca: "Feliz Navidad" arriba y nieve
