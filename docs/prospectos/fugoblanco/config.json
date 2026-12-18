@@ -1,0 +1,103 @@
+{
+  "whatsapp": "543434287399",
+  "fugo": {
+    "instagram": "https://www.instagram.com/fugoblanco_/",
+    "email": "fuegoblancoropa@gmail.com",
+    "telefono": "343 428-7399",
+    "direccion": "Hamad Hamdam 406",
+    "horario": "9:00 a 12:30 y 16:00 a 20:00",
+    "cinta": [
+      "Envíos a toda la Argentina",
+      "Local en Crespo, Entre Ríos",
+      "Diseño propio",
+      "Remeras FUGO · Primera edición",
+      "Zapatillas FUGO"
+    ],
+    "categorias": [
+      [
+        "Todo",
+        "/productos/"
+      ],
+      [
+        "Remeras",
+        "/remeras-18ziv/"
+      ],
+      [
+        "Zapatillas",
+        "/zapatillas/"
+      ]
+    ],
+    "zapa": {
+      "url": "/productos/zapatillas-fugoblanco-oreo-dswoq/"
+    },
+    "remeras": [
+      {
+        "nombre": "Ignition",
+        "url": "/productos/remera-ignition-xkrzw/",
+        "fotos": [
+          "ignition-1.jpg",
+          "ignition-2.jpg",
+          "ignition-3.jpg"
+        ],
+        "linea": "Un diseño propio, inspirado en el fuego."
+      },
+      {
+        "nombre": "Statue",
+        "url": "/productos/remera-statue-10e6e/",
+        "fotos": [
+          "statue-1.jpg",
+          "statue-2.jpg"
+        ],
+        "linea": "Una propuesta diferente, con un estilo propio."
+      }
+    ],
+    "historias": [
+      {
+        "titulo": "Ustedes",
+        "foto": "h-ustedes.jpg",
+        "texto": "Las fotos de nuestros clientes con su ropa FUGO. Miralas todas en nuestras historias destacadas.",
+        "boton": "Ver en Instagram",
+        "url": "https://www.instagram.com/fugoblanco_/"
+      },
+      {
+        "titulo": "Información",
+        "foto": "h-info.jpg",
+        "texto": "Lunes a sábado\n9:00 a 12:30 hs · 16:00 a 20:00 hs\n\nDomingos o fuera de horario atendemos con turno previo.\nEscribinos por privado y coordinamos la hora.",
+        "boton": "Escribinos",
+        "url": "https://wa.me/543434287399"
+      },
+      {
+        "titulo": "Lanzamiento",
+        "foto": "portada.jpg",
+        "video": "portada.mp4",
+        "texto": "De una idea a nuestro propio producto. Les presentamos FUGO. Esto recién empieza.",
+        "boton": "Ver zapatillas",
+        "url": "/productos/zapatillas-fugoblanco-oreo-dswoq/"
+      },
+      {
+        "titulo": "El local",
+        "foto": "local.jpg",
+        "video": "local.mp4",
+        "texto": "¿Tenés recepción o fiesta de fin de año? En FUGO encontrás tu outfit. Vení a conocer el local en Crespo.",
+        "boton": "Cómo llegar",
+        "url": "https://www.google.com/maps/search/?api=1&query=Hamad+Hamdam+406,+Crespo,+Entre+R%C3%ADos"
+      },
+      {
+        "titulo": "Shorts",
+        "foto": "llegaron.jpg",
+        "video": "llegaron.mp4",
+        "texto": "Shorts de baño importados. ¡Ya disponibles en FUGO!",
+        "boton": "Consultar",
+        "url": "https://wa.me/543434287399?text=Hola%20FUGO!%20Quiero%20consultar%20por%20los%20shorts%20de%20ba%C3%B1o"
+      },
+      {
+        "titulo": "Envíos",
+        "foto": "unboxing.jpg",
+        "video": "unboxing.mp4",
+        "texto": "Envíos a toda la Argentina. Comprá en FUGO desde donde estés.",
+        "boton": "Ver la tienda",
+        "url": "/productos/"
+      }
+    ]
+  }
+}
