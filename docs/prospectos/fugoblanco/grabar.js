@@ -5,6 +5,7 @@ const cfg = fs.readFileSync(D + 'config.json', 'utf8'); const js = fs.readFileSy
   const b = await chromium.launch(); fs.rmSync(V, { recursive: true, force: true });
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, userAgent: 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36', recordVideo: { dir: V, size: { width: 390, height: 844 } } });
   await ctx.route(/nevux\.ar\/media\/fugoblanco\//, r => { const n = r.request().url().split('/').pop(); try { r.fulfill({ body: fs.readFileSync(D + 'media/' + n), contentType: n.endsWith('.mp4') ? 'video/mp4' : 'image/jpeg' }); } catch (e) { r.abort(); } });
+  await ctx.route(/nevux\.ar\/firma\.js/, r => r.fulfill({ body: fs.readFileSync(D + '../../../public/firma.js', 'utf8'), contentType: 'application/javascript' }));
   await ctx.route('https://nevux.ar/nevux-test.js', r => r.fulfill({ body: js, contentType: 'application/javascript' }));
   await ctx.addInitScript(c => { window.NEVUX_CFG = JSON.parse(c); document.addEventListener('DOMContentLoaded', () => { const s = document.createElement('script'); s.src = 'https://nevux.ar/nevux-test.js'; document.head.appendChild(s); const x = document.createElement('style'); x.textContent = '.js-notification-cookie-banner,[class*=cookie]{display:none!important}'; document.head.appendChild(x); }); }, cfg);
   const p = await ctx.newPage(); const W = ms => p.waitForTimeout(ms);
@@ -18,7 +19,7 @@ const cfg = fs.readFileSync(D + 'config.json', 'utf8'); const js = fs.readFileSy
   for (let i = 0; i < 40; i++) { await p.mouse.move(60 + i * 7, 520 - Math.sin(i / 5) * 90); await W(25); }
   await W(800);
   // historias: Información y El local
-  await suave(380, 1000); await W(800);
+  await suave(560, 1200); await W(1800);
   await p.click('.fg-hi .it[data-h="1"]'); await W(4200); await p.click('.fg-st .x'); await W(900); await p.click('.fg-hi .it[data-h="3"]'); await W(5500); await p.click('.fg-st .x'); await W(800);
   await baja(380, 1100);
   await W(2000);

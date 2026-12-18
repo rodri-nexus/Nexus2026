@@ -183,7 +183,7 @@
       '<h1><span class="fg-cr">Fugo</span><span>Blanco</span></h1><p>Una marca de indumentaria urbana. Diseñamos prendas y calzado para quienes buscan destacar con su estilo.</p>' +
       '<div class="bts"><a class="fg-bt fg-b1" href="/productos/">Ver la colección ' + IC.fl + '</a><a class="fg-bt fg-b2" href="' + esc(Q.zapa.url) + '">Zapatillas FUGO</a></div></div></section>';
     // Historias destacadas (como en su Instagram)
-    h += '<section class="fg-hi"><div class="rw">' + Q.historias.map(function (x, i) {
+    h += '<section class="fg-hi"><div class="hd">' + LLAMA + '<span>Historias destacadas</span><small>Tocá para ver</small></div><div class="rw">' + Q.historias.map(function (x, i) {
       return '<button class="it" data-h="' + i + '"><span class="ar"><span class="cv">' + (x.foto ? '<img src="' + M(x.foto) + '" alt="">' : LLAMA) + '</span></span><b>' + esc(x.titulo) + '</b></button>';
     }).join('') + '</div></section>';
     // Palabras de su marca
@@ -232,7 +232,7 @@
       '.fg-he h1{margin:14px 0 12px;font-size:clamp(58px,18.5vw,150px)!important;line-height:.84!important;padding-right:.08em}.fg-he h1 span{display:block;animation:fgIn 1.1s cubic-bezier(.2,.8,.2,1) both}.fg-he h1 span+span{animation-delay:.15s;color:' + RO + ';-webkit-text-stroke:0}' +
       '.fg-he p{margin:0 0 24px;max-width:430px;font:400 15.5px/1.55 ' + BF + ';color:#d8d8dd;animation:fgIn 1.1s .3s both}.fg-he .bts{display:flex;gap:10px;flex-wrap:wrap;animation:fgIn 1.1s .45s both}.fg-he .bts a{flex:1;min-width:150px;max-width:240px}' +
       '@keyframes fgIn{from{opacity:0;transform:translateY(24px)}}' +
-      '.fg-pa{background:' + BL + ';color:' + NE + ';overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.5deg) scale(1.03);margin:-8px 0 0;position:relative;z-index:3}' +
+      '.fg-pa{background:' + BL + ';color:' + NE + ';overflow:hidden;white-space:nowrap;padding:16px 0;transform:rotate(-1.5deg) scale(1.03);margin:6px 0 0;position:relative;z-index:4}' +
       '.fg-pa .tr{display:inline-flex;align-items:center;gap:22px;animation:fgMq 36s linear infinite}.fg-pa span{font:900 22px/1 ' + TF + ';font-style:italic;text-transform:uppercase}.fg-pa .fg-ll{width:15px;height:19px;color:' + RO + '}' +
       '.fg-pe{overflow:hidden;background:radial-gradient(120% 70% at 50% 0%,#1b0507 0%,' + NE + ' 60%)}.fg-pe .fg-in{z-index:2}' +
       '.fg-pe .ls{display:grid;gap:20px}@media(min-width:900px){.fg-pe .ls{grid-template-columns:1fr 1fr;gap:26px}}' +
@@ -261,10 +261,13 @@
       '.fg-ti .ch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 20px}.fg-ti .ch span{display:flex;align-items:center;gap:8px;padding:11px 10px;background:rgba(0,0,0,.28);font:700 12.5px/1.25 ' + BF + '}.fg-ti .ch svg{width:17px;height:17px;flex:none}.fg-ti .ch .fg-ll{width:13px;height:16px}' +
       '.fg-ti .c.on .fg-bt{background:#fff;color:' + NE + '!important}' +
       // Historias
-      '.fg-hi{background:' + NE + ';padding:18px 0 10px;position:relative;z-index:3}.fg-hi .rw{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;padding:0 18px}.fg-hi .rw::-webkit-scrollbar{display:none}@media(min-width:900px){.fg-hi .rw{justify-content:center;gap:28px}}' +
-      '.fg-hi .it{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:' + BL + '}.fg-hi .ar{display:block;width:74px;height:74px;border-radius:50%;padding:3px;background:conic-gradient(from 0deg,' + RO + ',#fff,' + RO2 + ',#fff,' + RO + ');animation:fgAr 4s linear infinite}@keyframes fgAr{to{filter:hue-rotate(0deg)}}' +
+      '.fg-hi{background:radial-gradient(90% 80% at 50% 0%,#1d0507,' + NE + ' 70%);padding:26px 16px 40px;position:relative;z-index:3;border-bottom:1px solid rgba(255,255,255,.06)}' +
+      '.fg-hi .hd{display:flex;align-items:center;gap:9px;max-width:760px;margin:0 auto 20px;font:900 14px/1 ' + TF + ';font-style:italic;letter-spacing:.06em;text-transform:uppercase;color:#fff}.fg-hi .hd .fg-ll{width:13px;height:16px;color:' + RO + '}.fg-hi .hd small{margin-left:auto;font:600 11px/1 ' + BF + ';font-style:normal;letter-spacing:.14em;color:' + GR + '}' +
+      '.fg-hi .rw{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 10px;max-width:760px;margin:0 auto}@media(min-width:900px){.fg-hi .rw{grid-template-columns:repeat(6,1fr)}}' +
+      '.fg-hi .it,.fg-hi .it:hover,.fg-hi .it:focus,.fg-hi .it:active{background:none!important;box-shadow:none!important;outline:none!important;border:0!important}.fg-st button,.fg-st button:hover,.fg-st button:focus{background:none!important;box-shadow:none!important;outline:none!important}' +
+      '.fg-hi .it{min-width:0;display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:0;padding:0;cursor:pointer;color:' + BL + '}.fg-hi .ar{display:block;width:84px;height:84px;border-radius:50%;padding:3px;box-shadow:0 10px 26px -10px rgba(227,20,28,.7);transition:transform .3s;background:conic-gradient(from 0deg,' + RO + ',#fff,' + RO2 + ',#fff,' + RO + ');animation:fgAr 4s linear infinite}@keyframes fgAr{to{filter:hue-rotate(0deg)}}' +
       '.fg-hi .cv{display:flex;width:100%;height:100%;border-radius:50%;overflow:hidden;align-items:center;justify-content:center;background:#000;border:3px solid ' + NE + '}.fg-hi .cv img{width:100%;height:100%;object-fit:cover}.fg-hi .cv .fg-ll{width:24px;height:30px;color:' + RO + '}' +
-      '.fg-hi b{font:600 12px/1.1 ' + BF + ';max-width:80px;text-align:center}.fg-hi .it:active .ar{transform:scale(.94)}' +
+      '.fg-hi b,.fg-hi .it:hover b,.fg-hi .it:focus b{font:700 12.5px/1.15 ' + BF + '!important;text-align:center;white-space:nowrap;color:#fff!important;opacity:1!important;visibility:visible!important}.fg-hi .it:hover .ar{transform:translateY(-3px)}.fg-hi .it:active .ar{transform:scale(.94)}' +
       // Franja de humo
       '.fg-hz{position:relative;height:110px;margin:-55px 0;z-index:4;pointer-events:none}.fg-hz .fg-hu{position:absolute;inset:0}' +
       // Texto gigante de fondo
@@ -366,9 +369,12 @@
     var f = $('footer[data-store="footer"]'); if (!f || $('.fg-pie')) return;
     var h = '<div class="fg fg-pie"><canvas class="fg-hu"></canvas><div class="fg-in"><div class="tp"><span class="em">' + LLAMA + '</span><p>Somos FUGO, una marca de indumentaria urbana.<br>Crespo, Entre Ríos · Envíos a toda la Argentina.</p></div>' +
       '<div class="ct"><a href="' + wa('Hola FUGO!') + '" target="_blank" rel="noopener">' + IC.wa + ' ' + esc(Q.telefono) + '</a><a href="mailto:' + esc(Q.email) + '">' + IC.ma + ' ' + esc(Q.email) + '</a><a href="' + esc(Q.instagram) + '" target="_blank" rel="noopener">' + IC.ig + ' @fugoblanco_</a></div>' +
-      '<div class="wm" aria-hidden="true"><span class="fg-cr">FUGO</span><span class="b">BLANCO</span></div><div class="lm">Indumentaria propia</div></div></div>';
+      '</div></div>';
     f.insertAdjacentHTML('afterbegin', h);
-    var wm = $('.fg-pie .wm'), ajustar = function () { if (!wm || !wm.parentNode.clientWidth) return; wm.style.fontSize = '100px'; wm.style.fontSize = Math.min(300, 94 * wm.parentNode.clientWidth / wm.scrollWidth) + 'px'; };
+    f.insertAdjacentHTML('beforeend', '<div class="fg fg-fin"><canvas class="fg-hu"></canvas><span class="br"></span><div class="in"><div class="ll">' + LLAMA + '</div><div class="wm"><span class="fg-cr">FUGO</span><span class="b">BLANCO</span></div>' +
+      '<div class="lm"><i></i><span>Indumentaria propia · Crespo, Entre Ríos</span><i></i></div></div></div>');
+    if (!$('script[src*="nevux.ar/firma.js"]')) { window.NEVUX_FIRMA = { texto: 'Creado y desarrollado por', tema: 'oscuro', ref: 'fugoblanco' }; var fs = document.createElement('script'); fs.src = 'https://nevux.ar/firma.js'; fs.defer = true; document.head.appendChild(fs); }
+    var wm = $('.fg-fin .wm'), ajustar = function () { if (!wm || !wm.clientWidth) return; $$('span', wm).forEach(function (sp) { sp.style.fontSize = '100px'; sp.style.fontSize = Math.min(220, 90 * wm.clientWidth / sp.scrollWidth) + 'px'; }); };
     ajustar(); addEventListener('resize', ajustar); if (document.fonts) document.fonts.ready.then(ajustar);
     var nA = 0, iA = setInterval(function () { ajustar(); if (++nA > 20) clearInterval(iA); }, 500);
     css('fg-pie-css',
@@ -379,10 +385,13 @@
       '.fg-pie{position:relative;overflow:hidden;padding:56px 20px 10px;margin-bottom:30px;border-bottom:1px solid rgba(227,20,28,.4);background:radial-gradient(100% 60% at 50% 100%,#2a0507,#050505 70%)}.fg-pie .fg-in{z-index:2}' +
       '.fg-pie .tp{display:flex;align-items:center;gap:16px}.fg-pie .em{flex:none;display:flex;width:58px;height:58px;align-items:center;justify-content:center;background:' + RO + ';color:#fff}.fg-pie .em .fg-ll{width:24px;height:30px;color:#fff}' +
       '.fg-pie .tp p{margin:0;font:400 14px/1.5 ' + BF + ';color:#d6d6db}.fg-pie .ct{display:flex;flex-direction:column;gap:12px;margin:26px 0}.fg-pie .ct a{display:inline-flex;align-items:center;gap:10px;font:600 14.5px/1 ' + BF + ';color:#fff!important}.fg-pie .ct svg{width:19px;height:19px;color:#ff4a50}' +
-      '.fg-pie .wm{font:900 100px/.85 ' + TF + ';font-style:italic;letter-spacing:-.02em;white-space:nowrap;display:inline-block;text-transform:uppercase;padding-right:.06em}.fg-pie .wm .b{color:' + RO + '}' +
-      '.fg-pie .lm{margin:16px 0 18px;font:800 11px/1 ' + TF + ';font-style:italic;letter-spacing:.4em;text-transform:uppercase;color:#ff4a50}'
+      '.fg-fin{position:relative;overflow:hidden;padding:70px 16px 46px;text-align:center;background:radial-gradient(80% 70% at 50% 100%,#3a0609 0%,#120203 45%,#050505 75%);border-top:1px solid rgba(227,20,28,.35)}.fg-fin .fg-hu{position:absolute;inset:0;width:100%;height:100%}.fg-fin .in{position:relative;z-index:2}' +
+      '.fg-fin .br{position:absolute;left:50%;bottom:-40%;width:120%;height:90%;margin-left:-60%;background:radial-gradient(50% 50% at 50% 50%,rgba(227,20,28,.45),transparent 70%);filter:blur(20px);animation:fgBr 4s ease-in-out infinite;z-index:1}@keyframes fgBr{50%{opacity:.55;transform:scale(1.08)}}' +
+      '.fg-fin .ll{display:flex;justify-content:center;margin-bottom:14px}.fg-fin .ll .fg-ll{width:34px;height:42px;color:#fff;filter:drop-shadow(0 0 14px rgba(227,20,28,.9));animation:fgLl 2.4s ease-in-out infinite}@keyframes fgLl{50%{transform:translateY(-4px) scale(1.06)}}' +
+      '.fg-fin .wm{font:900 100px/.86 ' + TF + ';font-style:italic;letter-spacing:-.02em;white-space:nowrap;display:block;width:100%;max-width:1100px;margin:0 auto;text-transform:uppercase}.fg-fin .wm span{display:inline-block;line-height:.9;padding:0 .08em 0 .02em}.fg-fin .wm span+span{display:table;margin:0 auto}.fg-fin .wm .b{color:' + RO + ';text-shadow:0 0 30px rgba(227,20,28,.55)}' +
+      '.fg-fin .lm{display:flex;align-items:center;justify-content:center;gap:12px;margin:18px 0 0;font:800 10.5px/1.3 ' + TF + ';font-style:italic;letter-spacing:.3em;text-transform:uppercase;color:#fff}.fg-fin .lm i{flex:1;max-width:60px;height:1px;background:linear-gradient(90deg,transparent,' + RO + ')}.fg-fin .lm i:last-child{transform:scaleX(-1)}'
     );
-    humo($('.fg-pie .fg-hu'), 9);
+    humo($('.fg-pie .fg-hu'), 9); humo($('.fg-fin .fg-hu'), 12);
   }
 
   /* ================= CARRITO ================= */
