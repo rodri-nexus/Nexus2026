@@ -104,18 +104,15 @@ export const CLIENTES: Record<string, Cliente> = {
       "carrito": {
         "estilo": "hogar",
         "acento": "#ff009b",
-        "sugeridos": true,
+        // Nicol (18/12): carrito lo más simple posible, sin sugeridos ni bloques extra, "Iniciar compra" en rosa fuerte
+        "simple": true,
+        "sugeridos": false,
         "sugeridosTitulo": "Sumá y llegá a tu próxima meta",
+        // Sin el punto de $20.000 (la compra mínima la sigue avisando la tienda)
         "niveles": [
           {
-            "monto": 20000,
-            "texto": "la compra mínima",
-            "corto": "Compra mínima",
-            "listo": "Ya llegaste a la compra mínima"
-          },
-          {
             "monto": 80000,
-            "texto": "el envío gratis a sucursal",
+            "texto": "el envío gratis",
             "corto": "Gratis a sucursal",
             "listo": "Envío gratis a sucursal"
           },
@@ -129,7 +126,9 @@ export const CLIENTES: Record<string, Cliente> = {
         "marcador": "NZ",
         "despacho": false
       },
-      // La barra de arriba es la de su plantilla (fija en la cabecera, sin rotar), como la tenía antes
+      // La barra de arriba es la de su plantilla (fija en la cabecera, sin rotar), como la tenía antes.
+      // Su texto lo pisa el motor con este (Nicol 18/12: sin "a domicilio desde $110.000")
+      "adbar": "📦 COMPRA MÍNIMA $20.000 • 🚚 ENVÍO GRATIS A SUCURSAL A PARTIR DE $80.000 • ABONÁ EN UNA CUOTA SIN INTERÉS 💳",
       "anuncios": [],
       "cinta": [
         "Compra mínima $20.000",

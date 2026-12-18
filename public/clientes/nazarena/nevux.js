@@ -6167,7 +6167,7 @@
       NIV.map(function (n, i) { return '<div class="pt' + (i === NIV.length - 1 ? ' u' : '') + '" style="left:' + ((i + 1) / NIV.length * 100) + '%"><div class="gf">' + REGALO(COLS[i % 3]) + '</div><span><b>' + plata(n.monto) + '</b>' + corto(n) + '</span></div>'; }).join('') +
       '<div class="sl"><div class="fl"><div class="es">' + [0, 1, 2, 3, 4].map(function (k) { return '<i style="left:' + (60 - k * 13) + 'px;animation-delay:' + (k * .25) + 's"></i>'; }).join('') + '</div>' + (esNav ? TRINEO : BOLSA) + '</div></div></div></div>';
   }
-  function corto(n) { var t = String(n.corto || n.texto || ''); return /m[ií]nima/i.test(t) ? 'Mínima' : (/sucursal/i.test(t) ? 'Envío sucursal' : (/domicilio/i.test(t) ? 'Envío domicilio' : t)); }
+  function corto(n) { if ((CF.carrito || {}).simple && n.corto) return n.corto; var t = String(n.corto || n.texto || ''); return /m[ií]nima/i.test(t) ? 'Mínima' : (/sucursal/i.test(t) ? 'Envío sucursal' : (/domicilio/i.test(t) ? 'Envío domicilio' : t)); }
   var ultimo = -1;
   function pintar(box, t) {
     if (!box) return;
@@ -6432,4 +6432,59 @@
   st.id = 'nz-envio-css';
   st.textContent = 'html body .nvx-wship{display:none!important}';
   (document.head || document.documentElement).appendChild(st);
+})();
+
+/* Nazarena · Carrito simple (pedido de Nicol, 18/12): que el cliente compre sin interrupciones.
+   Fondo blanco, productos chicos con su foto, la barra de envío gratis compacta (sin trineo) y un solo botón
+   "Iniciar compra" en rosa fuerte (el de la plantilla, que respeta la compra mínima). Sin sugeridos, sin bloque
+   de Fiestas, sin moños ni luces. Además pisa el texto de la barra de anuncios de la plantilla (config.adbar). */
+(function () {
+  var CF = window.NEVUX_CFG || {}; if (!CF.nazarena || window.__nzSimple) return; window.__nzSimple = 1;
+  if (CF.adbar) {
+    var adbar = function () { [].forEach.call(document.querySelectorAll('.js-adbar .swiper-slide'), function (e) { if (e.textContent.trim() !== CF.adbar) e.textContent = CF.adbar; }); };
+    adbar(); document.addEventListener('DOMContentLoaded', adbar); setTimeout(adbar, 1200); setTimeout(adbar, 4000);
+  }
+  // Toda la frase de la barra de envío gratis en mayúsculas (flotante y en el carrito)
+  var st = document.createElement('style'); st.id = 'nz-simple-css';
+  st.textContent = '.nz-tr .tx{text-transform:uppercase;font-weight:700;letter-spacing:.02em}.nz-tr .tx b{-webkit-text-fill-color:#fff;color:#fff;background:none}';
+  if (!(CF.carrito || {}).simple) { document.head.appendChild(st); return; }
+  var P = 'html body #modal-cart.nvx-cart-hogar', ROSA = '#ff009b', OSC = '#0b2a3c', BF = '"Roboto",Arial,sans-serif';
+  st.textContent +=
+    P + ',' + P + ' .modal-header,' + P + ' .modal-body,' + P + ' .modal-content{background:#fff!important;color:' + OSC + '!important}' +
+    P + ' .modal-header{border-bottom:1px solid #f3d3e7!important;padding:14px 16px!important}' +
+    P + ' .modal-title,' + P + ' .modal-header *{color:' + OSC + '!important;font-family:' + BF + '!important}' + P + ' .modal-title{font-weight:800!important;font-size:17px!important;letter-spacing:.06em;text-transform:uppercase}' +
+    P + ' .modal-close svg,' + P + ' .modal-header svg{fill:' + OSC + '!important;color:' + OSC + '!important}' +
+    P + ' .modal-body{padding:12px 14px 20px!important}' +
+    // Lo que sobra
+    P + ' .nv-cart,' + P + ' .nv-luces,' + P + ' .nv-mn,' + P + ' .cn-acebo,' + P + ' .nv-acebo,' + P + ' .nvx-cg-sg,' + P + ' .nvx-hg-tr,' + P + ' .nvx-hg-pg,' + P + ' .nvx-cg-d,' + P + ' .nvx-cg-r,' + P + ' .nvx-cg-info,' + P + ' .nvx-cg-pay{display:none!important}' +
+    P + ' .modal-header svg.nv-acebo,' + P + ' .modal-header .nv-acebo{display:none!important}' +
+    // Productos chicos, con foto
+    P + ' .js-ajax-cart-list .cart-item{display:flex!important;flex-wrap:nowrap!important;align-items:center;gap:10px;margin:0 0 8px!important;padding:8px 10px 8px 8px!important;background:#fff!important;border:1px solid #f3d3e7;border-radius:12px;color:' + OSC + '}' +
+    P + ' .js-ajax-cart-list .cart-item>.col-auto:first-child{flex:0 0 62px!important;width:62px!important;max-width:62px!important;padding:0!important}' +
+    P + ' .js-ajax-cart-list .cart-item>.col-auto:first-child>a{display:block!important;height:62px!important;padding:0!important;position:static!important}' +
+    P + ' .js-ajax-cart-list .cart-item>.col{flex:1 1 0!important;width:auto!important;max-width:none!important}' +
+    P + ' .js-ajax-cart-list .cart-item img{position:static!important;display:block!important;width:62px!important;height:62px!important;object-fit:cover;border-radius:8px;opacity:1!important;visibility:visible!important;filter:none!important}' +
+    P + ' .js-ajax-cart-list .cart-item>.col{flex:1 1 auto!important;min-width:0;margin:0!important;padding-left:0!important}' +
+    P + ' .js-ajax-cart-list .cart-item [data-component="line-item.name"],' + P + ' .js-ajax-cart-list .cart-item [data-component="line-item.name"] a{font:600 12px/1.3 ' + BF + '!important;color:' + OSC + '!important;text-transform:uppercase;margin:0 0 4px!important}' +
+    P + ' .js-ajax-cart-list .js-cart-item-subtotal{font:800 14px/1 ' + BF + '!important;color:' + OSC + '!important}' +
+    P + ' .js-ajax-cart-list .js-cart-item-subtotal-compare-price-container{display:none!important}' +
+    P + ' .js-ajax-cart-list [data-store="cart-item-labels"]{margin:0!important}' +
+    P + ' .js-ajax-cart-list .btn-link{color:#8a94a3!important;font-size:11.5px!important;margin:0 0 4px!important;padding:0!important}' +
+    P + ' .js-ajax-cart-list .form-quantity{margin:0!important}' + P + ' .js-ajax-cart-list .form-quantity .form-row{border:1px solid #e4c3d8;border-radius:8px;flex-wrap:nowrap}' +
+    P + ' .js-ajax-cart-list .js-cart-quantity-btn{width:28px!important;height:30px!important;line-height:30px!important;color:' + OSC + '!important}' + P + ' .js-ajax-cart-list .js-cart-quantity-btn svg{fill:' + OSC + '!important}' +
+    P + ' .js-ajax-cart-list .js-cart-quantity-input{height:30px!important;width:30px!important;padding:0!important;color:' + OSC + '!important;font:700 14px ' + BF + '!important;background:transparent!important;border:0!important}' +
+    // Barra de envío gratis compacta, sin trineo
+    P + ' .nz-trc{margin:6px 0 10px!important;padding:10px 14px 8px!important}' + P + ' .nz-trc .sl,' + P + ' .nz-trc .st{display:none!important}' +
+    P + ' .nz-trc .rc{height:50px!important;margin-top:2px!important}' + P + ' .nz-trc .ln,' + P + ' .nz-trc .ll{top:13px!important}' + P + ' .nz-trc .pt{top:1px!important}' + P + ' .nz-trc .hd{margin-top:0!important}' + P + ' .nz-trc .tx small{display:none!important}' +
+    // Envío, cupón y totales legibles
+    P + ' .js-fulfillment-info,' + P + ' .js-fulfillment-info.cart-fulfillment-info{background:#fdf2f8!important;border:1px solid #f3d3e7!important;border-radius:12px!important}' +
+    P + ' .js-shipping-calculator-head *,' + P + ' .js-fulfillment-info *,' + P + ' [data-store="coupon-input"] *,' + P + ' .cart-totals-container,' + P + ' .cart-totals-container *{color:' + OSC + '!important}' +
+    P + ' .js-fulfillment-info .form-label,' + P + ' .js-fulfillment-info .font-small,' + P + ' .js-fulfillment-info span,' + P + ' .js-fulfillment-info strong{color:' + OSC + '!important}' + P + ' .js-fulfillment-info a.btn-link,' + P + ' .js-shipping-calculator-head a.btn-link{color:' + ROSA + '!important}' +
+    P + ' .js-fulfillment-info a,' + P + ' .js-shipping-calculator-head a{color:' + ROSA + '!important}' + P + ' .js-shipping-cost-table{background:none!important;border:0!important}' + P + ' [data-store="coupon-input"]{border-color:#f3d3e7!important}' + P + ' [data-store="coupon-input"] svg{fill:' + OSC + '!important}' +
+    P + ' .cart-subtotals-container,' + P + ' .cart-subtotals-container *,' + P + ' .cart-totals-container .row *{font-family:' + BF + '!important;font-size:14px!important;font-weight:600!important}' + P + ' .cart-subtotals-container{opacity:1!important}' + P + ' .js-visible-on-cart-filled.cart-row *{color:' + OSC + '!important}' + P + ' .js-cart-total{font:800 26px/1 ' + BF + '!important;letter-spacing:0!important}' +
+    P + ' .cart-total-label{font:800 13px ' + BF + '!important;letter-spacing:.14em!important}' +
+    // Un solo botón: Iniciar compra, rosa fuerte
+    P + ' .js-ajax-cart-submit{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;margin:14px 0 6px!important;display:block!important}' +
+    P + ' .js-ajax-cart-submit input[type=submit],' + P + ' .js-ajax-cart-submit button,' + P + ' .js-ajax-cart-submit .btn{display:block!important;width:100%!important;min-height:56px!important;background:' + ROSA + '!important;border:0!important;border-radius:14px!important;color:#fff!important;font:800 16px/1 ' + BF + '!important;letter-spacing:.12em!important;text-transform:uppercase!important;opacity:1!important;box-shadow:0 12px 26px -10px rgba(255,0,155,.65)!important}';
+  document.head.appendChild(st);
 })();
