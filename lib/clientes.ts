@@ -463,7 +463,9 @@ export const CLIENTES: Record<string, Cliente> = {
   "moda-mia": {
     nombre: "Moda Mía",
     activo: true,
-    cobro: { tipo: "manual" },
+    // Paga por transferencia al alias nevux.ar: $30.000 por mes como precio de arranque (diciembre y enero), después pasa a $54.000.
+    // Queda prendida hasta el 21/12 para que pegue el código; al llegar el comprobante, cargar pagadoHasta (un mes desde el pago).
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 30000, pagadoHasta: "2026-12-18", gracia: 3 },
     dominios: ["modamia.ar", "modachic19.mitiendanube.com"],
     motor: "https://nevux.ar/clientes/moda-mia/nevux.js",
     config: {
