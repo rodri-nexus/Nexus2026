@@ -6162,10 +6162,12 @@
 
   // ---------- Productos reales desde una página de categoría ----------
   var num = function (s) { return parseFloat(String(s || '').replace(/[^\d,]/g, '').replace(',', '.')) || 0; };
-  var leer = function (url, cant) {
+  // sel: leer solo dentro de esa sección de la página (ej. los destacados que la tienda marca en Tiendanube)
+  var leer = function (url, cant, sel) {
     return fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
-      var d = new DOMParser().parseFromString(t, 'text/html');
-      return [].slice.call(d.querySelectorAll('.js-item-product')).map(function (c) {
+      var d = new DOMParser().parseFromString(t, 'text/html'), z = sel ? d.querySelector(sel) : d;
+      var vistos = {};
+      return [].slice.call(z ? z.querySelectorAll('.js-item-product') : []).filter(function (c) { var id = c.getAttribute('data-product-id') || ''; if (id && vistos[id]) return false; vistos[id] = 1; return true; }).map(function (c) {
         var a = c.querySelector('a[href*="/productos/"]'), nm = c.querySelector('.js-item-name');
         var vs = [], dvE = c.hasAttribute('data-variants') ? c : c.querySelector('[data-variants]'); try { vs = JSON.parse(dvE ? dvE.getAttribute('data-variants') : '[]'); } catch (e) {}
         var v0 = vs[0] || {}, im = c.querySelector('img'), ss = im && (im.getAttribute('data-srcset') || im.getAttribute('srcset') || '');
@@ -6478,7 +6480,12 @@
       L.forEach(function (k) { var i = -1; resto.some(function (p, j) { if (sin(p.nombre).indexOf(sin(k)) >= 0) { i = j; return true; } }); if (i >= 0) top.push(resto.splice(i, 1)[0]); });
       return top.concat(resto).slice(0, cant);
     };
-    if (DS) leer(DS.url, DS.primero ? 60 : DS.cantidad || 6).then(function (ps) {
+    // destacados.nativo: los productos que la tienda marca como destacados en Tiendanube, en su orden; si no hay, la categoría de url
+    var leerDS = function () {
+      if (!DS.nativo) return leer(DS.url, DS.primero ? 60 : DS.cantidad || 6);
+      return leer('/', DS.cantidad || 8, '[data-store="home-products-featured"]').catch(function () { return []; }).then(function (ps) { return ps.length ? ps : leer(DS.url, DS.cantidad || 6); });
+    };
+    if (DS) leerDS().then(function (ps) {
       ps = primero(ps, DS.primero, DS.cantidad || 6);
       var g = w.querySelector('.cl-dst .cl-g2'); g.innerHTML = ps.map(tarjeta).join(''); revelar(g);
     });
