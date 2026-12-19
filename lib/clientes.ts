@@ -823,6 +823,7 @@ export const CLIENTES: Record<string, Cliente> = {
           "sello": "Especial Navidad",
           // Volvió a pedirlo (19/12) con el mensaje de últimas horas
           "seccion": {
+            "arriba": true,
             "etiqueta": "Especial Navidad",
             "titulo": [
               "Últimas horas",
