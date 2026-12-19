@@ -36,7 +36,7 @@ export const PLANES_WEB = {
   },
   premium: {
     nombre: "Sitio web Premium",
-    precio: 54000,
+    precio: 50000,
     bajada: "La experiencia completa: video, tu equipo uno por uno y pedidos o turnos que te llegan armados a tu WhatsApp.",
     incluye: [
       "Portada con video de tu marca",
