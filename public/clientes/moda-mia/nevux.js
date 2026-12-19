@@ -6236,7 +6236,13 @@
     '.cl-cj .tr{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid ' + CJC + ';color:#111}.cl-cj .tr .ic{background:' + CJC + '1a;color:' + CJC + '}.cl-cj .tr small{color:' + CJC + '}.cl-cj .tr s{display:block;font:400 10px/1.2 ' + TXT + ';color:#888;margin-top:2px}' +
     '.cl-cj .cu2{background:' + CJC + ';color:#fff}.cl-cj .cu2 .r{display:flex;gap:8px;align-items:center}.cl-cj .cu2 .ic{background:rgba(255,255,255,.16);color:#fff}.cl-cj .cu2 small{color:rgba(255,255,255,.9)}.cl-cj .cu2 b{color:#fff}' +
     '.cl-cj .lg{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.22)}.cl-cj .lg i{background:#fff;border-radius:5px;height:20px;padding:3px 5px;display:flex;align-items:center}.cl-cj .lg svg{height:13px;width:auto;display:block}' +
-    '.cl-cj .nm{margin-bottom:10px}' +
+    '.cl-cj .nm{margin-bottom:8px}' +
+    // foto más grande y cuadros más compactos (pedido de la clienta 19/12)
+    '.cl-pc.cl-cj{padding:4px 4px 8px}.cl-cj .f{aspect-ratio:2/3}.cl-cj .nm{margin:9px 5px 7px}' +
+    '.cl-cj .cj{margin:0 2px 5px;padding:6px 7px;border-radius:10px}.cl-cj .cj .ic{width:22px;height:22px;border-radius:6px}.cl-cj .cj .ic svg{width:13px;height:13px}' +
+    '.cl-cj .cj small{font-size:7.5px;letter-spacing:.06em}.cl-cj .cj b{font-size:15px;margin-top:2px}.cl-cj .tr s{font-size:9px;margin-top:1px}' +
+    '.cl-cj .lg{flex-wrap:nowrap;gap:3px;margin-top:6px;padding-top:6px}.cl-cj .lg i{height:16px;padding:2px 3px;border-radius:4px;flex:1;justify-content:center;min-width:0}.cl-cj .lg svg{height:10px;max-width:100%}' +
+    '.cl-cj .vp{margin:2px 2px 0;padding:11px 8px}' +
     '.cl-hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 12px 6px;scrollbar-width:none}.cl-hs::-webkit-scrollbar{display:none}.cl-hs .cl-pc{flex:0 0 46%;scroll-snap-align:start}'
   );
 
