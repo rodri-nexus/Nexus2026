@@ -2118,8 +2118,8 @@ export const CLIENTES: Record<string, Cliente> = {
   "perfumez": {
     nombre: "Perfumez (Lorenzo)",
     activo: true,
-    // Paga por transferencia al alias nevux.ar ($69.900 por mes). Al llegar el comprobante, cargar pagadoHasta
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, gracia: 3 },
+    // Paga por transferencia al alias nevux.ar ($69.900 por mes). Pagó $70.000 el 19/12/2026 → pagadoHasta 19/01
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-19", gracia: 3 },
     dominios: ["perfumes405.mitiendanube.com"],
     plan: "premium",
     config: {
