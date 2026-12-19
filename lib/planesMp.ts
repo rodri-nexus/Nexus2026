@@ -57,20 +57,29 @@ export async function linkPlanPropio(id: string, c: Cliente): Promise<string> {
   return nuevo.init_point;
 }
 
-// Plan general de la promo (sin cliente): "Nevux Premium · Precio Navidad" a $54.000. Se busca o se crea una sola vez.
-export async function linkPlanPromo(): Promise<string> {
-  const nombre = `${PLANES[PROMO.plan].nombreMp} · ${PROMO.nombre}`;
+// Plan general (sin cliente) con nombre y precio fijos: se busca en Mercado Pago o se crea una sola vez.
+async function linkPlanGeneral(nombre: string, precio: number): Promise<string> {
   for (let offset = 0; offset < 1000; offset += 100) {
     const r = await mp<{ results?: PlanMp[] }>(`/preapproval_plan/search?limit=100&offset=${offset}`);
     const lista = r.results || [];
-    const v = lista.find((p) => p.status === "active" && (p.reason || "").trim() === nombre && p.auto_recurring?.transaction_amount === PROMO.precio && p.init_point);
+    const v = lista.find((p) => p.status === "active" && (p.reason || "").trim() === nombre && p.auto_recurring?.transaction_amount === precio && p.init_point);
     if (v?.init_point) return v.init_point;
     if (lista.length < 100) break;
   }
   const nuevo = await mp<PlanMp>("/preapproval_plan", {
     method: "POST",
-    body: JSON.stringify({ reason: nombre, auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: PROMO.precio, currency_id: "ARS" }, back_url: "https://nevux.ar/gracias" }),
+    body: JSON.stringify({ reason: nombre, auto_recurring: { frequency: 1, frequency_type: "months", transaction_amount: precio, currency_id: "ARS" }, back_url: "https://nevux.ar/gracias" }),
   });
   if (!nuevo.init_point) throw new Error("Mercado Pago no devolvió el link del plan");
   return nuevo.init_point;
+}
+
+// Plan general de la promo (sin cliente): "Nevux Premium · Precio Navidad" a $54.000.
+export function linkPlanPromo(): Promise<string> {
+  return linkPlanGeneral(`${PLANES[PROMO.plan].nombreMp} · ${PROMO.nombre}`, PROMO.precio);
+}
+
+// Plan general del Rediseño Integral al precio de lista (desde 19/12: $54.000): "Nevux Premium · Rediseño Integral".
+export function linkPlanIntegral(): Promise<string> {
+  return linkPlanGeneral(`${PLANES.premium.nombreMp} · ${PLANES.premium.nombre}`, PLANES.premium.precio);
 }

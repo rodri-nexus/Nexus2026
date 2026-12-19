@@ -55,7 +55,7 @@ const historias = [
   // ── Precios ──
   { archivo: "d2-precio-1", tipo: "punto", num: "TIENDANUBE",
     titulo: 'Tu tienda, <span class="verde">rediseñada</span>',
-    lista: ["Rediseño Esencial · $49.900/mes<br><small>Ficha de producto que vende y home con confianza</small>", "Rediseño Integral · $69.900/mes<br><small>Toda la tienda: inicio, productos y carrito</small>"],
+    lista: ["Rediseño Esencial · $49.900/mes<br><small>Ficha de producto que vende y home con confianza</small>", "Rediseño Integral · $54.000/mes<br><small>Toda la tienda: inicio, productos y carrito</small>"],
     texto: "Sin costo de creación." },
   { archivo: "d2-precio-2", tipo: "punto", num: "PÁGINAS WEB",
     titulo: 'Tu página <span class="verde">para la bio</span>',

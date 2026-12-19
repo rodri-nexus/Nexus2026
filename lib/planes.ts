@@ -31,8 +31,10 @@ export const PLANES: Record<"basico" | "premium", Plan> = {
   premium: {
     nombre: "Rediseño Integral",
     nombreMp: "Nevux Premium",
-    precio: 69900,
-    link: "https://mpago.la/2mkcebx",
+    // Desde el 19/12 (pedido de Rodrigo) el Integral queda en $54.000 fijo (antes $69.900, link viejo https://mpago.la/2mkcebx).
+    // El link va a /suscribirme/integral, que busca o crea en Mercado Pago el plan a este precio.
+    precio: 54000,
+    link: "https://nevux.ar/suscribirme/integral",
     bajada: "Toda tu tienda rediseñada como las marcas grandes: inicio, productos y carrito pensados para vender más. Sobre tu misma plantilla, sin apps y con mantenimiento incluido.",
     incluye: [
       "Todo lo del plan Esencial",
@@ -75,7 +77,8 @@ export const SITIO_WEB: Plan = {
 export const PROMO = {
   plan: "premium" as const,
   precio: 54000,
-  hasta: "2026-12-24T23:59:59-03:00",
+  // Terminada el 19/12: el Integral pasó a costar $54.000 de lista, ya no hay precio tachado ni cuenta regresiva.
+  hasta: "2026-12-19T00:00:00-03:00",
   nombre: "Precio Navidad",
   nota: "Queda fijo para siempre si te suscribís antes de Navidad",
 };
