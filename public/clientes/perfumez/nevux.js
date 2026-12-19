@@ -6249,3 +6249,28 @@
   var t0 = Date.now(), esperar = function () { if (document.querySelector('section.nvp') || Date.now() - t0 > 4000) montar(); else setTimeout(esperar, 60); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', esperar); else esperar();
 })();
+
+/* Saffrah · cierre del pie con la marca grande (logo de la tienda + SAFFRAH en dorado), antes de lo legal y la firma Nevux */
+(function () {
+  var CFG = window.NEVUX_CFG || {}, M = CFG.marcaPie;
+  if (!M || window.__nvxMarcaPie) return; window.__nvxMarcaPie = 1;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  if (!document.getElementById('nvx-intro-f')) { var lk = document.createElement('link'); lk.id = 'nvx-intro-f'; lk.rel = 'stylesheet'; lk.href = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap'; document.head.appendChild(lk); }
+  var st = document.createElement('style');
+  st.textContent = '.sf-mp{position:relative;margin:0 -15px;padding:56px 16px 46px;text-align:center;background:radial-gradient(90% 70% at 50% 0%,#2a2113 0%,#0b0907 70%);border-top:1px solid rgba(212,168,79,.35);overflow:hidden}' +
+    '.sf-mp img{display:block;height:74px;width:auto;margin:0 auto 14px;filter:drop-shadow(0 6px 18px rgba(212,168,79,.35))}' +
+    '.sf-mp b{display:block;font:500 clamp(64px,19vw,190px)/.9 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em;background:linear-gradient(180deg,#f6e2ae 0%,#d4a84f 45%,#8a6526 100%);-webkit-background-clip:text;background-clip:text;color:transparent}' +
+    '.sf-mp i{display:block;margin-top:14px;font:500 11px/1.4 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.3em;text-transform:uppercase;color:#d4a84f}';
+  document.head.appendChild(st);
+  var poner = function () {
+    var ft = document.querySelector('footer.js-footer, footer[data-store="footer"]');
+    if (!ft || ft.querySelector('.sf-mp')) return !!ft;
+    var logo = M.logo;
+    var d = document.createElement('div'); d.className = 'sf-mp';
+    d.innerHTML = (logo ? '<img src="' + esc(logo) + '" alt="' + esc(M.nombre) + '">' : '') + '<b>' + esc(M.nombre) + '</b>' + (M.texto ? '<i>' + esc(M.texto) + '</i>' : '');
+    var ref = ft.querySelector('.nvx-ft-lg');
+    if (ref) ref.parentNode.insertBefore(d, ref); else ft.appendChild(d);
+    return true;
+  };
+  var n = 0, t = setInterval(function () { if ((poner() && document.querySelector('.sf-mp')) || ++n > 60) clearInterval(t); }, 150);
+})();
