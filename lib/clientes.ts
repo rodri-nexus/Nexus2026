@@ -650,31 +650,6 @@ export const CLIENTES: Record<string, Cliente> = {
               "texto": "Dentro de los 5 días"
             }
           ],
-          "encontra": {
-            "titulo": "Encontrá lo tuyo",
-            "items": [
-              {
-                "nombre": "Mallas",
-                "url": "/mallas/",
-                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/malla-bali10-567c3566f6ef2136b217858769383490-1024-1024.webp"
-              },
-              {
-                "nombre": "Vestidos",
-                "url": "/vestido/",
-                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/6205cb2b-37c9-4061-b45f-73f3d61e6904-39df8b7b576080c88117897371056540-1024-1024.webp"
-              },
-              {
-                "nombre": "Remerones",
-                "url": "/remerones/",
-                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/95a71a68-f3fe-4d26-9473-53613f8a4952-7c060c91cd0cef3cd217951899509832-1024-1024.webp"
-              },
-              {
-                "nombre": "Ropa de Navidad",
-                "url": "/ropa-navidad/",
-                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/primera_foto_mismo_tamano_que_segunda_completa-cafce43c0c1721b3fe17897361868528-1024-1024.webp"
-              }
-            ]
-          },
           "foco": {
             "etiqueta": "La favorita de nuestras clientas",
             "titulo": "Malla Bali",
@@ -845,7 +820,19 @@ export const CLIENTES: Record<string, Cliente> = {
           "desde": "2026-12-01T00:00:00-03:00",
           "hasta": "2026-12-25T23:59:59-03:00",
           "fin": "2026-12-24T00:00:00-03:00",
-          "sello": "Especial Navidad"
+          "sello": "Especial Navidad",
+          // Volvió a pedirlo (19/12) con el mensaje de últimas horas
+          "seccion": {
+            "etiqueta": "Especial Navidad",
+            "titulo": [
+              "Últimas horas",
+              "de Navidad"
+            ],
+            "texto": "Liquidación especial de Navidad en vestidos y camisas.",
+            "cuentaTexto": "Faltan para Nochebuena",
+            "boton": "Ver ofertas",
+            "url": "/ropa-navidad/"
+          }
         }
       }
     },
