@@ -463,7 +463,8 @@ export const CLIENTES: Record<string, Cliente> = {
   },
   "moda-mia": {
     nombre: "Moda Mía",
-    activo: true,
+    // Apagada el 19/12 hasta que pague (ya vio el diseño andando). Al llegar el comprobante: activo: true y pagadoHasta un mes desde el pago.
+    activo: false,
     plan: "premium",
     // Paga por transferencia al alias nevux.ar: $30.000 por mes como precio de arranque (diciembre y enero), después pasa a $54.000.
     // Queda prendida hasta el 21/12 para que pegue el código; al llegar el comprobante, cargar pagadoHasta (un mes desde el pago).
