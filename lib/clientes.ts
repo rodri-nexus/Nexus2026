@@ -496,6 +496,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "acento": "#c8a27c",
         "sugeridos": true,
         "sugeridosTitulo": "Completá tu look",
+        "cuotas": 6,
         "marcador": "MM",
         "despacho": false
       },
