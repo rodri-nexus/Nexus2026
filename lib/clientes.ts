@@ -651,6 +651,12 @@ export const CLIENTES: Record<string, Cliente> = {
               }
             ]
           },
+          "foco": {
+            "etiqueta": "La favorita de nuestras clientas",
+            "titulo": "Malla Bali",
+            "url": "/productos/malla-bali-6klw7/",
+            "boton": "Comprar ahora"
+          },
           "destacados": {
             "etiqueta": "Elegidos para vos",
             "titulo": "Destacados",
