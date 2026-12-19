@@ -76,7 +76,7 @@ export function PrecioPremium({ tono = "oscuro", centrado = false, chico = false
   );
 }
 
-// Texto corto: "$54.000" durante la promo, "$69.900" después
+// Texto corto del precio del Premium (desde 19/12: $54.000 de lista)
 export function PrecioPremiumTexto() {
   const on = usePromo();
   return <>{precioTexto(on ? PROMO.precio : PLANES.premium.precio)}</>;
