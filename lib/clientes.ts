@@ -586,6 +586,10 @@ export const CLIENTES: Record<string, Cliente> = {
         "acento": "#c8a27c",
         "acentoSuave": "#ecdcc9",
         "cuotas": 6,
+        // Pedido de la clienta (19/12): cinta roja con letras blancas como tenía antes, y precios en dos cuadros (transferencia y 6 cuotas) en rojo
+        "marquesinaFondo": "#e74c3c",
+        "cajas": true,
+        "cajasColor": "#c8102e",
         "marquesina": [
           "Especial Navidad",
           "Pack vestidos 3x2",
@@ -598,6 +602,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "home": {
           "portada": {
             "etiqueta": "Navidad 2026 · Talles del S al 10",
+            "tituloChico": true,
             "titulo": [
               "Este verano",
               "tu talle",
@@ -681,14 +686,7 @@ export const CLIENTES: Record<string, Cliente> = {
             "titulo": "Destacados",
             "nativo": true,
             "url": "/productos/",
-            "cantidad": 8
-          },
-          "look": {
-            "etiqueta": "Elegí tu vestido",
-            "titulo": "Armá tu look",
-            "url": "/vestido/",
-            "cantidad": 8,
-            "cardTitulo": "En este look"
+            "cantidad": 16
           },
           "tercera": {
             "etiqueta": "Para estas fiestas",
@@ -847,18 +845,7 @@ export const CLIENTES: Record<string, Cliente> = {
           "desde": "2026-12-01T00:00:00-03:00",
           "hasta": "2026-12-25T23:59:59-03:00",
           "fin": "2026-12-24T00:00:00-03:00",
-          "sello": "Especial Navidad",
-          "seccion": {
-            "etiqueta": "Especial Navidad",
-            "titulo": [
-              "Ofertas de",
-              "Navidad"
-            ],
-            "texto": "Liquidación especial de Navidad en vestidos y camisas.",
-            "cuentaTexto": "Faltan para Nochebuena",
-            "boton": "Ver ofertas",
-            "url": "/ropa-navidad/"
-          }
+          "sello": "Especial Navidad"
         }
       }
     },
