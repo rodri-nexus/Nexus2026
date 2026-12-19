@@ -4260,6 +4260,7 @@
         '.nvx-hg-tr .dots{display:flex;justify-content:center;gap:6px;margin-top:10px}.nvx-hg-tr .dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.3);transition:width .3s,background .3s}.nvx-hg-tr .dots i.on{width:22px;background:' + A + '}' +
         '.nvx-hg-pg{margin-top:6px}.nvx-hg-pg a{display:block;margin:0 0 10px;text-decoration:none!important;border-radius:4px;overflow:hidden}' +
         '.nvx-hg-pg .tp{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:16px 16px 12px}.nvx-hg-pg .tp b{display:block;font:400 17px/1.1 ' + HDG + ';text-transform:uppercase;letter-spacing:-.3px}.nvx-hg-pg .tp span{display:block;font:500 12.5px/1.3 ' + HSG + ';margin-top:4px}' +
+        '.nvx-hg-pg .nvx-hg-cu{display:inline-block;margin-top:8px;font:800 11.5px/1 ' + HSG + ';font-style:normal;letter-spacing:.06em;text-transform:uppercase;background:' + NOC + ';color:#fff!important;border-radius:6px;padding:6px 9px}' +
         '.nvx-hg-pg .tp strong{font:400 22px/1 ' + HDG + ';letter-spacing:-.6px;white-space:nowrap}' +
         '.nvx-hg-pg .bt{display:flex;justify-content:space-between;align-items:center;margin:0 16px;padding:13px 0 15px;border-top:1px solid rgba(13,27,42,.14);font:700 12.5px/1 ' + HSG + ';letter-spacing:.2em;text-transform:uppercase}' +
         '.nvx-hg-pg .on{background:#fff;color:' + NOC + '!important}.nvx-hg-pg .on *{color:' + NOC + '}' +
@@ -4382,7 +4383,7 @@
         var nombre = ((lista.querySelector('.cart-item-name') || {}).textContent || 'mi pedido').trim();
         var MP = NEVUX.mediosDePago || [];
         tot.insertAdjacentHTML('afterend', '<div class="nvx-hg-pg"><small>Iniciá el pago con:</small>' +
-          '<a class="on" href="#" data-nvx-hg="comprar"><div class="tp"><div><b>Pago online</b><span>' + hEsc(MP.length ? MP.map(nombrePago).join(', ').replace(/, ([^,]*)$/, ' o $1') : 'Tarjeta o Mercado Pago') + '</span></div><strong class="nvx-hg-tt"></strong></div><div class="bt">Iniciar compra <span>→</span></div></a>' +
+          '<a class="on" href="#" data-nvx-hg="comprar"><div class="tp"><div><b>Pago online</b><span>' + hEsc(MP.length ? MP.map(nombrePago).join(', ').replace(/, ([^,]*)$/, ' o $1') : 'Tarjeta o Mercado Pago') + '</span>' + (CG.cuotas > 1 ? '<em class="nvx-hg-cu">' + CG.cuotas + ' cuotas sin interés</em>' : '') + '</div><strong class="nvx-hg-tt"></strong></div><div class="bt">Iniciar compra <span>→</span></div></a>' +
           (TRF > 0 ? '<a class="tr" href="#" data-nvx-hg="comprar"><div class="tp"><div><b>Transferencia <i>-' + TRF + '%</i></b><span class="nvx-hg-ah"></span></div><div class="pp"><s class="nvx-hg-tt"></s><strong class="nvx-hg-tf"></strong></div></div><div class="bt">Iniciar compra <span>→</span></div></a>' : '') +
           (NEVUX.whatsapp ? '<a class="wa" target="_blank" rel="noopener" href="https://wa.me/' + hEsc(NEVUX.whatsapp) + '?text=' + encodeURIComponent('Hola! Quiero consultar otro medio de pago para ' + nombre + ' ' + location.href) + '"><div class="tp"><div><b>Otro medio de pago</b><span>Consultanos por WhatsApp</span></div></div><div class="bt">Consultar <span>→</span></div></a>' : '') +
           (MP.length ? '<div class="lg">' + MP.map(function (m) { var lg = LOGOS_PAGO[String(m).toUpperCase().replace(/\s+/g, '')]; return lg ? '<span class="nvx-lgp" title="' + hEsc(m) + '">' + lg + '</span>' : '<span>' + hEsc(m) + '</span>'; }).join('') + '</div>' : '') + '</div>');
@@ -4396,6 +4397,9 @@
       if (pg) {
         var te = modal.querySelector('.js-cart-total'), vt = te ? hNum(te.textContent) : 0;
         [].forEach.call(pg.querySelectorAll('.nvx-hg-tt'), function (x) { if (x.textContent !== hMoney(vt)) x.textContent = hMoney(vt); });
+        // carrito.cuotas: "6 cuotas sin interés de $X" bien visible en Pago online
+        var cu = pg.querySelector('.nvx-hg-cu'), cuT = CG.cuotas + ' cuotas sin interés de ' + hMoney(vt / CG.cuotas);
+        if (cu && vt && cu.textContent !== cuT) cu.textContent = cuT;
         var tf = pg.querySelector('.nvx-hg-tf'), ah = pg.querySelector('.nvx-hg-ah');
         if (tf && tf.textContent !== hMoney(vt * (1 - TRF / 100))) { tf.textContent = hMoney(vt * (1 - TRF / 100)); ah.textContent = 'Ahorrás ' + hMoney(vt * TRF / 100) + ' · elegila al pagar'; }
         pg.style.display = vacio ? 'none' : '';
