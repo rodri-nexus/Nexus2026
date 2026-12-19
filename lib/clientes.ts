@@ -820,20 +820,8 @@ export const CLIENTES: Record<string, Cliente> = {
           "desde": "2026-12-01T00:00:00-03:00",
           "hasta": "2026-12-25T23:59:59-03:00",
           "fin": "2026-12-24T00:00:00-03:00",
-          "sello": "Especial Navidad",
-          // Volvió a pedirlo (19/12) con el mensaje de últimas horas
-          "seccion": {
-            "arriba": true,
-            "etiqueta": "Especial Navidad",
-            "titulo": [
-              "Últimas horas",
-              "de Navidad"
-            ],
-            "texto": "Liquidación especial de Navidad en vestidos y camisas.",
-            "cuentaTexto": "Faltan para Nochebuena",
-            "boton": "Ver ofertas",
-            "url": "/ropa-navidad/"
-          }
+          "sello": "Especial Navidad"
+          // Sacó la sección de cuenta regresiva (19/12): las clientas tenían que bajar mucho para ver productos
         }
       }
     },
