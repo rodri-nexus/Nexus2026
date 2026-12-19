@@ -2117,13 +2117,287 @@ export const CLIENTES: Record<string, Cliente> = {
     }
   },
   "perfumez": {
-    nombre: "Perfumez (Lorenzo)",
+    nombre: "Saffrah (Lorenzo)",
     activo: true,
     // Paga por transferencia al alias nevux.ar ($69.900 por mes). Pagó $70.000 el 19/12/2026 → pagadoHasta 19/01
     cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-19", gracia: 3 },
-    dominios: ["perfumes405.mitiendanube.com"],
+    // Tienda nueva: Saffrah (la vieja perfumes405 se dio de baja el 14/12)
+    dominios: ["saffrah.mitiendanube.com", "perfumes405.mitiendanube.com"],
+    motor: "https://nevux.ar/clientes/perfumez/nevux.js",
     plan: "premium",
     config: {
+      // Intro a pantalla completa en la home: un mundo por perfume
+      "intro": {
+        "marca": "Saffrah",
+        "ocultar": ["[data-store=\"home-slider\"]", "[data-store=\"home-welcome-message\"]"],
+        "duracion": 5600,
+        "perfumes": [
+          {
+            "url": "/productos/lattafa-khamrah-qahwa-100ml/",
+            "nombre": "Khamrah Qahwa",
+            "corto": "Khamrah Qahwa",
+            "marca": "Lattafa",
+            "genero": "Unisex",
+            "linea": "Café, canela y vainilla",
+            "notas": {
+              "salida": [
+                "Canela",
+                "Cardamomo",
+                "Jengibre"
+              ],
+              "corazon": [
+                "Praliné",
+                "Frutas confitadas",
+                "Flores blancas"
+              ],
+              "fondo": [
+                "Vainilla",
+                "Café",
+                "Haba tonka",
+                "Benjuí",
+                "Almizcle"
+              ]
+            },
+            "color": "#2a1408",
+            "color2": "#7a4316",
+            "acento": "#e6b872",
+            "frasco": "https://nevux.ar/clientes/saffrah/khamrah-qahwa.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-khamrah-qahwa.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-khamrah-qahwa-m.webp"
+          },
+          {
+            "url": "/productos/armaf-odyssey-pink-pop-100ml/",
+            "nombre": "Odyssey Pink Pop",
+            "corto": "Pink Pop",
+            "marca": "Armaf",
+            "genero": "Mujer",
+            "linea": "Frutilla, durazno y vainilla",
+            "notas": {
+              "salida": [
+                "Durazno",
+                "Frutilla",
+                "Mandarina",
+                "Manzana",
+                "Ananá",
+                "Frambuesa"
+              ],
+              "corazon": [
+                "Azahar",
+                "Magnolia",
+                "Jazmín",
+                "Rosa",
+                "Coco",
+                "Ámbar"
+              ],
+              "fondo": [
+                "Almizcle",
+                "Sándalo",
+                "Ámbar",
+                "Vainilla"
+              ]
+            },
+            "color": "#4a0f2c",
+            "color2": "#c2347a",
+            "acento": "#ffb8d6",
+            "frasco": "https://nevux.ar/clientes/saffrah/odyssey-pink-pop.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-odyssey-pink-pop.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-odyssey-pink-pop-m.webp"
+          },
+          {
+            "url": "/productos/armaf-odyssey-spectra-100ml/",
+            "nombre": "Odyssey Spectra",
+            "corto": "Spectra",
+            "marca": "Armaf",
+            "genero": "Unisex",
+            "linea": "Canela, lavanda y tabaco",
+            "notas": {
+              "salida": [
+                "Canela",
+                "Manzana",
+                "Bergamota"
+              ],
+              "corazon": [
+                "Lavanda",
+                "Canela",
+                "Azahar",
+                "Lirio del valle"
+              ],
+              "fondo": [
+                "Vainilla",
+                "Ámbar",
+                "Tabaco",
+                "Haba tonka",
+                "Pachulí"
+              ]
+            },
+            "color": "#1b1033",
+            "color2": "#6a2d6e",
+            "acento": "#f2b45c",
+            "frasco": "https://nevux.ar/clientes/saffrah/odyssey-spectra.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-odyssey-spectra.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-odyssey-spectra-m.webp"
+          },
+          {
+            "url": "/productos/armaf-odyssey-mandarin-sky-100ml/",
+            "nombre": "Odyssey Mandarin Sky",
+            "corto": "Mandarin Sky",
+            "marca": "Armaf",
+            "genero": "Hombre",
+            "linea": "Mandarina, caramelo y haba tonka",
+            "notas": {
+              "salida": [
+                "Mandarina",
+                "Naranja",
+                "Azafrán",
+                "Salvia"
+              ],
+              "corazon": [
+                "Caramelo",
+                "Haba tonka",
+                "Caléndula"
+              ],
+              "fondo": [
+                "Ambroxan",
+                "Cedro",
+                "Vetiver"
+              ]
+            },
+            "color": "#3a1606",
+            "color2": "#d0621b",
+            "acento": "#ffbd7a",
+            "frasco": "https://nevux.ar/clientes/saffrah/odyssey-mandarin-sky.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-odyssey-mandarin-sky.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-odyssey-mandarin-sky-m.webp"
+          },
+          {
+            "url": "/productos/armaf-club-de-nuit-untold-100ml/",
+            "nombre": "Club de Nuit Untold",
+            "corto": "Untold",
+            "marca": "Armaf",
+            "genero": "Unisex",
+            "linea": "Azafrán, jazmín y ámbar gris",
+            "notas": {
+              "salida": [
+                "Azafrán",
+                "Jazmín"
+              ],
+              "corazon": [
+                "Amberwood",
+                "Ámbar gris"
+              ],
+              "fondo": [
+                "Resina de abeto",
+                "Cedro"
+              ]
+            },
+            "color": "#2b0f2a",
+            "color2": "#a0326e",
+            "acento": "#f4c27a",
+            "frasco": "https://nevux.ar/clientes/saffrah/club-de-nuit-untold.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-untold.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-untold-m.webp"
+          },
+          {
+            "url": "/productos/afnan-9pm-rebel-100ml/",
+            "nombre": "9PM Rebel",
+            "corto": "9PM Rebel",
+            "marca": "Afnan",
+            "genero": "Unisex",
+            "linea": "Ananá, manzana verde y caramelo",
+            "notas": {
+              "salida": [
+                "Ananá",
+                "Manzana verde",
+                "Mandarina"
+              ],
+              "corazon": [
+                "Musgo de roble",
+                "Cedro",
+                "Vainilla"
+              ],
+              "fondo": [
+                "Madera seca",
+                "Ámbar gris",
+                "Caramelo",
+                "Almizcle"
+              ]
+            },
+            "color": "#1d0a0c",
+            "color2": "#7a1c22",
+            "acento": "#f0b4a4",
+            "frasco": "https://nevux.ar/clientes/saffrah/9pm-rebel.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-9pm-rebel.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-9pm-rebel-m.webp"
+          },
+          {
+            "url": "/productos/armaf-club-de-nuit-urban-man-elixir-100ml/",
+            "nombre": "Club de Nuit Urban Man Elixir",
+            "corto": "Urban Man Elixir",
+            "marca": "Armaf",
+            "genero": "Hombre",
+            "linea": "Bergamota, lavanda y cedro",
+            "notas": {
+              "salida": [
+                "Bergamota",
+                "Pimienta rosa",
+                "Azahar",
+                "Jazmín"
+              ],
+              "corazon": [
+                "Lavanda",
+                "Elemí",
+                "Geranio",
+                "Vetiver",
+                "Azafrán",
+                "Caléndula"
+              ],
+              "fondo": [
+                "Ambroxan",
+                "Ámbar",
+                "Cedro",
+                "Pachulí",
+                "Láudano"
+              ]
+            },
+            "color": "#0e1216",
+            "color2": "#34424e",
+            "acento": "#cfd8e0",
+            "frasco": "https://nevux.ar/clientes/saffrah/club-de-nuit-urban-man-elixir.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-urban-man-elixir.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-urban-man-elixir-m.webp"
+          },
+          {
+            "url": "/productos/lattafa-badee-al-oud-sublime-100ml/",
+            "nombre": "Badee Al Oud Sublime",
+            "corto": "Badee Al Oud Sublime",
+            "marca": "Lattafa",
+            "genero": "Unisex",
+            "linea": "Manzana, ciruela y vainilla",
+            "notas": {
+              "salida": [
+                "Manzana",
+                "Lichi",
+                "Rosa"
+              ],
+              "corazon": [
+                "Ciruela",
+                "Jazmín"
+              ],
+              "fondo": [
+                "Musgo",
+                "Vainilla",
+                "Pachulí"
+              ]
+            },
+            "color": "#2a0b0b",
+            "color2": "#7c1d1d",
+            "acento": "#e6c08a",
+            "frasco": "https://nevux.ar/clientes/saffrah/badee-al-oud-sublime.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-badee-al-oud-sublime.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-badee-al-oud-sublime-m.webp"
+          }
+        ]
+      },
       "color": "#d4a84f",
       "marca": {
         "oscuro": "#0a0907",
@@ -2137,14 +2411,12 @@ export const CLIENTES: Record<string, Cliente> = {
       },
       "whatsapp": "5493492324502",
       "cabecera": {
-        "imagen": "https://nevux.ar/clientes/perfumez/logo-z-chico.png",
-        "nombre": "PERFUMEZ",
+        "nombre": "SAFFRAH",
         "tamano": 58,
         "vuelta": 7
       },
       "pie": {
-        "logo": "https://nevux.ar/clientes/perfumez/logo-z-chico.png",
-        "titulo": "Perfumez",
+        "titulo": "Saffrah",
         "texto": "Perfumes árabes de 100 ml",
         "instagram": "https://www.instagram.com/perfumez_2026/",
         "newsletter": "Registrate y enterate primero de los nuevos ingresos."
@@ -2173,14 +2445,16 @@ export const CLIENTES: Record<string, Cliente> = {
         "estilo": "wess"
       },
       "packs": [],
+      // Sin compras inventadas: solo stock bajo o descuentos reales
       "ventas": {
-      "estilo": "chico"
-    },
+        "estilo": "chico",
+        "modo": "real"
+      },
       "efecto3d": true,
       "carrito": {
         "estilo": "hogar",
         "acento": "#d4a84f",
-        "marcador": "Z",
+        "marcador": "S",
         "sugeridos": true,
         "sugeridosTitulo": "Sumá otra fragancia"
       },
@@ -2239,8 +2513,8 @@ export const CLIENTES: Record<string, Cliente> = {
         "texto": "Avisanos por WhatsApp y te ayudamos a elegir la fragancia ideal."
       },
       "comparativa": {
-        "titulo": "Perfumez vs. comprar en cualquier lado",
-        "marca": "Perfumez",
+        "titulo": "Saffrah vs. comprar en cualquier lado",
+        "marca": "Saffrah",
         "otro": "Otros",
         "filas": [
           "Marcas árabes con línea propia",
@@ -2271,7 +2545,7 @@ export const CLIENTES: Record<string, Cliente> = {
       "ficha": {
         "pill": "Perfume árabe",
         "regaloLinea": "Llega en su caja, listo para estrenar o para regalar.",
-        "calidad": "Selección Perfumez",
+        "calidad": "Selección Saffrah",
         "whatsappTexto": "¿No sabés si es para vos?",
         "confianza": [
           {
@@ -2290,7 +2564,7 @@ export const CLIENTES: Record<string, Cliente> = {
             "texto": "Te acompañamos antes y después"
           }
         ],
-        "detallesEtiqueta": "Perfumez",
+        "detallesEtiqueta": "Saffrah",
         "detallesTitulo": "Miralo de cerca",
         "detalles": [
           {
@@ -2315,7 +2589,7 @@ export const CLIENTES: Record<string, Cliente> = {
           }
         ],
         "historia": {
-          "etiqueta": "Perfumez · Perfumes árabes",
+          "etiqueta": "Saffrah · Perfumes árabes",
           "titulo": "La fragancia que",
           "destacado": "no pasa desapercibida",
           "texto": "Perfumes intensos, de los que dejan estela y duran en la piel. Te lo mandamos listo para estrenar.",
@@ -2357,7 +2631,7 @@ export const CLIENTES: Record<string, Cliente> = {
         },
         "tranquilo": {
           "etiqueta": "Comprá tranquilo",
-          "titulo": "Perfumez",
+          "titulo": "Saffrah",
           "items": [
             {
               "titulo": "Marcas árabes",
@@ -2387,7 +2661,7 @@ export const CLIENTES: Record<string, Cliente> = {
         },
         "faqTitulo": "Lo que nos preguntan",
         "cta": {
-          "etiqueta": "Perfumez",
+          "etiqueta": "Saffrah",
           "titulo": "Elegí el tuyo",
           "boton": "Comprar ahora"
         },
@@ -2397,10 +2671,9 @@ export const CLIENTES: Record<string, Cliente> = {
       },
       "home": {
         "portada": {
-          "marca": "Perfumez",
+          "marca": "Saffrah",
           "franja": "Perfumes árabes · Envíos a todo el país",
           "reloj": false,
-          "logo": "https://nevux.ar/clientes/perfumez/logo-z-chico.png",
           "etiqueta": "Armaf · Afnan · Lattafa",
           "titulo": "Perfumes",
           "titulo2": "árabes",
@@ -2435,8 +2708,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "vitrinas": [
           {
             "estilo": "wess",
-            "logo": "https://nevux.ar/clientes/perfumez/logo-z-chico.png",
-            "etiqueta": "Selección Perfumez",
+            "etiqueta": "Selección Saffrah",
             "titulo": "Más vendidos",
             "pill": "Perfume árabe",
             "url": "/productos/",
@@ -2487,7 +2759,7 @@ export const CLIENTES: Record<string, Cliente> = {
           ]
         },
         "colgado": {
-          "etiqueta": "Perfumez · Stock limitado",
+          "etiqueta": "Saffrah · Stock limitado",
           "titulo": "Quedan",
           "titulo2": "pocas unidades.",
           "url": "/productos/",
@@ -2501,7 +2773,7 @@ export const CLIENTES: Record<string, Cliente> = {
               "destacado": "Marcas",
               "titulo": "Árabes reales",
               "texto": "Armaf, Afnan y Lattafa, con su caja.",
-              "pie": "Selección Perfumez"
+              "pie": "Selección Saffrah"
             },
             {
               "destacado": "100 ml",
@@ -2555,7 +2827,7 @@ export const CLIENTES: Record<string, Cliente> = {
           }
         ],
         "cierre": {
-          "etiqueta": "Perfumez",
+          "etiqueta": "Saffrah",
           "titulo": "Encontrá tu fragancia",
           "texto": "Perfumes árabes de 100 ml con envío a todo el país.",
           "boton": "Ver todos los perfumes",
@@ -2564,19 +2836,19 @@ export const CLIENTES: Record<string, Cliente> = {
         "categorias": [
           {
             "nombre": "Hombre",
-            "url": "/perfumes-arabes-hombre/",
+            "url": "/hombre/",
             "foto": "https://nevux.ar/clientes/perfumez/cat-hombre.jpg",
             "texto": "Intensos y elegantes"
           },
           {
             "nombre": "Mujer",
-            "url": "/perfumes-arabes-mujer/",
+            "url": "/mujer/",
             "foto": "https://nevux.ar/clientes/perfumez/cat-mujer.jpg",
             "texto": "Dulces y sofisticados"
           },
           {
             "nombre": "Unisex",
-            "url": "/productos/lattafa-badee-al-oud-sublime-100ml/",
+            "url": "/unisex/",
             "foto": "https://nevux.ar/clientes/perfumez/cat-unisex.jpg",
             "texto": "Para compartir"
           }
