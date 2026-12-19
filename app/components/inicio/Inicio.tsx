@@ -43,6 +43,7 @@ const CASOS_WEB: Caso[] = [
   { id: "cherry", etiqueta: "Sitio web · Catálogo", nombre: "Cherry · Ropa informal", texto: "Catálogo completo por categoría, cada prenda con talle, color y precio, y pedido armado por WhatsApp.", url: "https://cherry-ropa.vercel.app", video: "/casos/cherry/recorrido.mp4?v=2", poster: "/casos/cherry/recorrido.jpg?v=2" },
 ];
 const CASOS_TIENDAS: Caso[] = [
+  { id: "moda-mia", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Moda Mía · Ropa de mujer", texto: "Edición Navidad con cuenta regresiva, precio por transferencia y 6 cuotas en cada prenda, ficha completa y carrito con sugeridos.", url: "https://modamia.ar", video: "/casos/moda-mia/recorrido.mp4", poster: "/casos/moda-mia/recorrido.jpg" },
   { id: "nazarena", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Nazarena · Accesorios por mayor", texto: "Edición Fiestas con guirnalda y nieve, guía de regalos, ficha completa y carrito simple con barra de envío gratis.", url: "https://nazarenaaccesoriosmayorista.com", video: "/casos/nazarena/recorrido.mp4?v=2", poster: "/casos/nazarena/recorrido.jpg?v=2" },
   { id: "hogar-digital", etiqueta: "Tiendanube · Rediseño Integral", nombre: "Hogar Digital", texto: "Su Equipo Matero en una página que vende: ficha completa con fotos y videos, llega antes de Nochebuena, comparativa, preguntas y carrito.", url: "https://hogardigital.com.ar", video: "/casos/hogar-digital/recorrido.mp4", poster: "/casos/hogar-digital/recorrido.jpg" },
   { id: "gema-sport", etiqueta: "Tiendanube · Premium", nombre: "Gema Sport · Camisetas importadas", texto: "Portada en video, precio por transferencia y cuotas en cada camiseta, probador de talles interactivo, ficha completa y carrito con sugeridos.", url: "https://gemasport90.mitiendanube.com", video: "/casos/gema-sport/recorrido.mp4", poster: "/casos/gema-sport/recorrido.jpg" },
@@ -188,13 +189,27 @@ export default function Inicio() {
           </div>
         </section>
 
-        {/* 3. Casos reales: páginas web y rediseños de tiendas, cada uno recorrido completo en celular */}
+        {/* 3. Casos reales: rediseños de tiendas y páginas web, cada uno recorrido completo en celular */}
         <section id="casos" className="scroll-mt-20 border-y border-white/5 bg-white/[0.015] py-16 md:py-24">
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <Titulo eyebrow="Trabajos reales" bajada="Recorridos completos, en celular, de páginas y tiendas funcionando hoy.">Así quedan <span className="bg-gradient-to-r from-emerald-300 to-teal-200 bg-clip-text text-transparent">mis trabajos.</span></Titulo>
+            <Titulo eyebrow="Trabajos reales" bajada="Recorridos completos, en celular, de tiendas y páginas funcionando hoy.">Así quedan <span className="bg-gradient-to-r from-emerald-300 to-teal-200 bg-clip-text text-transparent">mis trabajos.</span></Titulo>
 
+            {/* Rediseños de tiendas */}
+            <div id="casos-tiendas" className="scroll-mt-24">
+              <div className="mb-8 flex items-end justify-between gap-4 border-b border-white/10 pb-4">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">Tiendanube</span>
+                  <h3 className="mt-1 text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">Rediseños de tiendas</h3>
+                </div>
+                <a href="/tiendanube" className="shrink-0 text-sm font-bold text-emerald-300 hover:text-emerald-200">Ver el servicio →</a>
+              </div>
+              <Grilla etiqueta="Rediseños de tiendas">
+                {CASOS_TIENDAS.map((c, i) => <CasoCel key={c.id} caso={c} delay={i * 0.08} />)}
+                <Proximo texto="Tu tienda puede ser la próxima" detalle="Pasame el link de tu Tiendanube y te muestro cómo quedaría." origen="casos-tiendas-proximo" />
+              </Grilla>
+            </div>
             {/* Páginas web */}
-            <div id="casos-web" className="scroll-mt-24">
+            <div id="casos-web" className="mt-20 scroll-mt-24">
               <div className="mb-8 flex items-end justify-between gap-4 border-b border-white/10 pb-4">
                 <div>
                   <span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">Sitios web a medida</span>
@@ -208,20 +223,6 @@ export default function Inicio() {
               </Grilla>
             </div>
 
-            {/* Rediseños de tiendas */}
-            <div id="casos-tiendas" className="mt-20 scroll-mt-24">
-              <div className="mb-8 flex items-end justify-between gap-4 border-b border-white/10 pb-4">
-                <div>
-                  <span className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">Tiendanube</span>
-                  <h3 className="mt-1 text-2xl font-extrabold tracking-[-0.02em] sm:text-3xl">Rediseños de tiendas</h3>
-                </div>
-                <a href="/tiendanube" className="shrink-0 text-sm font-bold text-emerald-300 hover:text-emerald-200">Ver el servicio →</a>
-              </div>
-              <Grilla etiqueta="Rediseños de tiendas">
-                {CASOS_TIENDAS.map((c, i) => <CasoCel key={c.id} caso={c} delay={i * 0.08} />)}
-                <Proximo texto="Tu tienda puede ser la próxima" detalle="Pasame el link de tu Tiendanube y te muestro cómo quedaría." origen="casos-tiendas-proximo" />
-              </Grilla>
-            </div>
           </div>
         </section>
 
