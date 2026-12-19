@@ -6419,6 +6419,8 @@
         (SN.texto ? '<p>' + esc(SN.texto) + '</p>' : '') + (FIN ? '<div class="cl-eb" style="margin:18px 0 8px">' + esc(SN.cuentaTexto || 'Termina en') + '</div><div class="cd"><div><b data-k="d">00</b><small>días</small></div><div><b data-k="h">00</b><small>horas</small></div><div><b data-k="m">00</b><small>min</small></div><div><b data-k="s">00</b><small>seg</small></div></div>' : '') +
         '<a class="cl-bt b" href="' + esc(SN.url || '/navidad/') + '">' + esc(SN.boton || 'Ver Navidad') + ' ' + IC.flecha + '</a></div>' +
         '</div></section>';
+      // navidad.seccion.arriba: la cuenta regresiva va pegada a la portada, antes de los beneficios
+      if (SN.arriba) { var iB = h0.indexOf('<section class="cl-ben"'); if (iB < 0) iB = h0.length; h0 = h0.slice(0, iB) + h + h0.slice(iB); h = ''; }
     }
     var EN = H.encontra;
     if (EN && EN.items) {
