@@ -500,12 +500,23 @@ export const CLIENTES: Record<string, Cliente> = {
         "marcador": "MM",
         "despacho": false
       },
-      // Tabla de talles de las mallas (la imagen que está en la descripción de cada malla en Tiendanube)
+      // Calculador de talle de las mallas (estilo del probador de Gema Sport). Tabla real de la tienda (imagen de la descripción de sus mallas);
+      // "ocultar" saca esa imagen vieja de la descripción.
       "guiaTalles": {
-        "imagen": "https://d1a9qnv764bsoo.cloudfront.net/stores/001/083/935/rte/WhatsApp%20Image%202020-08-28%20at%202.24.31%20PM2.jpeg",
         "filtro": ["malla"],
-        "texto": "Ver tabla de talles",
-        "titulo": "Tabla de talles · Mallas"
+        "ocultar": "WhatsApp Image 2020-08-28 at 2.24.31 PM2",
+        "tabla": [
+          { "talle": "S", "corpino": [80, 85, 90], "pantalon": [34, 36], "tiro": 52 },
+          { "talle": "M", "corpino": [85, 90, 95], "pantalon": [36, 38, 40], "tiro": 54 },
+          { "talle": "L", "corpino": [90, 95, 100], "pantalon": [40, 42], "tiro": 56 },
+          { "talle": "XL", "corpino": [95, 100, 105], "pantalon": [44, 46], "tiro": 58 },
+          { "talle": "XXL", "corpino": [100, 105, 110], "pantalon": [48, 50], "tiro": 60 },
+          { "talle": "6", "corpino": [105, 110, 115], "pantalon": [50, 52], "tiro": 62 },
+          { "talle": "7", "corpino": [110, 115, 120], "pantalon": [52, 54], "tiro": 64 },
+          { "talle": "8", "corpino": [115, 120, 125], "pantalon": [54, 56], "tiro": 66 },
+          { "talle": "9", "corpino": [120, 125, 130], "pantalon": [56, 58], "tiro": 68 },
+          { "talle": "10", "corpino": [125, 130, 135], "pantalon": [58, 60], "tiro": 70 }
+        ]
       },
       "envioGratisDesde": 94999,
       "ocultar": [
