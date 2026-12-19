@@ -500,6 +500,13 @@ export const CLIENTES: Record<string, Cliente> = {
         "marcador": "MM",
         "despacho": false
       },
+      // Tabla de talles de las mallas (la imagen que está en la descripción de cada malla en Tiendanube)
+      "guiaTalles": {
+        "imagen": "https://d1a9qnv764bsoo.cloudfront.net/stores/001/083/935/rte/WhatsApp%20Image%202020-08-28%20at%202.24.31%20PM2.jpeg",
+        "filtro": ["malla"],
+        "texto": "Ver tabla de talles",
+        "titulo": "Tabla de talles · Mallas"
+      },
       "envioGratisDesde": 94999,
       "ocultar": [
         "[data-store=\"home-slider\"]",

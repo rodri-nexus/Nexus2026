@@ -6971,3 +6971,45 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pie); else pie();
   setTimeout(pie, 1500);
 })();
+
+/* Guía de talles en la ficha: botón pegado a la elección de talle que abre la tabla de la tienda.
+   Lee window.NEVUX_CFG.guiaTalles = { imagen, filtro: ['malla'], texto, titulo }. Solo en productos cuyo nombre tiene alguna palabra del filtro. */
+(function () {
+  var G = (window.NEVUX_CFG || {}).guiaTalles;
+  if (!G || !G.imagen || !/\/productos?\//.test(location.pathname)) return;
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var sin = function (x) { return String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  var poner = function () {
+    if (document.querySelector('.nvx-gt')) return true;
+    var nm = document.querySelector('.js-product-name');
+    if (!nm) return false;
+    var F = G.filtro || [];
+    if (F.length && !F.some(function (k) { return sin(nm.textContent).indexOf(sin(k)) >= 0; })) return true;
+    var grupos = [].slice.call(document.querySelectorAll('.js-product-variants-group'));
+    var g = grupos.filter(function (x) { return /talle/i.test(x.textContent); })[0] || grupos[grupos.length - 1];
+    var ancla = g || document.querySelector('.js-product-variants') || document.querySelector('.js-addtocart:not(.js-addtocart-placeholder)');
+    if (!ancla) return false;
+    if (!document.getElementById('nvx-gt-css')) {
+      var st = document.createElement('style'); st.id = 'nvx-gt-css';
+      st.textContent = '.nvx-gt{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin:4px 0 16px;padding:14px 16px;border:1.5px solid #111;border-radius:12px;background:#fff;color:#111;font:800 12.5px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}' +
+        '.nvx-gt svg{width:20px;height:20px;flex:none}' +
+        '.nvx-gtm{position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.82);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px 30px}.nvx-gtm.on{display:flex}' +
+        '.nvx-gtm .bx{background:#fff;border-radius:18px;width:100%;max-width:560px;padding:16px 14px 18px;position:relative}' +
+        '.nvx-gtm h3{margin:0 40px 12px 4px;font:800 15px/1.2 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#111}' +
+        '.nvx-gtm img{display:block;width:100%;height:auto;border-radius:10px}' +
+        '.nvx-gtm .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:#111;color:#fff;font:400 22px/36px Inter,sans-serif;cursor:pointer}' +
+        '.nvx-gtm .ok{display:block;width:100%;margin-top:14px;padding:15px;border:0;border-radius:12px;background:#111;color:#fff;font:800 12px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}';
+      document.head.appendChild(st);
+    }
+    var ic = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7v4M10 7v3M14 7v4M18 7v3"/></svg>';
+    ancla.insertAdjacentHTML('afterend', '<button type="button" class="nvx-gt">' + ic + esc(G.texto || 'Ver tabla de talles') + '</button>');
+    var m = document.createElement('div'); m.className = 'nvx-gtm';
+    m.innerHTML = '<div class="bx"><button type="button" class="x" aria-label="Cerrar">×</button><h3>' + esc(G.titulo || 'Tabla de talles') + '</h3><img src="' + esc(G.imagen) + '" alt="Tabla de talles"><button type="button" class="ok">Entendido</button></div>';
+    document.body.appendChild(m);
+    var cerrar = function () { m.classList.remove('on'); document.documentElement.style.overflow = ''; };
+    document.querySelector('.nvx-gt').addEventListener('click', function (e) { e.preventDefault(); m.classList.add('on'); document.documentElement.style.overflow = 'hidden'; });
+    m.addEventListener('click', function (e) { if (e.target === m || e.target.className === 'x' || e.target.className === 'ok') cerrar(); });
+    return true;
+  };
+  var n = 0, iv = setInterval(function () { if (poner() || ++n > 40) clearInterval(iv); }, 250);
+})();
