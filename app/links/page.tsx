@@ -5,11 +5,11 @@ import LinkCard from "./LinkCard";
 
 // Página de links para la bio de Instagram (@nevux.app): nevux.ar/links
 
-const WHATSAPP = `https://wa.me/5493434163999?text=${encodeURIComponent("Hola! Vengo de Instagram y quiero el análisis gratis de mi tienda: ")}`;
+const WHATSAPP = `https://wa.me/5493434163999?text=${encodeURIComponent("Hola! Vengo de Instagram y quiero el análisis gratis de mi negocio: ")}`;
 
 export const metadata: Metadata = {
   title: "Nevux · Links",
-  description: "Análisis gratis de tu tienda, un caso real, los diseños, la calculadora y el precio de Nevux.",
+  description: "Tiendas Tiendanube y páginas web para negocios. Trabajos reales, precios y análisis gratis.",
 };
 
 export default function LinksPage() {
@@ -26,11 +26,11 @@ export default function LinksPage() {
             </div>
           </div>
           <h1 className="mt-4 text-2xl font-extrabold tracking-tight">Nevux</h1>
-          <p className="text-sm text-neutral-400 mt-1">Fichas de producto que venden, para Tiendanube</p>
+          <p className="text-sm text-neutral-400 mt-1">Tiendanube que vende · Páginas web para negocios</p>
           <p className="text-[15px] text-neutral-200 mt-4 leading-relaxed">
-            Tu tienda ya tiene visitas.
+            Tu negocio ya tiene clientes buscándolo.
             <br />
-            <b className="text-emerald-300">Hacemos que compren.</b>
+            <b className="text-emerald-300">Hacemos que te elijan.</b>
           </p>
         </div>
 
@@ -40,29 +40,29 @@ export default function LinksPage() {
             origen="whatsapp"
             destacado
             imagen="/links/whatsapp.jpg"
-            titulo="Análisis gratis de tu tienda"
+            titulo="Análisis gratis de tu tienda o web"
             texto="Por WhatsApp · Sin compromiso"
+          />
+          <LinkCard
+            href="/#casos"
+            origen="casos"
+            imagen="/casos/hogar-digital/recorrido.jpg"
+            titulo="Trabajos reales"
+            texto="Hogar Digital, Power Gym, Cherry y más"
           />
           <LinkCard
             href="/sitios-web"
             origen="sitios-web"
             imagen="/casos/power-gym/landing.jpg"
-            titulo="Sitios web a medida"
-            texto="Tu página para la bio · desde $38.900/mes"
+            titulo="Páginas web para tu negocio"
+            texto="Sin costo de creación · desde $38.900/mes"
           />
           <LinkCard
             href="/disenos"
             origen="disenos"
             imagen="/links/disenos.jpg"
-            titulo="Así puede quedar tu tienda"
-            texto="Diseños con efectos para Tiendanube"
-          />
-          <LinkCard
-            href="/"
-            origen="web"
-            imagen="/links/web.jpg"
-            titulo="Conocé Nevux"
-            texto="nevux.ar"
+            titulo="Tu Tiendanube, lista para vender"
+            texto="Diseños con efectos · desde $49.900/mes"
           />
         </div>
 
@@ -70,7 +70,7 @@ export default function LinksPage() {
           <a href="https://instagram.com/nevux.app" className="inline-flex items-center gap-1.5 hover:text-white transition-colors">
             <Instagram className="w-4 h-4" /> @nevux.app
           </a>
-          <span>Sin apps · Sin cambiar de plantilla</span>
+          <span>Sin costo de creación · Sin permanencia</span>
         </div>
       </main>
     </div>
