@@ -2114,6 +2114,8 @@ export const CLIENTES: Record<string, Cliente> = {
     motor: "https://nevux.ar/clientes/perfumez/nevux.js",
     plan: "premium",
     config: {
+      // Cierre del pie con la marca grande
+      "marcaPie": { "nombre": "SAFFRAH", "texto": "Perfumes árabes · Envíos a todo el país" },
       // Intro a pantalla completa en la home: un mundo por perfume
       "intro": {
         "marca": "Saffrah",
