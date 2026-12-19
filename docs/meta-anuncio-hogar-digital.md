@@ -69,3 +69,9 @@ Preparado el 15/12/2026. Video: el anuncio de 32 s (9:16) que eligió Marcelo (`
 
 ## Activada (15/12/2026)
 - Campaña, conjunto y anuncio en ACTIVE. Empieza a entregar cuando Meta apruebe el anuncio (hasta 24 h). Revisar resultados el 18/12.
+
+## Resultados 15/12 → 19/12 (mañana)
+- Gasto $18.052 · alcance 8.817 personas · 10.487 impresiones · frecuencia 1,2.
+- 518 clics a la tienda (510 personas) · $34,85 por clic · CTR de salida 4,94%.
+- Píxel: 1 agregar al carrito ($109.980), 1 conversación de WhatsApp, 1 lead. 0 compras registradas.
+- Diagnóstico: el anuncio trae gente barata; el cuello de botella está en la tienda/oferta (1 carrito cada ~500 visitas). Preguntar a Marcelo si hubo ventas por transferencia o WhatsApp que el píxel no ve.
