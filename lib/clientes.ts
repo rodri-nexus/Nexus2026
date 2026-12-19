@@ -2590,8 +2590,8 @@ export const CLIENTES: Record<string, Cliente> = {
   "valmont": {
     nombre: "Valmont Relojes (Wess)",
     activo: true,
-    // Miguel: Mercado Pago cubre hasta el 12/12. Desde ahí paga por transferencia al alias nevux.ar
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2026-12-12", gracia: 3 },
+    // Miguel: Mercado Pago cubre hasta el 12/12. Desde ahí paga por transferencia al alias nevux.ar. Pagó el 14/12/2026 → hasta 14/01
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-14", gracia: 3 },
     dominios: ["valmontrelojes.mitiendanube.com", "valmontrelojes.com.ar"],
     plan: "premium",
     config: {
@@ -2760,8 +2760,8 @@ export const CLIENTES: Record<string, Cliente> = {
     nombre: "Power Gym (Leila)",
     activo: true,
     // Sitio web powergym.net.ar (no es Tiendanube: no usa el script). Paga por transferencia al alias nevux.ar, $47.900 por mes.
-    // Link de pago: nevux.ar/pagar/power-gym. Primer mes cumplido el 13/12/2026.
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 47900, pagadoHasta: "2026-12-13", gracia: 3 },
+    // Link de pago: nevux.ar/pagar/power-gym. Primer mes cumplido el 13/12/2026. Pagó $50.000 el 14/12/2026 → hasta 14/01.
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 47900, pagadoHasta: "2027-01-14", gracia: 3 },
     dominios: [],
     servicio: "sitio",
     config: {}
