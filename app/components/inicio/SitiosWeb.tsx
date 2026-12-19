@@ -1,7 +1,7 @@
 "use client";
 
 // nevux.ar/sitios-web: páginas web a medida (landing pages) para marcas, emprendedores y comercios.
-// Precio: Básico $38.900 y Premium $47.900 por mes (tarjeta que se da vuelta), sin costo de creación, con mantenimiento. Caso real: Power Gym (Diamante).
+// Precio: Básico $38.900 y Premium $59.900 por mes (desde 19/12; antes $47.900) (tarjeta que se da vuelta), sin costo de creación, con mantenimiento. Caso real: Power Gym (Diamante).
 // Regla: nada inventado. El mensaje de WhatsApp de ejemplo es el que arma la página de Power Gym.
 
 import { useState } from "react";
