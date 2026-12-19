@@ -6284,6 +6284,14 @@
       '.cl-hero .bts{display:flex;gap:10px;opacity:0;transform:translateY(14px);transition:all .8s ' + EASE + ' .7s}' +
       '.cl-hero.cl-in .cl-eb,.cl-hero.cl-in p,.cl-hero.cl-in .bts{opacity:1;transform:none}.cl-hero.cl-in h1 .l>span{transform:none}' +
       // Beneficios
+      '.cl-fo{background:#000;color:#fff;padding:6px 12px 30px;text-align:center}.cl-fo .cl-eb{color:#c8a27c}.cl-fo h2.cl-t{color:#fff;margin:0 0 14px}' +
+      '.cl-fo .ft{display:block;position:relative;border-radius:20px;overflow:hidden;background:#1a1a1a}' +
+      '.cl-fo .tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;aspect-ratio:3/4}.cl-fo .tr::-webkit-scrollbar{display:none}' +
+      '.cl-fo .tr img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center;display:block}' +
+      '.cl-fo .pt{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px}.cl-fo .pt i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.55);transition:width .3s,background .3s}.cl-fo .pt i.on{width:22px;background:#fff}' +
+      '.cl-fo .if{padding:16px 4px 0}.cl-fo .nm{font:800 15px/1.2 ' + TXT + ';letter-spacing:.06em;text-transform:uppercase;color:#fff}' +
+      '.cl-fo .pr{font:italic 900 30px/1.1 ' + TIT + ';margin:8px 0 2px;color:#fff}.cl-fo .pr small{font:600 11px/1 ' + TXT + ';letter-spacing:.12em;text-transform:uppercase;color:#c8a27c;font-style:normal}' +
+      '.cl-fo .ct{font:500 12.5px/1.4 ' + TXT + ';color:#bbb;margin-bottom:16px}.cl-fo .bt{width:100%;padding:17px 20px;font-size:12px;background:#fff;color:#111!important}' +
       '.cl-ben{background:#000;padding:16px 12px}.cl-ben .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
       '.cl-ben .c{background:#fff;border-radius:16px;padding:16px 13px 15px;min-height:118px;transform-origin:50% 80%}' +
       '.cl-ben .c.cl-rv{transform:translateY(20px) scale(.94)}.cl-ben .c.cl-rv.cl-on{transform:none}' +
@@ -6364,6 +6372,11 @@
     if (H.beneficios) h += '<section class="cl-ben"><div class="g">' + H.beneficios.map(function (b, i) {
       return '<div class="c cl-rv" style="--i:' + i + '"><span class="ic">' + (IC[b.icono] || IC.escudo) + '</span><b>' + esc(b.titulo) + '</b><small>' + esc(b.texto) + '</small></div>';
     }).join('') + '</div></section>';
+    // home.foco: un producto solo, grande, con todas sus fotos (la malla más vendida), entre beneficios y destacados
+    var FO = H.foco;
+    if (FO && FO.url) h += '<section class="cl-fo"><div class="cl-eb cl-rv">' + esc(FO.etiqueta || '') + '</div><h2 class="cl-t cl-rv">' + esc(FO.titulo || '') + '</h2>' +
+      '<a class="ft cl-rv" href="' + esc(FO.url) + '"><div class="tr"></div><div class="pt"></div></a><div class="if cl-rv"><div class="nm"></div><div class="pr"></div><div class="ct"></div>' +
+      '<a class="cl-bt n bt" href="' + esc(FO.url) + '">' + esc(FO.boton || 'Comprar ahora') + ' ' + IC.flecha + '</a></div></section>';
     var h0 = h; h = '';
     if (NV && NV.seccion) {
       var SN = NV.seccion, moño = '<svg class="mo" viewBox="0 0 120 70"><path d="M60 38C44 14 14 8 10 22s22 20 50 16zM60 38c16-24 46-30 50-16S88 42 60 38z" style="fill:#7a1f1f"/><path d="M60 38c-8 10-16 22-26 30l10-2 4 6c4-12 8-22 12-34zm0 0c8 10 16 22 26 30l-10-2-4 6c-4-12-8-22-12-34z" style="fill:#5e1616"/><circle cx="60" cy="37" r="8" style="fill:#8e2626"/></svg>';
@@ -6498,6 +6511,29 @@
       var g = w.querySelector('.cl-s3 .cl-hs'); if (!ps.length) { g.parentNode.remove(); return; } g.innerHTML = ps.map(tarjeta).join(''); [].forEach.call(g.children, function (c) { c.style.setProperty('--i', 0); }); revelar(g);
     });
     if (LK) leer(LK.url, LK.cantidad || 8).then(function (ps) { look(w.querySelector('.cl-look'), ps, LK); });
+    if (FO && FO.url) fetch(FO.url, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+      var d = new DOMParser().parseFromString(t, 'text/html'), sec = w.querySelector('.cl-fo');
+      var fotos = [];
+      [].forEach.call(d.querySelectorAll('.js-product-slide img, [data-store^="product-image"] img'), function (i) {
+        var ss = i.getAttribute('data-srcset') || i.getAttribute('srcset'), u = ss ? ss.split(',').pop().trim().split(' ')[0] : (i.getAttribute('data-src') || i.getAttribute('src'));
+        if (u && !/^data:/.test(u)) { u = u.replace(/^\/\//, 'https://'); if (fotos.indexOf(u) < 0) fotos.push(u); }
+      });
+      var vs = []; try { vs = JSON.parse((d.querySelector('[data-variants]') || { getAttribute: function () { return '[]'; } }).getAttribute('data-variants')); } catch (e) {}
+      var v0 = vs[0] || {}, nm = d.querySelector('.js-product-name'), precio = v0.price_number || 0;
+      if (!fotos.length || !precio) { sec.remove(); return; }
+      fotos = fotos.slice(0, FO.fotos || 8);
+      var tr = sec.querySelector('.tr'), pt = sec.querySelector('.pt');
+      tr.innerHTML = fotos.map(function (u, i) { return '<img src="' + esc(u) + '" alt=""' + (i ? ' loading="lazy"' : '') + '>'; }).join('');
+      pt.innerHTML = fotos.map(function (u, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('');
+      sec.querySelector('.nm').textContent = nm ? nm.textContent.trim() : '';
+      sec.querySelector('.pr').innerHTML = TR ? $m(trf(precio)) + ' <small>con transferencia</small>' : $m(precio);
+      sec.querySelector('.ct').innerHTML = (TR ? $m(precio) + ' con tarjeta · ' : '') + CU + ' cuotas sin interés de ' + $m(precio / CU);
+      var k = 0, n = fotos.length, toc = 0;
+      var marca = function () { k = Math.round(tr.scrollLeft / tr.clientWidth); [].forEach.call(pt.children, function (x, i) { x.classList.toggle('on', i === k); }); };
+      tr.addEventListener('scroll', function () { marca(); }, { passive: true });
+      tr.addEventListener('touchstart', function () { toc = Date.now(); }, { passive: true });
+      if (n > 1 && !reduce) setInterval(function () { if (Date.now() - toc < 8000) return; var r = tr.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; tr.scrollTo({ left: ((k + 1) % n) * tr.clientWidth, behavior: 'smooth' }); }, 3200);
+    }).catch(function () { var s2 = w.querySelector('.cl-fo'); if (s2) s2.remove(); });
   }
 
   // Carrusel "Elegí tu look": la foto del centro nítida, las de los costados chicas y desenfocadas
