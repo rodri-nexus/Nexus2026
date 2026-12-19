@@ -59,7 +59,7 @@ const historias = [
     texto: "Sin costo de creación." },
   { archivo: "d2-precio-2", tipo: "punto", num: "PÁGINAS WEB",
     titulo: 'Tu página <span class="verde">para la bio</span>',
-    lista: ["Básico · $38.900/mes", "Premium · $47.900/mes"],
+    lista: ["Básico · $38.900/mes", "Premium · $59.900/mes"],
     texto: "Sin costo de creación. Pedidos y turnos directo a tu WhatsApp." },
   { archivo: "d2-precio-3", tipo: "punto", num: "SIN SORPRESAS",
     titulo: '¿Por qué <span class="verde">no cobro la creación</span>?',
