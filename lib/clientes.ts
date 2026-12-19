@@ -10,6 +10,8 @@ export type Cobro =
       tipo: "transferencia";
       alias: string;
       precio: number;
+      // Precio tachado al lado del que paga (opcional). Sin esto se tacha el precio de lista del plan si paga menos.
+      antes?: number;
       pagadoHasta?: string;
       gracia?: number;
     }
@@ -35,17 +37,837 @@ export type Cliente = {
   dominios: string[];
   // Plan de suscripción (lib/planes.ts). Sin plan = básico
   plan?: "basico" | "premium";
+  // "sitio": cliente de sitio web (no Tiendanube). Su página de pago muestra el plan Sitio web (SITIO_WEB en lib/planes.ts)
+  servicio?: "sitio";
   // Precio Navidad: paga $54.000 (PROMO en lib/planes.ts) si se suscribe antes de Nochebuena
   promo?: boolean;
+  // Motor propio (URL). Sin esto carga https://nevux.ar/nevux.js. Lo usan tiendas con un diseño a medida.
+  motor?: string;
   config: Record<string, unknown>;
 };
 
 export const CLIENTES: Record<string, Cliente> = {
+  "nazarena": {
+    nombre: "Nazarena Accesorios",
+    activo: true,
+    // Nicole: paga por transferencia al alias nevux.ar ($54.000 por mes). El 17/12 Rodrigo pidió no apagarla: queda prendida hasta el 17/01
+    // (el mes que arranca el 17/12) con el pago todavía pendiente. Si paga otro día, ajustar pagadoHasta a un mes desde el pago.
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 54000, pagadoHasta: "2027-01-17", gracia: 3 },
+    dominios: ["nazarenaaccesoriosmayorista.com", "nazarenaaccesoriosmayoris.mitiendanube.com"],
+    motor: "https://nevux.ar/clientes/nazarena/nevux.js",
+    config: {
+      "color": "#ff009b",
+      "marca": {
+        "oscuro": "#daf2f4",
+        "noche": "#c8eaee",
+        "pie": "#daf2f4",
+        "fondo": "#eef9fa"
+      },
+      "premium": {
+        "titulos": "Domine",
+        "texto": "Roboto",
+        "animar": true,
+        "tema": "wess"
+      },
+      "whatsapp": "5491131519834",
+      "pie": {
+        "logo": "https://acdn-us.mitiendanube.com/stores/005/861/943/themes/common/logo-3192528540338304754-1770050021-efc8f2da97fe0ddd021f2aec4a4bcd971770050021-640-0.webp",
+        "titulo": "Nazarena Accesorios",
+        "texto": "Accesorios por mayor para tu emprendimiento",
+        "instagram": "https://www.instagram.com/nazarena.accesorios.mayorista/",
+        "newsletter": "Registrate y enterate primero de los nuevos ingresos."
+      },
+      "credito": {
+        "texto": "Tienda diseñada por",
+        "marca": "Nevux",
+        "url": "https://nevux.ar"
+      },
+      "estiloFicha": "wess",
+      "envio": {
+        "corte": 14,
+        "dias": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "min": 3,
+        "max": 6,
+        "zona": "a todo el país"
+      },
+      "precios": true,
+      // Nicol pidió tarjetas simples: foto, nombre, precio y "Agregar al carrito" (sin cuotas, medios de pago ni "quedan")
+      "packs": [],
+      "ventas": false,
+      "efecto3d": true,
+      "carrito": {
+        "estilo": "hogar",
+        "acento": "#ff009b",
+        // Nicol (18/12): carrito lo más simple posible, sin sugeridos ni bloques extra, "Iniciar compra" en rosa fuerte
+        "simple": true,
+        "sugeridos": false,
+        "sugeridosTitulo": "Sumá y llegá a tu próxima meta",
+        // Sin el punto de $20.000 (la compra mínima la sigue avisando la tienda)
+        "niveles": [
+          {
+            "monto": 80000,
+            "texto": "el envío gratis",
+            "corto": "Gratis a sucursal",
+            "listo": "Envío gratis a sucursal"
+          },
+          {
+            "monto": 110000,
+            "texto": "el envío gratis a domicilio",
+            "corto": "Gratis a domicilio",
+            "listo": "¡Tenés envío gratis a domicilio!"
+          }
+        ],
+        "marcador": "NZ",
+        "despacho": false
+      },
+      // La barra de arriba es la de su plantilla (fija en la cabecera, sin rotar), como la tenía antes.
+      // Su texto lo pisa el motor con este (Nicol 18/12: sin "a domicilio desde $110.000")
+      "adbar": "📦 COMPRA MÍNIMA $20.000 • 🚚 ENVÍO GRATIS A PARTIR DE $80.000 • ABONÁ EN UNA CUOTA SIN INTERÉS 💳",
+      "anuncios": [],
+      "cinta": [
+        "Compra mínima $20.000",
+        "Envío gratis a sucursal desde $80.000",
+        "Envío gratis a domicilio desde $110.000",
+        "Acero quirúrgico, dorado y blanco",
+        "+2000 revendedoras"
+      ],
+      "ocultar": [
+        "[data-store=\"home-products-featured\"]",
+        "[data-store=\"home-banner-news\"]",
+        "[data-store=\"home-product-main\"]",
+        "[data-store=\"home-banner-categories\"]",
+        "[data-store=\"home-products-sale\"]",
+        "[data-store=\"home-banner-promotional\"]",
+        "[data-store=\"home-products-new\"]",
+        "[data-store=\"banner-services\"]",
+        "[data-store=\"home-categories-featured\"]",
+        "[data-store=\"home-testimonials\"]",
+        "[data-store=\"home-newsletter\"]",
+        "[data-store=\"home-welcome-message\"]",
+        "[data-store=\"home-institutional-message\"]",
+        "[data-store=\"home-instagram-feed\"]"
+      ],
+      "faq": [
+        {
+          "p": "¿Cuál es la compra mínima?",
+          "r": "$20.000. Podés combinar los productos que quieras."
+        },
+        {
+          "p": "¿Cuándo es gratis el envío?",
+          "r": "Envío gratis a sucursal desde $80.000 y a domicilio desde $110.000."
+        },
+        {
+          "p": "¿Cómo envían?",
+          "r": "A todo el país por Andreani y Correo Argentino."
+        },
+        {
+          "p": "¿Y si algo llega con falla?",
+          "r": "Nos mandás la foto del producto por WhatsApp y te lo cambiamos."
+        }
+      ],
+      "home": {
+        "portada": {
+          "marca": "Nazarena",
+          "franja": "Accesorios por mayor · Envíos a todo el país",
+          "reloj": false,
+          "etiqueta": "Acero quirúrgico · Dorado · Blanco",
+          "titulo": "Tu brillo,",
+          "titulo2": "por mayor.",
+          "texto": "Collares, aros, pulseras y anillos para tu emprendimiento. Compra mínima $20.000 y envío a todo el país.",
+          "boton": "Ver catálogo",
+          "url": "/bijouterie-y-accesorios/",
+          "reemplazarBanner": true,
+          "video": "https://nevux.ar/media/nazarena/portada.mp4",
+          "poster": "https://nevux.ar/media/nazarena/portada.jpg"
+        },
+        "beneficios": [
+          {
+            "icono": "cuotas",
+            "titulo": "Compra mínima $20.000",
+            "texto": "Combiná los productos que quieras."
+          },
+          {
+            "icono": "envio",
+            "titulo": "Envío a todo el país",
+            "texto": "Gratis a sucursal desde $80.000 y a domicilio desde $110.000."
+          },
+          {
+            "icono": "original",
+            "titulo": "Cambios por falla",
+            "texto": "Nos mandás la foto y te lo cambiamos."
+          },
+          {
+            "icono": "regalo",
+            "titulo": "+2000 revendedoras",
+            "texto": "Ya emprenden con nosotros."
+          }
+        ],
+        "categorias": [
+          {
+            "nombre": "Collares",
+            "url": "/bijouterie-y-accesorios/collares/",
+            "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8028-ff5c7e55384267d63917960027478040-1024-1024.webp",
+            "texto": "Acero quirúrgico y dorado"
+          },
+          {
+            "nombre": "Aros",
+            "url": "/bijouterie-y-accesorios/aros/",
+            "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8050-495d0969b1da69c89c17960036375867-1024-1024.webp",
+            "texto": "Colgantes, argollas y más"
+          },
+          {
+            "nombre": "Pulseras",
+            "url": "/bijouterie-y-accesorios/pulseras/",
+            "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8089-d90b55b61035a0810f17960050495011-1024-1024.webp",
+            "texto": "Tobilleras y brazaletes"
+          },
+          {
+            "nombre": "Todo en cerezas",
+            "url": "/bijouterie-y-accesorios/todo-en-cerezas/",
+            "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/img_8127-4004bb250d8865cab317960024521153-1024-1024.webp",
+            "texto": "La tendencia del verano"
+          }
+        ],
+        "categoriasEtiqueta": "Elegí por categoría",
+        "categoriasTitulo": "Encontrá lo que más se vende",
+        "categoriasEstilo": "tarjetas",
+        "categoriasArriba": true,
+        "vitrinas": [
+          {
+            "estilo": "wess",
+            "etiqueta": "Selección Nazarena",
+            "titulo": "Lo más vendido",
+            "pill": "Mayorista",
+            "url": "/bijouterie-y-accesorios/lo-mas-vendido/",
+            "boton": "Ver lo más vendido"
+          }
+        ],
+        "grilla": [
+          {
+            "titulo": "Temporada Verano 2026",
+            "url": "/bijouterie-y-accesorios/temporada-verano-2026/",
+            "cantidad": 8,
+            "pill": "Nuevo",
+            "quedan": 5,
+            "boton": "Ver toda la temporada"
+          },
+          {
+            "titulo": "Collares",
+            "url": "/bijouterie-y-accesorios/collares/",
+            "cantidad": 8,
+            "pill": "Acero",
+            "quedan": 5,
+            "boton": "Ver todos los collares"
+          }
+        ],
+        "puntos": {
+          "estilo": "wess",
+          "titulo": "Cada detalle, pensado para revender.",
+          "url": "/productos/collar-girasol-giratorio-acero-dorado-rdwfm/",
+          "boton": "Ver el collar girasol",
+          "foto": "https://acdn-us.mitiendanube.com/stores/005/861/943/products/untitled-design-854f0f7f447d1b13b317706155923783-1024-1024.webp",
+          "items": [
+            {
+              "titulo": "Acero dorado",
+              "texto": "Acero quirúrgico bañado en oro.",
+              "x": 45.5,
+              "y": 22
+            },
+            {
+              "titulo": "Dije girasol",
+              "texto": "Giratorio, se mueve con vos.",
+              "x": 58,
+              "y": 46
+            },
+            {
+              "titulo": "Hojas verdes",
+              "texto": "El detalle de color del dije.",
+              "x": 56,
+              "y": 63
+            }
+          ]
+        },
+        "colgado": {
+          "etiqueta": "Ofertas · Stock limitado",
+          "titulo": "Colgado",
+          "titulo2": "por poco tiempo.",
+          "url": "/bijouterie-y-accesorios/ofertas/",
+          "boton": "Ver ofertas",
+          "mas": [
+            "/bijouterie-y-accesorios/paquetes-ofertas/"
+          ],
+          "completo": true,
+          "cantidad": 8,
+          "botonItem": "Ver"
+        },
+        "porQue": {
+          "etiqueta": "Somos tu mayorista de confianza",
+          "titulo": "Por qué Nazarena",
+          "items": [
+            {
+              "destacado": "+2000",
+              "titulo": "Revendedoras",
+              "texto": "Ya emprenden con nuestros accesorios.",
+              "pie": "Mayorista"
+            },
+            {
+              "destacado": "$20.000",
+              "titulo": "Compra mínima",
+              "texto": "Combinable entre todos los productos.",
+              "pie": "Para empezar"
+            },
+            {
+              "destacado": "Envíos",
+              "titulo": "A todo el país",
+              "texto": "Por Andreani y Correo Argentino.",
+              "pie": "Gratis desde $80.000"
+            },
+            {
+              "destacado": "Cambios",
+              "titulo": "Por falla",
+              "texto": "Nos mandás la foto del producto y listo.",
+              "pie": "Sin vueltas"
+            }
+          ]
+        },
+        "faqTitulo": "Lo que siempre nos preguntan",
+        "faqLink": {
+          "texto": "Consultanos por WhatsApp",
+          "url": "https://wa.me/5491131519834?text=Hola!%20Quiero%20hacer%20una%20consulta"
+        },
+        "faq": [
+          {
+            "p": "¿Cuál es la compra mínima?",
+            "r": "$20.000. Podés combinar los productos que quieras."
+          },
+          {
+            "p": "¿Cuándo es gratis el envío?",
+            "r": "Envío gratis a sucursal desde $80.000 y a domicilio desde $110.000."
+          },
+          {
+            "p": "¿Cómo envían?",
+            "r": "A todo el país por Andreani y Correo Argentino."
+          },
+          {
+            "p": "¿Y si algo llega con falla?",
+            "r": "Nos mandás la foto del producto por WhatsApp y te lo cambiamos."
+          }
+        ],
+        "cierre": {
+          "etiqueta": "Nazarena Accesorios",
+          "titulo": "Esto fue una selección",
+          "texto": "Lo que viste es una parte. El catálogo completo tiene todo lo que entró esta temporada.",
+          "boton": "Ver el catálogo completo",
+          "url": "/bijouterie-y-accesorios/"
+        },
+        "videoSec": {
+          "etiqueta": "Detrás de cada pedido",
+          "titulo": "Lo armamos a mano, uno por uno",
+          "texto": "Así preparamos cada pedido antes de que salga para tu casa.",
+          "puntos": [
+            "Armado y control de cada pedido",
+            "Empaque cuidado y etiqueta de envío",
+            "Reposición y nuevos ingresos cada semana"
+          ],
+          "video": "https://nevux.ar/media/nazarena/pedidos.mp4",
+          "poster": "https://nevux.ar/media/nazarena/pedidos.jpg",
+          "sello": "Así trabajamos",
+          "boton": "Armá tu pedido",
+          "url": "/bijouterie-y-accesorios/"
+        },
+        "numerosTitulo": "Ya emprenden con Nazarena",
+        "numeros": [
+          {
+            "valor": "+8000",
+            "texto": "pedidos entregados"
+          },
+          {
+            "valor": "+38 mil",
+            "texto": "seguidoras en Instagram"
+          }
+        ]
+      },
+      "mediosDePago": [
+        "VISA",
+        "MASTER",
+        "AMEX",
+        "NARANJA",
+        "CABAL",
+        "MP"
+      ],
+      "transferencia": 0,
+      "css": ":root{--main-background:#eef9fa!important;--main-foreground:#0b2a3c!important;--accent-color:#ff009b!important;--button-background:#0b2a3c!important;--button-foreground:#ffffff!important;--label-background:#ffffff!important;--label-foreground:#c4129a!important;--header-background:#00c1ff!important;--header-foreground:#0b2a3c!important;--adbar-background:#ff009b!important;--adbar-foreground:#ffffff!important;--footer-background:#daf2f4!important;--footer-foreground:#0b2a3c!important;--newsletter-background:#ff009b!important;--newsletter-foreground:#ffffff!important;--services-background:#eef9fa!important;--services-foreground:#0b2a3c!important}",
+      "cabecera": {
+        "imagen": "https://acdn-us.mitiendanube.com/stores/005/861/943/themes/common/logo-3192528540338304754-1770050021-efc8f2da97fe0ddd021f2aec4a4bcd971770050021-640-0.webp",
+        "nombre": "NAZARENA",
+        "tamano": 50,
+        "vuelta": 5,
+        "redondeo": 10
+      },
+      "fichaVideos": [
+        {
+          "mp4": "https://nevux.ar/media/nazarena/pedidos.mp4",
+          "poster": "https://nevux.ar/media/nazarena/pedidos.jpg"
+        },
+        {
+          "mp4": "https://nevux.ar/media/nazarena/portada.mp4",
+          "poster": "https://nevux.ar/media/nazarena/portada.jpg"
+        }
+      ],
+      "ficha": {
+        "detallesEtiqueta": "Así trabajamos",
+        "detallesTitulo": "Mirá cómo armamos tu pedido"
+      },
+      "nazarena": {
+        "tinta": "#0b2a3c",
+        "ciruela": "#daf2f4",
+        "acento": "#ff009b",
+        "cabecera": "#00c1ff",
+        "fondo": "#eef9fa",
+        "titulos": "Domine",
+        "texto": "Roboto",
+        "ficha": {
+          "minimo": "$20.000",
+          "envio": "Envío gratis a sucursal desde $80.000 y a domicilio desde $110.000.",
+          "instagram": "https://www.instagram.com/nazarena.accesorios.mayorista/",
+          "clientas": [
+            "https://d1a9qnv764bsoo.cloudfront.net/stores/005/861/943/rte/Beige%20Minimalist%20Collage%20Instagram%20Post%20(2).jpg",
+            "https://d1a9qnv764bsoo.cloudfront.net/stores/005/861/943/rte/Beige%20Minimalist%20Collage%20Instagram%20Post%20(1)%20(1).jpg"
+          ]
+        },
+        "navidad": {
+          "desde": "2026-12-01T00:00:00-03:00",
+          "hasta": "2026-12-26T23:59:59-03:00",
+          "fecha": "2026-12-24T00:00:00-03:00",
+          "sello": "Edición Fiestas 2026",
+          "frase": "Felices Fiestas",
+          "firma": "Gracias por emprender con nosotras este año.",
+          "cuentaTexto": "Faltan para Nochebuena",
+          "estuche": {
+            "etiqueta": "Edición Fiestas",
+            "titulo": "Las fiestas se venden",
+            "destacado": "con brillo.",
+            "boton": "Armar mi pedido de fiestas",
+            "url": "/bijouterie-y-accesorios/lo-mas-vendido/",
+            "datos": "Compra mínima $20.000 · Envío gratis a sucursal desde $80.000"
+          }
+        }
+      }
+    },
+  },
+  "moda-mia": {
+    nombre: "Moda Mía",
+    activo: true,
+    plan: "premium",
+    // Paga por transferencia al alias nevux.ar: $30.000 por mes como precio de arranque (diciembre y enero), después pasa a $54.000.
+    // Queda prendida hasta el 21/12 para que pegue el código; al llegar el comprobante, cargar pagadoHasta (un mes desde el pago).
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 30000, antes: 54000, pagadoHasta: "2026-12-18", gracia: 3 },
+    dominios: ["modamia.ar", "modachic19.mitiendanube.com"],
+    motor: "https://nevux.ar/clientes/moda-mia/nevux.js",
+    config: {
+      "color": "#111111",
+      "marca": {
+        "oscuro": "#111111",
+        "noche": "#1a1a1a",
+        "pie": "#111111",
+        "fondo": "#f3eee8"
+      },
+      "whatsapp": "5491134842967",
+      "pie": {
+        "logo": "https://nevux.ar/media/moda-mia/logo-blanco.png",
+        "titulo": "Moda Mía",
+        "texto": "Ropa de mujer · Talles reales del S al 10 · Envíos a todo el país",
+        "instagram": "https://www.instagram.com/moda_mia_arg/",
+        "newsletter": "Registrate y enterate primero de la nueva colección."
+      },
+      "credito": {
+        "texto": "Tienda diseñada por",
+        "marca": "Nevux",
+        "url": "https://nevux.ar"
+      },
+      "carrito": {
+        "estilo": "hogar",
+        "acento": "#c8a27c",
+        "sugeridos": true,
+        "sugeridosTitulo": "Completá tu look",
+        "cuotas": 6,
+        "marcador": "MM",
+        "despacho": false
+      },
+      // Calculador de talle de las mallas (estilo del probador de Gema Sport). Tabla real de la tienda (imagen de la descripción de sus mallas);
+      // "ocultar" saca esa imagen vieja de la descripción.
+      "guiaTalles": {
+        "filtro": ["malla"],
+        "ocultar": "WhatsApp Image 2020-08-28 at 2.24.31 PM2",
+        "tabla": [
+          { "talle": "S", "corpino": [80, 85, 90], "pantalon": [34, 36], "tiro": 52 },
+          { "talle": "M", "corpino": [85, 90, 95], "pantalon": [36, 38, 40], "tiro": 54 },
+          { "talle": "L", "corpino": [90, 95, 100], "pantalon": [40, 42], "tiro": 56 },
+          { "talle": "XL", "corpino": [95, 100, 105], "pantalon": [44, 46], "tiro": 58 },
+          { "talle": "XXL", "corpino": [100, 105, 110], "pantalon": [48, 50], "tiro": 60 },
+          { "talle": "6", "corpino": [105, 110, 115], "pantalon": [50, 52], "tiro": 62 },
+          { "talle": "7", "corpino": [110, 115, 120], "pantalon": [52, 54], "tiro": 64 },
+          { "talle": "8", "corpino": [115, 120, 125], "pantalon": [54, 56], "tiro": 66 },
+          { "talle": "9", "corpino": [120, 125, 130], "pantalon": [56, 58], "tiro": 68 },
+          { "talle": "10", "corpino": [125, 130, 135], "pantalon": [58, 60], "tiro": 70 }
+        ]
+      },
+      "envioGratisDesde": 94999,
+      "ocultar": [
+        "[data-store=\"home-slider\"]",
+        "[data-store=\"home-products-featured\"]",
+        "[data-store=\"home-products-sale\"]",
+        "[data-store=\"home-banner-horizontal\"]",
+        "[data-store=\"home-banner-promotional\"]",
+        "[data-store=\"banner-services\"]",
+        "[data-store=\"home-welcome-message\"]",
+        "[data-store=\"home-video\"]",
+        "[data-store=\"home-facebook-page\"]",
+        "[data-store=\"home-instagram-feed\"]",
+        ".js-addbar",
+        ".section-adbar",
+        "#nube-sdk-slot-before_product_detail_name",
+        "#nube-sdk-slot-before_main_content",
+        "#nube-sdk-slot-before_line_items",
+        "#nube-sdk-slot-after_cart_summary",
+        ".p-layer",
+        "#nube-sdk-slot-after_product_detail_price",
+        "#nube-sdk-slot-after_product_detail_shipping_options",
+        "#nube-sdk-slot-before_product_detail_related_products",
+        ".social-widgets-mobile",
+        ".js-pinterest-share",
+        "#ajax-cart-minumum-div",
+        "[data-store=\"home-newsletter\"]"
+      ],
+      "faq": [
+        {
+          "p": "¿Hacen envíos?",
+          "r": "Sí, a todo el país por Correo Argentino. Elegís si lo recibís en tu domicilio o en la sucursal más cercana. Envío gratis en compras desde $94.999."
+        },
+        {
+          "p": "¿Cómo puedo pagar?",
+          "r": "Con tarjeta de crédito en 6 cuotas sin interés, con débito, en efectivo por Rapipago o Pago Fácil, o por transferencia con 15% OFF."
+        },
+        {
+          "p": "¿Qué talles tienen?",
+          "r": "Talles reales: las mallas van del S al 10 (S, M, L, XL, XXL y del 6 al 10). Muchos vestidos y remerones son talle único y abarcan hasta XXL. Cada producto tiene sus medidas."
+        },
+        {
+          "p": "¿Puedo cambiar una prenda?",
+          "r": "Dentro de los 5 días de recibida, sin uso y en condiciones. Por falla o si te llegó otro talle, lo resolvemos nosotros; por cambio de talle o color, el envío corre por tu cuenta. Te damos un cupón de crédito por el valor de la prenda. Algunos productos no tienen cambio por talle: está aclarado en su ficha."
+        },
+        {
+          "p": "¿Venden cosas para la casa?",
+          "r": "Sí: Mía Deco Home y Mía Navidad, con vajilla y decoración para tu casa, con las mismas cuotas y envíos."
+        }
+      ],
+      "mediosDePago": [
+        "VISA",
+        "MASTER",
+        "AMEX",
+        "NARANJA"
+      ],
+      "transferencia": 15,
+      "css": ":is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2{font-family:Archivo,Inter,sans-serif!important;font-stretch:118%;text-transform:uppercase;letter-spacing:-.01em}:is([data-store^=\"product-description\"] .user-content,.product-description,.js-product-description) h2 em{font-style:normal}",
+      "descripcionHtml": {
+        "/productos/malla-bali-6klw7/": "<div style=\"text-align:left;color:#1a1a1a;line-height:1.55;font-size:15px;\"><div style=\"background:#111111;color:#fff;border-radius:18px;padding:22px 16px;margin:0 0 20px 0;\"><p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#c8a27c;\">— Nueva colección · Verano 2026</p><h2 style=\"margin:0 0 8px 0;font-size:28px;line-height:1.1;color:#fff;\">La malla que vas a querer <em style=\"color:#c8a27c;\">llevarte a todas partes</em></h2><p style=\"margin:0;color:#d6d0ca;\">Malla vedetina negra con detalle metálico en el escote. Máxima calidad que evita transparencias y un calce increíble.</p></div><div style=\"padding:0 0 20px 0;\"><p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9a7551;\">— Lo que tenés que saber</p><ul style=\"margin:0;padding:0 0 0 18px;\"><li style=\"margin:0 0 10px 0;\"><strong>Talles reales del S al 10.</strong> <span style=\"color:#5b5b5b;\">S, M, L, XL, XXL y del 6 al 10. Todos los talles en stock.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Sin transparencias.</strong> <span style=\"color:#5b5b5b;\">Tela de máxima calidad, pensada para la playa y la pileta.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Revisada antes de salir.</strong> <span style=\"color:#5b5b5b;\">Cada prenda pasa por inspectores de calidad antes de enviarse.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Envíos a todo el país.</strong> <span style=\"color:#5b5b5b;\">Por Correo Argentino, a tu domicilio o a la sucursal más cercana. Gratis en compras desde $94.999.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Como quieras pagar.</strong> <span style=\"color:#5b5b5b;\">6 cuotas sin interés con tarjeta de crédito, débito, efectivo en Rapipago o Pago Fácil, o 15% OFF por transferencia.</span></li></ul></div><div style=\"padding:0 0 20px 0;\"><p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9a7551;\">— Preguntas</p><p style=\"margin:0 0 4px 0;\"><strong>¿Qué talle pido?</strong></p><p style=\"margin:0 0 14px 0;color:#5b5b5b;\">Verificá la tabla de talles antes de comprar: en esta malla no se realizan cambios por talle. Si tenés dudas, escribinos por WhatsApp y te asesoramos.</p><p style=\"margin:0 0 4px 0;\"><strong>¿Cuándo me llega?</strong></p><p style=\"margin:0 0 14px 0;color:#5b5b5b;\">Despachamos por Correo Argentino. Elegís envío a domicilio o retiro en sucursal, y el costo se calcula con tu código postal.</p></div><div style=\"background:#f3eee8;border-radius:18px;padding:20px 16px;text-align:center;\"><h2 style=\"margin:0 0 6px 0;font-size:24px;line-height:1.1;color:#111111;\">Tu malla del verano</h2><p style=\"margin:0;color:#3a3a3a;\">6 cuotas sin interés · 15% OFF por transferencia · Envío gratis desde $94.999</p></div></div>",
+        "/productos/vestido-ivy-1xfga/": "<div style=\"text-align:left;color:#1a1a1a;line-height:1.55;font-size:15px;\"><div style=\"background:#111111;color:#fff;border-radius:18px;padding:22px 16px;margin:0 0 20px 0;\"><p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#c8a27c;\">— Verano 2026</p><h2 style=\"margin:0 0 8px 0;font-size:28px;line-height:1.1;color:#fff;\">Vestido <em style=\"color:#c8a27c;\">Ivy</em></h2><p style=\"margin:0;color:#d6d0ca;\">Un diseño versátil y moderno en morley rayado, con calce oversize y bolsillos. Cómodo para el día y lindo para la noche.</p></div><div style=\"padding:0 0 20px 0;\"><p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9a7551;\">— Lo que tenés que saber</p><ul style=\"margin:0;padding:0 0 0 18px;\"><li style=\"margin:0 0 10px 0;\"><strong>Talle único: abarca hasta XXL.</strong> <span style=\"color:#5b5b5b;\">Ancho de sisa 46 cm (contorno 92 cm) y largo 89 cm.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Modelo oversize con bolsillos.</strong> <span style=\"color:#5b5b5b;\">Libertad de movimiento y un detalle práctico.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Tela morley rayado.</strong> <span style=\"color:#5b5b5b;\">Textura suave y caída liviana.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Envíos a todo el país.</strong> <span style=\"color:#5b5b5b;\">Por Correo Argentino, a tu domicilio o a la sucursal más cercana. Gratis en compras desde $94.999.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Como quieras pagar.</strong> <span style=\"color:#5b5b5b;\">6 cuotas sin interés con tarjeta de crédito, débito, efectivo en Rapipago o Pago Fácil, o 15% OFF por transferencia.</span></li></ul></div><div style=\"padding:0 0 20px 0;\"><p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9a7551;\">— Preguntas</p><p style=\"margin:0 0 4px 0;\"><strong>¿Me va a quedar?</strong></p><p style=\"margin:0 0 14px 0;color:#5b5b5b;\">Revisá las medidas antes de comprar, porque no se realizan cambios por talle. Ante la duda, escribinos por WhatsApp.</p><p style=\"margin:0 0 4px 0;\"><strong>¿Lo puedo combinar en el pack?</strong></p><p style=\"margin:0 0 14px 0;color:#5b5b5b;\">Sumalo al Pack 3x2 de vestidos y uno te sale gratis.</p></div><div style=\"background:#f3eee8;border-radius:18px;padding:20px 16px;text-align:center;\"><h2 style=\"margin:0 0 6px 0;font-size:24px;line-height:1.1;color:#111111;\">Fresco, liviano y con onda</h2><p style=\"margin:0;color:#3a3a3a;\">6 cuotas sin interés · 15% OFF por transferencia · Envío gratis desde $94.999</p></div></div>",
+        "/productos/remeron-gia-kl18g/": "<div style=\"text-align:left;color:#1a1a1a;line-height:1.55;font-size:15px;\"><div style=\"background:#111111;color:#fff;border-radius:18px;padding:22px 16px;margin:0 0 20px 0;\"><p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#c8a27c;\">— Remerones</p><h2 style=\"margin:0 0 8px 0;font-size:28px;line-height:1.1;color:#fff;\">Remerón <em style=\"color:#c8a27c;\">Gia</em></h2><p style=\"margin:0;color:#d6d0ca;\">Remerón de morley estampado animal print, con cuello en V, manga corta y tajos a los costados.</p></div><div style=\"padding:0 0 20px 0;\"><p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9a7551;\">— Lo que tenés que saber</p><ul style=\"margin:0;padding:0 0 0 18px;\"><li style=\"margin:0 0 10px 0;\"><strong>Talle único: abarca hasta XXL.</strong> <span style=\"color:#5b5b5b;\">Ancho de sisa 73 cm (contorno 146 cm) y largo 72 cm.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Morley estampado.</strong> <span style=\"color:#5b5b5b;\">Animal print, cómodo para todos los días.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Cuello V y tajos costados.</strong> <span style=\"color:#5b5b5b;\">Cae suelto y estiliza.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Envíos a todo el país.</strong> <span style=\"color:#5b5b5b;\">Por Correo Argentino, a tu domicilio o a la sucursal más cercana. Gratis en compras desde $94.999.</span></li><li style=\"margin:0 0 10px 0;\"><strong>Como quieras pagar.</strong> <span style=\"color:#5b5b5b;\">6 cuotas sin interés con tarjeta de crédito, débito, efectivo en Rapipago o Pago Fácil, o 15% OFF por transferencia.</span></li></ul></div><div style=\"padding:0 0 20px 0;\"><p style=\"margin:0 0 8px 0;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#9a7551;\">— Preguntas</p><p style=\"margin:0 0 4px 0;\"><strong>¿Qué talle es?</strong></p><p style=\"margin:0 0 14px 0;color:#5b5b5b;\">Es talle único y abarca hasta XXL. Revisá las medidas antes de comprar.</p><p style=\"margin:0 0 4px 0;\"><strong>¿Hay promos en remerones?</strong></p><p style=\"margin:0 0 14px 0;color:#5b5b5b;\">Mirá los packs de la tienda: se arman con tus favoritos.</p></div><div style=\"background:#f3eee8;border-radius:18px;padding:20px 16px;text-align:center;\"><h2 style=\"margin:0 0 6px 0;font-size:24px;line-height:1.1;color:#111111;\">Tu básico con estilo</h2><p style=\"margin:0;color:#3a3a3a;\">6 cuotas sin interés · 15% OFF por transferencia · Envío gratis desde $94.999</p></div></div>"
+      },
+      "ventas": false,
+      "packs": [],
+      "calle": {
+        "acento": "#c8a27c",
+        "acentoSuave": "#ecdcc9",
+        "cuotas": 6,
+        "marquesina": [
+          "Especial Navidad",
+          "Pack vestidos 3x2",
+          "Pack remerones 4x3",
+          "6 cuotas sin interés",
+          "15% OFF por transferencia",
+          "Envío gratis desde $94.999",
+          "Talles reales del S al 10"
+        ],
+        "home": {
+          "portada": {
+            "etiqueta": "Navidad 2026 · Talles del S al 10",
+            "titulo": [
+              "Este verano",
+              "tu talle",
+              "existe"
+            ],
+            "texto": "Mallas, vestidos y remerones en talles reales. Envíos a todo el país por Correo Argentino.",
+            "botones": [
+              {
+                "texto": "Ver mallas",
+                "url": "/mallas/"
+              },
+              {
+                "texto": "Pack vestidos 3x2",
+                "url": "/pack-vestido-3-x-2-qq6p1/"
+              }
+            ],
+            "fotos": [
+              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/malla-bali10-567c3566f6ef2136b217858769383490-1024-1024.webp",
+              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/a4b0c324-b7cd-4c6e-a45e-6c75030b5afa-5dab1f836ee8dcea4517918977700542-1024-1024.webp",
+              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/1-90efe7922fa08ca09f17952066045922-1024-1024.webp",
+              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/paisana4-f0bc84dc90847e8bf017858767674113-1024-1024.webp",
+              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/dd043de7-120c-4121-8064-89954e31ff26-1a1938918a8a51648c17897368414994-1024-1024.webp",
+              "https://acdn-us.mitiendanube.com/stores/001/083/935/products/sol9-0b29a8ecc74129cf3917858771129950-1024-1024.webp"
+            ]
+          },
+          "beneficios": [
+            {
+              "icono": "camion",
+              "titulo": "Envío gratis",
+              "texto": "En compras desde $94.999"
+            },
+            {
+              "icono": "tarjeta",
+              "titulo": "6 cuotas sin interés",
+              "texto": "Con tarjeta de crédito"
+            },
+            {
+              "icono": "flechas",
+              "titulo": "15% OFF",
+              "texto": "Pagando con transferencia"
+            },
+            {
+              "icono": "cambio",
+              "titulo": "Cambios",
+              "texto": "Dentro de los 5 días"
+            }
+          ],
+          "encontra": {
+            "titulo": "Encontrá lo tuyo",
+            "items": [
+              {
+                "nombre": "Mallas",
+                "url": "/mallas/",
+                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/malla-bali10-567c3566f6ef2136b217858769383490-1024-1024.webp"
+              },
+              {
+                "nombre": "Vestidos",
+                "url": "/vestido/",
+                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/6205cb2b-37c9-4061-b45f-73f3d61e6904-39df8b7b576080c88117897371056540-1024-1024.webp"
+              },
+              {
+                "nombre": "Remerones",
+                "url": "/remerones/",
+                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/95a71a68-f3fe-4d26-9473-53613f8a4952-7c060c91cd0cef3cd217951899509832-1024-1024.webp"
+              },
+              {
+                "nombre": "Ropa de Navidad",
+                "url": "/ropa-navidad/",
+                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/primera_foto_mismo_tamano_que_segunda_completa-cafce43c0c1721b3fe17897361868528-1024-1024.webp"
+              }
+            ]
+          },
+          "foco": {
+            "etiqueta": "La favorita de nuestras clientas",
+            "titulo": "Malla Bali",
+            "url": "/productos/malla-bali-6klw7/",
+            "boton": "Comprar ahora"
+          },
+          "destacados": {
+            "etiqueta": "Elegidos para vos",
+            "titulo": "Destacados",
+            "nativo": true,
+            "url": "/productos/",
+            "cantidad": 8
+          },
+          "look": {
+            "etiqueta": "Elegí tu vestido",
+            "titulo": "Armá tu look",
+            "url": "/vestido/",
+            "cantidad": 8,
+            "cardTitulo": "En este look"
+          },
+          "tercera": {
+            "etiqueta": "Para estas fiestas",
+            "titulo": "Camisas y vestidos",
+            "url": "/vestido/",
+            "urls": ["/search/?q=camisa", "/vestido/"],
+            "filtro": ["camisa", "vestido"],
+            "cantidad": 12
+          },
+          "packs": [{
+            "video": "https://nevux.ar/media/moda-mia/r2.mp4",
+            "poster": "https://nevux.ar/media/moda-mia/r2.jpg",
+            "cartel": "Vestidos <em>3x2</em>",
+            "etiqueta": "Promo",
+            "titulo": "Pack vestidos 3x2",
+            "texto": "Elegí 3 vestidos del pack y pagás 2. Combiná modelos y colores como quieras.",
+            "boton": "Armá tu pack",
+            "url": "/pack-vestido-3-x-2-qq6p1/"
+          }, {
+            "video": "https://nevux.ar/media/moda-mia/r5.mp4",
+            "poster": "https://nevux.ar/media/moda-mia/r5.jpg",
+            "cartel": "Remerones <em>4x3</em>",
+            "etiqueta": "Promo",
+            "titulo": "Pack remerones 4x3",
+            "texto": "Comprás 3 y te llevás 4, con envío gratis a todo el país. Después de la compra elegís modelos y colores.",
+            "boton": "Quiero el pack",
+            "url": "/productos/pack-3-1-gratis-te-hacen-ver-mejor-al-instante-1stnj/"
+          }],
+          "segunda": {
+            "etiqueta": "Ofertas de Navidad",
+            "titulo": "Ropa de Navidad",
+            "url": "/ropa-navidad/",
+            "cantidad": 12
+          },
+          "opiniones": {
+            "etiqueta": "Clientas felices",
+            "titulo": "Lo que dicen",
+            "items": [
+              {
+                "nombre": "Silvia L.",
+                "detalle": "Malla enteriza",
+                "foto": "https://nevux.ar/media/moda-mia/c-silvia-malla.jpg",
+                "texto": "Genial!!! Excelente calidad y talles reales. Llegó todo bien, en tiempo y forma. Precio y calidad, excelente!!!"
+              },
+              {
+                "nombre": "Mónica O.",
+                "detalle": "Villa Carlos Paz",
+                "foto": "https://nevux.ar/media/moda-mia/c-monica.jpg",
+                "texto": "Abrigadito con mi tapado… Gracias!! Llegó perfecto."
+              },
+              {
+                "nombre": "Luján E.",
+                "detalle": "Enterito",
+                "foto": "https://nevux.ar/media/moda-mia/c-lujan.jpg",
+                "texto": "Totalmente enamorada"
+              },
+              {
+                "nombre": "Andrea P.",
+                "detalle": "Córdoba",
+                "foto": "",
+                "texto": "Llegó mi malla! Me quedó genial! Soy de Córdoba y llegó en un par de días, rapidísimo! Muchas gracias! Súper recomendable!"
+              },
+              {
+                "nombre": "Julieta R.",
+                "detalle": "Vestido",
+                "foto": "https://nevux.ar/media/moda-mia/c-julieta.jpg",
+                "texto": "Clienta feliz ❤️"
+              },
+              {
+                "nombre": "Lucía M.",
+                "detalle": "Buzo",
+                "foto": "",
+                "texto": "Recién llegó mi buzo, es muy lindo, perfecto el talle, buena tela y confección... seguiré comprando 😀"
+              },
+              {
+                "nombre": "Paula J.",
+                "detalle": "",
+                "foto": "",
+                "texto": "Me llegó en tiempo y forma! Muy linda!! Tal cual como en la foto! Muy conforme!!!. Gracias!!"
+              },
+              {
+                "nombre": "Valeria A.",
+                "detalle": "Resistencia, Chaco",
+                "foto": "",
+                "texto": "Excelente calidad y responsabilidad"
+              }
+            ]
+          },
+          "movimiento": {
+            "logo": "https://nevux.ar/media/moda-mia/logo-blanco.png",
+            "titulo": "en movimiento",
+            "instagram": "https://www.instagram.com/moda_mia_arg/",
+            "videos": [
+              {
+                "video": "https://nevux.ar/media/moda-mia/r1.mp4",
+                "poster": "https://nevux.ar/media/moda-mia/r1.jpg"
+              },
+              {
+                "video": "https://nevux.ar/media/moda-mia/r3.mp4",
+                "poster": "https://nevux.ar/media/moda-mia/r3.jpg"
+              },
+              {
+                "video": "https://nevux.ar/media/moda-mia/r4.mp4",
+                "poster": "https://nevux.ar/media/moda-mia/r4.jpg"
+              },
+              {
+                "video": "https://nevux.ar/media/moda-mia/r5.mp4",
+                "poster": "https://nevux.ar/media/moda-mia/r5.jpg"
+              },
+              {
+                "video": "https://nevux.ar/media/moda-mia/r2.mp4",
+                "poster": "https://nevux.ar/media/moda-mia/r2.jpg"
+              }
+            ]
+          },
+          "whatsapp": {
+            "etiqueta": "Regalos de Navidad",
+            "titulo": "¿Te ayudamos a elegir?",
+            "texto": "Escribinos por WhatsApp y te asesoramos con talles, modelos y envíos.",
+            "boton": "Escribinos por WhatsApp",
+            "mensaje": "Hola Moda Mía! Quiero consultar por un regalo de Navidad"
+          }
+        },
+        "ficha": {
+          "cajas": [
+            {
+              "icono": "tarjeta",
+              "titulo": "6 cuotas sin interés",
+              "texto": "Con tarjeta de crédito"
+            },
+            {
+              "icono": "cambio",
+              "titulo": "Cambios dentro de los 5 días",
+              "texto": "Con cupón de crédito para tu próxima compra"
+            }
+          ],
+          "tarjetas": [
+            {
+              "icono": "camion",
+              "titulo": "Envío gratis",
+              "texto": "Desde $94.999 a todo el país"
+            },
+            {
+              "icono": "escudo",
+              "titulo": "Compra segura",
+              "texto": "Tarjeta o transferencia"
+            },
+            {
+              "icono": "regla",
+              "titulo": "Talles reales",
+              "texto": "Del S al 10"
+            }
+          ]
+        },
+        "navidad": {
+          "desde": "2026-12-01T00:00:00-03:00",
+          "hasta": "2026-12-25T23:59:59-03:00",
+          "fin": "2026-12-24T00:00:00-03:00",
+          "sello": "Especial Navidad",
+          "seccion": {
+            "etiqueta": "Especial Navidad",
+            "titulo": [
+              "Ofertas de",
+              "Navidad"
+            ],
+            "texto": "Liquidación especial de Navidad en vestidos y camisas.",
+            "cuentaTexto": "Faltan para Nochebuena",
+            "boton": "Ver ofertas",
+            "url": "/ropa-navidad/"
+          }
+        }
+      }
+    },
+  },
   "gema-sport": {
     nombre: "Gema Sport (Gema)",
     activo: true,
     // Paga por transferencia al alias nevux.ar: $54.000 fijo (Precio Navidad). Al llegar el comprobante, cargar pagadoHasta
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 54000, gracia: 3 },
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 54000, pagadoHasta: "2027-01-04", gracia: 3 },
     dominios: ["gemasport90.mitiendanube.com"],
     plan: "premium",
     promo: true,
@@ -1959,5 +2781,15 @@ export const CLIENTES: Record<string, Cliente> = {
         "logo": "https://nevux.ar/clientes/valmont/logo-dorado.png"
       }
     }
+  },
+  "power-gym": {
+    nombre: "Power Gym (Leila)",
+    activo: true,
+    // Sitio web powergym.net.ar (no es Tiendanube: no usa el script). Paga por transferencia al alias nevux.ar, $47.900 por mes.
+    // Link de pago: nevux.ar/pagar/power-gym. Primer mes cumplido el 13/12/2026.
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 47900, pagadoHasta: "2026-12-13", gracia: 3 },
+    dominios: [],
+    servicio: "sitio",
+    config: {}
   }
 };

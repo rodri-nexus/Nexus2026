@@ -4479,11 +4479,19 @@
   }
 
   // Crédito del pie (credito: { texto, marca, url }): reemplaza el "Tienda diseñada por ..." de la plantilla
+  // Firma Nevux (nevux.ar/firma.js): barra "Diseño y desarrollo · NEVUX" pegada al final del pie. firma: false la apaga.
   function initCredito() {
-    var C = NEVUX.credito; if (!C) return;
+    var C = NEVUX.credito, F = NEVUX.firma !== false;
+    if (F && !document.querySelector('script[src*="nevux.ar/firma.js"]')) {
+      var fs = document.createElement('script'); fs.src = 'https://nevux.ar/firma.js'; fs.defer = true;
+      if (typeof NEVUX.firma === 'object') window.NEVUX_FIRMA = NEVUX.firma;
+      document.head.appendChild(fs);
+    }
+    if (!C) return;
     var pie = document.querySelector('footer, [data-store="footer"]'); if (!pie) return;
     [].forEach.call(pie.querySelectorAll('p, div, span'), function (el) {
-      if (el.children.length > 3 || !/dise(ñ|n)ad[ao] por/i.test(el.textContent || '') || el.querySelector('p, div')) return;
+      if (el.children.length > 3 || !/dise(ñ|n)ad[ao] por/i.test(el.textContent || '') || el.querySelector('p, div') || el.closest('.nvx-fm')) return;
+      if (F) { el.style.display = 'none'; return; }
       el.innerHTML = hEsc(C.texto || 'Tienda diseñada por') + ' <a href="' + hEsc(C.url || 'https://nevux.ar') + '" target="_blank" rel="noopener" style="font-weight:700;color:inherit!important">' + hEsc(C.marca || 'Nevux') + '</a>';
     });
   }
@@ -4834,6 +4842,9 @@
         '.fk-lupa{background:none;border:0;padding:0 0 0 14px;color:#fff;line-height:0}@media(min-width:768px){.fk-lupa{display:none}}');
       var lg = hdr0.querySelector('.logo-img, #logo img, .js-logo-container img');
       if (lg) { lg.src = F.logo; lg.removeAttribute('srcset'); lg.removeAttribute('data-srcset'); }
+      // Tiendas con logo de texto (sin imagen): se cambia el texto por el logo
+      else { var lt = hdr0.querySelector('.logo-text'); if (lt) { lt.innerHTML = '<img class="logo-img" src="' + F.logo + '" alt="' + hEsc((lt.textContent || '').trim()) + '">'; lt.style.lineHeight = '0'; } }
+      var lgp = document.querySelector('footer .footer-logo-img'); if (lgp) { lgp.classList.remove('lazyload'); lgp.removeAttribute('data-src'); lgp.src = F.logo; lgp.style.maxHeight = '40px'; lgp.style.width = 'auto'; }
       var cart0 = hdr0.querySelector('#ajax-cart');
       if (cart0 && !hdr0.querySelector('.fk-lupa')) {
         cart0.parentNode.insertAdjacentHTML('beforebegin', '<button type="button" class="fk-lupa" aria-label="Buscar"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>');
@@ -4897,6 +4908,12 @@
       '.fk-pc:has(.fk-cj) .pr,.fk-pc:has(.fk-cj) .vd{display:none}' +
       // Etiqueta de descuento propia
       'body.fk-f [data-store="product-item-offer-label"]{display:none!important}' +
+      // Etiqueta de promo por cantidad de Tiendanube ("20% OFF / Comprando 2 o más") con la estética de la tienda; el texto sigue saliendo de Tiendanube
+      'body.fk-f [data-store="product-item-promotion-label"]{display:inline-flex!important;flex-direction:column;align-items:flex-start;gap:3px;position:relative;overflow:hidden;background:var(--fk-n)!important;border:0!important;border-radius:7px!important;padding:6px 9px 6px!important;box-shadow:0 6px 14px -6px rgba(0,0,0,.45);text-align:left!important;opacity:1!important}' +
+      'body.fk-f [data-store="product-item-promotion-label"] span{display:block;margin:0!important}' +
+      'body.fk-f [data-store="product-item-promotion-label"] span:first-of-type{font:900 13.5px/1 ' + TIT + '!important;font-stretch:112%;color:var(--fk-a)!important;letter-spacing:-.01em}' +
+      'body.fk-f [data-store="product-item-promotion-label"] span+span{font:800 8px/1.15 ' + TXT + '!important;letter-spacing:.14em;text-transform:uppercase;color:#fff!important}' +
+      'body.fk-f [data-store="product-item-promotion-label"]:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-18deg);animation:fkOf 3.2s 1.4s ease-in-out infinite}' +
       '.fk-off{position:absolute;left:8px;top:8px;z-index:6;display:inline-flex;align-items:baseline;gap:4px;background:var(--fk-n);border-radius:7px;padding:6px 8px 5px;box-shadow:0 6px 14px -6px rgba(0,0,0,.45);overflow:hidden;pointer-events:none}' +
       '.fk-off i{font:900 13.5px/1 ' + TIT + ';font-stretch:112%;font-style:normal;color:var(--fk-a);letter-spacing:-.01em}.fk-off em{font:800 8.5px/1 ' + TXT + ';font-style:normal;letter-spacing:.16em;color:#fff}' +
       '.fk-off:after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:fkOf 3.2s 1s ease-in-out infinite}@keyframes fkOf{0%,60%{left:-70%}100%{left:140%}}' +

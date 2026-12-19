@@ -25,7 +25,8 @@ const nextConfig = {
     // Motor: cache de 5 minutos, así una mejora llega rápido a todas las tiendas.
     // Las líneas de cada cliente (/c/<cliente>.js) las arma app/c/[archivo]/route.ts con su propio cache.
     const cache = [{ key: "Cache-Control", value: "public, max-age=300, must-revalidate" }];
-    return [{ source: "/nevux.js", headers: cache }];
+    // Motores propios de cada tienda y la firma: igual, así al pasar de página en la tienda no se vuelven a pedir.
+    return [{ source: "/nevux.js", headers: cache }, { source: "/clientes/:cliente/nevux.js", headers: cache }, { source: "/firma.js", headers: cache }];
   },
 };
 

@@ -73,8 +73,18 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
     return cab && fic;
   };
 
-  /* Timeout de seguridad: si Nevux no transforma en 2.5s, mostrar la tienda original */
-  var timeout = setTimeout(marcarListo, 2500);
+  /* Timeout de seguridad. Con internet lento el motor puede tardar más de 2,5 s en llegar: mientras se
+     está descargando se espera hasta 9 s (si no, se ve la tienda original y después salta el diseño).
+     Si el motor no carga (error), se muestra la tienda original enseguida. */
+  var motorListo = false;
+  var t0 = Date.now();
+  var timeout;
+  var vigilar = function () {
+    var pasado = Date.now() - t0;
+    if (pasado >= 9000 || (motorListo && pasado >= 2500)) { marcarListo(); return; }
+    timeout = setTimeout(vigilar, motorListo ? Math.max(2500 - pasado, 50) : 250);
+  };
+  timeout = setTimeout(vigilar, 250);
   
   /* Observer: detecta cuando Nevux agregue elementos al DOM */
   var observerIniciado = false;
@@ -90,7 +100,7 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
           var node = added[j];
           if (node.nodeType === 1 && (node.className || '').indexOf('nvx-') >= 0 && completo()) {
             clearTimeout(timeout);
-            setTimeout(marcarListo, 120);
+            requestAnimationFrame(function () { requestAnimationFrame(marcarListo); });
             obs.disconnect();
             return;
           }
@@ -111,8 +121,11 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
   window.NEVUX_CFG = CFG;
   
   var s = document.createElement('script');
-  s.src = 'https://nevux.ar/nevux.js';
+  s.src = ${JSON.stringify(cliente.motor || 'https://nevux.ar/nevux.js')};
   s.async = true;
+  /* Ya cargado, el motor tiene 1,2 s más para transformar la página */
+  s.onload = function () { motorListo = true; t0 = Math.min(t0, Date.now() - 1300); };
+  s.onerror = function () { clearTimeout(timeout); marcarListo(); };
   (document.head || document.documentElement).appendChild(s);
 })();
 `;
