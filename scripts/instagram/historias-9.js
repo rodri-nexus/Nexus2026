@@ -35,5 +35,16 @@ module.exports = {
       pie: "🎄 Contestás en segundos" },
     { ...N, archivo: "1223-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
       titulo: '¿Contestar mañana <span class="oro">o ya?</span>', img: "capturas/reel-responde.jpg", pie: "Mandáselo a alguien 📤" },
+    // Jue 24 · Nochebuena · carrusel: Gracias 2026 (trabajos reales del año)
+    { ...N, archivo: "1224-1", tipo: "portada", eyebrow: "Nochebuena 🎄",
+      titulo: '¿Cómo cerró el año <span class="oro">tu negocio</span>?',
+      sub: "Contestame con la encuesta 👇 A las 19:30, mi resumen del año." },
+    { ...N, archivo: "1224-2", tipo: "punto", num: "ÚLTIMO DÍA DE COMPRAS 🎁",
+      titulo: 'Hoy tu tienda <span class="oro">sigue vendiendo</span>',
+      lista: ["Avisá hasta qué hora despachás", "Ofrecé gift card o retiro en el local", "Contestá los mensajes rápido: hoy compran apurados"],
+      pie: "🎄 Último empujón del año" },
+    { ...N, archivo: "1224-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
+      titulo: 'Gracias por confiar <span class="oro">este 2026</span>',
+      texto: "Las tiendas y páginas que hicimos este año. ¡Feliz Navidad!", boton: "Miralo en el perfil", pie: "Comentá 2027 👇" },
   ],
 };
