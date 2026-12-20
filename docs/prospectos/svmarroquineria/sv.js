@@ -386,6 +386,40 @@
     pasar(); var tm; new MutationObserver(function () { clearTimeout(tm); tm = setTimeout(pasar, 120); }).observe(document.body, { childList: true, subtree: true });
   }
 
-  var go = function () { try { tarjetas(); css('sv-ox', 'html,body{overflow-x:clip!important;max-width:100%}'); if (esHome) inicio(); if (esProd) ficha(); pie(); carrito(); } catch (e) { console.error('SV', e); } };
+  /* ================= LOGO SV: se escribe por partes ================= */
+  // La S aparece en tres tramos (arriba, medio, abajo, siguiendo el trazo) y la V baja por el brazo izquierdo y sube por el derecho.
+  // Después pasa un brillo color cuero y, cada tanto, se vuelve a escribir. Usa la imagen original del logo: no cambia la letra.
+  function logo() {
+    var im = $('#logo img, .js-head-main .logo-img'); if (!im || $('.sv-lg')) return;
+    var src = im.currentSrc || im.src; if (!src) return; src = src.replace(/^\/\//, 'https://');
+    var r = im.getBoundingClientRect(), w = r.width || 0, h = r.height || 0;
+    var NS = 'http://www.w3.org/2000/svg', id = 'svl' + Math.random().toString(36).slice(2, 7);
+    var s = '<svg class="sv-lg" viewBox="0 0 323 200" role="img" aria-label="' + esc(im.alt || 'SV') + '"' + (w ? ' style="width:' + w + 'px;height:' + h + 'px"' : '') + ' xmlns="' + NS + '"><defs>' +
+      '<mask id="' + id + 's" maskUnits="userSpaceOnUse"><rect class="b1" x="0" y="0" width="142" height="72" fill="#fff"/><rect class="b2" x="0" y="66" width="142" height="70" fill="#fff"/><rect class="b3" x="0" y="130" width="142" height="70" fill="#fff"/></mask>' +
+      '<mask id="' + id + 'v" maskUnits="userSpaceOnUse"><path class="vt" d="M168 -10 L238 205 L310 -10" pathLength="1" fill="none" stroke="#fff" stroke-width="92" stroke-linecap="butt" stroke-linejoin="miter"/></mask>' +
+      '<mask id="' + id + 'l" maskUnits="userSpaceOnUse"><image href="' + esc(src) + '" width="323" height="200"/></mask>' +
+      '<linearGradient id="' + id + 'g" x1="0" x2="1"><stop offset="0" stop-color="' + CA + '" stop-opacity="0"/><stop offset=".5" stop-color="#f3d3a6"/><stop offset="1" stop-color="' + CA + '" stop-opacity="0"/></linearGradient></defs>' +
+      '<g class="lt"><image href="' + esc(src) + '" width="323" height="200" mask="url(#' + id + 's)"/><image href="' + esc(src) + '" width="323" height="200" mask="url(#' + id + 'v)"/></g>' +
+      '<g mask="url(#' + id + 'l)"><rect class="br" x="-120" y="0" width="110" height="200" fill="url(#' + id + 'g)"/></g>' +
+      '<line class="cs" x1="6" y1="197" x2="317" y2="197" stroke="' + CA + '" stroke-width="7" stroke-dasharray="16 11"/></svg>';
+    var t = document.createElement('div'); t.innerHTML = s; var sv = t.firstChild;
+    im.style.display = 'none'; im.parentNode.insertBefore(sv, im);
+    css('sv-lg-css',
+      '.sv-lg{display:inline-block;max-width:100%;height:auto;vertical-align:middle;overflow:visible}' +
+      '.sv-lg .b1,.sv-lg .b2,.sv-lg .b3{transform-box:fill-box;transform:scaleX(0)}.sv-lg .b1,.sv-lg .b3{transform-origin:100% 50%}.sv-lg .b2{transform-origin:0 50%}' +
+      '.sv-lg .vt{stroke-dasharray:1;stroke-dashoffset:1}.sv-lg .br{transform:translateX(0)}.sv-lg .cs{opacity:0}.sv-lg .lt{transition:opacity .5s}' +
+      '.sv-lg.on .b1{animation:svB .5s cubic-bezier(.6,.05,.3,1) .1s forwards}.sv-lg.on .b2{animation:svB .5s cubic-bezier(.6,.05,.3,1) .55s forwards}.sv-lg.on .b3{animation:svB .5s cubic-bezier(.6,.05,.3,1) 1s forwards}' +
+      '.sv-lg.on .vt{animation:svV 1.1s cubic-bezier(.55,.1,.35,1) 1.45s forwards}' +
+      '.sv-lg.on .br{animation:svR 1.1s ease-in-out 2.8s forwards}.sv-lg.on .cs{animation:svC 3s linear 2.6s forwards}' +
+      '.sv-lg.off .lt{opacity:0}' +
+      '@keyframes svB{to{transform:scaleX(1)}}@keyframes svV{to{stroke-dashoffset:0}}@keyframes svR{to{transform:translateX(560px)}}@keyframes svC{0%{opacity:0;stroke-dashoffset:60}15%{opacity:.9}100%{opacity:.9;stroke-dashoffset:0}}' +
+      '@media(prefers-reduced-motion:reduce){.sv-lg .b1,.sv-lg .b2,.sv-lg .b3{transform:none!important;animation:none!important}.sv-lg .vt{stroke-dashoffset:0!important;animation:none!important}}'
+    );
+    if (reduce) return;
+    var ciclo = function () { sv.classList.remove('off'); sv.classList.remove('on'); void sv.getBoundingClientRect(); sv.classList.add('on'); };
+    ciclo(); setInterval(function () { sv.classList.add('off'); setTimeout(ciclo, 600); }, 11000);
+  }
+
+  var go = function () { try { tarjetas(); logo(); css('sv-ox', 'html,body{overflow-x:clip!important;max-width:100%}'); if (esHome) inicio(); if (esProd) ficha(); pie(); carrito(); } catch (e) { console.error('SV', e); } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();
