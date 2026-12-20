@@ -159,6 +159,24 @@ GUIONES = {
       dict(id="mensaje", voz="No esperes a enero. Arrancá hoy: lo que hagas hoy, en enero ya se nota."),
       dict(id="cierre", voz="¿Querés arrancar con tu tienda? Comentá tienda, y te digo por dónde."),
     ]),
+  # Lunes 21/12: tercera parte del formato de los dos que cavan (el de más alcance: 1.383 y 1.241 reproducciones).
+  "precio": dict(
+    html="cava3.html", piezas=0,
+    portada=["Bajar el precio", "vs. mejorar tu tienda"],
+    cierre=dict(palabra="TIENDA", resto="y te digo qué le falta"),
+    claves=[],
+    escenas=[
+      dict(id="intro", voz="Dos emprendedores venden el mismo producto. Ninguno vende."),
+      dict(id="baja", voz="El primero baja el precio: diez por ciento, envío gratis, veinte, dos por uno."),
+      dict(id="mejora", voz="El segundo deja el precio y mejora la tienda: mejores fotos, cuotas claras, una ficha que explica."),
+      dict(id="ganando", voz="Al principio, el de los descuentos va ganando. Entra gente."),
+      dict(id="margen", voz="Pero cada venta le deja menos. Treinta, cuarenta por ciento… y ya no le queda margen."),
+      dict(id="sigue", voz="El segundo sigue: responde rápido, muestra el envío, contesta las dudas antes de que pregunten."),
+      dict(id="llega", voz="Día noventa: vende. Al mismo precio de siempre… y otra… y otra."),
+      dict(id="plata", voz="¿Y el de los descuentos? Vende, pero trabaja gratis."),
+      dict(id="mensaje", voz="Bajar el precio no arregla una tienda que no convence. Primero mejorá la tienda."),
+      dict(id="cierre", voz="¿Querés saber qué le falta a la tuya? Comentá tienda, y te digo."),
+    ]),
   # Miércoles 16/12: el iceberg del emprendedor (emocional y para compartir, como el de más alcance).
   "iceberg": dict(
     html="iceberg.html", piezas=0,
