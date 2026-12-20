@@ -14,5 +14,16 @@ module.exports = {
       pie: "🎄 Si alguna es no, empezá por ahí" },
     { ...N, archivo: "1221-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
       titulo: '¿Bajar el precio <span class="oro">o mejorar?</span>', img: "capturas/reel-precio.jpg", pie: "Mandáselo a alguien 📤" },
+    // Mar 22 · carrusel: 5 cosas para dejar lista tu tienda para Reyes
+    { ...N, archivo: "1222-1", tipo: "portada", eyebrow: "Pregunta rápida 👑",
+      titulo: '¿Tu tienda vende <span class="oro">para Reyes</span>?',
+      sub: "Contestame con la encuesta 👇 A las 19:30, las 5 cosas para dejarla lista." },
+    { ...N, archivo: "1222-2", tipo: "punto", num: "ADELANTO 👑",
+      titulo: 'Lo primero que pregunta <span class="oro">quien regala</span>',
+      texto: "“¿Llega para el 6?”<br><br><b>Si tu tienda lo dice arriba de todo, no hace falta que lo pregunten.</b>",
+      pie: "👑 Hoy 19:30, las otras 4" },
+    { ...N, archivo: "1222-3", tipo: "cta", eyebrow: "Nuevo post 👑",
+      titulo: '5 cosas para dejar lista tu tienda <span class="oro">para Reyes</span>',
+      texto: "Guardalo para hacerlo esta semana.", boton: "Miralo en el perfil", pie: "Comentá TIENDA 👇" },
   ],
 };
