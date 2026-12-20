@@ -1,0 +1,150 @@
+{
+ "whatsapp": "5493564307888",
+ "sv": {
+  "instagram": "https://www.instagram.com/svmarroquineria/",
+  "direccion": "Rafael Obligado 1146, Río Cuarto",
+  "cinta": [
+   "100% cuero vacuno",
+   "Diseño propio",
+   "Hecho en el taller",
+   "Showroom con visita coordinada",
+   "Pedidos personalizados"
+  ],
+  "portada": [
+   "/productos/cartera-malena-7ttuv/",
+   "/productos/cartera-sol-11prr/",
+   "/productos/cartera-juana/",
+   "/productos/cartera-petit/"
+  ],
+  "carteras": [
+   "/productos/cartera-malena-7ttuv/",
+   "/productos/cartera-sol-11prr/",
+   "/productos/cartera-juana/",
+   "/productos/cartera-petit/",
+   "/productos/cartera-roma/",
+   "/productos/cartera-kika/",
+   "/productos/cartera-daily-gjegr/",
+   "/productos/renata-2nfv7/",
+   "/productos/juana-1sfhs/",
+   "/productos/alana-con-pelo-142g0/",
+   "/productos/veta-02-118ox/",
+   "/productos/cartera-de-mano/"
+  ],
+  "categorias": [
+   [
+    "Carteras",
+    "/carteras/",
+    "/productos/cartera-juana/",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/20260317_172641-46f13bfae5793feda517749586308778-640-0.webp"
+   ],
+   [
+    "Billeteras",
+    "/billeteras/",
+    "/productos/tarjeteros/",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/2026-04-10_21-47-31-a9e2f6c9830ba0c8cf17758720199008-640-0.webp"
+   ],
+   [
+    "Cintos",
+    "/cintos-dgl9b/",
+    "/productos/cintos-con-chapones-8l717/",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/20260704_135147-8d141b2197ebbef38a17931451668523-640-0.webp"
+   ],
+   [
+    "Accesorios",
+    "/accesorios/",
+    "/productos/brazaletes/",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/2026-04-10_21-45-19-e3892b9dfade7b7c2917758718091103-640-0.webp"
+   ],
+   [
+    "Bitácoras",
+    "/bitacoras/",
+    "/productos/bitacoras-11o3y/",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/20260720_202742-2e18888147a8da543f17931439543732-640-0.webp"
+   ],
+   [
+    "Set de mates",
+    "/set-de-mates/",
+    "/productos/yerbera/",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/screenshot_20251130_222349_photoroom-c1a0795ad4f019031117931441807243-640-0.webp"
+   ]
+  ],
+  "reels": [
+   [
+    "taller",
+    "En el taller"
+   ],
+   [
+    "rosita",
+    "Llegó Rosita"
+   ],
+   [
+    "showroom",
+    "El showroom"
+   ],
+   [
+    "regalos",
+    "Ideas para regalar"
+   ],
+   [
+    "cuero",
+    "100% cuero vacuno"
+   ]
+  ],
+  "destacadas": [
+   {
+    "titulo": "Taller",
+    "foto": "taller.jpg",
+    "video": "taller.mp4",
+    "texto": "Además de crear para SV, actualmente estoy realizando producciones para otras dos marcas. ✂️\nSi tenés una marca y necesitás producción, podemos trabajar juntas.",
+    "boton": "Escribime",
+    "url": "https://wa.me/5493564307888?text=%C2%A1Hola%20SV!%20Tengo%20una%20marca%20y%20necesito%20producci%C3%B3n"
+   },
+   {
+    "titulo": "Showroom",
+    "foto": "showroom.jpg",
+    "video": "showroom.mp4",
+    "texto": "¡SV los espera en casa! ❤️\nLos invito a pasar por el showroom, conocer los productos y elegir sus regalos.",
+    "boton": "Coordinar visita",
+    "url": "https://wa.me/5493564307888?text=%C2%A1Hola%20SV!%20Quiero%20coordinar%20una%20visita%20al%20showroom"
+   },
+   {
+    "titulo": "Regalos",
+    "foto": "regalos.jpg",
+    "video": "regalos.mp4",
+    "texto": "¿Buscás un regalo o algo lindo para vos? 🎁\nEn SV encontrás lonitas, bolsitos de matelassé, neceseres y mucho más.",
+    "boton": "Ver la tienda",
+    "url": "/productos/"
+   },
+   {
+    "titulo": "Cartera Petit",
+    "foto": "petit.webp",
+    "texto": "La Cartera Petit, una de las carteras con nombre propio de SV.",
+    "boton": "Ver la Petit",
+    "url": "/productos/cartera-petit/"
+   },
+   {
+    "titulo": "Novedades",
+    "foto": "rosita.jpg",
+    "video": "rosita.mp4",
+    "texto": "¡Llegó Rosita! 🖤 La nueva integrante del taller, lista para acompañarme en nuevas ideas y diseños.",
+    "boton": "Ver lo nuevo",
+    "url": "/productos/"
+   },
+   {
+    "titulo": "100% cuero",
+    "foto": "cuero.jpg",
+    "video": "cuero.mp4",
+    "texto": "¿Barato porque es eco cuero?\nNo, querida… ¡es 100% cuero vacuno! 😂\nEn SV sabemos lo que hacemos y lo que ofrecemos.",
+    "boton": "Ver carteras",
+    "url": "/carteras/"
+   },
+   {
+    "titulo": "Ideas",
+    "foto": "reg1.jpg",
+    "texto": "¿Todavía no sabés qué regalar? 🎁\nTe dejamos algunas ideas para sorprender con algo único. ❤️",
+    "boton": "Ver carteras",
+    "url": "/carteras/"
+   }
+  ]
+ }
+}
