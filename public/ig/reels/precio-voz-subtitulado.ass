@@ -1,0 +1,64 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Montserrat Black,84,&H00FFFFFF,&H00FFFFFF,&H00180D07,&H64000000,0,0,0,0,100,100,0,0,1,9,3,2,60,60,250,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.36,0:00:02.55,Sub,,0,0,0,,DOS EMPRENDEDORES VENDEN
+Dialogue: 0,0:00:02.55,0:00:04.17,Sub,,0,0,0,,EL MISMO PRODUCTO
+Dialogue: 0,0:00:04.62,0:00:06.22,Sub,,0,0,0,,NINGUNO VENDE
+Dialogue: 0,0:00:06.34,0:00:06.87,Sub,,0,0,0,,EL PRIMERO BAJA
+Dialogue: 0,0:00:06.87,0:00:07.48,Sub,,0,0,0,,EL PRECIO
+Dialogue: 0,0:00:07.48,0:00:08.36,Sub,,0,0,0,,DIEZ POR CIENTO
+Dialogue: 0,0:00:08.36,0:00:09.27,Sub,,0,0,0,,ENVÍO GRATIS
+Dialogue: 0,0:00:09.27,0:00:10.30,Sub,,0,0,0,,VEINTE
+Dialogue: 0,0:00:10.32,0:00:11.86,Sub,,0,0,0,,DOS POR UNO
+Dialogue: 0,0:00:11.86,0:00:12.47,Sub,,0,0,0,,EL SEGUNDO DEJA
+Dialogue: 0,0:00:12.47,0:00:12.82,Sub,,0,0,0,,EL PRECIO Y
+Dialogue: 0,0:00:12.82,0:00:13.46,Sub,,0,0,0,,MEJORA LA TIENDA
+Dialogue: 0,0:00:13.46,0:00:14.57,Sub,,0,0,0,,MEJORES FOTOS
+Dialogue: 0,0:00:14.57,0:00:15.56,Sub,,0,0,0,,CUOTAS CLARAS
+Dialogue: 0,0:00:15.56,0:00:16.16,Sub,,0,0,0,,UNA FICHA QUE
+Dialogue: 0,0:00:16.16,0:00:17.59,Sub,,0,0,0,,EXPLICA
+Dialogue: 0,0:00:17.68,0:00:18.61,Sub,,0,0,0,,AL PRINCIPIO
+Dialogue: 0,0:00:18.61,0:00:18.96,Sub,,0,0,0,,EL DE LOS
+Dialogue: 0,0:00:18.96,0:00:20.66,Sub,,0,0,0,,DESCUENTOS VA GANANDO
+Dialogue: 0,0:00:20.66,0:00:21.53,Sub,,0,0,0,,ENTRA GENTE
+Dialogue: 0,0:00:21.53,0:00:22.56,Sub,,0,0,0,,PERO CADA VENTA
+Dialogue: 0,0:00:22.56,0:00:23.87,Sub,,0,0,0,,LE DEJA MENOS
+Dialogue: 0,0:00:23.87,0:00:24.54,Sub,,0,0,0,,TREINTA
+Dialogue: 0,0:00:24.54,0:00:25.62,Sub,,0,0,0,,CUARENTA POR CIENTO
+Dialogue: 0,0:00:25.62,0:00:25.97,Sub,,0,0,0,,Y YA NO
+Dialogue: 0,0:00:25.97,0:00:26.32,Sub,,0,0,0,,LE QUEDA MARGEN
+Dialogue: 0,0:00:26.32,0:00:27.83,Sub,,0,0,0,,EL SEGUNDO SIGUE
+Dialogue: 0,0:00:28.18,0:00:29.20,Sub,,0,0,0,,RESPONDE RÁPIDO
+Dialogue: 0,0:00:29.20,0:00:30.73,Sub,,0,0,0,,MUESTRA EL ENVÍO
+Dialogue: 0,0:00:30.73,0:00:31.82,Sub,,0,0,0,,CONTESTA LAS DUDAS
+Dialogue: 0,0:00:31.82,0:00:32.29,Sub,,0,0,0,,ANTES DE QUE
+Dialogue: 0,0:00:32.29,0:00:33.20,Sub,,0,0,0,,PREGUNTEN
+Dialogue: 0,0:00:33.20,0:00:34.67,Sub,,0,0,0,,DÍA NOVENTA
+Dialogue: 0,0:00:34.83,0:00:35.89,Sub,,0,0,0,,VENDE
+Dialogue: 0,0:00:35.89,0:00:36.24,Sub,,0,0,0,,AL MISMO PRECIO
+Dialogue: 0,0:00:36.24,0:00:36.79,Sub,,0,0,0,,DE SIEMPRE
+Dialogue: 0,0:00:36.79,0:00:37.62,Sub,,0,0,0,,Y OTRA
+Dialogue: 0,0:00:37.62,0:00:38.30,Sub,,0,0,0,,Y OTRA
+Dialogue: 0,0:00:38.30,0:00:38.73,Sub,,0,0,0,,¿Y EL DE
+Dialogue: 0,0:00:38.73,0:00:40.29,Sub,,0,0,0,,LOS DESCUENTOS?
+Dialogue: 0,0:00:40.29,0:00:41.29,Sub,,0,0,0,,VENDE
+Dialogue: 0,0:00:41.29,0:00:43.11,Sub,,0,0,0,,PERO TRABAJA GRATIS
+Dialogue: 0,0:00:43.11,0:00:44.53,Sub,,0,0,0,,BAJAR EL PRECIO
+Dialogue: 0,0:00:44.53,0:00:45.72,Sub,,0,0,0,,NO ARREGLA UNA
+Dialogue: 0,0:00:45.72,0:00:46.67,Sub,,0,0,0,,TIENDA QUE NO
+Dialogue: 0,0:00:46.67,0:00:48.98,Sub,,0,0,0,,CONVENCE
+Dialogue: 0,0:00:49.15,0:00:49.88,Sub,,0,0,0,,PRIMERO MEJORÁ LA
+Dialogue: 0,0:00:49.88,0:00:50.83,Sub,,0,0,0,,TIENDA
+Dialogue: 0,0:00:50.83,0:00:51.18,Sub,,0,0,0,,¿QUERÉS SABER QUÉ
+Dialogue: 0,0:00:51.18,0:00:51.53,Sub,,0,0,0,,LE FALTA A
+Dialogue: 0,0:00:51.53,0:00:51.88,Sub,,0,0,0,,LA TUYA?
+Dialogue: 0,0:00:51.88,0:00:52.23,Sub,,0,0,0,,COMENTÁ TIENDA
+Dialogue: 0,0:00:52.23,0:00:52.86,Sub,,0,0,0,,Y TE DIGO
