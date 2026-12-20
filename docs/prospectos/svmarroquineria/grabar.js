@@ -28,7 +28,13 @@ const cfg = fs.readFileSync(D + 'config.json', 'utf8'); const js = fs.readFileSy
   // Carrito
   const abierto = await p.evaluate(() => { const m = document.querySelector('#modal-cart'); return m && getComputedStyle(m).display !== 'none' && m.classList.contains('modal-show'); });
   if (!abierto) { await p.click('.js-cart-tab').catch(() => {}); await W(2500); }
-  await p.mouse.move(200, 500); for (let k = 0; k < 6; k++) { await p.mouse.wheel(0, 260); await W(1200); }
+  await W(1500);
+  await p.evaluate(() => { const x = document.querySelector('.sv-cb .sx'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); await W(2200);
+  await p.evaluate(() => { const r = document.querySelector('.sv-cb .rl'); if (r) r.scrollTo({ left: 280, behavior: 'smooth' }); }); await W(1600);
+  await p.evaluate(() => { const r = document.querySelector('.sv-cb .rl'); if (r) r.scrollTo({ left: 0, behavior: 'smooth' }); }); await W(1200);
+  await p.click('.sv-cb .xi button').catch(() => {}); await W(4500);
+  await p.evaluate(() => { const x = document.querySelector('#modal-cart .js-ajax-cart-list'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); await W(3000);
+  await p.evaluate(() => { const x = document.querySelector('.sv-cb .r.pg'); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'center' }); }); await W(2500);
   await W(2500); marcas.push((Date.now() - t0) / 1000);
   fs.writeFileSync(V + 'marcas.json', JSON.stringify(marcas)); await ctx.close(); await b.close();
 })();

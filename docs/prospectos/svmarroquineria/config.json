@@ -145,6 +145,79 @@
     "boton": "Ver carteras",
     "url": "/carteras/"
    }
+  ],
+  "portadaFotos": [
+   "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/1000479543-d71c80799f6e2a15cc17934492833711-640-0.webp",
+   "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/91fa3c59-183e-412d-9f62-c659bdb47ac3-1_all_11598-fb0a6dee745a28f9dc17934491477399-640-0.webp",
+   "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/20260317_172641-46f13bfae5793feda517749586308778-640-0.webp",
+   "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/1000319821-eda9f142909734f43517976959259306-640-0.webp"
+  ],
+  "extras": [
+   [
+    "337314683",
+    "/productos/llaveros1/",
+    "Llaveros",
+    "$5.000",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/2026-04-10_21-53-02-f4717ea4b46871d25417758724254419-640-0.webp"
+   ],
+   [
+    "337313675",
+    "/productos/tarjeteros/",
+    "Tarjeteros",
+    "$5.000",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/2026-04-10_21-47-31-a9e2f6c9830ba0c8cf17758720199008-640-0.webp"
+   ],
+   [
+    "337313469",
+    "/productos/brazaletes/",
+    "Brazaletes",
+    "$5.000",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/2026-04-10_21-45-19-e3892b9dfade7b7c2917758718091103-640-0.webp"
+   ],
+   [
+    "337315588",
+    "/productos/porta-llaves/",
+    "Porta llaves",
+    "$3.000",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/2026-04-10_21-49-05-7c6176383532cf991017758740118394-640-0.webp"
+   ],
+   [
+    "367704862",
+    "/productos/porta-lentes-172z6/",
+    "Porta lentes",
+    "$8.000",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/1000438223-17714dcc423d13382b17895247072945-640-0.webp"
+   ],
+   [
+    "337301304",
+    "/productos/yerbera/",
+    "Yerbera",
+    "$18.000",
+    "https://dcdn-us.mitiendanube.com/stores/007/330/698/products/screenshot_20251130_222349_photoroom-c1a0795ad4f019031117931441807243-640-0.webp"
+   ]
+  ],
+  "pagos": [
+   "Mercado Pago",
+   "Pago Nube",
+   "GOcuotas"
+  ],
+  "portadaTxt": [
+   [
+    "Malena",
+    "$100.000"
+   ],
+   [
+    "Sol",
+    "$65.000"
+   ],
+   [
+    "Amelia",
+    "$89.000"
+   ],
+   [
+    "Petit",
+    "$65.000"
+   ]
   ]
  }
 }
