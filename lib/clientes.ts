@@ -2851,170 +2851,201 @@ export const CLIENTES: Record<string, Cliente> = {
   },
   "valmont": {
     nombre: "Valmont Relojes (Wess)",
+    // 20/12: vuelve su diseño estilo Wess (reloj gigante con segundero, relojes dibujados, vitrina colgante). Había quedado otro estilo
     activo: true,
     // Miguel: Mercado Pago cubre hasta el 12/12. Desde ahí paga por transferencia al alias nevux.ar. Pagó el 14/12/2026 → hasta 14/01
     cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-14", gracia: 3 },
     dominios: ["valmontrelojes.mitiendanube.com", "valmontrelojes.com.ar"],
     plan: "premium",
     config: {
-      "color": "#d4af37",
-      "marca": {
-        "oscuro": "#0a0a0a"
-      },
-      "anuncios": [
-        "🚚 Envíos gratis a todo el país",
-        "💬 Asesoramiento personalizado"
-      ],
-      "mediosDePago": [
-        "Visa",
-        "Mastercard",
-        "American Express",
-        "Mercado Pago"
-      ],
-      "estiloFicha": "destino",
-      "envio": {
-        "corte": 14,
-        "dias": [1, 2, 3, 4, 5],
-        "min": 2,
-        "max": 5,
-        "zona": ""
-      },
-      "envioGratisDesde": 0,
-      "whatsapp": "5491141234567",
-      "tarjetas": {
-        "quedan": 3,
-        "estilo": "destacado"
-      },
-      "ocultar": [
-        "[data-store=\"home-products-featured\"]",
-        "[data-store=\"home-banner-news\"]",
-        "[data-store=\"home-product-main\"]",
-        "[data-store=\"home-banner-categories\"]",
-        "[data-store=\"home-products-sale\"]",
-        "[data-store=\"home-banner-promotional\"]",
-        "[data-store=\"home-products-new\"]",
-        "[data-store=\"banner-services\"]"
-      ],
-      "ventas": {
-        "estilo": "destino",
-        "marca": "Valmont"
-      },
-      "carrito": true,
-      "home": {
-        "destino": {
-          "acento": "#d4af37",
-          "cinta": [
-            "Envíos *gratis* a todo el país",
-            "Asesoramiento *personalizado*"
-          ],
-          "portada": {
-            "fotos": [
-              "https://nevux.ar/clientes/valmont/video-gshock-gst-b400.jpg"
-            ],
-            "etiqueta": "Valmont · Relojería",
-            "titulo": "Elegancia atemporal.",
-            "texto": "Descubrí nuestra colección de relojes premium.",
-            "boton": "Ver colección",
-            "url": "/productos/",
-            "boton2": "Relojes deportivos",
-            "url2": "/deportivos/",
-            "productosUrl": "/productos/"
-          },
-          "beneficios": [
-            {
-              "icono": "envio",
-              "titulo": "Envíos gratis",
-              "texto": "A todo el país"
-            },
-            {
-              "icono": "chat",
-              "titulo": "Asesoramiento",
-              "texto": "Expertos en relojería"
-            }
-          ],
-          "tira": {
-            "items": [
-              {
-                "nombre": "Digitales",
-                "url": "/digitales/",
-                "foto": "https://nevux.ar/clientes/valmont/cat-digitales.svg"
-              },
-              {
-                "nombre": "Deportivos",
-                "url": "/deportivos/",
-                "foto": "https://nevux.ar/clientes/valmont/cat-deportivos.svg"
-              },
-              {
-                "nombre": "Analógicos",
-                "url": "/analogicos/",
-                "foto": "https://nevux.ar/clientes/valmont/cat-analogicos.svg"
-              },
-              {
-                "nombre": "Smartwatches",
-                "url": "/smartwatches/",
-                "foto": "https://nevux.ar/clientes/valmont/cat-smartwatches.svg"
-              }
-            ]
-          },
-          "destacados": [
-            {
-              "etiqueta": "Lo más vendido",
-              "titulo": "Relojes *destacados*",
-              "url": "/productos/",
-              "carrusel": true,
-              "cantidad": 6
-            }
-          ],
-          "faqTitulo": "Preguntas frecuentes",
-          "faq": [
-            {
-              "p": "¿Cuánto tarda el envío?",
-              "r": "Los envíos son gratis a todo el país y demoran entre 2 y 5 días hábiles."
-            },
-            {
-              "p": "¿Puedo cambiar el reloj?",
-              "r": "Sí, tenés 30 días para cambios y devoluciones."
-            }
-          ],
-          "banner": {
-            "etiqueta": "[ Valmont ]",
-            "titulo": "Encontrá tu estilo.",
-            "foto": "https://nevux.ar/clientes/valmont/video-gshock-gst-b400.jpg",
-            "boton": "Ver relojes",
-            "url": "/productos/"
-          }
-        },
-        "rotador": {
-          "etiqueta": "Colecciones",
-          "items": [
-            {
-              "nombre": "Casio",
-              "url": "/search/?q=casio",
-              "foto": "https://nevux.ar/clientes/valmont/cat-digitales.svg"
-            },
-            {
-              "nombre": "G-Shock",
-              "url": "/search/?q=g-shock",
-              "foto": "https://nevux.ar/clientes/valmont/cat-deportivos.svg"
-            },
-            {
-              "nombre": "Mistral",
-              "url": "/search/?q=mistral",
-              "foto": "https://nevux.ar/clientes/valmont/cat-analogicos.svg"
-            },
-            {
-              "nombre": "Tressa",
-              "url": "/search/?q=tressa",
-              "foto": "https://nevux.ar/clientes/valmont/cat-smartwatches.svg"
-            }
-          ]
+      color: '#c9a961',
+      marca: { oscuro: '#0c0b0a' },
+      premium: { titulos: 'Oswald', texto: 'Inter', animar: true, tema: 'wess' },
+      // Ficha estilo Wess pasada a relojes (ver docs/valmont.md). Envíos: valores provisorios hasta confirmar con el cliente.
+      // WhatsApp del cliente (+54 2954 688637), con el 9 que pide WhatsApp para celulares de Argentina
+      whatsapp: '5492954688637',
+      // Secciones de Morelia que no van (el newsletter gris de la home; el del pie queda como franja dorada)
+      ocultar: ['[data-store="home-newsletter"]'],
+      // Cabecera negra con la V en 3D girando (como el logo animado de Wess) en lugar del nombre de texto
+      cabecera: { inicial: 'V', nombre: 'VALMONT' },
+      pie: { logo: 'https://nevux.ar/clientes/valmont/logo-dorado.png', titulo: 'Valmont & Co.', texto: 'Relojería premium', instagram: 'https://www.instagram.com/valmont.relojes/', newsletter: 'Registrate y recibí nuestras novedades.' },
+      // Videos por producto (en "Miralo de cerca" de la ficha). Solo el G-Shock (23/11: fuera los videos de réplicas)
+      porProducto: {
+        '/productos/valmontco-com/': {
+          fichaVideos: [{ mp4: 'https://nevux.ar/clientes/valmont/video-gshock-gst-b400.mp4', poster: 'https://nevux.ar/clientes/valmont/video-gshock-gst-b400.jpg' }]
         }
       },
-      "premium": {
-        "tema": "destino"
+      estiloFicha: 'wess',
+      envio: { corte: 14, dias: [1, 2, 3, 4, 5], min: 3, max: 6, zona: 'a todo el país' },
+      ficha: {
+        pill: 'Premium',
+        regaloLinea: 'Llega en su caja, con papeles y accesorios. Listo para regalar.',
+        calidad: 'Calidad Valmont',
+        whatsappTexto: '¿Dudas con el tamaño?',
+        confianza: [
+          { icono: 'envio', titulo: 'Envío a todo el país', texto: 'Con seguimiento desde que sale' },
+          { icono: 'caja', titulo: 'Caja, papeles y accesorios', texto: 'Cada reloj llega completo' },
+          { icono: 'garantia', titulo: 'Compra protegida', texto: 'Te acompañamos antes y después de comprar' }
+        ],
+        detallesEtiqueta: 'Valmont & Co.',
+        detallesTitulo: 'Miralo de cerca',
+        detalles: [
+          { etiqueta: 'Detalle', titulo: 'Tal cual llega', texto: 'Fotos reales del reloj' },
+          { etiqueta: 'Terminación', titulo: 'Cada detalle', texto: 'Caja, esfera y malla' },
+          { etiqueta: 'Presencia', titulo: 'Se nota', texto: 'De día y de noche' },
+          { etiqueta: 'Presentación', titulo: 'Completo', texto: 'Con su caja y sus papeles' }
+        ],
+        historia: {
+          etiqueta: 'Valmont & Co. · Relojería',
+          titulo: 'El reloj que',
+          destacado: 'va con todo',
+          texto: 'Una pieza para usar todos los días y que se note en cada detalle. Te la mandamos lista para estrenar.',
+          puntos: ['Llega con su caja, papeles y accesorios', 'Te ayudamos a elegir el tamaño ideal', 'Envío con seguimiento a todo el país', 'Listo para regalar, sin envolver nada'],
+          boton: 'Lo quiero'
+        },
+        cerca: {
+          etiqueta: 'De cerca',
+          titulo: 'Hecho para usarlo todos los días',
+          items: [
+            { titulo: 'Esfera', texto: 'Índices y agujas nítidos.' },
+            { titulo: 'Caja', texto: 'Terminación pareja en cada borde.' },
+            { titulo: 'Malla', texto: 'Ajuste firme y cómodo.' },
+            { titulo: 'Presentación', texto: 'Con su caja y sus papeles.' }
+          ]
+        },
+        regalo: { etiqueta: 'Para regalar', titulo: 'Viene listo para regalar', card: 'Caja y papeles', texto: 'Llega en su caja con papeles y accesorios. Si es para vos, lo estrenás; si es para alguien más, no tenés que envolver nada.' },
+        calce: { etiqueta: 'Calce', titulo: 'Elegí tu tamaño sin dudar', url: '/#medidor', boton: 'Medí tu muñeca' },
+        tranquilo: {
+          etiqueta: 'Comprá tranquilo',
+          titulo: 'Valmont & Co.',
+          items: [
+            { titulo: 'Caja y papeles', texto: 'Cada reloj llega completo.' },
+            { titulo: 'Envío protegido', texto: 'Con seguimiento a todo el país.' },
+            { titulo: 'Atención personal', texto: 'Te asesoramos por WhatsApp.' },
+            { titulo: 'Listo para regalar', texto: 'No tenés que envolver nada.' },
+            { titulo: 'Te ayudamos a elegir', texto: 'Tamaño, estilo y uso.' },
+            { titulo: 'Pago seguro', texto: 'Con los medios de pago de la tienda.' }
+          ]
+        },
+        faqTitulo: 'Lo que nos preguntan',
+        cta: { etiqueta: 'Valmont & Co.', titulo: 'Elegí el tuyo', boton: 'Comprar ahora' },
+        similaresTitulo: 'Productos similares',
+        similaresPill: 'Premium'
       },
-      "cabecera": {
-        "logo": "https://nevux.ar/clientes/valmont/logo-dorado.png"
+      precios: true,
+      tarjetas: { estilo: 'wess' },
+      packs: [],
+      ventas: false,
+      anuncios: ['⌚ Relojería premium · Caja y papeles', '🚚 Envíos a todo el país', '🎁 Listos para regalar'],
+      cinta: ['Premium', 'Caja y papeles', 'Envíos a todo el país', 'Listos para regalar'],
+      incluye: {
+        titulo: 'Qué incluye tu reloj',
+        items: [
+          { icono: '⌚', titulo: 'Reloj premium', texto: 'Nuevo, en su caja.' },
+          { icono: '📦', titulo: 'Caja y papeles', texto: 'Cada reloj llega completo.' },
+          { icono: '💬', titulo: 'Atención personal', texto: 'Te asesoramos por WhatsApp.' },
+          { icono: '🚚', titulo: 'Envío protegido', texto: 'Con seguimiento.' }
+        ]
+      },
+      regalo: { titulo: '¿Es para regalar?', texto: 'Avisanos por WhatsApp y lo preparamos para regalo.' },
+      problemaSolucion: {
+        etiqueta: 'El problema que todos conocen',
+        titulo: 'Antes vs. con Valmont',
+        antesTitulo: 'Comprando en cualquier lado',
+        antes: ['No sabés qué te llega', 'Nadie te asesora', 'Si tenés una duda, nadie responde', 'Te llega sin caja ni papeles'],
+        despuesTitulo: 'Con Valmont',
+        despues: ['Relojes premium seleccionados', 'Te ayudamos a elegir', 'Atención personalizada', 'Llega en su caja con papeles']
+      },
+      comparativa: {
+        titulo: 'Valmont vs. comprar en cualquier lado',
+        marca: 'Valmont',
+        otro: 'Otros',
+        filas: ['Relojes premium seleccionados', 'Caja y papeles', 'Atención personalizada', 'Te ayudamos con el tamaño', 'Envío con seguimiento']
+      },
+      faq: [
+        { p: '¿Cómo llega el reloj?', r: 'En su caja, con papeles y accesorios. Listo para usar o para regalar.' },
+        { p: '¿Cuánto tarda el envío?', r: 'Enviamos a todo el país. Te pasamos el seguimiento apenas sale.' },
+        { p: '¿Viene en su caja?', r: 'Sí, cada reloj llega en su caja con sus papeles.' },
+        { p: '¿Cómo elijo el tamaño?', r: 'En cada reloj te dejamos el diámetro de la caja y un medidor para ver cómo te queda en la muñeca.' }
+      ],
+      home: {
+        portada: {
+          marca: 'Valmont & Co.',
+          franja: 'Hora oficial',
+          logo: 'https://nevux.ar/clientes/valmont/logo-dorado.png',
+          etiqueta: 'Relojería premium',
+          titulo: 'Valmont',
+          titulo2: 'Relojería',
+          texto: 'Relojes seleccionados, en su caja y listos para regalar. Envíos a todo el país.',
+          boton: 'Tocá acá y mirá los relojes',
+          url: '/productos/',
+          reemplazarBanner: true
+        },
+        beneficios: [
+          { icono: 'original', titulo: 'Relojes premium', texto: 'Piezas seleccionadas, con caja y papeles.' },
+          { icono: 'chat', titulo: 'Asesoramiento personalizado', texto: 'Te ayudamos a elegir el reloj y el tamaño.' },
+          { icono: 'envio', titulo: 'Envío a todo el país', texto: 'Con seguimiento desde que sale hasta tu casa.' }
+        ],
+        vitrinas: [
+          { estilo: 'wess', logo: 'https://nevux.ar/clientes/valmont/logo-dorado.png', etiqueta: 'Selección Valmont', titulo: 'Más vendidos', pill: 'Premium', url: '/productos/', boton: 'Ver todos los relojes' }
+        ],
+        // Parte 3: grilla de productos ("Promociones limitadas" en Wess) y categorías con relojes que giran.
+        // Categorías por marca: buscan en la tienda hasta que haya categorías propias. Los dibujos son relojes genéricos, sin logos.
+        grilla: {
+          titulo: 'Relojes destacados',
+          url: '/productos/',
+          cantidad: 6,
+          pill: 'Premium',
+          quedan: 3,
+          boton: 'Ver todos los relojes',
+          categorias: [
+            { nombre: 'Casio', url: '/search/?q=casio', foto: 'https://nevux.ar/clientes/valmont/cat-digitales.svg' },
+            { nombre: 'G-Shock', url: '/search/?q=g-shock', foto: 'https://nevux.ar/clientes/valmont/cat-deportivos.svg' },
+            { nombre: 'Mistral', url: '/search/?q=mistral', foto: 'https://nevux.ar/clientes/valmont/cat-analogicos.svg' },
+            { nombre: 'Tressa', url: '/search/?q=tressa', foto: 'https://nevux.ar/clientes/valmont/cat-smartwatches.svg' }
+          ]
+        },
+        // Parte 4: foto con puntos estilo Wess ("Buscá el jean que no pase desapercibido"), con el Speedmaster recortado de la foto que pasó Rodrigo.
+        puntos: {
+          estilo: 'wess',
+          titulo: 'Buscá el reloj que no pase desapercibido.',
+          url: '/productos/omega-speedmaster-professional-anniversary-series-silver-snoopy-award-1qvrw/',
+          boton: 'Ver el Speedmaster',
+          foto: 'https://nevux.ar/clientes/valmont/detalle-reloj.webp',
+          items: [
+            { titulo: 'Esfera con detalle', texto: 'Subesferas y agujas bien terminadas.', x: 60.9, y: 51.6 },
+            { titulo: 'Corona y pulsadores', texto: 'Firmes, con giro y clic precisos.', x: 68, y: 19.5 },
+            { titulo: 'Bisel taquimétrico', texto: 'Escala grabada, nítida y pareja.', x: 39, y: 68.4 },
+            { titulo: 'Malla de acero', texto: 'Eslabones macizos y cierre firme.', x: 80.6, y: 72.1 }
+          ]
+        },
+        // Parte 5: medidor de reloj en pasos ("Tu talle en 20 segundos" de Wess) y "Colgado por poco tiempo"
+        medidor: {
+          etiqueta: 'Tu reloj en 20 segundos',
+          titulo: 'Probate el reloj',
+          destacado: 'sin salir de casa',
+          foto: 'https://nevux.ar/clientes/valmont/detalle-reloj.webp',
+          url: '/productos/',
+          boton: 'Ver relojes'
+        },
+        colgado: { etiqueta: 'Valmont · Selección', titulo: 'Colgado por', titulo2: 'poco tiempo.', url: '/productos/', boton: 'Ver relojes' },
+        porQue: {
+          etiqueta: 'Valmont & Co.',
+          titulo: 'Por qué Valmont',
+          items: [
+            { destacado: 'Premium', titulo: 'Selección cuidada', texto: 'Cada reloj está elegido pieza por pieza.', pie: 'Selección Valmont' },
+            { destacado: 'Caja', titulo: 'Y papeles', texto: 'Cada reloj llega completo, listo para regalar.', pie: 'Compra segura' },
+            { destacado: 'Atención', titulo: 'Personalizada', texto: 'Te ayudamos a elegir el reloj y el tamaño.', pie: 'Relojería' },
+            { destacado: 'Envío', titulo: 'A todo el país', texto: 'Con seguimiento desde que sale hasta tu casa.', pie: 'Envío protegido' }
+          ]
+        },
+        faqTitulo: 'Lo que siempre nos preguntan',
+        faqLink: { texto: 'Medí tu muñeca en 20 segundos', url: '#medidor' },
+        faq: [
+          { p: '¿Cómo llega el reloj?', r: 'En su caja, con papeles y accesorios.' },
+          { p: '¿Hacen envíos?', r: 'Sí, a todo el país, con seguimiento.' }
+        ],
+        cierre: { etiqueta: 'Valmont & Co.', titulo: 'Esto fue una selección', texto: 'Todos los relojes, en su caja y listos para regalar.', boton: 'Ver el catálogo completo', url: '/productos/' }
       }
     }
   },
