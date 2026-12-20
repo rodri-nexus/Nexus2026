@@ -15,6 +15,11 @@
   - **Sin espacios vacíos:** las secciones, las tarjetas de producto y la ficha se rellenan con contenido real de la tienda (fotos, beneficios, datos de envío y pago, opiniones reales, preguntas), como en Hogar Digital, Valmont y Perfumez.
   - **Ficha de producto completa**, al nivel de las de Marcelo, Hugo y Lorenzo, nunca la ficha de la plantilla con un par de agregados.
   - Los adornos (líneas, cadenas, hilos) tienen que caer alineados con lo que sostienen; se revisan cuadro por cuadro al bajar.
+  - **Checklist fijo de cada tienda (pedido de Rodrigo, 20/12, no hace falta que lo repita):**
+    1. **Tarjetas de producto por fuera** (portada, categorías, búsqueda y productos similares): nunca solo nombre y precio. Llevan tarjeta con el estilo de la marca, caja de precio (precio de lista tachado, precio actual y "Ahorrás $X"), caja de cuotas, "Quedan N" si el stock es bajo y botón "Ver más". Todo sale de los datos reales de Tiendanube (`data-variants`: `compare_at_price`, `installments_data`, `stock`, `price_with_payment_discount`). Si hay descuento por transferencia o cuotas sin interés, se muestran; si no hay, no se inventan. Referencia: tarjetas de Wess y la de SV Marroquinería (`docs/prospectos/svmarroquineria/sv.js`, función `tarjetas()`).
+    2. **Etiqueta de descuento** (32%, 35% OFF…): con los colores de la marca, terminación profesional, nunca la de la plantilla.
+    3. **Ficha por dentro con diseño propio:** fondo de la marca, título y precio rediseñados, descripción en su propia tarjeta con diseño, medios de pago y envío como tarjetas, beneficios, video o fotos reales, preguntas frecuentes, WhatsApp, barra de compra fija y productos similares con la tarjeta nueva.
+    4. Carrito con el estilo de la marca y la firma "Creado y desarrollado por NEVUX" con el nombre de la marca grande al final.
 - **Mensajes a clientes (pedido de Rodrigo, 20/11):** cada vez que se nombre Nevux, aclarar que es su marca (por ejemplo: "Soy Rodrigo y Nevux es mi marca").
 - **Primer mensaje a tiendas y sitios web (pedido de Rodrigo, 20/12):** breve pero completo. Tiene que decir todo lo que hacemos, porque muchos creen que lo pueden hacer solos con una plantilla y no es así. Sin inventar datos, sin sonar insistente ni muy directo. Formatos:
   - **Tienda de Tiendanube:**
