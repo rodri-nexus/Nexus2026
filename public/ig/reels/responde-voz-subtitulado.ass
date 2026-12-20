@@ -1,0 +1,65 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Montserrat Black,84,&H00FFFFFF,&H00FFFFFF,&H00180D07,&H64000000,0,0,0,0,100,100,0,0,1,9,3,2,60,60,250,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.09,0:00:00.87,Sub,,0,0,0,,DOS TIENDAS VENDEN
+Dialogue: 0,0:00:00.87,0:00:01.92,Sub,,0,0,0,,LO MISMO
+Dialogue: 0,0:00:02.19,0:00:02.54,Sub,,0,0,0,,A LAS DOS
+Dialogue: 0,0:00:02.54,0:00:04.03,Sub,,0,0,0,,LES ESCRIBEN
+Dialogue: 0,0:00:04.03,0:00:04.97,Sub,,0,0,0,,LA PRIMERA CONTESTA
+Dialogue: 0,0:00:04.97,0:00:06.17,Sub,,0,0,0,,CUANDO PUEDE
+Dialogue: 0,0:00:06.17,0:00:07.16,Sub,,0,0,0,,A LA NOCHE
+Dialogue: 0,0:00:07.16,0:00:07.51,Sub,,0,0,0,,AL OTRO DÍA
+Dialogue: 0,0:00:07.51,0:00:08.22,Sub,,0,0,0,,MAÑANA
+Dialogue: 0,0:00:08.22,0:00:08.57,Sub,,0,0,0,,LA SEGUNDA CONTESTA
+Dialogue: 0,0:00:08.57,0:00:09.47,Sub,,0,0,0,,EN CINCO MINUTOS
+Dialogue: 0,0:00:09.47,0:00:10.90,Sub,,0,0,0,,SÍ HAY
+Dialogue: 0,0:00:10.90,0:00:11.27,Sub,,0,0,0,,TE LLEGA EL
+Dialogue: 0,0:00:11.27,0:00:12.29,Sub,,0,0,0,,LUNES
+Dialogue: 0,0:00:12.29,0:00:12.65,Sub,,0,0,0,,TE PASO EL
+Dialogue: 0,0:00:12.65,0:00:13.10,Sub,,0,0,0,,LINK
+Dialogue: 0,0:00:13.10,0:00:13.47,Sub,,0,0,0,,LAS DOS RECIBEN
+Dialogue: 0,0:00:13.47,0:00:15.18,Sub,,0,0,0,,LAS MISMAS PREGUNTAS
+Dialogue: 0,0:00:15.18,0:00:17.47,Sub,,0,0,0,,¿PRECIO?
+Dialogue: 0,0:00:18.41,0:00:20.16,Sub,,0,0,0,,¿ENVÍO?
+Dialogue: 0,0:00:20.16,0:00:21.35,Sub,,0,0,0,,¿HAY TALLE?
+Dialogue: 0,0:00:21.35,0:00:22.28,Sub,,0,0,0,,PERO EL CLIENTE
+Dialogue: 0,0:00:22.28,0:00:22.63,Sub,,0,0,0,,DE LA PRIMERA
+Dialogue: 0,0:00:22.63,0:00:23.42,Sub,,0,0,0,,NO ESPERA
+Dialogue: 0,0:00:23.42,0:00:24.21,Sub,,0,0,0,,LE ESCRIBE A
+Dialogue: 0,0:00:24.21,0:00:24.82,Sub,,0,0,0,,OTRA TIENDA
+Dialogue: 0,0:00:24.82,0:00:26.61,Sub,,0,0,0,,Y COMPRA AHÍ
+Dialogue: 0,0:00:26.65,0:00:28.22,Sub,,0,0,0,,LA SEGUNDA SIGUE
+Dialogue: 0,0:00:28.22,0:00:29.23,Sub,,0,0,0,,CONTESTA RÁPIDO
+Dialogue: 0,0:00:29.23,0:00:30.36,Sub,,0,0,0,,TODOS LOS DÍAS
+Dialogue: 0,0:00:30.36,0:00:31.00,Sub,,0,0,0,,AUNQUE SEA CON
+Dialogue: 0,0:00:31.00,0:00:32.68,Sub,,0,0,0,,UN MENSAJE GUARDADO
+Dialogue: 0,0:00:32.75,0:00:33.48,Sub,,0,0,0,,DÍA NOVENTA
+Dialogue: 0,0:00:33.48,0:00:34.10,Sub,,0,0,0,,VENDE
+Dialogue: 0,0:00:34.10,0:00:34.83,Sub,,0,0,0,,UNA
+Dialogue: 0,0:00:34.83,0:00:36.44,Sub,,0,0,0,,Y OTRA
+Dialogue: 0,0:00:36.44,0:00:38.25,Sub,,0,0,0,,Y OTRA
+Dialogue: 0,0:00:38.25,0:00:40.36,Sub,,0,0,0,,¿Y LA PRIMERA?
+Dialogue: 0,0:00:40.36,0:00:41.34,Sub,,0,0,0,,TENÍA LOS MISMOS
+Dialogue: 0,0:00:41.34,0:00:42.58,Sub,,0,0,0,,CLIENTES
+Dialogue: 0,0:00:42.58,0:00:43.24,Sub,,0,0,0,,SE FUERON MIENTRAS
+Dialogue: 0,0:00:43.24,0:00:43.76,Sub,,0,0,0,,ESPERABAN
+Dialogue: 0,0:00:43.76,0:00:44.17,Sub,,0,0,0,,EL QUE PREGUNTA
+Dialogue: 0,0:00:44.17,0:00:45.20,Sub,,0,0,0,,QUIERE COMPRAR AHORA
+Dialogue: 0,0:00:45.20,0:00:46.38,Sub,,0,0,0,,CONTESTÁ RÁPIDO
+Dialogue: 0,0:00:46.38,0:00:46.95,Sub,,0,0,0,,ES LA VENTA
+Dialogue: 0,0:00:46.95,0:00:48.49,Sub,,0,0,0,,MÁS FÁCIL
+Dialogue: 0,0:00:48.49,0:00:48.96,Sub,,0,0,0,,¿QUERÉS QUE TU
+Dialogue: 0,0:00:48.96,0:00:49.77,Sub,,0,0,0,,TIENDA CONTESTE LAS
+Dialogue: 0,0:00:49.77,0:00:50.72,Sub,,0,0,0,,DUDAS ANTES DE
+Dialogue: 0,0:00:50.72,0:00:51.91,Sub,,0,0,0,,QUE PREGUNTEN?
+Dialogue: 0,0:00:51.91,0:00:53.11,Sub,,0,0,0,,COMENTÁ TIENDA
+Dialogue: 0,0:00:53.11,0:00:53.46,Sub,,0,0,0,,Y TE DIGO
+Dialogue: 0,0:00:53.46,0:00:54.07,Sub,,0,0,0,,CÓMO
