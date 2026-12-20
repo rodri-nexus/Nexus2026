@@ -25,5 +25,15 @@ module.exports = {
     { ...N, archivo: "1222-3", tipo: "cta", eyebrow: "Nuevo post 👑",
       titulo: '5 cosas para dejar lista tu tienda <span class="oro">para Reyes</span>',
       texto: "Guardalo para hacerlo esta semana.", boton: "Miralo en el perfil", pie: "Comentá TIENDA 👇" },
+    // Mié 23 · reel animado: contestar mañana vs. contestar ya (parte 4 del formato de los dos que cavan)
+    { ...N, archivo: "1223-1", tipo: "portada", eyebrow: "Sé sincero 🎄",
+      titulo: '¿Cuánto tardás <span class="oro">en contestar un mensaje</span>?',
+      sub: "Contestame con la encuesta 👇 A las 19:30, el reel." },
+    { ...N, archivo: "1223-2", tipo: "punto", num: "TRUCO DE 5 MINUTOS",
+      titulo: 'Mensajes <span class="oro">guardados</span>',
+      lista: ["“¡Hola! Sí, hay. ¿Qué talle/color buscás?”", "“Te llega en ___ días a tu ciudad.”", "“Te paso el link para comprarlo: ___”"],
+      pie: "🎄 Contestás en segundos" },
+    { ...N, archivo: "1223-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
+      titulo: '¿Contestar mañana <span class="oro">o ya?</span>', img: "capturas/reel-responde.jpg", pie: "Mandáselo a alguien 📤" },
   ],
 };

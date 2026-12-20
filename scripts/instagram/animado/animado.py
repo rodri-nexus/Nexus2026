@@ -177,6 +177,24 @@ GUIONES = {
       dict(id="mensaje", voz="Bajar el precio no arregla una tienda que no convence. Primero mejorá la tienda."),
       dict(id="cierre", voz="¿Querés saber qué le falta a la tuya? Comentá tienda, y te digo."),
     ]),
+  # Miércoles 23/12: cuarta parte del formato de los dos que cavan.
+  "responde": dict(
+    html="cava4.html", piezas=0,
+    portada=["Contestar mañana", "vs. contestar ya"],
+    cierre=dict(palabra="TIENDA", resto="y te digo cómo"),
+    claves=[],
+    escenas=[
+      dict(id="intro", voz="Dos tiendas venden lo mismo. A las dos les escriben."),
+      dict(id="lenta", voz="La primera contesta cuando puede: a la noche, al otro día… mañana."),
+      dict(id="rapida", voz="La segunda contesta en cinco minutos: sí hay, te llega el lunes, te paso el link."),
+      dict(id="preguntan", voz="Las dos reciben las mismas preguntas: ¿precio? ¿envío? ¿hay talle?"),
+      dict(id="enfria", voz="Pero el cliente de la primera no espera. Le escribe a otra tienda… y compra ahí."),
+      dict(id="sigue", voz="La segunda sigue: contesta rápido, todos los días. Aunque sea con un mensaje guardado."),
+      dict(id="llega", voz="Día noventa: vende. Una… y otra… y otra."),
+      dict(id="fueron", voz="¿Y la primera? Tenía los mismos clientes. Se fueron mientras esperaban."),
+      dict(id="mensaje", voz="El que pregunta, quiere comprar ahora. Contestá rápido: es la venta más fácil."),
+      dict(id="cierre", voz="¿Querés que tu tienda conteste las dudas antes de que pregunten? Comentá tienda, y te digo cómo."),
+    ]),
   # Miércoles 16/12: el iceberg del emprendedor (emocional y para compartir, como el de más alcance).
   "iceberg": dict(
     html="iceberg.html", piezas=0,
