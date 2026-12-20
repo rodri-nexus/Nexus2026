@@ -1378,8 +1378,9 @@ export const CLIENTES: Record<string, Cliente> = {
   "hogar-digital": {
     nombre: "Hogar Digital (Marcelo)",
     activo: true,
-    // Marcelo: Mercado Pago cobró el 04/12. Paga por transferencia al alias nevux.ar el 25 de cada mes (Rodrigo, 19/12), junto con el manejo de Instagram ($85.000, aparte)
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-25", gracia: 3 },
+    // Marcelo: Mercado Pago cobró el 04/12. Paga por transferencia al alias nevux.ar el 20 de cada mes, junto con el manejo de Instagram ($85.000, aparte).
+    // Pagó $155.000 el 20/12/2026 (diseño + Instagram) → hasta 20/01
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-20", gracia: 3 },
     dominios: ['hogardigital.com.ar'],
     plan: 'premium',
     config: {
