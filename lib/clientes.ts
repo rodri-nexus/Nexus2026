@@ -2857,9 +2857,26 @@ export const CLIENTES: Record<string, Cliente> = {
     cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-14", gracia: 3 },
     dominios: ["valmontrelojes.mitiendanube.com", "valmontrelojes.com.ar"],
     plan: "premium",
+    // Motor propio: el general + intro por estilos con relojes dibujados que marcan la hora, firma VALMONT al final y efectos de movimiento
+    motor: "https://nevux.ar/clientes/valmont/nevux.js",
     config: {
       color: '#c9a961',
       marca: { oscuro: '#0c0b0a' },
+      // 20/12: intro por ESTILO (sin marcas). Cuando Miguel cargue los relojes originales, se pasa a una por modelo, como la de Saffrah
+      introRelojes: {
+        etiqueta: 'Valmont & Co. · Estilos',
+        titulo: 'Elegí tu estilo',
+        duracion: 6200,
+        estilos: [
+          { tipo: 'deportivo', nombre: 'Deportivos', corto: 'Deportivo', sub: 'Para todo uso', linea: 'Resistentes y livianos, para el día a día, el entrenamiento y el aire libre.', datos: [['Uso', 'Diario'], ['Caja', 'Robusta'], ['Malla', 'Resina']], url: '/productos/valmontco-com/', boton: 'Ver el G-Shock', precio: true, color: '#0f1612', color2: '#24402f', acento: '#8fd6a6' },
+          { tipo: 'buceo', nombre: 'De buceo', corto: 'Buceo', sub: 'Bisel giratorio', linea: 'Bisel giratorio, índices bien visibles y una presencia que se nota en la muñeca.', datos: [['Bisel', 'Giratorio'], ['Esfera', 'Azul o negra'], ['Malla', 'Acero']], url: '/productos/', boton: 'Ver relojes', color: '#06101f', color2: '#163a66', acento: '#7fb6ff' },
+          { tipo: 'crono', nombre: 'Cronógrafos', corto: 'Crono', sub: 'Subesferas', linea: 'Subesferas, pulsadores y escala en el bisel. El reloj con más detalle para mirar.', datos: [['Funciones', 'Cronógrafo'], ['Esfera', 'Subesferas'], ['Malla', 'Acero']], url: '/productos/', boton: 'Ver relojes', color: '#101012', color2: '#3a3b40', acento: '#e9e4d8' },
+          { tipo: 'clasico', nombre: 'Clásicos', corto: 'Clásico', sub: 'De vestir', linea: 'Líneas finas y tonos dorados. Para una cena, un evento o para regalar.', datos: [['Estilo', 'De vestir'], ['Tono', 'Dorado'], ['Ocasión', 'Eventos']], url: '/productos/', boton: 'Ver relojes', color: '#140f08', color2: '#4a3716', acento: '#e3c27a' }
+        ]
+      },
+      // Firma de la marca grande al final del pie (home y productos)
+      marcaPie: { nombre: 'VALMONT', texto: 'Relojería premium · Envíos a todo el país', logo: 'https://nevux.ar/clientes/valmont/logo-dorado.png' },
+      efectos: { color: '#c9a961' },
       premium: { titulos: 'Oswald', texto: 'Inter', animar: true, tema: 'wess' },
       // Ficha estilo Wess pasada a relojes (ver docs/valmont.md). Envíos: valores provisorios hasta confirmar con el cliente.
       // WhatsApp del cliente (+54 2954 688637), con el 9 que pide WhatsApp para celulares de Argentina
