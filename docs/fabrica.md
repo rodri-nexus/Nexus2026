@@ -19,6 +19,8 @@ fabrica: {
     numeros: [{ valor, texto, contar: '/productos/', mas: true }],            // cuentan desde 0; contar = cantidad real de productos
     porQue: { etiqueta, titulo, texto, items: [{ icono, titulo, texto }] },   // oscuro, tarjetas que entran de a una, círculo que se dibuja
     faqEtiqueta, faqTitulo, faq,                                              // si no hay faq, usa config.faq
+    navidad: { desde, hasta, sello, titulo, titulo2, texto, fecha, marcador, boton, botonWhatsapp, whatsappTexto,   // cancha de noche con reflectores, papelitos y marcador con cuenta regresiva
+               regalos: { etiqueta, titulo, grupos: [{ nombre, url, sub, cantidad }], ayuda: { titulo, texto, boton, whatsappTexto } } },  // pestañas con productos reales
     pedido: { etiqueta, titulo, texto, url, cantidad, botonTodos, urlTodos, botonWhatsapp, whatsappTexto }  // carrusel que avanza solo
   },
   ficha: { chip, precioTexto, caja: { etiqueta, titulo, texto }, confianza: [...], whatsappTexto,

@@ -969,6 +969,36 @@ export const CLIENTES: Record<string, Cliente> = {
               "texto": "Al resto del país por Correo Argentino y Vía Cargo"
             }
           ],
+          "navidad": {
+            "desde": "2026-12-01T00:00:00-03:00",
+            "hasta": "2026-12-25T23:59:59-03:00",
+            "sello": "Navidad en Gema Sport",
+            "titulo": "Este 24, regalale",
+            "titulo2": "la camiseta de su equipo",
+            "texto": "Versión jugador, de hincha y para los chicos. Y si la que buscás no está, escribinos y te la traemos.",
+            "fecha": "2026-12-24T21:00:00-03:00",
+            "marcador": "Para Nochebuena",
+            "boton": "Ver regalos",
+            "botonWhatsapp": "Te ayudamos a elegir",
+            "whatsappTexto": "Hola Gema Sport! Quiero regalar una camiseta para Navidad",
+            "regalos": {
+              "etiqueta": "Regalos de Navidad",
+              "titulo": "¿Para quién es?",
+              "grupos": [
+                { "nombre": "El que juega", "url": "/futbol/camisetas-player/", "sub": "Versión jugador · S a XXL", "cantidad": 8 },
+                { "nombre": "El hincha", "url": "/futbol/camisetas-fan/", "sub": "Versión fan · S a 3XL", "cantidad": 8 },
+                { "nombre": "Los chicos", "url": "/futbol/nino/", "sub": "Niños · talles 16 a 28", "cantidad": 8 },
+                { "nombre": "Básquet", "url": "/indumentaria/basquet/", "cantidad": 8 },
+                { "nombre": "Buzos y camperas", "url": "/futbol/buzos-y-camperas/", "cantidad": 8 }
+              ],
+              "ayuda": {
+                "titulo": "¿No sabés el talle?",
+                "texto": "Contanos su altura y cómo le gusta que le quede, y te decimos cuál pedir.",
+                "boton": "Consultar",
+                "whatsappTexto": "Hola Gema Sport! Quiero regalar una camiseta y no sé qué talle pedir"
+              }
+            }
+          },
           "categoriasTitulo": "Categorías",
           "categorias": [
             {
