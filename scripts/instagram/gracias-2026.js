@@ -15,6 +15,7 @@ module.exports = [
         titulo: 'Gracias por <span class="oro">confiar</span> este 2026',
         sub: "Estas son las tiendas y páginas que hicimos este año. Deslizá →" },
       caso("TIENDANUBE · EQUIPOS MATEROS", 'Hogar <span class="oro">Digital</span>', "", "hogar-digital"),
+      caso("TIENDANUBE · ROPA DE MUJER", 'Moda <span class="oro">Mía</span>', "", "moda-mia"),
       caso("TIENDANUBE · ACCESORIOS POR MAYOR", '<span class="oro">Nazarena</span>', "", "nazarena"),
       caso("TIENDANUBE · CAMISETAS", 'Gema <span class="oro">Sport</span>', "", "gema-sport"),
       caso("TIENDANUBE · PERFUMES ÁRABES", '<span class="oro">Perfumez</span>', "", "perfumez"),
@@ -29,6 +30,7 @@ module.exports = [
 Estas son las tiendas y páginas que hicimos este año, cada una con su estilo:
 
 🧉 Hogar Digital · Tiendanube
+👗 Moda Mía · Tiendanube
 💍 Nazarena · Tiendanube
 ⚽ Gema Sport · Tiendanube
 🌙 Perfumez · Tiendanube
