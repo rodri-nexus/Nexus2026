@@ -15,7 +15,29 @@
   - **Sin espacios vacíos:** las secciones, las tarjetas de producto y la ficha se rellenan con contenido real de la tienda (fotos, beneficios, datos de envío y pago, opiniones reales, preguntas), como en Hogar Digital, Valmont y Perfumez.
   - **Ficha de producto completa**, al nivel de las de Marcelo, Hugo y Lorenzo, nunca la ficha de la plantilla con un par de agregados.
   - Los adornos (líneas, cadenas, hilos) tienen que caer alineados con lo que sostienen; se revisan cuadro por cuadro al bajar.
+  - **Checklist fijo de cada tienda (pedido de Rodrigo, 20/12, no hace falta que lo repita):**
+    1. **Tarjetas de producto por fuera** (portada, categorías, búsqueda y productos similares): nunca solo nombre y precio. Llevan tarjeta con el estilo de la marca, caja de precio (precio de lista tachado, precio actual y "Ahorrás $X"), caja de cuotas, "Quedan N" si el stock es bajo y botón "Ver más". Todo sale de los datos reales de Tiendanube (`data-variants`: `compare_at_price`, `installments_data`, `stock`, `price_with_payment_discount`). Si hay descuento por transferencia o cuotas sin interés, se muestran; si no hay, no se inventan. Referencia: tarjetas de Wess y la de SV Marroquinería (`docs/prospectos/svmarroquineria/sv.js`, función `tarjetas()`).
+    2. **Etiqueta de descuento** (32%, 35% OFF…): con los colores de la marca, terminación profesional, nunca la de la plantilla.
+    3. **Ficha por dentro con diseño propio:** fondo de la marca, título y precio rediseñados, descripción en su propia tarjeta con diseño, medios de pago y envío como tarjetas, beneficios, video o fotos reales, preguntas frecuentes, WhatsApp, barra de compra fija y productos similares con la tarjeta nueva.
+    4. Carrito con el estilo de la marca y la firma "Creado y desarrollado por NEVUX" con el nombre de la marca grande al final.
 - **Mensajes a clientes (pedido de Rodrigo, 20/11):** cada vez que se nombre Nevux, aclarar que es su marca (por ejemplo: "Soy Rodrigo y Nevux es mi marca").
+- **Primer mensaje a tiendas y sitios web (pedido de Rodrigo, 20/12):** breve pero completo. Tiene que decir todo lo que hacemos, porque muchos creen que lo pueden hacer solos con una plantilla y no es así. Sin inventar datos, sin sonar insistente ni muy directo. Formatos:
+  - **Tienda de Tiendanube:**
+    > Hola, ¿cómo están? Soy Rodrigo y Nevux es mi marca. Hago rediseños para tiendas de Tiendanube, sin que tengan que cambiar de plataforma ni tocar sus productos.
+    >
+    > Vi <tienda> y se me ocurrieron varias ideas para <algo específico de su tienda o su Instagram>.
+    >
+    > No es cambiar la plantilla: armo un diseño a medida con la estética de su marca, con portada con movimiento, fichas de producto completas (fotos grandes, beneficios, envío, cuotas y preguntas frecuentes) y un carrito con productos sugeridos. Todo pensado para el celular, y los cambios que necesiten van incluidos.
+    >
+    > Si les interesa, les armo una vista previa con su propia tienda, sin compromiso.
+  - **Sitio web:**
+    > Hola, ¿cómo están? Soy Rodrigo y Nevux es mi marca. Hago sitios web para negocios.
+    >
+    > Vi que <algo específico>. ¿Les interesaría tener su propia página web, con sus productos y precios, para que sus clientas puedan ver todo y comprar o consultarles desde ahí?
+    >
+    > La armo a medida con la estética de su marca: catálogo con fotos, precios y variantes, botón para pedir o consultar por WhatsApp, y pensada para verse bien en el celular. Me encargo de todo, del diseño a dejarla online, y los cambios que necesiten van incluidos.
+    >
+    > Si les interesa, les armo una muestra sin compromiso.
 - **Cliente nuevo:** mostrarle **https://nevux.ar/disenos** (diseños en celulares 3D + planes Básico y Premium) y que elija. Ver `docs/disenos.md`.
 - **Permisos:** `.claude/settings.json` (lo creó Rodrigo) permite usar Windsor (publicar en Instagram y leer métricas) sin pedir confirmación.
 

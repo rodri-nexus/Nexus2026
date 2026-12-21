@@ -50,8 +50,7 @@ export const CLIENTES: Record<string, Cliente> = {
   "nazarena": {
     nombre: "Nazarena Accesorios",
     activo: true,
-    // Nicole: paga por transferencia al alias nevux.ar ($54.000 por mes). El 17/12 Rodrigo pidió no apagarla: queda prendida hasta el 17/01
-    // (el mes que arranca el 17/12) con el pago todavía pendiente. Si paga otro día, ajustar pagadoHasta a un mes desde el pago.
+    // Nicole: paga por transferencia ($54.000 por mes), vence el 17. Pagó diciembre el 19/12 ($54.000 por Mercado Pago) → pagadoHasta 17/01
     cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 54000, pagadoHasta: "2027-01-17", gracia: 3 },
     dominios: ["nazarenaaccesoriosmayorista.com", "nazarenaaccesoriosmayoris.mitiendanube.com"],
     motor: "https://nevux.ar/clientes/nazarena/nevux.js",
@@ -466,8 +465,8 @@ export const CLIENTES: Record<string, Cliente> = {
     activo: true,
     plan: "premium",
     // Paga por transferencia al alias nevux.ar: $30.000 por mes como precio de arranque (diciembre y enero), después pasa a $54.000.
-    // Queda prendida hasta el 21/12 para que pegue el código; al llegar el comprobante, cargar pagadoHasta (un mes desde el pago).
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 30000, antes: 54000, pagadoHasta: "2026-12-18", gracia: 3 },
+    // Pagó el primer mes ($30.000) el 19/12/2026 → pagadoHasta 19/01. El próximo mes también a $30.000; después $54.000.
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 30000, antes: 54000, pagadoHasta: "2027-01-19", gracia: 3 },
     dominios: ["modamia.ar", "modachic19.mitiendanube.com"],
     motor: "https://nevux.ar/clientes/moda-mia/nevux.js",
     config: {
@@ -586,6 +585,10 @@ export const CLIENTES: Record<string, Cliente> = {
         "acento": "#c8a27c",
         "acentoSuave": "#ecdcc9",
         "cuotas": 6,
+        // Pedido de la clienta (19/12): cinta roja con letras blancas como tenía antes, y precios en dos cuadros (transferencia y 6 cuotas) en rojo
+        "marquesinaFondo": "#e74c3c",
+        "cajas": true,
+        "cajasColor": "#c8102e",
         "marquesina": [
           "Especial Navidad",
           "Pack vestidos 3x2",
@@ -598,6 +601,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "home": {
           "portada": {
             "etiqueta": "Navidad 2026 · Talles del S al 10",
+            "tituloChico": true,
             "titulo": [
               "Este verano",
               "tu talle",
@@ -645,31 +649,6 @@ export const CLIENTES: Record<string, Cliente> = {
               "texto": "Dentro de los 5 días"
             }
           ],
-          "encontra": {
-            "titulo": "Encontrá lo tuyo",
-            "items": [
-              {
-                "nombre": "Mallas",
-                "url": "/mallas/",
-                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/malla-bali10-567c3566f6ef2136b217858769383490-1024-1024.webp"
-              },
-              {
-                "nombre": "Vestidos",
-                "url": "/vestido/",
-                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/6205cb2b-37c9-4061-b45f-73f3d61e6904-39df8b7b576080c88117897371056540-1024-1024.webp"
-              },
-              {
-                "nombre": "Remerones",
-                "url": "/remerones/",
-                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/95a71a68-f3fe-4d26-9473-53613f8a4952-7c060c91cd0cef3cd217951899509832-1024-1024.webp"
-              },
-              {
-                "nombre": "Ropa de Navidad",
-                "url": "/ropa-navidad/",
-                "foto": "https://acdn-us.mitiendanube.com/stores/001/083/935/products/primera_foto_mismo_tamano_que_segunda_completa-cafce43c0c1721b3fe17897361868528-1024-1024.webp"
-              }
-            ]
-          },
           "foco": {
             "etiqueta": "La favorita de nuestras clientas",
             "titulo": "Malla Bali",
@@ -681,14 +660,7 @@ export const CLIENTES: Record<string, Cliente> = {
             "titulo": "Destacados",
             "nativo": true,
             "url": "/productos/",
-            "cantidad": 8
-          },
-          "look": {
-            "etiqueta": "Elegí tu vestido",
-            "titulo": "Armá tu look",
-            "url": "/vestido/",
-            "cantidad": 8,
-            "cardTitulo": "En este look"
+            "cantidad": 16
           },
           "tercera": {
             "etiqueta": "Para estas fiestas",
@@ -847,18 +819,8 @@ export const CLIENTES: Record<string, Cliente> = {
           "desde": "2026-12-01T00:00:00-03:00",
           "hasta": "2026-12-25T23:59:59-03:00",
           "fin": "2026-12-24T00:00:00-03:00",
-          "sello": "Especial Navidad",
-          "seccion": {
-            "etiqueta": "Especial Navidad",
-            "titulo": [
-              "Ofertas de",
-              "Navidad"
-            ],
-            "texto": "Liquidación especial de Navidad en vestidos y camisas.",
-            "cuentaTexto": "Faltan para Nochebuena",
-            "boton": "Ver ofertas",
-            "url": "/ropa-navidad/"
-          }
+          "sello": "Especial Navidad"
+          // Sacó la sección de cuenta regresiva (19/12): las clientas tenían que bajar mucho para ver productos
         }
       }
     },
@@ -1416,8 +1378,9 @@ export const CLIENTES: Record<string, Cliente> = {
   "hogar-digital": {
     nombre: "Hogar Digital (Marcelo)",
     activo: true,
-    // Marcelo: Mercado Pago cobró el 04/12, cubre hasta el 04/01. Desde ahí paga por transferencia al alias nevux.ar
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-04", gracia: 3 },
+    // Marcelo: Mercado Pago cobró el 04/12. Paga por transferencia al alias nevux.ar el 20 de cada mes, junto con el manejo de Instagram ($85.000, aparte).
+    // Pagó $155.000 el 20/12/2026 (diseño + Instagram) → hasta 20/01
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-20", gracia: 3 },
     dominios: ['hogardigital.com.ar'],
     plan: 'premium',
     config: {
@@ -2142,13 +2105,289 @@ export const CLIENTES: Record<string, Cliente> = {
     }
   },
   "perfumez": {
-    nombre: "Perfumez (Lorenzo)",
+    nombre: "Saffrah (Lorenzo)",
     activo: true,
-    // Paga por transferencia al alias nevux.ar ($69.900 por mes). Al llegar el comprobante, cargar pagadoHasta
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, gracia: 3 },
-    dominios: ["perfumes405.mitiendanube.com"],
+    // Paga por transferencia al alias nevux.ar ($69.900 por mes). Pagó $70.000 el 19/12/2026 → pagadoHasta 19/01
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-19", gracia: 3 },
+    // Tienda nueva: Saffrah (la vieja perfumes405 se dio de baja el 14/12)
+    dominios: ["saffrah.mitiendanube.com", "perfumes405.mitiendanube.com"],
+    motor: "https://nevux.ar/clientes/perfumez/nevux.js",
     plan: "premium",
     config: {
+      // Cierre del pie con la marca grande
+      "marcaPie": { "nombre": "SAFFRAH", "texto": "Perfumes árabes · Envíos a todo el país" },
+      // Intro a pantalla completa en la home: un mundo por perfume
+      "intro": {
+        "marca": "Saffrah",
+        "ocultar": ["[data-store=\"home-slider\"]", "[data-store=\"home-welcome-message\"]"],
+        "duracion": 5600,
+        "perfumes": [
+          {
+            "url": "/productos/lattafa-khamrah-qahwa-100ml/",
+            "nombre": "Khamrah Qahwa",
+            "corto": "Khamrah Qahwa",
+            "marca": "Lattafa",
+            "genero": "Unisex",
+            "linea": "Café, canela y vainilla",
+            "notas": {
+              "salida": [
+                "Canela",
+                "Cardamomo",
+                "Jengibre"
+              ],
+              "corazon": [
+                "Praliné",
+                "Frutas confitadas",
+                "Flores blancas"
+              ],
+              "fondo": [
+                "Vainilla",
+                "Café",
+                "Haba tonka",
+                "Benjuí",
+                "Almizcle"
+              ]
+            },
+            "color": "#2a1408",
+            "color2": "#7a4316",
+            "acento": "#e6b872",
+            "frasco": "https://nevux.ar/clientes/saffrah/khamrah-qahwa.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-khamrah-qahwa.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-khamrah-qahwa-m.webp"
+          },
+          {
+            "url": "/productos/armaf-odyssey-pink-pop-100ml/",
+            "nombre": "Odyssey Pink Pop",
+            "corto": "Pink Pop",
+            "marca": "Armaf",
+            "genero": "Mujer",
+            "linea": "Frutilla, durazno y vainilla",
+            "notas": {
+              "salida": [
+                "Durazno",
+                "Frutilla",
+                "Mandarina",
+                "Manzana",
+                "Ananá",
+                "Frambuesa"
+              ],
+              "corazon": [
+                "Azahar",
+                "Magnolia",
+                "Jazmín",
+                "Rosa",
+                "Coco",
+                "Ámbar"
+              ],
+              "fondo": [
+                "Almizcle",
+                "Sándalo",
+                "Ámbar",
+                "Vainilla"
+              ]
+            },
+            "color": "#4a0f2c",
+            "color2": "#c2347a",
+            "acento": "#ffb8d6",
+            "frasco": "https://nevux.ar/clientes/saffrah/odyssey-pink-pop.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-odyssey-pink-pop.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-odyssey-pink-pop-m.webp"
+          },
+          {
+            "url": "/productos/armaf-odyssey-spectra-100ml/",
+            "nombre": "Odyssey Spectra",
+            "corto": "Spectra",
+            "marca": "Armaf",
+            "genero": "Unisex",
+            "linea": "Canela, lavanda y tabaco",
+            "notas": {
+              "salida": [
+                "Canela",
+                "Manzana",
+                "Bergamota"
+              ],
+              "corazon": [
+                "Lavanda",
+                "Canela",
+                "Azahar",
+                "Lirio del valle"
+              ],
+              "fondo": [
+                "Vainilla",
+                "Ámbar",
+                "Tabaco",
+                "Haba tonka",
+                "Pachulí"
+              ]
+            },
+            "color": "#1b1033",
+            "color2": "#6a2d6e",
+            "acento": "#f2b45c",
+            "frasco": "https://nevux.ar/clientes/saffrah/odyssey-spectra.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-odyssey-spectra.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-odyssey-spectra-m.webp"
+          },
+          {
+            "url": "/productos/armaf-odyssey-mandarin-sky-100ml/",
+            "nombre": "Odyssey Mandarin Sky",
+            "corto": "Mandarin Sky",
+            "marca": "Armaf",
+            "genero": "Hombre",
+            "linea": "Mandarina, caramelo y haba tonka",
+            "notas": {
+              "salida": [
+                "Mandarina",
+                "Naranja",
+                "Azafrán",
+                "Salvia"
+              ],
+              "corazon": [
+                "Caramelo",
+                "Haba tonka",
+                "Caléndula"
+              ],
+              "fondo": [
+                "Ambroxan",
+                "Cedro",
+                "Vetiver"
+              ]
+            },
+            "color": "#3a1606",
+            "color2": "#d0621b",
+            "acento": "#ffbd7a",
+            "frasco": "https://nevux.ar/clientes/saffrah/odyssey-mandarin-sky.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-odyssey-mandarin-sky.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-odyssey-mandarin-sky-m.webp"
+          },
+          {
+            "url": "/productos/armaf-club-de-nuit-untold-100ml/",
+            "nombre": "Club de Nuit Untold",
+            "corto": "Untold",
+            "marca": "Armaf",
+            "genero": "Unisex",
+            "linea": "Azafrán, jazmín y ámbar gris",
+            "notas": {
+              "salida": [
+                "Azafrán",
+                "Jazmín"
+              ],
+              "corazon": [
+                "Amberwood",
+                "Ámbar gris"
+              ],
+              "fondo": [
+                "Resina de abeto",
+                "Cedro"
+              ]
+            },
+            "color": "#2b0f2a",
+            "color2": "#a0326e",
+            "acento": "#f4c27a",
+            "frasco": "https://nevux.ar/clientes/saffrah/club-de-nuit-untold.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-untold.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-untold-m.webp"
+          },
+          {
+            "url": "/productos/afnan-9pm-rebel-100ml/",
+            "nombre": "9PM Rebel",
+            "corto": "9PM Rebel",
+            "marca": "Afnan",
+            "genero": "Unisex",
+            "linea": "Ananá, manzana verde y caramelo",
+            "notas": {
+              "salida": [
+                "Ananá",
+                "Manzana verde",
+                "Mandarina"
+              ],
+              "corazon": [
+                "Musgo de roble",
+                "Cedro",
+                "Vainilla"
+              ],
+              "fondo": [
+                "Madera seca",
+                "Ámbar gris",
+                "Caramelo",
+                "Almizcle"
+              ]
+            },
+            "color": "#1d0a0c",
+            "color2": "#7a1c22",
+            "acento": "#f0b4a4",
+            "frasco": "https://nevux.ar/clientes/saffrah/9pm-rebel.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-9pm-rebel.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-9pm-rebel-m.webp"
+          },
+          {
+            "url": "/productos/armaf-club-de-nuit-urban-man-elixir-100ml/",
+            "nombre": "Club de Nuit Urban Man Elixir",
+            "corto": "Urban Man Elixir",
+            "marca": "Armaf",
+            "genero": "Hombre",
+            "linea": "Bergamota, lavanda y cedro",
+            "notas": {
+              "salida": [
+                "Bergamota",
+                "Pimienta rosa",
+                "Azahar",
+                "Jazmín"
+              ],
+              "corazon": [
+                "Lavanda",
+                "Elemí",
+                "Geranio",
+                "Vetiver",
+                "Azafrán",
+                "Caléndula"
+              ],
+              "fondo": [
+                "Ambroxan",
+                "Ámbar",
+                "Cedro",
+                "Pachulí",
+                "Láudano"
+              ]
+            },
+            "color": "#0e1216",
+            "color2": "#34424e",
+            "acento": "#cfd8e0",
+            "frasco": "https://nevux.ar/clientes/saffrah/club-de-nuit-urban-man-elixir.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-urban-man-elixir.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-club-de-nuit-urban-man-elixir-m.webp"
+          },
+          {
+            "url": "/productos/lattafa-badee-al-oud-sublime-100ml/",
+            "nombre": "Badee Al Oud Sublime",
+            "corto": "Badee Al Oud Sublime",
+            "marca": "Lattafa",
+            "genero": "Unisex",
+            "linea": "Manzana, ciruela y vainilla",
+            "notas": {
+              "salida": [
+                "Manzana",
+                "Lichi",
+                "Rosa"
+              ],
+              "corazon": [
+                "Ciruela",
+                "Jazmín"
+              ],
+              "fondo": [
+                "Musgo",
+                "Vainilla",
+                "Pachulí"
+              ]
+            },
+            "color": "#2a0b0b",
+            "color2": "#7c1d1d",
+            "acento": "#e6c08a",
+            "frasco": "https://nevux.ar/clientes/saffrah/badee-al-oud-sublime.webp",
+            "fondo": "https://nevux.ar/clientes/saffrah/fondo-badee-al-oud-sublime.webp",
+            "fondoMovil": "https://nevux.ar/clientes/saffrah/fondo-badee-al-oud-sublime-m.webp"
+          }
+        ]
+      },
       "color": "#d4a84f",
       "marca": {
         "oscuro": "#0a0907",
@@ -2162,14 +2401,12 @@ export const CLIENTES: Record<string, Cliente> = {
       },
       "whatsapp": "5493492324502",
       "cabecera": {
-        "imagen": "https://nevux.ar/clientes/perfumez/logo-z-chico.png",
-        "nombre": "PERFUMEZ",
+        "nombre": "SAFFRAH",
         "tamano": 58,
         "vuelta": 7
       },
       "pie": {
-        "logo": "https://nevux.ar/clientes/perfumez/logo-z-chico.png",
-        "titulo": "Perfumez",
+        "titulo": "Saffrah",
         "texto": "Perfumes árabes de 100 ml",
         "instagram": "https://www.instagram.com/perfumez_2026/",
         "newsletter": "Registrate y enterate primero de los nuevos ingresos."
@@ -2198,14 +2435,16 @@ export const CLIENTES: Record<string, Cliente> = {
         "estilo": "wess"
       },
       "packs": [],
+      // Sin compras inventadas: solo stock bajo o descuentos reales
       "ventas": {
-      "estilo": "chico"
-    },
+        "estilo": "chico",
+        "modo": "real"
+      },
       "efecto3d": true,
       "carrito": {
         "estilo": "hogar",
         "acento": "#d4a84f",
-        "marcador": "Z",
+        "marcador": "S",
         "sugeridos": true,
         "sugeridosTitulo": "Sumá otra fragancia"
       },
@@ -2264,8 +2503,8 @@ export const CLIENTES: Record<string, Cliente> = {
         "texto": "Avisanos por WhatsApp y te ayudamos a elegir la fragancia ideal."
       },
       "comparativa": {
-        "titulo": "Perfumez vs. comprar en cualquier lado",
-        "marca": "Perfumez",
+        "titulo": "Saffrah vs. comprar en cualquier lado",
+        "marca": "Saffrah",
         "otro": "Otros",
         "filas": [
           "Marcas árabes con línea propia",
@@ -2296,7 +2535,7 @@ export const CLIENTES: Record<string, Cliente> = {
       "ficha": {
         "pill": "Perfume árabe",
         "regaloLinea": "Llega en su caja, listo para estrenar o para regalar.",
-        "calidad": "Selección Perfumez",
+        "calidad": "Selección Saffrah",
         "whatsappTexto": "¿No sabés si es para vos?",
         "confianza": [
           {
@@ -2315,7 +2554,7 @@ export const CLIENTES: Record<string, Cliente> = {
             "texto": "Te acompañamos antes y después"
           }
         ],
-        "detallesEtiqueta": "Perfumez",
+        "detallesEtiqueta": "Saffrah",
         "detallesTitulo": "Miralo de cerca",
         "detalles": [
           {
@@ -2340,7 +2579,7 @@ export const CLIENTES: Record<string, Cliente> = {
           }
         ],
         "historia": {
-          "etiqueta": "Perfumez · Perfumes árabes",
+          "etiqueta": "Saffrah · Perfumes árabes",
           "titulo": "La fragancia que",
           "destacado": "no pasa desapercibida",
           "texto": "Perfumes intensos, de los que dejan estela y duran en la piel. Te lo mandamos listo para estrenar.",
@@ -2382,7 +2621,7 @@ export const CLIENTES: Record<string, Cliente> = {
         },
         "tranquilo": {
           "etiqueta": "Comprá tranquilo",
-          "titulo": "Perfumez",
+          "titulo": "Saffrah",
           "items": [
             {
               "titulo": "Marcas árabes",
@@ -2412,7 +2651,7 @@ export const CLIENTES: Record<string, Cliente> = {
         },
         "faqTitulo": "Lo que nos preguntan",
         "cta": {
-          "etiqueta": "Perfumez",
+          "etiqueta": "Saffrah",
           "titulo": "Elegí el tuyo",
           "boton": "Comprar ahora"
         },
@@ -2422,10 +2661,9 @@ export const CLIENTES: Record<string, Cliente> = {
       },
       "home": {
         "portada": {
-          "marca": "Perfumez",
+          "marca": "Saffrah",
           "franja": "Perfumes árabes · Envíos a todo el país",
           "reloj": false,
-          "logo": "https://nevux.ar/clientes/perfumez/logo-z-chico.png",
           "etiqueta": "Armaf · Afnan · Lattafa",
           "titulo": "Perfumes",
           "titulo2": "árabes",
@@ -2460,8 +2698,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "vitrinas": [
           {
             "estilo": "wess",
-            "logo": "https://nevux.ar/clientes/perfumez/logo-z-chico.png",
-            "etiqueta": "Selección Perfumez",
+            "etiqueta": "Selección Saffrah",
             "titulo": "Más vendidos",
             "pill": "Perfume árabe",
             "url": "/productos/",
@@ -2512,7 +2749,7 @@ export const CLIENTES: Record<string, Cliente> = {
           ]
         },
         "colgado": {
-          "etiqueta": "Perfumez · Stock limitado",
+          "etiqueta": "Saffrah · Stock limitado",
           "titulo": "Quedan",
           "titulo2": "pocas unidades.",
           "url": "/productos/",
@@ -2526,7 +2763,7 @@ export const CLIENTES: Record<string, Cliente> = {
               "destacado": "Marcas",
               "titulo": "Árabes reales",
               "texto": "Armaf, Afnan y Lattafa, con su caja.",
-              "pie": "Selección Perfumez"
+              "pie": "Selección Saffrah"
             },
             {
               "destacado": "100 ml",
@@ -2580,7 +2817,7 @@ export const CLIENTES: Record<string, Cliente> = {
           }
         ],
         "cierre": {
-          "etiqueta": "Perfumez",
+          "etiqueta": "Saffrah",
           "titulo": "Encontrá tu fragancia",
           "texto": "Perfumes árabes de 100 ml con envío a todo el país.",
           "boton": "Ver todos los perfumes",
@@ -2589,19 +2826,19 @@ export const CLIENTES: Record<string, Cliente> = {
         "categorias": [
           {
             "nombre": "Hombre",
-            "url": "/perfumes-arabes-hombre/",
+            "url": "/hombre/",
             "foto": "https://nevux.ar/clientes/perfumez/cat-hombre.jpg",
             "texto": "Intensos y elegantes"
           },
           {
             "nombre": "Mujer",
-            "url": "/perfumes-arabes-mujer/",
+            "url": "/mujer/",
             "foto": "https://nevux.ar/clientes/perfumez/cat-mujer.jpg",
             "texto": "Dulces y sofisticados"
           },
           {
             "nombre": "Unisex",
-            "url": "/productos/lattafa-badee-al-oud-sublime-100ml/",
+            "url": "/unisex/",
             "foto": "https://nevux.ar/clientes/perfumez/cat-unisex.jpg",
             "texto": "Para compartir"
           }
@@ -2615,170 +2852,218 @@ export const CLIENTES: Record<string, Cliente> = {
   },
   "valmont": {
     nombre: "Valmont Relojes (Wess)",
+    // 20/12: vuelve su diseño estilo Wess (reloj gigante con segundero, relojes dibujados, vitrina colgante). Había quedado otro estilo
     activo: true,
-    // Miguel: Mercado Pago cubre hasta el 12/12. Desde ahí paga por transferencia al alias nevux.ar
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2026-12-12", gracia: 3 },
+    // Miguel: Mercado Pago cubre hasta el 12/12. Desde ahí paga por transferencia al alias nevux.ar. Pagó el 14/12/2026 → hasta 14/01
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 69900, pagadoHasta: "2027-01-14", gracia: 3 },
     dominios: ["valmontrelojes.mitiendanube.com", "valmontrelojes.com.ar"],
     plan: "premium",
+    // Motor propio: el general + intro por estilos con relojes dibujados que marcan la hora, firma VALMONT al final y efectos de movimiento
+    motor: "https://nevux.ar/clientes/valmont/nevux.js",
     config: {
-      "color": "#d4af37",
-      "marca": {
-        "oscuro": "#0a0a0a"
+      color: '#c9a961',
+      marca: { oscuro: '#0c0b0a' },
+      // 20/12: intro por ESTILO (sin marcas). Cuando Miguel cargue los relojes originales, se pasa a una por modelo, como la de Saffrah
+      introRelojes: {
+        etiqueta: 'Valmont & Co. · Estilos',
+        titulo: 'Elegí tu estilo',
+        duracion: 6200,
+        estilos: [
+          { tipo: 'deportivo', nombre: 'Deportivos', corto: 'Deportivo', sub: 'Para todo uso', linea: 'Resistentes y livianos, para el día a día, el entrenamiento y el aire libre.', datos: [['Uso', 'Diario'], ['Caja', 'Robusta'], ['Malla', 'Resina']], url: '/productos/valmontco-com/', boton: 'Ver el G-Shock', precio: true, color: '#0f1612', color2: '#24402f', acento: '#8fd6a6' },
+          { tipo: 'buceo', nombre: 'De buceo', corto: 'Buceo', sub: 'Bisel giratorio', linea: 'Bisel giratorio, índices bien visibles y una presencia que se nota en la muñeca.', datos: [['Bisel', 'Giratorio'], ['Esfera', 'Azul o negra'], ['Malla', 'Acero']], url: '/productos/', boton: 'Ver relojes', color: '#06101f', color2: '#163a66', acento: '#7fb6ff' },
+          { tipo: 'crono', nombre: 'Cronógrafos', corto: 'Crono', sub: 'Subesferas', linea: 'Subesferas, pulsadores y escala en el bisel. El reloj con más detalle para mirar.', datos: [['Funciones', 'Cronógrafo'], ['Esfera', 'Subesferas'], ['Malla', 'Acero']], url: '/productos/', boton: 'Ver relojes', color: '#101012', color2: '#3a3b40', acento: '#e9e4d8' },
+          { tipo: 'clasico', nombre: 'Clásicos', corto: 'Clásico', sub: 'De vestir', linea: 'Líneas finas y tonos dorados. Para una cena, un evento o para regalar.', datos: [['Estilo', 'De vestir'], ['Tono', 'Dorado'], ['Ocasión', 'Eventos']], url: '/productos/', boton: 'Ver relojes', color: '#140f08', color2: '#4a3716', acento: '#e3c27a' }
+        ]
       },
-      "anuncios": [
-        "🚚 Envíos gratis a todo el país",
-        "💬 Asesoramiento personalizado"
-      ],
-      "mediosDePago": [
-        "Visa",
-        "Mastercard",
-        "American Express",
-        "Mercado Pago"
-      ],
-      "estiloFicha": "destino",
-      "envio": {
-        "corte": 14,
-        "dias": [1, 2, 3, 4, 5],
-        "min": 2,
-        "max": 5,
-        "zona": ""
-      },
-      "envioGratisDesde": 0,
-      "whatsapp": "5491141234567",
-      "tarjetas": {
-        "quedan": 3,
-        "estilo": "destacado"
-      },
-      "ocultar": [
-        "[data-store=\"home-products-featured\"]",
-        "[data-store=\"home-banner-news\"]",
-        "[data-store=\"home-product-main\"]",
-        "[data-store=\"home-banner-categories\"]",
-        "[data-store=\"home-products-sale\"]",
-        "[data-store=\"home-banner-promotional\"]",
-        "[data-store=\"home-products-new\"]",
-        "[data-store=\"banner-services\"]"
-      ],
-      "ventas": {
-        "estilo": "destino",
-        "marca": "Valmont"
-      },
-      "carrito": true,
-      "home": {
-        "destino": {
-          "acento": "#d4af37",
-          "cinta": [
-            "Envíos *gratis* a todo el país",
-            "Asesoramiento *personalizado*"
-          ],
-          "portada": {
-            "fotos": [
-              "https://nevux.ar/clientes/valmont/video-gshock-gst-b400.jpg"
-            ],
-            "etiqueta": "Valmont · Relojería",
-            "titulo": "Elegancia atemporal.",
-            "texto": "Descubrí nuestra colección de relojes premium.",
-            "boton": "Ver colección",
-            "url": "/productos/",
-            "boton2": "Relojes deportivos",
-            "url2": "/deportivos/",
-            "productosUrl": "/productos/"
-          },
-          "beneficios": [
-            {
-              "icono": "envio",
-              "titulo": "Envíos gratis",
-              "texto": "A todo el país"
-            },
-            {
-              "icono": "chat",
-              "titulo": "Asesoramiento",
-              "texto": "Expertos en relojería"
-            }
-          ],
-          "tira": {
-            "items": [
-              {
-                "nombre": "Digitales",
-                "url": "/digitales/",
-                "foto": "https://nevux.ar/clientes/valmont/cat-digitales.svg"
-              },
-              {
-                "nombre": "Deportivos",
-                "url": "/deportivos/",
-                "foto": "https://nevux.ar/clientes/valmont/cat-deportivos.svg"
-              },
-              {
-                "nombre": "Analógicos",
-                "url": "/analogicos/",
-                "foto": "https://nevux.ar/clientes/valmont/cat-analogicos.svg"
-              },
-              {
-                "nombre": "Smartwatches",
-                "url": "/smartwatches/",
-                "foto": "https://nevux.ar/clientes/valmont/cat-smartwatches.svg"
-              }
-            ]
-          },
-          "destacados": [
-            {
-              "etiqueta": "Lo más vendido",
-              "titulo": "Relojes *destacados*",
-              "url": "/productos/",
-              "carrusel": true,
-              "cantidad": 6
-            }
-          ],
-          "faqTitulo": "Preguntas frecuentes",
-          "faq": [
-            {
-              "p": "¿Cuánto tarda el envío?",
-              "r": "Los envíos son gratis a todo el país y demoran entre 2 y 5 días hábiles."
-            },
-            {
-              "p": "¿Puedo cambiar el reloj?",
-              "r": "Sí, tenés 30 días para cambios y devoluciones."
-            }
-          ],
-          "banner": {
-            "etiqueta": "[ Valmont ]",
-            "titulo": "Encontrá tu estilo.",
-            "foto": "https://nevux.ar/clientes/valmont/video-gshock-gst-b400.jpg",
-            "boton": "Ver relojes",
-            "url": "/productos/"
-          }
-        },
-        "rotador": {
-          "etiqueta": "Colecciones",
-          "items": [
-            {
-              "nombre": "Casio",
-              "url": "/search/?q=casio",
-              "foto": "https://nevux.ar/clientes/valmont/cat-digitales.svg"
-            },
-            {
-              "nombre": "G-Shock",
-              "url": "/search/?q=g-shock",
-              "foto": "https://nevux.ar/clientes/valmont/cat-deportivos.svg"
-            },
-            {
-              "nombre": "Mistral",
-              "url": "/search/?q=mistral",
-              "foto": "https://nevux.ar/clientes/valmont/cat-analogicos.svg"
-            },
-            {
-              "nombre": "Tressa",
-              "url": "/search/?q=tressa",
-              "foto": "https://nevux.ar/clientes/valmont/cat-smartwatches.svg"
-            }
-          ]
+      // Firma de la marca grande al final del pie (home y productos)
+      marcaPie: { nombre: 'VALMONT', texto: 'Relojería premium · Envíos a todo el país', logo: 'https://nevux.ar/clientes/valmont/logo-dorado.png' },
+      efectos: { color: '#c9a961' },
+      premium: { titulos: 'Oswald', texto: 'Inter', animar: true, tema: 'wess' },
+      // Ficha estilo Wess pasada a relojes (ver docs/valmont.md). Envíos: valores provisorios hasta confirmar con el cliente.
+      // WhatsApp del cliente (+54 2954 688637), con el 9 que pide WhatsApp para celulares de Argentina
+      whatsapp: '5492954688637',
+      // Secciones de Morelia que no van (el newsletter gris de la home; el del pie queda como franja dorada)
+      ocultar: ['[data-store="home-newsletter"]'],
+      // Cabecera negra con la V en 3D girando (como el logo animado de Wess) en lugar del nombre de texto
+      cabecera: { inicial: 'V', nombre: 'VALMONT' },
+      pie: { logo: 'https://nevux.ar/clientes/valmont/logo-dorado.png', titulo: 'Valmont & Co.', texto: 'Relojería premium', instagram: 'https://www.instagram.com/valmont.relojes/', newsletter: 'Registrate y recibí nuestras novedades.' },
+      // Videos por producto (en "Miralo de cerca" de la ficha). Solo el G-Shock (23/11: fuera los videos de réplicas)
+      porProducto: {
+        '/productos/valmontco-com/': {
+          fichaVideos: [{ mp4: 'https://nevux.ar/clientes/valmont/video-gshock-gst-b400.mp4', poster: 'https://nevux.ar/clientes/valmont/video-gshock-gst-b400.jpg' }]
         }
       },
-      "premium": {
-        "tema": "destino"
+      estiloFicha: 'wess',
+      envio: { corte: 14, dias: [1, 2, 3, 4, 5], min: 3, max: 6, zona: 'a todo el país' },
+      ficha: {
+        pill: 'Premium',
+        regaloLinea: 'Llega en su caja, con papeles y accesorios. Listo para regalar.',
+        calidad: 'Calidad Valmont',
+        whatsappTexto: '¿Dudas con el tamaño?',
+        confianza: [
+          { icono: 'envio', titulo: 'Envío a todo el país', texto: 'Con seguimiento desde que sale' },
+          { icono: 'caja', titulo: 'Caja, papeles y accesorios', texto: 'Cada reloj llega completo' },
+          { icono: 'garantia', titulo: 'Compra protegida', texto: 'Te acompañamos antes y después de comprar' }
+        ],
+        detallesEtiqueta: 'Valmont & Co.',
+        detallesTitulo: 'Miralo de cerca',
+        detalles: [
+          { etiqueta: 'Detalle', titulo: 'Tal cual llega', texto: 'Fotos reales del reloj' },
+          { etiqueta: 'Terminación', titulo: 'Cada detalle', texto: 'Caja, esfera y malla' },
+          { etiqueta: 'Presencia', titulo: 'Se nota', texto: 'De día y de noche' },
+          { etiqueta: 'Presentación', titulo: 'Completo', texto: 'Con su caja y sus papeles' }
+        ],
+        historia: {
+          etiqueta: 'Valmont & Co. · Relojería',
+          titulo: 'El reloj que',
+          destacado: 'va con todo',
+          texto: 'Una pieza para usar todos los días y que se note en cada detalle. Te la mandamos lista para estrenar.',
+          puntos: ['Llega con su caja, papeles y accesorios', 'Te ayudamos a elegir el tamaño ideal', 'Envío con seguimiento a todo el país', 'Listo para regalar, sin envolver nada'],
+          boton: 'Lo quiero'
+        },
+        cerca: {
+          etiqueta: 'De cerca',
+          titulo: 'Hecho para usarlo todos los días',
+          items: [
+            { titulo: 'Esfera', texto: 'Índices y agujas nítidos.' },
+            { titulo: 'Caja', texto: 'Terminación pareja en cada borde.' },
+            { titulo: 'Malla', texto: 'Ajuste firme y cómodo.' },
+            { titulo: 'Presentación', texto: 'Con su caja y sus papeles.' }
+          ]
+        },
+        regalo: { etiqueta: 'Para regalar', titulo: 'Viene listo para regalar', card: 'Caja y papeles', texto: 'Llega en su caja con papeles y accesorios. Si es para vos, lo estrenás; si es para alguien más, no tenés que envolver nada.' },
+        calce: { etiqueta: 'Calce', titulo: 'Elegí tu tamaño sin dudar', url: '/#medidor', boton: 'Medí tu muñeca' },
+        tranquilo: {
+          etiqueta: 'Comprá tranquilo',
+          titulo: 'Valmont & Co.',
+          items: [
+            { titulo: 'Caja y papeles', texto: 'Cada reloj llega completo.' },
+            { titulo: 'Envío protegido', texto: 'Con seguimiento a todo el país.' },
+            { titulo: 'Atención personal', texto: 'Te asesoramos por WhatsApp.' },
+            { titulo: 'Listo para regalar', texto: 'No tenés que envolver nada.' },
+            { titulo: 'Te ayudamos a elegir', texto: 'Tamaño, estilo y uso.' },
+            { titulo: 'Pago seguro', texto: 'Con los medios de pago de la tienda.' }
+          ]
+        },
+        faqTitulo: 'Lo que nos preguntan',
+        cta: { etiqueta: 'Valmont & Co.', titulo: 'Elegí el tuyo', boton: 'Comprar ahora' },
+        similaresTitulo: 'Productos similares',
+        similaresPill: 'Premium'
       },
-      "cabecera": {
-        "logo": "https://nevux.ar/clientes/valmont/logo-dorado.png"
+      precios: true,
+      tarjetas: { estilo: 'wess' },
+      packs: [],
+      ventas: false,
+      anuncios: ['⌚ Relojería premium · Caja y papeles', '🚚 Envíos a todo el país', '🎁 Listos para regalar'],
+      cinta: ['Premium', 'Caja y papeles', 'Envíos a todo el país', 'Listos para regalar'],
+      incluye: {
+        titulo: 'Qué incluye tu reloj',
+        items: [
+          { icono: '⌚', titulo: 'Reloj premium', texto: 'Nuevo, en su caja.' },
+          { icono: '📦', titulo: 'Caja y papeles', texto: 'Cada reloj llega completo.' },
+          { icono: '💬', titulo: 'Atención personal', texto: 'Te asesoramos por WhatsApp.' },
+          { icono: '🚚', titulo: 'Envío protegido', texto: 'Con seguimiento.' }
+        ]
+      },
+      regalo: { titulo: '¿Es para regalar?', texto: 'Avisanos por WhatsApp y lo preparamos para regalo.' },
+      problemaSolucion: {
+        etiqueta: 'El problema que todos conocen',
+        titulo: 'Antes vs. con Valmont',
+        antesTitulo: 'Comprando en cualquier lado',
+        antes: ['No sabés qué te llega', 'Nadie te asesora', 'Si tenés una duda, nadie responde', 'Te llega sin caja ni papeles'],
+        despuesTitulo: 'Con Valmont',
+        despues: ['Relojes premium seleccionados', 'Te ayudamos a elegir', 'Atención personalizada', 'Llega en su caja con papeles']
+      },
+      comparativa: {
+        titulo: 'Valmont vs. comprar en cualquier lado',
+        marca: 'Valmont',
+        otro: 'Otros',
+        filas: ['Relojes premium seleccionados', 'Caja y papeles', 'Atención personalizada', 'Te ayudamos con el tamaño', 'Envío con seguimiento']
+      },
+      faq: [
+        { p: '¿Cómo llega el reloj?', r: 'En su caja, con papeles y accesorios. Listo para usar o para regalar.' },
+        { p: '¿Cuánto tarda el envío?', r: 'Enviamos a todo el país. Te pasamos el seguimiento apenas sale.' },
+        { p: '¿Viene en su caja?', r: 'Sí, cada reloj llega en su caja con sus papeles.' },
+        { p: '¿Cómo elijo el tamaño?', r: 'En cada reloj te dejamos el diámetro de la caja y un medidor para ver cómo te queda en la muñeca.' }
+      ],
+      home: {
+        portada: {
+          marca: 'Valmont & Co.',
+          franja: 'Hora oficial',
+          logo: 'https://nevux.ar/clientes/valmont/logo-dorado.png',
+          etiqueta: 'Relojería premium',
+          titulo: 'Valmont',
+          titulo2: 'Relojería',
+          texto: 'Relojes seleccionados, en su caja y listos para regalar. Envíos a todo el país.',
+          boton: 'Tocá acá y mirá los relojes',
+          url: '/productos/',
+          reemplazarBanner: true
+        },
+        beneficios: [
+          { icono: 'original', titulo: 'Relojes premium', texto: 'Piezas seleccionadas, con caja y papeles.' },
+          { icono: 'chat', titulo: 'Asesoramiento personalizado', texto: 'Te ayudamos a elegir el reloj y el tamaño.' },
+          { icono: 'envio', titulo: 'Envío a todo el país', texto: 'Con seguimiento desde que sale hasta tu casa.' }
+        ],
+        vitrinas: [
+          { estilo: 'wess', logo: 'https://nevux.ar/clientes/valmont/logo-dorado.png', etiqueta: 'Selección Valmont', titulo: 'Más vendidos', pill: 'Premium', url: '/productos/', boton: 'Ver todos los relojes' }
+        ],
+        // Parte 3: grilla de productos ("Promociones limitadas" en Wess) y categorías con relojes que giran.
+        // Categorías por marca: buscan en la tienda hasta que haya categorías propias. Los dibujos son relojes genéricos, sin logos.
+        grilla: {
+          titulo: 'Relojes destacados',
+          url: '/productos/',
+          cantidad: 6,
+          pill: 'Premium',
+          quedan: 3,
+          boton: 'Ver todos los relojes',
+          categorias: [
+            { nombre: 'Casio', url: '/search/?q=casio', foto: 'https://nevux.ar/clientes/valmont/cat-digitales.svg' },
+            { nombre: 'G-Shock', url: '/search/?q=g-shock', foto: 'https://nevux.ar/clientes/valmont/cat-deportivos.svg' },
+            { nombre: 'Mistral', url: '/search/?q=mistral', foto: 'https://nevux.ar/clientes/valmont/cat-analogicos.svg' },
+            { nombre: 'Tressa', url: '/search/?q=tressa', foto: 'https://nevux.ar/clientes/valmont/cat-smartwatches.svg' }
+          ]
+        },
+        // Parte 4: foto con puntos estilo Wess ("Buscá el jean que no pase desapercibido"), con el Speedmaster recortado de la foto que pasó Rodrigo.
+        puntos: {
+          estilo: 'wess',
+          titulo: 'Buscá el reloj que no pase desapercibido.',
+          url: '/productos/omega-speedmaster-professional-anniversary-series-silver-snoopy-award-1qvrw/',
+          boton: 'Ver el Speedmaster',
+          foto: 'https://nevux.ar/clientes/valmont/detalle-reloj.webp',
+          items: [
+            { titulo: 'Esfera con detalle', texto: 'Subesferas y agujas bien terminadas.', x: 60.9, y: 51.6 },
+            { titulo: 'Corona y pulsadores', texto: 'Firmes, con giro y clic precisos.', x: 68, y: 19.5 },
+            { titulo: 'Bisel taquimétrico', texto: 'Escala grabada, nítida y pareja.', x: 39, y: 68.4 },
+            { titulo: 'Malla de acero', texto: 'Eslabones macizos y cierre firme.', x: 80.6, y: 72.1 }
+          ]
+        },
+        // Parte 5: medidor de reloj en pasos ("Tu talle en 20 segundos" de Wess) y "Colgado por poco tiempo"
+        medidor: {
+          etiqueta: 'Tu reloj en 20 segundos',
+          titulo: 'Probate el reloj',
+          destacado: 'sin salir de casa',
+          foto: 'https://nevux.ar/clientes/valmont/detalle-reloj.webp',
+          url: '/productos/',
+          boton: 'Ver relojes'
+        },
+        colgado: { etiqueta: 'Valmont · Selección', titulo: 'Colgado por', titulo2: 'poco tiempo.', url: '/productos/', boton: 'Ver relojes' },
+        porQue: {
+          etiqueta: 'Valmont & Co.',
+          titulo: 'Por qué Valmont',
+          items: [
+            { destacado: 'Premium', titulo: 'Selección cuidada', texto: 'Cada reloj está elegido pieza por pieza.', pie: 'Selección Valmont' },
+            { destacado: 'Caja', titulo: 'Y papeles', texto: 'Cada reloj llega completo, listo para regalar.', pie: 'Compra segura' },
+            { destacado: 'Atención', titulo: 'Personalizada', texto: 'Te ayudamos a elegir el reloj y el tamaño.', pie: 'Relojería' },
+            { destacado: 'Envío', titulo: 'A todo el país', texto: 'Con seguimiento desde que sale hasta tu casa.', pie: 'Envío protegido' }
+          ]
+        },
+        faqTitulo: 'Lo que siempre nos preguntan',
+        faqLink: { texto: 'Medí tu muñeca en 20 segundos', url: '#medidor' },
+        faq: [
+          { p: '¿Cómo llega el reloj?', r: 'En su caja, con papeles y accesorios.' },
+          { p: '¿Hacen envíos?', r: 'Sí, a todo el país, con seguimiento.' }
+        ],
+        cierre: { etiqueta: 'Valmont & Co.', titulo: 'Esto fue una selección', texto: 'Todos los relojes, en su caja y listos para regalar.', boton: 'Ver el catálogo completo', url: '/productos/' }
       }
     }
   },
@@ -2786,8 +3071,8 @@ export const CLIENTES: Record<string, Cliente> = {
     nombre: "Power Gym (Leila)",
     activo: true,
     // Sitio web powergym.net.ar (no es Tiendanube: no usa el script). Paga por transferencia al alias nevux.ar, $47.900 por mes.
-    // Link de pago: nevux.ar/pagar/power-gym. Primer mes cumplido el 13/12/2026.
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 47900, pagadoHasta: "2026-12-13", gracia: 3 },
+    // Link de pago: nevux.ar/pagar/power-gym. Primer mes cumplido el 13/12/2026. Pagó $50.000 el 14/12/2026 → hasta 14/01.
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 47900, pagadoHasta: "2027-01-14", gracia: 3 },
     dominios: [],
     servicio: "sitio",
     config: {}

@@ -6161,6 +6161,7 @@
   if (C.marquesina && C.marquesina.length && hdr && !document.querySelector('.cl-mq')) {
     var one = C.marquesina.map(function (t) { return '<span>' + esc(t) + '<i></i></span>'; }).join('');
     hdr.insertAdjacentHTML('afterbegin', '<div class="cl-mq"><div>' + one + one + one + one + '</div></div>');
+    if (C.marquesinaFondo) css('cl-mq-color', '.cl-mq,.cl-gl{background:' + C.marquesinaFondo + '!important}.cl-mq{color:#fff!important}.cl-mq span i{background:#fff!important}');
   }
   var altoHdr = function () { return hdr ? hdr.getBoundingClientRect().height : 0; };
 
@@ -6193,8 +6194,25 @@
     });
   };
   var trf = function (p) { return Math.floor(p * (1 - TR / 100)); };
+  // calle.cajas: precio en dos cuadros (transferencia y cuotas con las tarjetas), con el color de calle.cajasColor
+  var CJ = C.cajas, CJC = C.cajasColor || '#b3121b';
+  var LG = {
+    VISA: '<svg viewBox="0 0 60 20"><text x="30" y="15.5" text-anchor="middle" font-family="Arial Black,Arial" font-style="italic" font-weight="900" font-size="15" fill="#1a1f71">VISA</text></svg>',
+    MASTER: '<svg viewBox="0 0 34 20"><circle cx="12" cy="10" r="8.5" fill="#eb001b"/><circle cx="22" cy="10" r="8.5" fill="#f79e1b"/><path d="M17 3.2a8.5 8.5 0 0 1 0 13.6 8.5 8.5 0 0 1 0-13.6z" fill="#ff5f00"/></svg>',
+    AMEX: '<svg viewBox="0 0 44 20"><rect width="44" height="20" rx="3" fill="#2e77bc"/><text x="22" y="14" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="10" fill="#fff" letter-spacing=".5">AMEX</text></svg>',
+    NARANJA: '<svg viewBox="0 0 64 20"><circle cx="9" cy="10" r="7.5" fill="#fe5000"/><path d="M9 2.5c2 1 3 3 3 4" stroke="#3a9b35" stroke-width="2" fill="none"/><text x="38" y="14" text-anchor="middle" font-family="Arial" font-weight="800" font-size="11" fill="#fe5000">naranja</text></svg>'
+  };
+  var MPG = (CFG.mediosDePago || []).filter(function (k) { return LG[k]; }).map(function (k) { return '<i>' + LG[k] + '</i>'; }).join('');
+  var IC_TR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>';
+  var cajas = function (p) {
+    return (TR ? '<div class="cj tr"><span class="ic">' + IC_TR + '</span><div><small>Transferencia · ' + TR + '% OFF</small><b>' + $m(trf(p.precio)) + '</b><s>' + $m(p.precio) + '</s></div></div>' : '') +
+      '<div class="cj cu2"><div class="r"><span class="ic">' + IC.tarjeta + '</span><div><small>' + CU + ' cuotas sin interés</small><b>' + $m(p.precio / CU) + '</b></div></div>' + (MPG ? '<div class="lg">' + MPG + '</div>' : '') + '</div>';
+  };
   var tarjeta = function (p, i) {
     var off = p.antes > p.precio ? Math.round((1 - p.precio / p.antes) * 100) : 0;
+    if (CJ) return '<a class="cl-pc cl-cj cl-rv" style="--i:' + (i % 2) + '" href="' + esc(p.url) + '"><div class="f"><img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" loading="lazy">' +
+      (off ? '<span class="bg">' + off + '% OFF</span>' : '') + '</div><div class="nm">' + esc(p.nombre) + '</div>' + cajas(p) +
+      '<span class="cl-bt n vp">Ver producto ' + IC.flecha + '</span></a>';
     return '<a class="cl-pc cl-rv" style="--i:' + (i % 2) + '" href="' + esc(p.url) + '"><div class="f"><img src="' + esc(p.foto) + '" alt="' + esc(p.nombre) + '" loading="lazy">' +
       (off ? '<span class="bg">' + off + '% OFF</span>' : '') + '</div><div class="nm">' + esc(p.nombre) + '</div>' +
       (TR ? '<div class="pr">' + $m(trf(p.precio)) + '</div><div class="ct">Con transferencia</div><div class="tj">' + $m(p.precio) + ' con tarjeta</div>' : '<div class="pr">' + $m(p.precio) + '</div>') +
@@ -6213,6 +6231,18 @@
     '.cl-pc .cu{display:flex;gap:7px;align-items:center;margin:10px 6px 12px;background:var(--cl-as);border-radius:8px;padding:8px 9px;font:600 10px/1.25 ' + TXT + '}' +
     '.cl-pc .cu svg{width:15px;height:15px;flex:none}' +
     '.cl-pc .vp{margin:auto 6px 0;padding:12px 10px;font-size:9.5px}' +
+    '.cl-cj .cj{margin:0 4px 7px;border-radius:12px;padding:9px 9px}.cl-cj .cj .ic{width:28px;height:28px;flex:none;border-radius:8px;display:grid;place-items:center}.cl-cj .cj .ic svg{width:16px;height:16px}' +
+    '.cl-cj .cj small{display:block;font:700 8.5px/1.2 ' + TXT + ';letter-spacing:.1em;text-transform:uppercase}.cl-cj .cj b{display:block;font:italic 900 18px/1.05 ' + TIT + ';letter-spacing:-.02em;margin-top:3px}' +
+    '.cl-cj .tr{display:flex;gap:8px;align-items:center;background:#fff;border:1.5px solid ' + CJC + ';color:#111}.cl-cj .tr .ic{background:' + CJC + '1a;color:' + CJC + '}.cl-cj .tr small{color:' + CJC + '}.cl-cj .tr s{display:block;font:400 10px/1.2 ' + TXT + ';color:#888;margin-top:2px}' +
+    '.cl-cj .cu2{background:' + CJC + ';color:#fff}.cl-cj .cu2 .r{display:flex;gap:8px;align-items:center}.cl-cj .cu2 .ic{background:rgba(255,255,255,.16);color:#fff}.cl-cj .cu2 small{color:rgba(255,255,255,.9)}.cl-cj .cu2 b{color:#fff}' +
+    '.cl-cj .lg{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.22)}.cl-cj .lg i{background:#fff;border-radius:5px;height:20px;padding:3px 5px;display:flex;align-items:center}.cl-cj .lg svg{height:13px;width:auto;display:block}' +
+    '.cl-cj .nm{margin-bottom:8px}' +
+    // foto más grande y cuadros más compactos (pedido de la clienta 19/12)
+    '.cl-pc.cl-cj{padding:4px 4px 8px}.cl-cj .f{aspect-ratio:2/3}.cl-cj .nm{margin:9px 5px 7px}' +
+    '.cl-cj .cj{margin:0 2px 5px;padding:6px 7px;border-radius:10px}.cl-cj .cj .ic{width:22px;height:22px;border-radius:6px}.cl-cj .cj .ic svg{width:13px;height:13px}' +
+    '.cl-cj .cj small{font-size:7.5px;letter-spacing:.06em}.cl-cj .cj b{font-size:15px;margin-top:2px}.cl-cj .tr s{font-size:9px;margin-top:1px}' +
+    '.cl-cj .lg{flex-wrap:nowrap;gap:3px;margin-top:6px;padding-top:6px}.cl-cj .lg i{height:16px;padding:2px 3px;border-radius:4px;flex:1;justify-content:center;min-width:0}.cl-cj .lg svg{height:10px;max-width:100%}' +
+    '.cl-cj .vp{margin:2px 2px 0;padding:11px 8px}' +
     '.cl-hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 12px 6px;scrollbar-width:none}.cl-hs::-webkit-scrollbar{display:none}.cl-hs .cl-pc{flex:0 0 46%;scroll-snap-align:start}'
   );
 
@@ -6271,6 +6301,7 @@
   // ======================= INICIO =======================
   function home() {
     var H = C.home || {};
+    if (H.portada && H.portada.tituloChico) css('cl-hero-chico', '.cl-hero h1{font-size:clamp(30px,8.6vw,74px)!important}');
     css('cl-home',
       '[data-store^="home-"]{display:none!important}' +
       // Portada
@@ -6388,6 +6419,8 @@
         (SN.texto ? '<p>' + esc(SN.texto) + '</p>' : '') + (FIN ? '<div class="cl-eb" style="margin:18px 0 8px">' + esc(SN.cuentaTexto || 'Termina en') + '</div><div class="cd"><div><b data-k="d">00</b><small>días</small></div><div><b data-k="h">00</b><small>horas</small></div><div><b data-k="m">00</b><small>min</small></div><div><b data-k="s">00</b><small>seg</small></div></div>' : '') +
         '<a class="cl-bt b" href="' + esc(SN.url || '/navidad/') + '">' + esc(SN.boton || 'Ver Navidad') + ' ' + IC.flecha + '</a></div>' +
         '</div></section>';
+      // navidad.seccion.arriba: la cuenta regresiva va pegada a la portada, antes de los beneficios
+      if (SN.arriba) { var iB = h0.indexOf('<section class="cl-ben"'); if (iB < 0) iB = h0.length; h0 = h0.slice(0, iB) + h + h0.slice(iB); h = ''; }
     }
     var EN = H.encontra;
     if (EN && EN.items) {
@@ -6500,7 +6533,15 @@
     // destacados.nativo: los productos que la tienda marca como destacados en Tiendanube, en su orden; si no hay, la categoría de url
     var leerDS = function () {
       if (!DS.nativo) return leer(DS.url, DS.primero ? 60 : DS.cantidad || 6);
-      return leer('/', DS.cantidad || 8, '[data-store="home-products-featured"]').catch(function () { return []; }).then(function (ps) { return ps.length ? ps : leer(DS.url, DS.cantidad || 6); });
+      var cant = DS.cantidad || 8;
+      return leer('/', cant, '[data-store="home-products-featured"]').catch(function () { return []; }).then(function (ps) {
+        if (ps.length >= cant) return ps;
+        // si la tienda marca menos destacados que los pedidos, se completan con los productos de url (sin repetir)
+        return leer(DS.url, cant * 2).catch(function () { return []; }).then(function (mas) {
+          var ya = {}; ps.forEach(function (p) { ya[p.url] = 1; });
+          return ps.concat(mas.filter(function (p) { return !ya[p.url]; })).slice(0, cant);
+        });
+      });
     };
     if (DS) leerDS().then(function (ps) {
       ps = primero(ps, DS.primero, DS.cantidad || 6);
