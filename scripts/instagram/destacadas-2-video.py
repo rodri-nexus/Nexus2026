@@ -5,7 +5,9 @@ import os, subprocess, tempfile
 from PIL import Image, ImageDraw
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
 H = os.path.join(R, "public", "ig", "historias")
-VIDEOS = {"d2-tiendas-2": "hogar-digital", "d2-tiendas-5": "perfumez", "d2-webs-2": "power-gym", "d2-webs-3": "cherry"}
+import json, sys
+# Con argumentos: python3 destacadas-2-video.py '{"d3-webs-2": "power-gym", ...}'
+VIDEOS = json.loads(sys.argv[1]) if len(sys.argv) > 1 else {"d2-tiendas-2": "hogar-digital", "d2-tiendas-5": "perfumez", "d2-webs-2": "power-gym", "d2-webs-3": "cherry"}
 X, Y, W, AL, RAD, MAX = 238, 498, 604, 1144, 56, 59
 tmp = tempfile.mkdtemp()
 mask = os.path.join(tmp, "m.png")
