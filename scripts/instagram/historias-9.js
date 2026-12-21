@@ -46,5 +46,15 @@ module.exports = {
     { ...N, archivo: "1224-3", tipo: "cta", eyebrow: "Nuevo post 🎄",
       titulo: 'Gracias por confiar <span class="oro">este 2026</span>',
       texto: "Las tiendas y páginas que hicimos este año. ¡Feliz Navidad!", boton: "Miralo en el perfil", pie: "Comentá 2027 👇" },
+    // Vie 25 · Navidad · reel corto: las 4 lecciones del año
+    { ...N, archivo: "1225-1", tipo: "portada", eyebrow: "¡Feliz Navidad! 🎄",
+      titulo: 'Que hoy sea <span class="oro">para descansar</span>',
+      sub: "Gracias por estar este año. Mañana seguimos 🎁" },
+    { ...N, archivo: "1225-2", tipo: "punto", num: "UNA SOLA COSA HOY",
+      titulo: 'Contestá los mensajes <span class="oro">de anoche</span>',
+      texto: "Hay gente que aprovecha el feriado para mirar tiendas y escribir.<br><br><b>Un “¡Hola! Sí, hay” a tiempo puede ser tu primera venta de Reyes.</b>",
+      pie: "🎄 Y después, a descansar" },
+    { ...N, archivo: "1225-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
+      titulo: '4 lecciones <span class="oro">del año</span>', img: "capturas/reel-lecciones.jpg", pie: "Guardalo para enero 📌" },
   ],
 };

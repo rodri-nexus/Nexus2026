@@ -195,6 +195,21 @@ GUIONES = {
       dict(id="mensaje", voz="El que pregunta, quiere comprar ahora. Contestá rápido: es la venta más fácil."),
       dict(id="cierre", voz="¿Querés que tu tienda conteste las dudas antes de que pregunten? Comentá tienda, y te digo cómo."),
     ]),
+  # Viernes 25/12, Navidad: resumen de las 4 lecciones de los reels de los dos que cavan, corto.
+  "lecciones": dict(
+    html="cava5.html", piezas=0,
+    portada=["4 lecciones del año", "¡Feliz Navidad!"],
+    cierre=dict(palabra="2027", resto="y arrancamos juntos"),
+    claves=[],
+    escenas=[
+      dict(id="intro", voz="Este año cavamos juntos. Y aprendimos cuatro cosas."),
+      dict(id="uno", voz="Uno: el constante le gana al motivado. Un poco, todos los días."),
+      dict(id="dos", voz="Dos: no esperes a enero. Lo que hacés hoy, en enero se nota."),
+      dict(id="tres", voz="Tres: mejorá la tienda antes de bajar el precio."),
+      dict(id="cuatro", voz="Cuatro: el que pregunta quiere comprar ahora. Contestá rápido."),
+      dict(id="navidad", voz="Gracias por estar este año. ¡Feliz Navidad!"),
+      dict(id="cierre", voz="¿Arrancamos juntos el próximo año? Comentá dos mil veintisiete, y te escribo."),
+    ]),
   # Miércoles 16/12: el iceberg del emprendedor (emocional y para compartir, como el de más alcance).
   "iceberg": dict(
     html="iceberg.html", piezas=0,
