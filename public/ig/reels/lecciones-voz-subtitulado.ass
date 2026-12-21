@@ -1,0 +1,42 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Montserrat Black,84,&H00FFFFFF,&H00FFFFFF,&H00180D07,&H64000000,0,0,0,0,100,100,0,0,1,9,3,2,60,60,250,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.48,0:00:01.17,Sub,,0,0,0,,ESTE AÑO CAVAMOS
+Dialogue: 0,0:00:01.17,0:00:02.35,Sub,,0,0,0,,JUNTOS
+Dialogue: 0,0:00:02.83,0:00:03.18,Sub,,0,0,0,,Y APRENDIMOS CUATRO
+Dialogue: 0,0:00:03.18,0:00:03.98,Sub,,0,0,0,,COSAS
+Dialogue: 0,0:00:05.10,0:00:05.75,Sub,,0,0,0,,UNO
+Dialogue: 0,0:00:05.75,0:00:06.33,Sub,,0,0,0,,EL CONSTANTE LE
+Dialogue: 0,0:00:06.33,0:00:07.55,Sub,,0,0,0,,GANA AL MOTIVADO
+Dialogue: 0,0:00:08.26,0:00:08.68,Sub,,0,0,0,,UN POCO
+Dialogue: 0,0:00:08.68,0:00:09.55,Sub,,0,0,0,,TODOS LOS DÍAS
+Dialogue: 0,0:00:10.49,0:00:11.17,Sub,,0,0,0,,DOS
+Dialogue: 0,0:00:11.17,0:00:11.52,Sub,,0,0,0,,NO ESPERES A
+Dialogue: 0,0:00:11.52,0:00:11.93,Sub,,0,0,0,,ENERO
+Dialogue: 0,0:00:11.93,0:00:12.53,Sub,,0,0,0,,LO QUE HACÉS
+Dialogue: 0,0:00:12.53,0:00:12.92,Sub,,0,0,0,,HOY
+Dialogue: 0,0:00:12.92,0:00:13.32,Sub,,0,0,0,,EN ENERO SE
+Dialogue: 0,0:00:13.32,0:00:14.55,Sub,,0,0,0,,NOTA
+Dialogue: 0,0:00:15.02,0:00:16.42,Sub,,0,0,0,,TRES
+Dialogue: 0,0:00:16.42,0:00:17.15,Sub,,0,0,0,,MEJORÁ LA TIENDA
+Dialogue: 0,0:00:17.15,0:00:17.50,Sub,,0,0,0,,ANTES DE BAJAR
+Dialogue: 0,0:00:17.50,0:00:18.55,Sub,,0,0,0,,EL PRECIO
+Dialogue: 0,0:00:19.31,0:00:20.34,Sub,,0,0,0,,CUATRO
+Dialogue: 0,0:00:20.34,0:00:20.81,Sub,,0,0,0,,EL QUE PREGUNTA
+Dialogue: 0,0:00:20.81,0:00:21.55,Sub,,0,0,0,,QUIERE COMPRAR AHORA
+Dialogue: 0,0:00:21.55,0:00:23.03,Sub,,0,0,0,,CONTESTÁ RÁPIDO
+Dialogue: 0,0:00:23.49,0:00:24.19,Sub,,0,0,0,,GRACIAS POR ESTAR
+Dialogue: 0,0:00:24.19,0:00:25.08,Sub,,0,0,0,,ESTE AÑO
+Dialogue: 0,0:00:25.08,0:00:26.36,Sub,,0,0,0,,¡FELIZ NAVIDAD!
+Dialogue: 0,0:00:26.36,0:00:26.71,Sub,,0,0,0,,¿ARRANCAMOS JUNTOS EL
+Dialogue: 0,0:00:26.71,0:00:27.16,Sub,,0,0,0,,PRÓXIMO AÑO?
+Dialogue: 0,0:00:27.16,0:00:30.18,Sub,,0,0,0,,COMENTÁ 2027
+Dialogue: 0,0:00:30.18,0:00:31.37,Sub,,0,0,0,,Y TE ESCRIBO
