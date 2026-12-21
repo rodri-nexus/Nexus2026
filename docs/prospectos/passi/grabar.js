@@ -13,8 +13,9 @@ const cfg = fs.readFileSync(D + 'config.json', 'utf8'); const js = fs.readFileSy
   const baja = async (paso, pausa) => { let y = await p.evaluate(() => scrollY); for (let k = 0; k < 300; k++) { const fin = await p.evaluate(() => document.body.scrollHeight - innerHeight); if (y >= fin) break; y = Math.min(fin, y + paso); await suave(y, 1100); await W(pausa); } };
   const t0 = Date.now(); const marcas = [];
   await p.goto('https://www.passi.com.ar/', { waitUntil: 'networkidle', timeout: 90000 }).catch(() => {}); await W(2000);
+  await p.evaluate(() => window.psLogo && window.psLogo());
   marcas.push((Date.now() - t0) / 1000);
-  await W(4000);
+  await W(5500);
   // historias: Taller y Showroom
   await suave(560, 1200); await W(1500);
   await p.click('.ps-hi .it[data-i="0"]'); await W(5000); await p.evaluate(() => document.querySelector('.ps-vs .zn.b').click()); await W(4500); await p.click('.ps-vs .hd button'); await W(900);
