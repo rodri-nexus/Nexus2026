@@ -6486,7 +6486,10 @@
     P + ' .cart-subtotals-container,' + P + ' .cart-subtotals-container *,' + P + ' .cart-totals-container .row *{font-family:' + BF + '!important;font-size:14px!important;font-weight:600!important}' + P + ' .cart-subtotals-container{opacity:1!important}' + P + ' .js-visible-on-cart-filled.cart-row *{color:' + OSC + '!important}' + P + ' .js-cart-total{font:800 26px/1 ' + BF + '!important;letter-spacing:0!important}' +
     P + ' .cart-total-label{font:800 13px ' + BF + '!important;letter-spacing:.14em!important}' +
     // Un solo botón: Iniciar compra, rosa fuerte
-    P + ' .js-ajax-cart-submit{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;margin:14px 0 6px!important;display:block!important}' +
+    P + ' .js-ajax-cart-submit{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;clip:auto!important;margin:14px 0 6px!important}' +
+    // Compra mínima: si la tienda esconde el botón (no llega a $20.000), queda escondido y se ve su aviso
+    P + ' .js-ajax-cart-submit[style*="none"]{display:none!important}' +
+    P + ' .js-ajax-cart-minimum{background:#fff!important;border:1.5px solid ' + ROSA + '!important;border-radius:12px!important;color:' + OSC + '!important;font:700 13px/1.4 ' + BF + '!important;padding:12px 14px!important;margin:14px 0 6px!important}' +
     P + ' .js-ajax-cart-submit input[type=submit],' + P + ' .js-ajax-cart-submit button,' + P + ' .js-ajax-cart-submit .btn{display:block!important;width:100%!important;min-height:56px!important;background:' + ROSA + '!important;border:0!important;border-radius:14px!important;color:#fff!important;font:800 16px/1 ' + BF + '!important;letter-spacing:.12em!important;text-transform:uppercase!important;opacity:1!important;box-shadow:0 12px 26px -10px rgba(255,0,155,.65)!important}';
   document.head.appendChild(st);
 })();
