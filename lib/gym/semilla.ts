@@ -356,3 +356,17 @@ export function semilla(): Datos {
   };
 }
 
+
+// Datos con los que arranca la versión real: lo que es del gimnasio (planes, profes, clases,
+// ejercicios y rutinas generales), sin socios ni movimientos inventados.
+export function base(): Datos {
+  return {
+    version: VERSION,
+    ajustes: {
+      gimnasio: "Power Gym", ciudad: "Diamante, Entre Ríos", whatsapp: "", alias: "",
+      diaLimite: 10, recargo1: { desde: 11, hasta: 15, pct: 10 }, recargo2: { desde: 16, pct: 20 }, diasRiesgo: 14,
+    },
+    profes: PROFES, planes: PLANES, socios: [], pagos: [], ingresos: [], clases: clases(), reservas: [],
+    ejercicios: ejercicios(), rutinas: rutinasGenerales(), asignaciones: [], registros: [], evaluaciones: [], avisos: [],
+  };
+}

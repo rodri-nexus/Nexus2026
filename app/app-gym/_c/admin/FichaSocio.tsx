@@ -1,9 +1,9 @@
 "use client";
 import { useMemo, useState } from "react";
-import { ArrowLeft, MessageCircle, Phone, Pencil, Wallet, HeartPulse, Target, CalendarDays, ClipboardList, Plus, UserX, UserCheck, Trash2, Copy } from "lucide-react";
+import { KeyRound, ArrowLeft, MessageCircle, Phone, Pencil, Wallet, HeartPulse, Target, CalendarDays, ClipboardList, Plus, UserX, UserCheck, Trash2, Copy } from "lucide-react";
 import type { PropsVista } from "../Admin";
 import type { Evaluacion } from "@/lib/gym/tipos";
-import { estadoCuota, nombreCompleto, planDe, linkWhatsapp, mensajeRecordatorio, rutinaDe, diasSinVenir, cambiar, uid, racha } from "@/lib/gym/store";
+import { estadoCuota, nombreCompleto, planDe, linkWhatsapp, mensajeRecordatorio, rutinaDe, diasSinVenir, cambiar, uid, racha, esReal, useAccesos, ponerClave } from "@/lib/gym/store";
 import { hoy, edad, fechaNum, fechaCorta, nombreMes, pesos, sumarDias, diaSemana, fechaLarga } from "@/lib/gym/fechas";
 import { Avatar, Boton, Campo, Entrada, Area, Etiqueta, EtiquetaCuota, Linea, Modal, Pildoras, Seccion, Tarjeta, Vacio, cx, toast } from "../ui";
 import ModalCobro from "./ModalCobro";
@@ -168,6 +168,7 @@ export default function FichaSocio({ d, ir, param, profeId, admin }: PropsVista)
                 <div className="mt-1 whitespace-pre-line text-sm">{s.notas}</div>
               </Tarjeta>
             )}
+            {esReal() && !s.baja && <AccesoApp nombre={s.nombre} socioId={s.id} tel={s.tel} gimnasio={d.ajustes.gimnasio} />}
             {admin && (
               <Boton tipo={s.baja ? "linea" : "peligro"} className="w-full" onClick={darBaja}>
                 {s.baja ? <UserCheck size={16} /> : <UserX size={16} />} {s.baja ? "Reactivar socio" : "Dar de baja"}
@@ -237,6 +238,7 @@ export default function FichaSocio({ d, ir, param, profeId, admin }: PropsVista)
                         const id = uid("rp");
                         cambiar((x) => {
                           x.rutinas.push({ ...structuredClone(rutina), id, tipo: "personalizada", socioId: s.id, baseId: rutina.id, nombre: `${rutina.nombre} · ${s.nombre}`, creada: hoy(), autor: profeId, vence: sumarDias(hoy(), 60) });
+                          x.asignaciones = x.asignaciones.filter((a) => a.socioId !== s.id);
                           x.asignaciones.push({ socioId: s.id, rutinaId: id, desde: hoy() });
                         });
                         ir("rutinas/" + id);
@@ -468,5 +470,63 @@ function ModalEvaluacion({ abierto, cerrar, socioId, ultima }: { abierto: boolea
         Guardar evaluación
       </Boton>
     </Modal>
+  );
+}
+
+// Clave para que el socio entre a la app con su DNI. Se genera al azar y se le manda por WhatsApp.
+function AccesoApp({ nombre, socioId, tel, gimnasio }: { nombre: string; socioId: string; tel: string; gimnasio: string }) {
+  const accesos = useAccesos();
+  const tiene = accesos.includes(`socio:${socioId}`);
+  const [nueva, setNueva] = useState<string | null>(null);
+  const [ocupado, setOcupado] = useState(false);
+  const crear = async () => {
+    if (tiene && !confirm(`¿Darle una clave nueva a ${nombre}? La anterior deja de funcionar.`)) return;
+    const pin = String(Math.floor(1000 + Math.random() * 9000));
+    setOcupado(true);
+    const err = await ponerClave(`socio:${socioId}`, pin);
+    setOcupado(false);
+    if (err) toast(err);
+    else setNueva(pin);
+  };
+  const quitar = async () => {
+    if (!confirm(`¿Quitarle el acceso a la app a ${nombre}?`)) return;
+    const err = await ponerClave(`socio:${socioId}`, null);
+    if (err) toast(err);
+    else setNueva(null);
+  };
+  const link = typeof window !== "undefined" ? window.location.origin + window.location.pathname : "";
+  const mensaje = nueva ? `¡Hola ${nombre}! Ya podés usar la app de ${gimnasio} para ver tu rutina, reservar clases y consultar tu cuota: ${link}\nEntrás con tu DNI y esta clave: ${nueva}` : "";
+  return (
+    <Tarjeta>
+      <div className="flex items-center gap-3">
+        <span className={cx("grid h-10 w-10 shrink-0 place-items-center rounded-xl", tiene ? "bg-pg-lima/15 text-pg-lima" : "bg-white/5 text-pg-gris")}>
+          <KeyRound size={18} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <div className="text-sm font-bold">Acceso a la app</div>
+          <div className="text-xs text-pg-gris">{tiene ? "Tiene clave para entrar con su DNI" : "Todavía no tiene clave"}</div>
+        </div>
+        <Boton chico tipo={tiene ? "linea" : "lima"} onClick={crear} disabled={ocupado}>
+          {tiene ? "Clave nueva" : "Crear clave"}
+        </Boton>
+      </div>
+      {nueva && (
+        <div className="mt-4 rounded-xl bg-pg-card2 p-3 text-center">
+          <div className="text-xs text-pg-gris">Clave de {nombre}</div>
+          <div className="font-pgt text-4xl tracking-[.3em] text-pg-lima">{nueva}</div>
+          <div className="mt-1 text-xs text-pg-gris">Anotala o mandásela ahora: después no se puede volver a ver.</div>
+          {tel && (
+            <Boton className="mt-3 w-full" href={linkWhatsapp(tel, mensaje)}>
+              Mandar por WhatsApp
+            </Boton>
+          )}
+        </div>
+      )}
+      {tiene && !nueva && (
+        <button onClick={quitar} className="mt-3 text-xs text-pg-gris hover:text-red-300">
+          Quitar acceso
+        </button>
+      )}
+    </Tarjeta>
   );
 }

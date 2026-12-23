@@ -1,13 +1,16 @@
 "use client";
 import { useState } from "react";
-import { Percent, Plus, RotateCcw, Save, UserPlus, Download } from "lucide-react";
+import { KeyRound, Percent, Plus, RotateCcw, Save, UserPlus, Download } from "lucide-react";
 import type { PropsVista } from "../Admin";
 import type { Ajustes as TAjustes, GrupoPlan, Plan, Profe } from "@/lib/gym/tipos";
-import { cambiar, uid, reiniciarDemo } from "@/lib/gym/store";
+import { cambiar, uid, reiniciarDemo, esReal, useAccesos, ponerClave } from "@/lib/gym/store";
 import { pesos } from "@/lib/gym/fechas";
 import { Avatar, Boton, Campo, Entrada, Etiqueta, Lista, Modal, Seccion, Tarjeta, Titulo, toast } from "../ui";
 
-export default function Ajustes({ d }: PropsVista) {
+export default function Ajustes({ d, profeId }: PropsVista) {
+  const real = esReal();
+  const accesos = useAccesos();
+  const [clavePara, setClavePara] = useState<Profe | null>(null);
   const [a, setA] = useState<TAjustes>(d.ajustes);
   const [pct, setPct] = useState("");
   const [plan, setPlan] = useState<Plan | null>(null);
@@ -115,7 +118,8 @@ export default function Ajustes({ d }: PropsVista) {
           <Seccion accion={<Boton chico tipo="linea" onClick={() => setProfe({ id: "", nombre: "", corto: "", foto: "", especialidad: "", rol: "profe" })}><UserPlus size={15} /> Sumar</Boton>}>Equipo</Seccion>
           <div className="space-y-1.5">
             {d.profes.map((p) => (
-              <button key={p.id} onClick={() => setProfe(p)} className="flex w-full items-center gap-3 rounded-xl bg-pg-card2 p-2 text-left hover:bg-white/5">
+              <div key={p.id} className="flex items-center gap-1.5">
+              <button onClick={() => setProfe(p)} className="flex min-w-0 flex-1 items-center gap-3 rounded-xl bg-pg-card2 p-2 text-left hover:bg-white/5">
                 <Avatar nombre={p.nombre} foto={p.foto || undefined} tam={36} />
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-sm font-bold">{p.nombre}</div>
@@ -123,8 +127,19 @@ export default function Ajustes({ d }: PropsVista) {
                 </div>
                 <Etiqueta color={p.rol === "admin" ? "lima" : "gris"}>{p.rol === "admin" ? "Admin" : "Profe"}</Etiqueta>
               </button>
+              {real && (
+                <button
+                  onClick={() => setClavePara(p)}
+                  title={accesos.includes(`staff:${p.id}`) ? "Cambiar clave" : "Poner clave"}
+                  className={`grid h-[52px] w-11 shrink-0 place-items-center rounded-xl bg-pg-card2 hover:bg-white/5 ${accesos.includes(`staff:${p.id}`) ? "text-pg-lima" : "text-amber-300"}`}
+                >
+                  <KeyRound size={17} />
+                </button>
+              )}
+              </div>
             ))}
           </div>
+          {real && <p className="mt-3 text-xs text-pg-gris">La llave verde indica que ya tiene clave para entrar; la amarilla, que todavía no.</p>}
           <p className="mt-3 text-xs text-pg-gris">Las profes ven socios, ingresos, clases, rutinas y avisos. Cobros, reportes y ajustes son solo para administradoras.</p>
         </Tarjeta>
 
@@ -143,15 +158,18 @@ export default function Ajustes({ d }: PropsVista) {
             >
               <Download size={16} /> Descargar respaldo
             </Boton>
-            <Boton tipo="peligro" className="w-full" onClick={() => confirm("¿Volver a los datos de ejemplo? Se pierde lo que cargaste en esta demo.") && reiniciarDemo()}>
-              <RotateCcw size={16} /> Reiniciar demo
-            </Boton>
+            {!real && (
+              <Boton tipo="peligro" className="w-full" onClick={() => confirm("¿Volver a los datos de ejemplo? Se pierde lo que cargaste en esta demo.") && reiniciarDemo()}>
+                <RotateCcw size={16} /> Reiniciar demo
+              </Boton>
+            )}
           </div>
         </Tarjeta>
       </div>
 
       <ModalPlan p={plan} d={d} cerrar={() => setPlan(null)} grupos={grupos} />
       <ModalProfe p={profe} cerrar={() => setProfe(null)} />
+      <ModalClave p={clavePara} propia={clavePara?.id === profeId} cerrar={() => setClavePara(null)} />
     </div>
   );
 }
@@ -257,6 +275,56 @@ function ModalProfe({ p, cerrar }: { p: Profe | null; cerrar: () => void }) {
       >
         Guardar
       </Boton>
+    </Modal>
+  );
+}
+
+function ModalClave({ p, propia, cerrar }: { p: Profe | null; propia: boolean; cerrar: () => void }) {
+  const [pin, setPin] = useState("");
+  const [error, setError] = useState("");
+  const [ocupado, setOcupado] = useState(false);
+  const accesos = useAccesos();
+  if (!p) return null;
+  const tiene = accesos.includes(`staff:${p.id}`);
+  const salir = () => (setPin(""), setError(""), cerrar());
+  return (
+    <Modal abierto titulo={`Clave de ${p.corto || p.nombre}`} cerrar={salir}>
+      <p className="text-sm text-pg-gris">Con esta clave de 4 números entra desde “Equipo”. {tiene ? "La anterior deja de funcionar." : ""}</p>
+      <div className="mt-4">
+        <Campo label="Clave nueva">
+          <Entrada type="password" inputMode="numeric" maxLength={4} value={pin} onChange={(e) => (setPin(e.target.value.replace(/\D/g, "")), setError(""))} autoFocus />
+        </Campo>
+      </div>
+      {error && <p className="mt-2 text-sm text-red-300">{error}</p>}
+      <div className="mt-4 flex gap-2">
+        {tiene && !propia && (
+          <Boton
+            tipo="peligro"
+            onClick={async () => {
+              if (!confirm(`¿Quitarle la clave a ${p.corto}? No va a poder entrar.`)) return;
+              const e = await ponerClave(`staff:${p.id}`, null);
+              if (e) setError(e);
+              else (toast("Clave quitada"), salir());
+            }}
+          >
+            Quitar
+          </Boton>
+        )}
+        <Boton
+          className="flex-1"
+          disabled={ocupado}
+          onClick={async () => {
+            if (!/^\d{4}$/.test(pin)) return setError("Tienen que ser 4 números.");
+            setOcupado(true);
+            const e = await ponerClave(`staff:${p.id}`, pin);
+            setOcupado(false);
+            if (e) setError(e);
+            else (toast("Clave guardada"), salir());
+          }}
+        >
+          <KeyRound size={16} /> Guardar clave
+        </Boton>
+      </div>
     </Modal>
   );
 }
