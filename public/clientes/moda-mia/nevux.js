@@ -6146,7 +6146,7 @@
     '.cl-rv.cl-on{opacity:1;transform:none}' +
     // Marquesina
     '.cl-mq{background:#000;color:#fff;height:30px;overflow:hidden;display:flex;align-items:center;white-space:nowrap;position:relative;z-index:5}' +
-    '.cl-mq>div{display:flex;flex:none;animation:clMq 26s linear infinite}.cl-mq span{font:700 10.5px/1 ' + TXT + ';letter-spacing:.12em;text-transform:uppercase;padding:0 18px}' +
+    '.cl-mq>div{display:flex;flex:none;animation:clMq 60s linear infinite}.cl-mq span{font:700 10.5px/1 ' + TXT + ';letter-spacing:.12em;text-transform:uppercase;padding:0 18px}' +
     '.cl-mq span i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--cl-a);margin-left:36px;vertical-align:middle}' +
     '@keyframes clMq{to{transform:translateX(-50%)}}' +
     // Botones
