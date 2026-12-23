@@ -220,7 +220,9 @@ async function manejar(req: NextRequest, { params }: Ctx, metodo: "GET" | "POST"
         return error("Alguna foto no es válida o es muy grande");
     }
     try {
-      const res = await leerFotos(gym, lista.map((im) => ({ tipo: im.tipo, datos: im.datos })));
+      // La administración puede probar un modelo puntual (para comparar velocidad)
+      const forzar = admin && typeof b.modelo === "string" && /^[\w.-]{3,60}$/.test(b.modelo) ? { modelo: b.modelo, pensar: (["nivel", "presupuesto"].includes(String(b.pensar)) ? b.pensar : null) as "nivel" | "presupuesto" | null } : undefined;
+      const res = await leerFotos(gym, lista.map((im) => ({ tipo: im.tipo, datos: im.datos })), forzar);
       return json(admin ? res : { socios: res.socios });
     } catch (e) {
       if (e instanceof ErrorIA) return json({ error: e.message, ...(admin ? { intentos: e.intentos } : {}) }, e.status);
