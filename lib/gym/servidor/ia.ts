@@ -43,13 +43,16 @@ async function candidatos(key: string): Promise<string[]> {
     .map((m) => ({ id: m.name.replace(/^models\//, ""), txt: `${m.name} ${m.displayName ?? ""}` }))
     .filter((m) => !fuera.test(m.txt));
   const version = (s: string) => Number(/(\d+(?:\.\d+)?)/.exec(s)?.[1] ?? 0);
+  // Medido en producción (dic 2026): los "flash lite" leen una hoja en 2 a 5 s; los "flash" tardan más de un minuto o están saturados
+  const lite = (m: { txt: string }) => /flash[- ]lite/i.test(m.txt);
   const puntaje = (m: { id: string; txt: string }) =>
-    (/flash/i.test(m.txt) ? 100 : 0) +
-    (/lite/i.test(m.txt) ? -30 : 0) +
+    (lite(m) ? 120 : /flash/i.test(m.txt) ? 60 : 0) +
     (/(preview|exp)/i.test(m.txt) ? -15 : 0) +
     (/latest/i.test(m.id) ? -5 : 0) +
     version(m.id);
-  modelos = lista.sort((a, b) => puntaje(b) - puntaje(a)).map((m) => m.id).slice(0, 4);
+  const orden = lista.sort((a, b) => puntaje(b) - puntaje(a));
+  // Tres "lite" y, de respaldo, el mejor que no lo sea
+  modelos = [...orden.filter(lite).slice(0, 3), ...orden.filter((m) => !lite(m)).slice(0, 1)].map((m) => m.id);
   console.log("ia: candidatos", modelos.join(", "), "de", lista.map((m) => m.id).join(", "));
   if (!modelos.length) modelos = ["gemini-flash-latest"];
   return modelos;
@@ -151,7 +154,7 @@ export async function leerFotos(gym: string, imagenes: Imagen[], forzar?: { mode
       const t0 = Date.now();
       let r: Response;
       try {
-        r = await llamar(key, modelo, imagenes, cfg, Math.min(limite, Date.now() + 120_000));
+        r = await llamar(key, modelo, imagenes, cfg, Math.min(limite, Date.now() + (/lite/i.test(modelo) ? 45_000 : 90_000)));
       } catch (e) {
         console.log("ia:", modelo, "sin respuesta", Date.now() - t0, "ms", String(e).slice(0, 120));
         intentos.push(`${modelo} ${JSON.stringify(cfg)} sin respuesta ${Date.now() - t0}ms`);
@@ -164,7 +167,10 @@ export async function leerFotos(gym: string, imagenes: Imagen[], forzar?: { mode
         const t = await r.text();
         ultimo = `${r.status} ${t.slice(0, 200)}`;
         intentos.push(t.slice(0, 160));
-        if (r.status === 429) throw new ErrorIA("Gemini está ocupado o se llegó al límite gratis. Probá en un rato.", 429);
+        if (r.status === 429) {
+          ultimo = "limite";
+          break; // cada modelo tiene su propio límite: probar el siguiente
+        }
         if (r.status === 400) continue; // probar una configuración más simple
         break; // probar otro modelo
       }
@@ -198,7 +204,7 @@ export async function leerFotos(gym: string, imagenes: Imagen[], forzar?: { mode
   }
   console.error("Gemini falló:", ultimo);
   modelos = null;
-  const err = new ErrorIA(ultimo === "tiempo agotado" ? "La lectura tardó demasiado. Probá con menos fotos por vez." : "No se pudieron leer las fotos. Probá de nuevo en un momento.");
+  const err = new ErrorIA(ultimo === "limite" ? "Se llegó al límite gratis de lecturas por ahora. Probá en un rato." : ultimo === "tiempo agotado" ? "La lectura tardó demasiado. Probá con menos fotos por vez." : "No se pudieron leer las fotos. Probá de nuevo en un momento.");
   err.intentos = intentos;
   throw err;
 }
