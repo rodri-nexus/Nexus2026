@@ -141,6 +141,7 @@ export default function ModalFotos({ d, abierto, cerrar }: { d: Datos; abierto: 
             <li>• Una hoja por foto, derecha y con buena luz.</li>
             <li>• Que se vea toda la hoja, sin cortar los bordes.</li>
           </ul>
+          {leyendo && <p className="text-center text-xs text-pg-gris">Puede tardar hasta un minuto. No cierres esta ventana.</p>}
           {error && <p className="rounded-xl border border-red-500/40 bg-red-500/10 p-3 text-sm text-red-200">{error}</p>}
           <Boton className="w-full" disabled={!fotos.length || leyendo} onClick={leer}>
             {leyendo ? (
