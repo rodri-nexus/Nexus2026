@@ -81,7 +81,7 @@ export default function Inicio({ d, ir, profeId, admin }: PropsVista) {
                         <div className="text-xs text-pg-gris">{pesos(e.aCobrar)}</div>
                       </div>
                     </button>
-                    <EtiquetaCuota e={e} />
+                    <span className="hidden sm:inline"><EtiquetaCuota e={e} /></span>
                     <a href={linkWhatsapp(s.tel, mensajeRecordatorio(d, s, e))} target="_blank" rel="noopener" className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#25d366]/15 text-[#25d366]" title="Recordatorio por WhatsApp">
                       <MessageCircle size={17} />
                     </a>

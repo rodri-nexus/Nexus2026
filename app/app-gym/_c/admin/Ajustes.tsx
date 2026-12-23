@@ -38,7 +38,7 @@ export default function Ajustes({ d }: PropsVista) {
         </Tarjeta>
         <Tarjeta>
           <Seccion>Cuotas y recargos</Seccion>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <Campo label="Se paga hasta el día">
               <Entrada type="number" value={a.diaLimite} onChange={(e) => setA({ ...a, diaLimite: Number(e.target.value) })} />
             </Campo>
