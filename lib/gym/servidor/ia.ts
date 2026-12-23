@@ -137,15 +137,16 @@ async function llamar(key: string, modelo: string, imagenes: Imagen[], cfg: Conf
 
 const txt = (v: unknown, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
-export async function leerFotos(gym: string, imagenes: Imagen[]): Promise<{ socios: SocioLeido[]; modelo: string; intentos: string[] }> {
+export async function leerFotos(gym: string, imagenes: Imagen[], forzar?: { modelo: string; pensar?: Config["pensar"] }): Promise<{ socios: SocioLeido[]; modelo: string; intentos: string[] }> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new ErrorIA("La lectura de fotos todavía no está activada", 503);
   await contar(gym);
   let ultimo = "";
   const intentos: string[] = [];
   const limite = Date.now() + 240_000;
-  for (const modelo of await candidatos(key)) {
-    for (const cfg of CONFIGS) {
+  const configs = forzar ? [{ esquema: true, pensar: forzar.pensar ?? null }, { esquema: false, pensar: forzar.pensar ?? null }] : CONFIGS;
+  for (const modelo of forzar ? [forzar.modelo] : await candidatos(key)) {
+    for (const cfg of configs) {
       if (Date.now() > limite - 4000) break;
       const t0 = Date.now();
       let r: Response;
