@@ -36,7 +36,7 @@ async function candidatos(key: string): Promise<string[]> {
   console.log("ia: lista de modelos", r.status, Date.now() - t0, "ms");
   if (!r.ok) throw new ErrorIA(r.status === 400 || r.status === 403 ? "La clave de Gemini no es válida o no tiene permiso" : "No se pudo consultar Gemini");
   const j = (await r.json()) as { models?: { name: string; displayName?: string; supportedGenerationMethods?: string[] }[] };
-  const fuera = /(embed|tts|image|imagen|veo|live|audio|aqa|robotic|computer|learnlm|gemma|decision|nano|banana|lyria)/i;
+  const fuera = /(embed|tts|image|imagen|veo|live|audio|aqa|robotic|computer|learnlm|gemma|decision|nano|banana|lyria|transcribe|omni|antigravity|research|customtools)/i;
   const lista = (j.models ?? [])
     .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
     .map((m) => ({ id: m.name.replace(/^models\//, ""), txt: `${m.name} ${m.displayName ?? ""}` }))
@@ -46,7 +46,7 @@ async function candidatos(key: string): Promise<string[]> {
     (/flash/i.test(m.txt) ? 100 : 0) +
     (/lite/i.test(m.txt) ? -30 : 0) +
     (/(preview|exp)/i.test(m.txt) ? -15 : 0) +
-    (/latest/i.test(m.id) ? 5 : 0) +
+    (/latest/i.test(m.id) ? -5 : 0) +
     version(m.id);
   modelos = lista.sort((a, b) => puntaje(b) - puntaje(a)).map((m) => m.id).slice(0, 4);
   console.log("ia: candidatos", modelos.join(", "), "de", lista.map((m) => m.id).join(", "));
@@ -107,10 +107,23 @@ Extraé una entrada por cada persona. Reglas:
 - Si una misma persona aparece en varias fotos, ponela una sola vez.
 Respondé solo con JSON con la forma {"socios":[{"nombre","apellido","dni","telefono","nacimiento","plan","pago","notas","dudoso"}]}.`;
 
-async function llamar(key: string, modelo: string, imagenes: Imagen[], conEsquema: boolean, limite: number) {
+type Config = { esquema: boolean; pensar: "nivel" | "presupuesto" | null };
+// Primero con esquema y poco razonamiento (más rápido); si la API no acepta algo, se prueba más simple
+const CONFIGS: Config[] = [
+  { esquema: true, pensar: "nivel" },
+  { esquema: true, pensar: "presupuesto" },
+  { esquema: false, pensar: "nivel" },
+  { esquema: false, pensar: null },
+];
+async function llamar(key: string, modelo: string, imagenes: Imagen[], cfg: Config, limite: number) {
   const cuerpo = {
     contents: [{ role: "user", parts: [{ text: PROMPT }, ...imagenes.map((i) => ({ inline_data: { mime_type: i.tipo, data: i.datos } }))] }],
-    generationConfig: { temperature: 0.1, responseMimeType: "application/json", ...(conEsquema ? { responseJsonSchema: ESQUEMA } : {}) },
+    generationConfig: {
+      temperature: 0.1,
+      responseMimeType: "application/json",
+      ...(cfg.esquema ? { responseJsonSchema: ESQUEMA } : {}),
+      ...(cfg.pensar === "nivel" ? { thinkingConfig: { thinkingLevel: "low" } } : cfg.pensar === "presupuesto" ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
+    },
   };
   return fetch(`${BASE}/models/${encodeURIComponent(modelo)}:generateContent`, {
     method: "POST",
@@ -130,23 +143,23 @@ export async function leerFotos(gym: string, imagenes: Imagen[]): Promise<{ soci
   let ultimo = "";
   const limite = Date.now() + 52_000;
   for (const modelo of await candidatos(key)) {
-    for (const conEsquema of [true, false]) {
+    for (const cfg of CONFIGS) {
       if (Date.now() > limite - 4000) break;
       const t0 = Date.now();
       let r: Response;
       try {
-        r = await llamar(key, modelo, imagenes, conEsquema, Math.min(limite, Date.now() + 40_000));
+        r = await llamar(key, modelo, imagenes, cfg, Math.min(limite, Date.now() + 40_000));
       } catch (e) {
         console.log("ia:", modelo, "sin respuesta", Date.now() - t0, "ms", String(e).slice(0, 120));
         ultimo = "tiempo agotado";
         break;
       }
-      console.log("ia:", modelo, conEsquema ? "con esquema" : "sin esquema", r.status, Date.now() - t0, "ms");
+      console.log("ia:", modelo, JSON.stringify(cfg), r.status, Date.now() - t0, "ms");
       if (!r.ok) {
         const t = await r.text();
         ultimo = `${r.status} ${t.slice(0, 200)}`;
         if (r.status === 429) throw new ErrorIA("Gemini está ocupado o se llegó al límite gratis. Probá en un rato.", 429);
-        if (r.status === 400 && conEsquema) continue; // probar sin esquema
+        if (r.status === 400) continue; // probar una configuración más simple
         break; // probar otro modelo
       }
       const j = (await r.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
@@ -174,7 +187,7 @@ export async function leerFotos(gym: string, imagenes: Imagen[]): Promise<{ soci
           dudoso: s.dudoso === true || (dni.length > 0 && (dni.length < 7 || dni.length > 8)),
         };
       }).filter((s) => s.nombre || s.apellido);
-      return { socios, modelo };
+      return { socios, modelo: `${modelo} ${JSON.stringify(cfg)} ${Date.now() - t0}ms` };
     }
   }
   console.error("Gemini falló:", ultimo);
