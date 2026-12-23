@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { UserPlus, FileSpreadsheet, ChevronRight } from "lucide-react";
+import { UserPlus, FileSpreadsheet, ChevronRight, Camera } from "lucide-react";
 import type { PropsVista } from "../Admin";
 import { estadoCuota, nombreCompleto, planDe, diasSinVenir } from "@/lib/gym/store";
 import { Avatar, Boton, Buscador, EtiquetaCuota, Etiqueta, Lista, Pildoras, Titulo, Vacio } from "../ui";
 import ModalSocio from "./ModalSocio";
 import ModalImportar from "./ModalImportar";
+import ModalFotos from "./ModalFotos";
 
 type Filtro = "activos" | "al-dia" | "deben" | "riesgo" | "bajas";
 
@@ -15,6 +16,7 @@ export default function Socios({ d, ir, param, admin }: PropsVista) {
   const [plan, setPlan] = useState("");
   const [nuevo, setNuevo] = useState(false);
   const [importar, setImportar] = useState(false);
+  const [fotos, setFotos] = useState(false);
   const [cuantos, setCuantos] = useState(40);
   useEffect(() => {
     if (param === "nuevo") setNuevo(true);
@@ -48,6 +50,11 @@ export default function Socios({ d, ir, param, admin }: PropsVista) {
             {admin && (
               <Boton tipo="linea" onClick={() => setImportar(true)} className="hidden sm:inline-flex">
                 <FileSpreadsheet size={17} /> Importar Excel
+              </Boton>
+            )}
+            {admin && (
+              <Boton tipo="linea" onClick={() => setFotos(true)}>
+                <Camera size={17} /> <span className="hidden sm:inline">Desde fotos</span>
               </Boton>
             )}
             <Boton onClick={() => setNuevo(true)}>
@@ -127,6 +134,7 @@ export default function Socios({ d, ir, param, admin }: PropsVista) {
 
       <ModalSocio d={d} abierto={nuevo} cerrar={() => (setNuevo(false), param === "nuevo" && ir("socios"))} creado={(id) => setTimeout(() => ir("socio/" + id), 50)} />
       <ModalImportar d={d} abierto={importar} cerrar={() => setImportar(false)} />
+      <ModalFotos d={d} abierto={fotos} cerrar={() => setFotos(false)} />
     </div>
   );
 }

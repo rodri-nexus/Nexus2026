@@ -24,6 +24,8 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <style dangerouslySetInnerHTML={{ __html: `
         body{background:#07050c}
         .pg-raiz{overflow-x:clip}
+        .pg-escaneo{background:linear-gradient(180deg,transparent 0%,rgba(166,240,30,.0) 40%,rgba(166,240,30,.45) 50%,rgba(166,240,30,0) 60%,transparent 100%);background-size:100% 220%;animation:pg-esc 1.6s linear infinite}
+        @keyframes pg-esc{from{background-position:0 100%}to{background-position:0 -120%}}
         .pg-raiz .grid>*{min-width:0}
         @keyframes pgSube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
         .pg-sube{animation:pgSube .28s cubic-bezier(.2,.8,.2,1) both}
