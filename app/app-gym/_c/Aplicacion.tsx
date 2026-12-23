@@ -66,6 +66,12 @@ export default function Aplicacion() {
   const s = useSesion();
   const conexion = useConexion();
   useEffect(() => {
+    // La demo hereda el manifiesto general del sitio: se cambia por el de la app
+    const m = document.querySelector<HTMLLinkElement>('link[rel="manifest"]');
+    if (m && !m.getAttribute("href")?.startsWith("/app-gym/")) m.setAttribute("href", "/app-gym/manifest.webmanifest");
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/app-gym/sw.js", { scope: "/app-gym/" }).catch(() => {});
+  }, []);
+  useEffect(() => {
     configurarAvisos((m) => toast(m));
   }, []);
 

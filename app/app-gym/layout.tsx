@@ -6,15 +6,18 @@ const anton = Anton({ subsets: ["latin"], weight: "400", variable: "--pg-t", dis
 const kaushan = Kaushan_Script({ subsets: ["latin"], weight: "400", variable: "--pg-s", display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--pg-b", display: "swap" });
 
-export const metadata: Metadata = {
+export function generateMetadata(): Metadata {
+  return {
   title: "Power Gym · App",
   description: "Gestión de socios, cuotas, clases y rutinas.",
   robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
   openGraph: null,
   twitter: null,
   appleWebApp: { capable: true, title: "Power Gym", statusBarStyle: "black-translucent" },
-  icons: { icon: "/app-gym/icono.png", apple: "/app-gym/icono.png" },
-};
+  icons: { icon: "/app-gym/app-192.png", apple: "/app-gym/apple-180.png" },
+  manifest: "/app-gym/manifest.webmanifest",
+  };
+}
 
 export const viewport: Viewport = { themeColor: "#07050c", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
