@@ -292,6 +292,7 @@ function Rutina({ d, socioId }: P) {
         </div>
         <h1 className="mt-2 font-pgt text-[30px] uppercase leading-tight tracking-wide">{r.nombre}</h1>
         <p className="text-sm text-pg-gris">{r.objetivo}</p>
+        {r.indicaciones && <p className="mt-2 whitespace-pre-line rounded-xl border border-pg-line bg-pg-card p-3 text-xs leading-relaxed text-pg-gris">{r.indicaciones}</p>}
       </div>
       <div className="flex gap-1.5 overflow-x-auto pb-1">
         {r.dias.map((x, i) => (
@@ -330,7 +331,7 @@ function Rutina({ d, socioId }: P) {
                   <div className="text-sm text-pg-lima">
                     {it.series} × {it.reps}
                     {it.carga && <span className="text-pg-gris"> · {it.carga}</span>}
-                    <span className="text-pg-gris"> · {it.descanso}s descanso</span>
+                    <span className="text-pg-gris"> · {it.descanso ? `${it.descanso}s descanso` : "sin descanso"}</span>
                   </div>
                   {(it.nota || ej?.indicaciones) && <p className="mt-1 text-xs text-pg-gris">{it.nota || ej?.indicaciones}</p>}
                   {ult && !sinPeso && ult[0].kg > 0 && <p className="mt-1 text-[11px] text-pg-vio2">La última vez: {ult.map((x) => `${x.kg}kg×${x.reps}`).slice(0, 4).join(" · ")}</p>}

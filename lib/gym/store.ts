@@ -364,6 +364,36 @@ export async function leerFotos(imagenes: { tipo: string; datos: string }[]): Pr
   }
 }
 
+// ——— Rutina desde fotos (se copia tal cual) ———
+export type ItemLeido = { ejercicioId: string; ejercicio: string; grupo: GrupoMuscular; series: number; reps: string; descanso: number; carga: string; nota: string };
+export type RutinaLeida = { nombre: string; nivel: Rutina["nivel"]; indicaciones: string; dias: { nombre: string; items: ItemLeido[] }[] };
+
+export async function leerRutinaFotos(imagenes: { tipo: string; datos: string }[]): Promise<{ rutina?: RutinaLeida; error?: string; ejemplo?: boolean }> {
+  if (modo.tipo !== "real") {
+    await new Promise((r) => setTimeout(r, 2200));
+    const i = (ejercicio: string, grupo: GrupoMuscular, reps: string, carga: string, nota = "", descanso = 90): ItemLeido => ({ ejercicioId: "", ejercicio, grupo, series: 1, reps, descanso, carga, nota });
+    return {
+      ejemplo: true,
+      rutina: {
+        nombre: "Rutina de ejemplo · superseries",
+        nivel: "Avanzado",
+        indicaciones: "Superserie: el primero al fallo y sin descansar pasás al segundo.\nDescanso: 1 a 2 minutos entre superseries.",
+        dias: [
+          { nombre: "A · Pecho y espalda · Lunes", items: [i("Aperturas con mancuernas", "Pecho", "10", "20 kg c/u", "Superserie 1 · sin descanso, seguí con el siguiente", 0), i("Press banca inclinado", "Pecho", "8", "12,5 kg por lado", "Superserie 1 · segundo ejercicio"), i("Abdominales", "Core", "15-25", "Disco de 15 kg")] },
+          { nombre: "B · Piernas · Miércoles", items: [i("Extensiones de piernas", "Piernas", "18-20", "45 kg", "Superserie 1 · sin descanso, seguí con el siguiente", 0), i("Sentadilla en Smith con topes", "Piernas", "12 o más", "25 kg por lado", "Superserie 1 · segundo ejercicio")] },
+        ],
+      },
+    };
+  }
+  try {
+    const r = await pedir("leer-rutina", { cuerpo: { imagenes } });
+    if (!r.ok) return { error: String(r.data.error ?? "No se pudo leer la rutina") };
+    return { rutina: r.data.rutina as RutinaLeida };
+  } catch {
+    return { error: "Sin conexión o tardó demasiado. Probá de nuevo." };
+  }
+}
+
 // ——— Rutinas con IA (en el servidor; en la demo se arma con reglas simples) ———
 export type PedidoRutina = { objetivo: string; nivel: Rutina["nivel"]; dias: number; minutos: number; lesiones: string; indicaciones: string; persona: string };
 export type RutinaIA = { nombre: string; objetivo: string; nivel: Rutina["nivel"]; explicacion: string; dias: Rutina["dias"] };

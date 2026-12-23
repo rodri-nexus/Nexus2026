@@ -109,6 +109,7 @@ export type Rutina = {
   creada: string;
   autor: string;
   vence?: string; // las planificaciones son bimestrales
+  indicaciones?: string; // explicación general (ej.: cómo hacer las superseries)
 };
 
 export type Asignacion = { socioId: string; rutinaId: string; desde: string };
