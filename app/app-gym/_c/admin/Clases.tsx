@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Plus, Pencil, Trash2, UserPlus, X } from "lucide-react";
 import type { PropsVista } from "../Admin";
 import type { Clase } from "@/lib/gym/tipos";
-import { cambiar, uid, nombreCompleto } from "@/lib/gym/store";
+import { cambiar, uid, nombreCompleto, anotados } from "@/lib/gym/store";
 import { hoy, diaSemana, proximoDia, fechaCorta, DIAS, DIAS_C } from "@/lib/gym/fechas";
 import { Avatar, Boton, Buscador, Campo, Entrada, Lista, Modal, Progreso, Titulo, Vacio, cx, toast } from "../ui";
 
@@ -42,7 +42,8 @@ export default function Clases({ d, admin }: PropsVista) {
         <div className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
           {delDia.map((c) => {
             const p = d.profes.find((x) => x.id === c.profeId);
-            const n = d.reservas.filter((r) => r.claseId === c.id && r.fecha === fecha).length;
+            const an = anotados(d, c.id, fecha);
+            const n = an.confirmadas.length;
             return (
               <button key={c.id} onClick={() => setAbierta(c)} className={cx("rounded-2xl border border-l-4 border-pg-line bg-pg-card p-3.5 text-left transition hover:border-pg-vio/60", COLOR[c.color])}>
                 <div className="flex items-start justify-between gap-2">
@@ -57,7 +58,7 @@ export default function Clases({ d, admin }: PropsVista) {
                   <div className="flex-1">
                     <Progreso valor={(n / c.cupo) * 100} color={n >= c.cupo ? "bg-red-400" : n / c.cupo > 0.75 ? "bg-amber-300" : "bg-pg-lima"} />
                   </div>
-                  <span className={cx("text-xs font-bold", n >= c.cupo ? "text-red-300" : "text-pg-gris")}>{n >= c.cupo ? "Completa" : `${n}/${c.cupo}`}</span>
+                  <span className={cx("text-xs font-bold", n >= c.cupo ? "text-red-300" : "text-pg-gris")}>{n >= c.cupo ? (an.espera.length ? `Completa · ${an.espera.length} en espera` : "Completa") : `${n}/${c.cupo}`}</span>
                 </div>
               </button>
             );
@@ -75,28 +76,28 @@ export default function Clases({ d, admin }: PropsVista) {
 
 function ModalClase({ d, c, fecha, cerrar, editar }: { d: PropsVista["d"]; c: Clase; fecha: string; cerrar: () => void; editar?: () => void }) {
   const [q, setQ] = useState("");
-  const anotados = d.reservas.filter((r) => r.claseId === c.id && r.fecha === fecha);
-  const ids = new Set(anotados.map((r) => r.socioId));
+  const { lista: todos, confirmadas, espera } = anotados(d, c.id, fecha);
+  const ids = new Set(todos.map((r) => r.socioId));
   const resultados = q.trim() ? d.socios.filter((s) => !s.baja && !ids.has(s.id) && nombreCompleto(s).toLowerCase().includes(q.toLowerCase())).slice(0, 5) : [];
-  const llena = anotados.length >= c.cupo;
+  const llena = confirmadas.length >= c.cupo;
   return (
     <Modal abierto cerrar={cerrar} titulo={`${c.nombre} · ${c.hora}`}>
       <div className="mb-3 flex items-center justify-between text-sm">
         <span className="capitalize text-pg-gris">{fechaCorta(fecha)} · {d.profes.find((p) => p.id === c.profeId)?.nombre}</span>
-        <span className={cx("font-bold", llena ? "text-red-300" : "text-pg-lima")}>{anotados.length}/{c.cupo}</span>
+        <span className={cx("font-bold", llena ? "text-red-300" : "text-pg-lima")}>{confirmadas.length}/{c.cupo}</span>
       </div>
-      {!llena && (
+      {(
         <div className="mb-3">
-          <Buscador valor={q} cambiar={setQ} placeholder="Anotar a un socio" />
+          <Buscador valor={q} cambiar={setQ} placeholder={llena ? "Anotar en lista de espera" : "Anotar a un socio"} />
           {resultados.map((s) => (
             <button
               key={s.id}
               onClick={() => {
                 cambiar((x) => {
-                  x.reservas.push({ id: uid("rv"), claseId: c.id, socioId: s.id, fecha });
+                  x.reservas.push({ id: uid("rv"), claseId: c.id, socioId: s.id, fecha, creado: new Date().toISOString() });
                 });
                 setQ("");
-                toast(`${s.nombre} anotada/o ✓`);
+                toast(llena ? `${s.nombre} quedó en lista de espera` : `${s.nombre} anotada/o ✓`);
               }}
               className="mt-1.5 flex w-full items-center gap-2.5 rounded-xl bg-pg-card2 p-2 text-left text-sm hover:bg-pg-vio/20"
             >
@@ -106,29 +107,34 @@ function ModalClase({ d, c, fecha, cerrar, editar }: { d: PropsVista["d"]; c: Cl
         </div>
       )}
       <div className="space-y-1.5">
-        {anotados.map((r, i) => {
+        {[...confirmadas, ...espera].map((r, i) => {
           const s = d.socios.find((x) => x.id === r.socioId);
           if (!s) return null;
+          const enEspera = i >= c.cupo;
           return (
-            <div key={r.id} className="flex items-center gap-2.5 rounded-xl bg-pg-card2 p-2 text-sm">
-              <span className="w-5 text-center text-xs text-pg-gris">{i + 1}</span>
-              <Avatar nombre={nombreCompleto(s)} tam={30} />
-              <span className="flex-1 truncate">{nombreCompleto(s)}</span>
-              <button
-                onClick={() =>
-                  cambiar((x) => {
-                    x.reservas = x.reservas.filter((y) => y.id !== r.id);
-                  })
-                }
-                className="grid h-8 w-8 place-items-center rounded-lg text-pg-gris hover:text-red-300"
-                title="Quitar"
-              >
-                <X size={16} />
-              </button>
+            <div key={r.id}>
+              {i === c.cupo && <div className="mb-1.5 mt-3 text-xs font-bold uppercase tracking-wider text-amber-300">Lista de espera</div>}
+              <div className={cx("flex items-center gap-2.5 rounded-xl p-2 text-sm", enEspera ? "border border-amber-400/30 bg-amber-400/5" : "bg-pg-card2")}>
+                <span className="w-5 text-center text-xs text-pg-gris">{enEspera ? i - c.cupo + 1 : i + 1}</span>
+                <Avatar nombre={nombreCompleto(s)} tam={30} />
+                <span className="flex-1 truncate">{nombreCompleto(s)}</span>
+                <button
+                  onClick={() =>
+                    cambiar((x) => {
+                      x.reservas = x.reservas.filter((y) => y.id !== r.id);
+                    })
+                  }
+                  className="grid h-8 w-8 place-items-center rounded-lg text-pg-gris hover:text-red-300"
+                  title="Quitar"
+                >
+                  <X size={16} />
+                </button>
+              </div>
             </div>
           );
         })}
-        {!anotados.length && <p className="py-4 text-center text-sm text-pg-gris">Nadie anotado todavía.</p>}
+        {espera.length > 0 && <p className="pt-1 text-xs text-pg-gris">Si alguien cancela, el primero de la lista de espera pasa a tener lugar solo y lo ve en su app.</p>}
+        {!todos.length && <p className="py-4 text-center text-sm text-pg-gris">Nadie anotado todavía.</p>}
       </div>
       {editar && (
         <Boton tipo="linea" className="mt-4 w-full" onClick={editar}>

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
-import { LayoutDashboard, Users, Wallet, CalendarDays, ClipboardList, Dumbbell, BarChart3, Megaphone, Settings, LogOut, ScanLine, MoreHorizontal, X } from "lucide-react";
+import { LayoutDashboard, Users, Wallet, CalendarDays, ClipboardList, Dumbbell, BarChart3, Megaphone, Settings, LogOut, ScanLine, MoreHorizontal, X, Apple, ShoppingBag } from "lucide-react";
 import type { Datos } from "@/lib/gym/tipos";
 import { entrar } from "@/lib/gym/store";
 import { Avatar, cx } from "./ui";
@@ -15,6 +15,8 @@ import Ejercicios from "./admin/Ejercicios";
 import Reportes from "./admin/Reportes";
 import Avisos from "./admin/Avisos";
 import Ajustes from "./admin/Ajustes";
+import Nutricion from "./admin/Nutricion";
+import Tienda from "./admin/Tienda";
 
 export type Ir = (vista: string) => void;
 export type PropsVista = { d: Datos; ir: Ir; profeId: string; param?: string; admin: boolean };
@@ -28,6 +30,8 @@ const MENU: Item[] = [
   { id: "clases", texto: "Clases", icono: <CalendarDays size={19} /> },
   { id: "rutinas", texto: "Rutinas", icono: <ClipboardList size={19} /> },
   { id: "ejercicios", texto: "Ejercicios", icono: <Dumbbell size={19} /> },
+  { id: "nutricion", texto: "Alimentación", icono: <Apple size={19} /> },
+  { id: "tienda", texto: "Tienda", icono: <ShoppingBag size={19} /> },
   { id: "reportes", texto: "Reportes", icono: <BarChart3 size={19} />, soloAdmin: true },
   { id: "avisos", texto: "Avisos", icono: <Megaphone size={19} /> },
   { id: "ajustes", texto: "Ajustes", icono: <Settings size={19} />, soloAdmin: true },
@@ -67,6 +71,8 @@ export default function Admin({ d, profeId }: { d: Datos; profeId: string }) {
     case "clases": pantalla = <Clases {...props} />; break;
     case "rutinas": pantalla = <Rutinas {...props} />; break;
     case "ejercicios": pantalla = <Ejercicios {...props} />; break;
+    case "nutricion": pantalla = <Nutricion {...props} />; break;
+    case "tienda": pantalla = <Tienda {...props} />; break;
     case "reportes": pantalla = <Reportes {...props} />; break;
     case "avisos": pantalla = <Avisos {...props} />; break;
     case "ajustes": pantalla = <Ajustes {...props} />; break;

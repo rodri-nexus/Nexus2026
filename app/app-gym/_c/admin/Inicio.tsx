@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { Users, Wallet, AlertTriangle, ScanLine, MessageCircle, ChevronRight, Cake, UserPlus } from "lucide-react";
+import { Users, Wallet, AlertTriangle, ScanLine, MessageCircle, ChevronRight, Cake, UserPlus, ShoppingBag } from "lucide-react";
 import type { PropsVista } from "../Admin";
 import type { Socio } from "@/lib/gym/tipos";
 import { estadoCuota, nombreCompleto, mensajeRecordatorio, linkWhatsapp, diasSinVenir, planDe, ingresosDelMes } from "@/lib/gym/store";
@@ -28,7 +28,7 @@ export default function Inicio({ d, ir, profeId, admin }: PropsVista) {
     const hoyIngresos = d.ingresos.filter((i) => i.fecha === H).sort((a, b) => (a.hora < b.hora ? 1 : -1));
     const meses = Array.from({ length: 6 }, (_, i) => sumarMeses(P, i - 5)).map((p) => ({ etiqueta: nombreMes(p, true), valor: ingresosDelMes(d, p) }));
     const grupos = ["Asistencia personalizada", "Resistencia grupal", "Pase libre", "Otros"].map((g) => ({ g, n: activos.filter((s) => planDe(d, s)?.grupo === g).length }));
-    const clasesHoy = d.clases.filter((c) => c.dia === diaSemana(H)).sort((a, b) => (a.hora < b.hora ? -1 : 1)).map((c) => ({ c, n: d.reservas.filter((r) => r.claseId === c.id && r.fecha === H).length }));
+    const clasesHoy = d.clases.filter((c) => c.dia === diaSemana(H)).sort((a, b) => (a.hora < b.hora ? -1 : 1)).map((c) => ({ c, n: Math.min(c.cupo, d.reservas.filter((r) => r.claseId === c.id && r.fecha === H).length) }));
     const cumple = activos
       .map((s) => {
         const n = deTexto(s.nacimiento);
@@ -46,6 +46,7 @@ export default function Inicio({ d, ir, profeId, admin }: PropsVista) {
   const variacion = x.antMismoDia ? Math.round(((x.cobrado - x.antMismoDia) / x.antMismoDia) * 100) : 0;
   const COL = ["#9d3cff", "#a6f01e", "#38bdf8", "#f472b6"];
 
+  const nuevos = d.pedidos.filter((p) => p.estado === "nuevo").length;
   return (
     <div>
       <div className="mb-5">
@@ -54,6 +55,16 @@ export default function Inicio({ d, ir, profeId, admin }: PropsVista) {
           {saludo}, <span className="text-pg-lima">{yo.corto}</span> 👋
         </h1>
       </div>
+
+      {nuevos > 0 && (
+        <button onClick={() => ir("tienda")} className="mb-4 flex w-full items-center gap-3 rounded-2xl border border-pg-vio/50 bg-pg-vio/10 p-3.5 text-left">
+          <ShoppingBag size={20} className="text-pg-vio2" />
+          <span className="flex-1 text-sm">
+            <b>{nuevos} {nuevos === 1 ? "pedido nuevo" : "pedidos nuevos"}</b> en la tienda para preparar
+          </span>
+          <ChevronRight size={17} />
+        </button>
+      )}
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Dato titulo="Socios activos" valor={x.activos.length} detalle={<span className="text-pg-lima">+{x.altas} altas este mes</span>} icono={<Users size={16} />} />

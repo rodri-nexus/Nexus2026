@@ -1,15 +1,16 @@
 "use client";
 import { useMemo, useState } from "react";
-import { KeyRound, ArrowLeft, MessageCircle, Phone, Pencil, Wallet, HeartPulse, Target, CalendarDays, ClipboardList, Plus, UserX, UserCheck, Trash2, Copy } from "lucide-react";
+import { KeyRound, Apple, Flag, ArrowLeft, MessageCircle, Phone, Pencil, Wallet, HeartPulse, Target, CalendarDays, ClipboardList, Plus, UserX, UserCheck, Trash2, Copy } from "lucide-react";
 import type { PropsVista } from "../Admin";
-import type { Evaluacion } from "@/lib/gym/tipos";
-import { estadoCuota, nombreCompleto, planDe, linkWhatsapp, mensajeRecordatorio, rutinaDe, diasSinVenir, cambiar, uid, racha, esReal, useAccesos, ponerClave } from "@/lib/gym/store";
+import type { Evaluacion, Meta } from "@/lib/gym/tipos";
+import { PlanVista, personalizar } from "./Nutricion";
+import { estadoCuota, nombreCompleto, planDe, linkWhatsapp, mensajeRecordatorio, rutinaDe, diasSinVenir, cambiar, uid, racha, esReal, useAccesos, ponerClave, nutricionDe, progresoMeta } from "@/lib/gym/store";
 import { hoy, edad, fechaNum, fechaCorta, nombreMes, pesos, sumarDias, diaSemana, fechaLarga } from "@/lib/gym/fechas";
-import { Avatar, Boton, Campo, Entrada, Area, Etiqueta, EtiquetaCuota, Linea, Modal, Pildoras, Seccion, Tarjeta, Vacio, cx, toast } from "../ui";
+import { Avatar, Boton, Campo, Entrada, Area, Etiqueta, EtiquetaCuota, Linea, Lista, Modal, Pildoras, Progreso, Seccion, Tarjeta, Vacio, cx, toast } from "../ui";
 import ModalCobro from "./ModalCobro";
 import ModalSocio from "./ModalSocio";
 
-type Tab = "resumen" | "pagos" | "asistencia" | "rutina" | "evaluaciones";
+type Tab = "resumen" | "pagos" | "asistencia" | "rutina" | "evaluaciones" | "alimentacion";
 
 export default function FichaSocio({ d, ir, param, profeId, admin }: PropsVista) {
   const s = d.socios.find((x) => x.id === param);
@@ -82,6 +83,7 @@ export default function FichaSocio({ d, ir, param, profeId, admin }: PropsVista)
             ...(admin ? [{ id: "pagos" as Tab, texto: `Pagos ${pagos.length}` }] : []),
             { id: "asistencia", texto: "Asistencia" },
             { id: "rutina", texto: "Rutina" },
+            { id: "alimentacion", texto: "Alimentación" },
             { id: "evaluaciones", texto: `Evaluaciones ${evals.length}` },
           ]}
         />
@@ -303,8 +305,11 @@ export default function FichaSocio({ d, ir, param, profeId, admin }: PropsVista)
         </div>
       )}
 
+      {tab === "alimentacion" && <AlimentacionSocio d={d} socioId={s.id} ir={ir} profeId={profeId} />}
+
       {tab === "evaluaciones" && (
         <div className="space-y-4">
+          <MetaSocio d={d} socioId={s.id} />
           <div className="flex justify-end">
             <Boton onClick={() => setEvaluar(true)}>
               <Plus size={17} /> Nueva evaluación
@@ -527,6 +532,152 @@ function AccesoApp({ nombre, socioId, tel, gimnasio }: { nombre: string; socioId
           Quitar acceso
         </button>
       )}
+    </Tarjeta>
+  );
+}
+
+function AlimentacionSocio({ d, socioId, ir, profeId }: { d: PropsVista["d"]; socioId: string; ir: PropsVista["ir"]; profeId: string }) {
+  const [elegir, setElegir] = useState(false);
+  const plan = nutricionDe(d, socioId);
+  const generales = d.nutricion.filter((n) => n.tipo === "general");
+  const poner = (id: string | null) =>
+    cambiar((x) => {
+      const so = x.socios.find((y) => y.id === socioId)!;
+      if (id) so.nutricionId = id;
+      else delete so.nutricionId;
+    });
+  return (
+    <div className="space-y-4">
+      {plan ? (
+        <Tarjeta>
+          <div className="mb-3 flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <div className="flex items-center gap-2">
+                <Etiqueta color={plan.tipo === "personalizado" ? "lima" : "vio"}>{plan.tipo === "personalizado" ? "Personalizado" : "General"}</Etiqueta>
+                {plan.vence && <Etiqueta color={plan.vence < sumarDias(hoy(), 10) ? "ambar" : "gris"}>Vence {fechaNum(plan.vence)}</Etiqueta>}
+              </div>
+              <h3 className="mt-2 font-pgt text-2xl uppercase tracking-wide">{plan.nombre}</h3>
+              <p className="text-sm text-pg-gris">{plan.objetivo}</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {plan.tipo === "general" && (
+                <Boton tipo="linea" chico onClick={() => ir("nutricion/" + personalizar(d, plan, socioId, profeId))}>
+                  <Copy size={15} /> Personalizar
+                </Boton>
+              )}
+              <Boton tipo="linea" chico onClick={() => ir("nutricion/" + plan.id)}>
+                <Pencil size={15} /> Editar
+              </Boton>
+              <Boton tipo="linea" chico onClick={() => setElegir(true)}>
+                Cambiar
+              </Boton>
+            </div>
+          </div>
+          <PlanVista p={plan} />
+        </Tarjeta>
+      ) : (
+        <Vacio icono={<Apple className="text-pg-lima" />}>
+          Todavía no tiene plan de alimentación.
+          <Boton chico onClick={() => setElegir(true)}>Asignar plan</Boton>
+        </Vacio>
+      )}
+      <Modal abierto={elegir} cerrar={() => setElegir(false)} titulo="Plan de alimentación">
+        <div className="space-y-2">
+          {generales.map((n) => (
+            <button key={n.id} onClick={() => { poner(n.id); setElegir(false); toast("Plan asignado"); }} className={cx("flex w-full items-center gap-3 rounded-xl border p-3 text-left", plan?.id === n.id ? "border-pg-lima bg-pg-lima/10" : "border-pg-line bg-pg-card2 hover:border-pg-vio/60")}>
+              <Apple size={18} className="text-pg-lima" />
+              <div className="min-w-0 flex-1">
+                <div className="truncate font-semibold">{n.nombre}</div>
+                <div className="truncate text-xs text-pg-gris">{n.objetivo}{n.calorias ? ` · ${n.calorias} kcal` : ""}</div>
+              </div>
+            </button>
+          ))}
+          {!generales.length && <p className="py-3 text-center text-sm text-pg-gris">Primero creá un plan general en Alimentación.</p>}
+          {plan && (
+            <Boton tipo="fantasma" className="w-full" onClick={() => { poner(null); setElegir(false); }}>
+              Quitar plan
+            </Boton>
+          )}
+        </div>
+      </Modal>
+    </div>
+  );
+}
+
+function MetaSocio({ d, socioId }: { d: PropsVista["d"]; socioId: string }) {
+  const s = d.socios.find((x) => x.id === socioId)!;
+  const [abierto, setAbierto] = useState(false);
+  const evals = d.evaluaciones.filter((e) => e.socioId === socioId).sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+  const ult = evals[evals.length - 1];
+  const actualDe = (m: Meta["medida"]) => (ult ? (m === "peso" ? ult.peso : m === "cintura" ? ult.cintura : ult.grasa) : undefined) ?? 0;
+  const [f, setF] = useState<{ medida: Meta["medida"]; desde: string; objetivo: string; fecha: string }>({ medida: "peso", desde: "", objetivo: "", fecha: "" });
+  const pm = progresoMeta(d, s);
+  const abrir = () => {
+    const m = s.meta?.medida ?? "peso";
+    setF({ medida: m, desde: String(s.meta?.desde ?? actualDe(m) ?? ""), objetivo: s.meta ? String(s.meta.objetivo) : "", fecha: s.meta?.fecha ?? "" });
+    setAbierto(true);
+  };
+  const n = (v: string) => Number(v.replace(",", "."));
+  return (
+    <Tarjeta>
+      <Seccion accion={<Boton chico tipo="linea" onClick={abrir}><Flag size={15} /> {s.meta ? "Editar meta" : "Poner meta"}</Boton>}>Meta</Seccion>
+      {s.meta && pm ? (
+        <div>
+          <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2">
+            <span className="text-sm">
+              {pm.nombre}: de <b>{s.meta.desde} {pm.unidad}</b> a <b className="text-pg-lima">{s.meta.objetivo} {pm.unidad}</b>
+              {s.meta.fecha && <span className="text-pg-gris"> · para el {fechaNum(s.meta.fecha)}</span>}
+            </span>
+            <span className="font-pgt text-2xl text-pg-lima">{Math.round(pm.avance * 100)}%</span>
+          </div>
+          <Progreso valor={pm.avance * 100} />
+          <p className="mt-2 text-xs text-pg-gris">
+            Hoy: {pm.actual} {pm.unidad}. {pm.avance >= 1 ? "¡Meta cumplida! 🎉" : `Faltan ${Math.abs(pm.falta)} ${pm.unidad}.`} El avance se actualiza con cada evaluación.
+          </p>
+        </div>
+      ) : (
+        <p className="text-sm text-pg-gris">Poné una meta (peso, cintura o % de grasa) y el socio ve su avance en la app con cada evaluación.</p>
+      )}
+      <Modal abierto={abierto} cerrar={() => setAbierto(false)} titulo="Meta del socio">
+        <div className="space-y-3">
+          <Campo label="Qué medir">
+            <Lista value={f.medida} onChange={(e) => { const m = e.target.value as Meta["medida"]; setF({ ...f, medida: m, desde: String(actualDe(m) || f.desde) }); }}>
+              <option value="peso">Peso (kg)</option>
+              <option value="cintura">Cintura (cm)</option>
+              <option value="grasa">% de grasa</option>
+            </Lista>
+          </Campo>
+          <div className="grid grid-cols-2 gap-3">
+            <Campo label="Desde">
+              <Entrada inputMode="decimal" value={f.desde} onChange={(e) => setF({ ...f, desde: e.target.value })} />
+            </Campo>
+            <Campo label="Objetivo">
+              <Entrada inputMode="decimal" value={f.objetivo} onChange={(e) => setF({ ...f, objetivo: e.target.value })} />
+            </Campo>
+          </div>
+          <Campo label="Para cuándo (opcional)">
+            <Entrada type="date" value={f.fecha} onChange={(e) => setF({ ...f, fecha: e.target.value })} />
+          </Campo>
+          <div className="flex gap-2">
+            {s.meta && (
+              <Boton tipo="peligro" onClick={() => { cambiar((x) => void delete x.socios.find((y) => y.id === socioId)!.meta); setAbierto(false); }}>
+                <Trash2 size={16} />
+              </Boton>
+            )}
+            <Boton
+              className="flex-1"
+              onClick={() => {
+                if (!f.desde || !f.objetivo || isNaN(n(f.desde)) || isNaN(n(f.objetivo))) return toast("Completá desde y objetivo");
+                cambiar((x) => void (x.socios.find((y) => y.id === socioId)!.meta = { medida: f.medida, desde: n(f.desde), objetivo: n(f.objetivo), fecha: f.fecha || undefined }));
+                setAbierto(false);
+                toast("Meta guardada");
+              }}
+            >
+              Guardar meta
+            </Boton>
+          </div>
+        </div>
+      </Modal>
     </Tarjeta>
   );
 }
