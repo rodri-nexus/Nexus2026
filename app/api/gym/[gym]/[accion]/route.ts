@@ -10,7 +10,7 @@ import {
   GIMNASIOS, existe, leer, cambiosDesde, publico, profe, socio, socioPorDni,
   guardar, instalar, accesos, ahora, ErrorPermiso, type Cambio,
 } from "@/lib/gym/servidor/datos";
-import { leerFotos, ErrorIA, type Imagen } from "@/lib/gym/servidor/ia";
+import { leerFotos, verModelos, ErrorIA, type Imagen } from "@/lib/gym/servidor/ia";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -197,6 +197,16 @@ async function manejar(req: NextRequest, { params }: Ctx, metodo: "GET" | "POST"
     }
     await ponerClave(gym, quien, pin as string | null);
     return json({ ok: true });
+  }
+
+  if (accion === "ia-modelos") {
+    if (!admin) return error("No permitido", 403);
+    try {
+      return json(await verModelos());
+    } catch (e) {
+      if (e instanceof ErrorIA) return error(e.message, e.status);
+      throw e;
+    }
   }
 
   // ——— Leer fotos del cuaderno con IA (solo el equipo) ———
