@@ -177,6 +177,12 @@
 7. Pendientes técnicos y decisiones de abajo.
 8. Proponerle a Marcelo la Ficha Pro (su plan Básico ya la incluye; hoy tiene la ficha oscura con olas).
 
+## App de gestión para Power Gym (SORPRESA, Leila no sabe nada) (23/12/2026)
+- Demo privada en **nevux.ar/app-gym** (no indexada, sin enlaces). Código: `app/app-gym/` y `lib/gym/`.
+- Modelo: Titan Fit Manager, sin acceso por huella. Panel del equipo (inicio, socios, cobros con recargos del 11 y del 16, ingresos por DNI y modo recepción, clases con cupo, rutinas generales y personalizadas, ejercicios, evaluaciones, reportes, avisos, ajustes) y app del socio (rutina con registro de pesos y cronómetro, reservas, progreso, cuota).
+- Planes, precios, profes y horarios salen de powergym.net.ar. Los socios son de ejemplo. Demo: equipo con PIN 1234, socia de prueba DNI 38456123.
+- Los datos viven en el navegador (localStorage). Para usarla de verdad: conectar `lib/gym/store.ts` a una base de datos, con usuarios y claves reales, e importar el Excel de Leila (ya hay importador CSV).
+
 ## Qué está funcionando
 
 - **Landing (nevux.ar):** ver `docs/landing.md`.
