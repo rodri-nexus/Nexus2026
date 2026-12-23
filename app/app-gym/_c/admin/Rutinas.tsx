@@ -6,7 +6,7 @@ import type { Rutina, ItemRutina } from "@/lib/gym/tipos";
 import { cambiar, uid, nombreCompleto } from "@/lib/gym/store";
 import { hoy, sumarDias, fechaNum } from "@/lib/gym/fechas";
 import ModalRutinaIA from "./ModalRutinaIA";
-import { Avatar, Boton, Buscador, Campo, Entrada, Etiqueta, Lista, Modal, Pildoras, Tarjeta, Titulo, Vacio, cx, toast } from "../ui";
+import { Avatar, Area, Boton, Buscador, Campo, Entrada, Etiqueta, Lista, Modal, Pildoras, Tarjeta, Titulo, Vacio, cx, toast } from "../ui";
 
 export default function Rutinas(props: PropsVista) {
   const { d, ir, param, profeId } = props;
@@ -160,6 +160,11 @@ function Editor({ d, ir, param, profeId }: PropsVista) {
           <div className="md:col-span-3">
             <Campo label="Objetivo">
               <Entrada value={r.objetivo} onChange={(e) => set((x) => void (x.objetivo = e.target.value))} placeholder="Ej.: fuerza en tren inferior" />
+            </Campo>
+          </div>
+          <div className="md:col-span-3">
+            <Campo label="Indicaciones generales (opcional)">
+              <Area rows={2} value={r.indicaciones ?? ""} onChange={(e) => set((x) => void (x.indicaciones = e.target.value))} placeholder="Ej.: superseries sin descanso entre los dos ejercicios; 1 a 2 minutos entre superseries" />
             </Campo>
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
-import { KeyRound, Apple, Flag, Sparkles, ArrowLeft, MessageCircle, Phone, Pencil, Wallet, HeartPulse, Target, CalendarDays, ClipboardList, Plus, UserX, UserCheck, Trash2, Copy } from "lucide-react";
+import { KeyRound, Camera, Apple, Flag, Sparkles, ArrowLeft, MessageCircle, Phone, Pencil, Wallet, HeartPulse, Target, CalendarDays, ClipboardList, Plus, UserX, UserCheck, Trash2, Copy } from "lucide-react";
 import type { PropsVista } from "../Admin";
 import type { Evaluacion, Meta } from "@/lib/gym/tipos";
 import { PlanVista, personalizar } from "./Nutricion";
@@ -9,6 +9,7 @@ import { hoy, edad, fechaNum, fechaCorta, nombreMes, pesos, sumarDias, diaSemana
 import { Avatar, Boton, Campo, Entrada, Area, Etiqueta, EtiquetaCuota, Linea, Lista, Modal, Pildoras, Progreso, Seccion, Tarjeta, Vacio, cx, toast } from "../ui";
 import ModalCobro from "./ModalCobro";
 import ModalRutinaIA from "./ModalRutinaIA";
+import ModalRutinaFoto from "./ModalRutinaFoto";
 import ModalSocio from "./ModalSocio";
 
 type Tab = "resumen" | "pagos" | "asistencia" | "rutina" | "evaluaciones" | "alimentacion";
@@ -21,6 +22,7 @@ export default function FichaSocio({ d, ir, param, profeId, admin }: PropsVista)
   const [evaluar, setEvaluar] = useState(false);
   const [cambiarRutina, setCambiarRutina] = useState(false);
   const [rutinaIA, setRutinaIA] = useState(false);
+  const [rutinaFoto, setRutinaFoto] = useState(false);
   if (!s) return <Vacio>No encontramos este socio. <button className="text-pg-vio2" onClick={() => ir("socios")}>Volver a socios</button></Vacio>;
 
   const e = estadoCuota(d, s);
@@ -260,6 +262,9 @@ export default function FichaSocio({ d, ir, param, profeId, admin }: PropsVista)
                   <Boton tipo="linea" chico onClick={() => setRutinaIA(true)}>
                     <Sparkles size={15} className="text-pg-lima" /> Con IA
                   </Boton>
+                  <Boton tipo="linea" chico onClick={() => setRutinaFoto(true)}>
+                    <Camera size={15} className="text-pg-vio2" /> Desde foto
+                  </Boton>
                 </div>
               </div>
               <div className="grid gap-3 md:grid-cols-2">
@@ -285,6 +290,7 @@ export default function FichaSocio({ d, ir, param, profeId, admin }: PropsVista)
               <div className="flex flex-wrap justify-center gap-2">
                 <Boton chico onClick={() => setCambiarRutina(true)}>Asignar rutina</Boton>
                 <Boton chico tipo="linea" onClick={() => setRutinaIA(true)}><Sparkles size={15} className="text-pg-lima" /> Armar con IA</Boton>
+                <Boton chico tipo="linea" onClick={() => setRutinaFoto(true)}><Camera size={15} className="text-pg-vio2" /> Desde foto</Boton>
               </div>
             </Vacio>
           )}
@@ -313,6 +319,7 @@ export default function FichaSocio({ d, ir, param, profeId, admin }: PropsVista)
         </div>
       )}
 
+      <ModalRutinaFoto d={d} abierto={rutinaFoto} cerrar={() => setRutinaFoto(false)} socioId={s.id} profeId={profeId} abrir={(id) => ir("rutinas/" + id)} />
       <ModalRutinaIA d={d} abierto={rutinaIA} cerrar={() => setRutinaIA(false)} socioId={s.id} profeId={profeId} abrir={(id) => ir("rutinas/" + id)} />
 
       {tab === "alimentacion" && <AlimentacionSocio d={d} socioId={s.id} ir={ir} profeId={profeId} />}

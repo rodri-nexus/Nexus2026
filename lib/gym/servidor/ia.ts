@@ -321,3 +321,94 @@ Reglas:
     intentos,
   };
 }
+
+// ——— Leer una rutina desde fotos (se copia tal cual, para un socio) ———
+const GRUPOS_IA = ["Piernas", "Glúteos", "Espalda", "Pecho", "Hombros", "Brazos", "Core", "Cardio"];
+export type ItemLeido = { ejercicioId: string; ejercicio: string; grupo: string; series: number; reps: string; descanso: number; carga: string; nota: string };
+export type RutinaLeida = { nombre: string; nivel: "Inicial" | "Intermedio" | "Avanzado"; indicaciones: string; dias: { nombre: string; items: ItemLeido[] }[] };
+
+const ESQUEMA_LEER_RUTINA = {
+  type: "object",
+  properties: {
+    nombre: { type: "string" },
+    nivel: { type: "string", enum: ["Inicial", "Intermedio", "Avanzado"] },
+    indicaciones: { type: "string" },
+    dias: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          nombre: { type: "string" },
+          items: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string" },
+                ejercicio: { type: "string" },
+                grupo: { type: "string", enum: GRUPOS_IA },
+                series: { type: "integer" },
+                reps: { type: "string" },
+                descanso: { type: "integer" },
+                carga: { type: "string" },
+                nota: { type: "string" },
+              },
+              required: ["id", "ejercicio", "grupo", "series", "reps", "descanso", "carga", "nota"],
+            },
+          },
+        },
+        required: ["nombre", "items"],
+      },
+    },
+  },
+  required: ["nombre", "nivel", "indicaciones", "dias"],
+};
+
+export async function leerRutina(gym: string, imagenes: Imagen[], catalogo: EjercicioCatalogo[], forzar?: Forzar): Promise<{ rutina: RutinaLeida; modelo: string; intentos: string[] }> {
+  const prompt = `Te paso fotos o capturas de la rutina de gimnasio de una persona. Pasala a JSON copiándola TAL CUAL: mismos días, mismo orden, mismos ejercicios, repeticiones, pesos y notas. No cambies, no completes y no agregues nada que no esté escrito.
+Catálogo de ejercicios del gimnasio (id | nombre):
+${catalogo.map((e) => `${e.id} | ${e.nombre}`).join("\n")}
+
+Para cada ejercicio:
+- "ejercicio": el nombre como figura en la foto.
+- "id": si es claramente el mismo ejercicio que uno del catálogo, su id exacto; si no, "".
+- "grupo": el grupo muscular principal.
+- "series": el número si figura; si no figura, 1.
+- "reps": como figura (ej: "10", "9-10", "8 o más", "al fallo · 6-10", "15-25").
+- "carga": el peso como figura (ej: "20 kg c/u", "12,5 kg por lado ↑", "Peso corporal", "3 ladrillos (15 kg)"); "" si no figura.
+- "descanso" en segundos: 0 si va directo al siguiente ejercicio (primer ejercicio de una superserie o biserie); si no, el descanso indicado en la rutina; si no se indica, 90.
+- "nota": todo lo demás escrito para ese ejercicio, corto: superserie (ej: "Superserie 1 · sin descanso, seguí con el siguiente" en el primero y "Superserie 1 · segundo ejercicio" en el segundo), calentamiento (ej: "Calentar: 10 ×5 · 15 ×2 · 17,5 ×1"), pausas, ritmo, straps, flechas de subir/bajar peso.
+Para cada día: "nombre" como figura, sumando el día de la semana si está (ej: "A · Pecho y espalda · Lunes").
+"indicaciones": las explicaciones generales de la rutina (cómo se hace, descansos, calentamiento, cuándo subir de peso), en pocas líneas separadas por saltos de línea.
+"nombre": el título de la rutina. "nivel": Avanzado si es una rutina con cargas altas, al fallo o superseries; si no, Intermedio.
+Respondé solo con JSON.`;
+  const partes: Parte[] = [{ text: prompt }, ...imagenes.map((i) => ({ inline_data: { mime_type: i.tipo, data: i.datos } }))];
+  const { datos, modelo, intentos } = await pedirJSON(gym, partes, ESQUEMA_LEER_RUTINA, 0.1, forzar);
+  const ids = new Set(catalogo.map((e) => e.id));
+  const num = (v: unknown, min: number, max: number, def: number) => {
+    const n = Math.round(Number(v));
+    return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : def;
+  };
+  const dias = (Array.isArray(datos.dias) ? datos.dias : []).slice(0, 7).map((x, i) => {
+    const d = (x ?? {}) as Record<string, unknown>;
+    const items = (Array.isArray(d.items) ? d.items : []).slice(0, 25).map((y) => {
+      const it = (y ?? {}) as Record<string, unknown>;
+      const id = txt(it.id, 80);
+      const grupo = txt(it.grupo, 20);
+      return {
+        ejercicioId: ids.has(id) ? id : "",
+        ejercicio: txt(it.ejercicio, 70),
+        grupo: GRUPOS_IA.includes(grupo) ? grupo : "Core",
+        series: num(it.series, 1, 10, 1),
+        reps: txt(it.reps, 30) || "—",
+        descanso: num(it.descanso, 0, 600, 90),
+        carga: txt(it.carga, 50),
+        nota: txt(it.nota, 180),
+      };
+    }).filter((it) => it.ejercicio || it.ejercicioId);
+    return { nombre: txt(d.nombre, 60) || `Día ${String.fromCharCode(65 + i)}`, items };
+  }).filter((d) => d.items.length);
+  if (!dias.length) throw new ErrorIA("No se encontró una rutina en la foto. Probá con una foto más clara.");
+  const nivel = ["Inicial", "Intermedio", "Avanzado"].includes(String(datos.nivel)) ? (datos.nivel as RutinaLeida["nivel"]) : "Intermedio";
+  return { rutina: { nombre: txt(datos.nombre, 60) || "Mi rutina", nivel, indicaciones: txt(datos.indicaciones, 900), dias }, modelo, intentos };
+}

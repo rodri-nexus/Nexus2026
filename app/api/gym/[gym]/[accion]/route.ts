@@ -10,7 +10,7 @@ import {
   GIMNASIOS, existe, leer, cambiosDesde, publico, profe, socio, socioPorDni,
   guardar, instalar, accesos, ahora, ErrorPermiso, type Cambio,
 } from "@/lib/gym/servidor/datos";
-import { leerFotos, armarRutina, verModelos, ErrorIA, type Imagen, type EjercicioCatalogo } from "@/lib/gym/servidor/ia";
+import { leerFotos, leerRutina, armarRutina, verModelos, ErrorIA, type Imagen, type EjercicioCatalogo } from "@/lib/gym/servidor/ia";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -216,12 +216,7 @@ async function manejar(req: NextRequest, { params }: Ctx, metodo: "GET" | "POST"
     const nivel = ["Inicial", "Intermedio", "Avanzado"].includes(String(b.nivel)) ? (b.nivel as "Inicial") : "Inicial";
     const dias = Math.max(1, Math.min(6, Math.round(Number(b.dias)) || 3));
     const minutos = Math.max(20, Math.min(120, Math.round(Number(b.minutos)) || 60));
-    const filas = await sql()`select data from gym_items where gym = ${gym} and tipo = 'ejercicios' and not borrado`;
-    const catalogo: EjercicioCatalogo[] = filas
-      .map((f) => f.data as Record<string, string>)
-      .map((e) => ({ id: String(e.id), nombre: String(e.nombre ?? ""), grupo: String(e.grupo ?? ""), equipo: String(e.equipo ?? "") }))
-      .filter((e) => e.id && e.nombre)
-      .slice(0, 400);
+    const catalogo = await catalogoDe(gym);
     if (catalogo.length < 6) return error("Primero cargá ejercicios en la biblioteca");
     const forzar = admin && typeof b.modelo === "string" && /^[\w.-]{3,60}$/.test(b.modelo) ? { modelo: b.modelo, pensar: "nivel" as const } : undefined;
     try {
@@ -234,11 +229,11 @@ async function manejar(req: NextRequest, { params }: Ctx, metodo: "GET" | "POST"
   }
 
   // ——— Leer fotos del cuaderno con IA (solo el equipo) ———
-  if (accion === "leer-fotos") {
+  if (accion === "leer-fotos" || accion === "leer-rutina") {
     if (ses.tipo !== "staff") return error("No permitido", 403);
     const lista = Array.isArray(b.imagenes) ? (b.imagenes as Imagen[]) : [];
     if (!lista.length) return error("Mandá al menos una foto");
-    if (lista.length > 6) return error("Hasta 6 fotos por vez");
+    if (lista.length > (accion === "leer-rutina" ? 12 : 6)) return error("Demasiadas fotos por vez");
     for (const im of lista) {
       if (!im || !/^image\/(jpeg|png|webp|heic|heif)$/.test(String(im.tipo)) || typeof im.datos !== "string" || im.datos.length > 1_400_000 || !/^[A-Za-z0-9+/=]+$/.test(im.datos.slice(0, 200)))
         return error("Alguna foto no es válida o es muy grande");
@@ -246,7 +241,12 @@ async function manejar(req: NextRequest, { params }: Ctx, metodo: "GET" | "POST"
     try {
       // La administración puede probar un modelo puntual (para comparar velocidad)
       const forzar = admin && typeof b.modelo === "string" && /^[\w.-]{3,60}$/.test(b.modelo) ? { modelo: b.modelo, pensar: (["nivel", "presupuesto"].includes(String(b.pensar)) ? b.pensar : null) as "nivel" | "presupuesto" | null } : undefined;
-      const res = await leerFotos(gym, lista.map((im) => ({ tipo: im.tipo, datos: im.datos })), forzar);
+      const imgs = lista.map((im) => ({ tipo: im.tipo, datos: im.datos }));
+      if (accion === "leer-rutina") {
+        const res = await leerRutina(gym, imgs, await catalogoDe(gym), forzar);
+        return json(admin ? res : { rutina: res.rutina });
+      }
+      const res = await leerFotos(gym, imgs, forzar);
       return json(admin ? res : { socios: res.socios });
     } catch (e) {
       if (e instanceof ErrorIA) return json({ error: e.message, ...(admin ? { intentos: e.intentos } : {}) }, e.status);
@@ -255,6 +255,15 @@ async function manejar(req: NextRequest, { params }: Ctx, metodo: "GET" | "POST"
   }
 
   return error("Acción desconocida", 404);
+}
+
+async function catalogoDe(gym: string): Promise<EjercicioCatalogo[]> {
+  const filas = await sql()`select data from gym_items where gym = ${gym} and tipo = 'ejercicios' and not borrado`;
+  return filas
+    .map((f) => f.data as Record<string, string>)
+    .map((e) => ({ id: String(e.id), nombre: String(e.nombre ?? ""), grupo: String(e.grupo ?? ""), equipo: String(e.equipo ?? "") }))
+    .filter((e) => e.id && e.nombre)
+    .slice(0, 400);
 }
 
 const envolver = (metodo: "GET" | "POST") => async (req: NextRequest, ctx: Ctx) => {
