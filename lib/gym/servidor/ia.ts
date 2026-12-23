@@ -18,6 +18,7 @@ export type SocioLeido = {
 };
 
 export class ErrorIA extends Error {
+  intentos: string[] = [];
   constructor(m: string, public status = 502) {
     super(m);
   }
@@ -136,28 +137,32 @@ async function llamar(key: string, modelo: string, imagenes: Imagen[], cfg: Conf
 
 const txt = (v: unknown, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
-export async function leerFotos(gym: string, imagenes: Imagen[]): Promise<{ socios: SocioLeido[]; modelo: string }> {
+export async function leerFotos(gym: string, imagenes: Imagen[]): Promise<{ socios: SocioLeido[]; modelo: string; intentos: string[] }> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) throw new ErrorIA("La lectura de fotos todavía no está activada", 503);
   await contar(gym);
   let ultimo = "";
-  const limite = Date.now() + 52_000;
+  const intentos: string[] = [];
+  const limite = Date.now() + 240_000;
   for (const modelo of await candidatos(key)) {
     for (const cfg of CONFIGS) {
       if (Date.now() > limite - 4000) break;
       const t0 = Date.now();
       let r: Response;
       try {
-        r = await llamar(key, modelo, imagenes, cfg, Math.min(limite, Date.now() + 40_000));
+        r = await llamar(key, modelo, imagenes, cfg, Math.min(limite, Date.now() + 120_000));
       } catch (e) {
         console.log("ia:", modelo, "sin respuesta", Date.now() - t0, "ms", String(e).slice(0, 120));
+        intentos.push(`${modelo} ${JSON.stringify(cfg)} sin respuesta ${Date.now() - t0}ms`);
         ultimo = "tiempo agotado";
         break;
       }
       console.log("ia:", modelo, JSON.stringify(cfg), r.status, Date.now() - t0, "ms");
+      intentos.push(`${modelo} ${JSON.stringify(cfg)} ${r.status} ${Date.now() - t0}ms`);
       if (!r.ok) {
         const t = await r.text();
         ultimo = `${r.status} ${t.slice(0, 200)}`;
+        intentos.push(t.slice(0, 160));
         if (r.status === 429) throw new ErrorIA("Gemini está ocupado o se llegó al límite gratis. Probá en un rato.", 429);
         if (r.status === 400) continue; // probar una configuración más simple
         break; // probar otro modelo
@@ -187,10 +192,12 @@ export async function leerFotos(gym: string, imagenes: Imagen[]): Promise<{ soci
           dudoso: s.dudoso === true || (dni.length > 0 && (dni.length < 7 || dni.length > 8)),
         };
       }).filter((s) => s.nombre || s.apellido);
-      return { socios, modelo: `${modelo} ${JSON.stringify(cfg)} ${Date.now() - t0}ms` };
+      return { socios, modelo, intentos };
     }
   }
   console.error("Gemini falló:", ultimo);
   modelos = null;
-  throw new ErrorIA(ultimo === "tiempo agotado" ? "La lectura tardó demasiado. Probá con menos fotos por vez." : "No se pudieron leer las fotos. Probá de nuevo en un momento.");
+  const err = new ErrorIA(ultimo === "tiempo agotado" ? "La lectura tardó demasiado. Probá con menos fotos por vez." : "No se pudieron leer las fotos. Probá de nuevo en un momento.");
+  err.intentos = intentos;
+  throw err;
 }

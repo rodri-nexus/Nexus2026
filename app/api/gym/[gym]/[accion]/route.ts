@@ -14,7 +14,7 @@ import { leerFotos, verModelos, ErrorIA, type Imagen } from "@/lib/gym/servidor/
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-export const maxDuration = 60;
+export const maxDuration = 300;
 
 type Ctx = { params: { gym: string; accion: string } };
 
@@ -220,9 +220,10 @@ async function manejar(req: NextRequest, { params }: Ctx, metodo: "GET" | "POST"
         return error("Alguna foto no es válida o es muy grande");
     }
     try {
-      return json(await leerFotos(gym, lista.map((im) => ({ tipo: im.tipo, datos: im.datos }))));
+      const res = await leerFotos(gym, lista.map((im) => ({ tipo: im.tipo, datos: im.datos })));
+      return json(admin ? res : { socios: res.socios });
     } catch (e) {
-      if (e instanceof ErrorIA) return error(e.message, e.status);
+      if (e instanceof ErrorIA) return json({ error: e.message, ...(admin ? { intentos: e.intentos } : {}) }, e.status);
       throw e;
     }
   }
