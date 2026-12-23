@@ -31,7 +31,9 @@ let modelos: string[] | null = null;
 async function candidatos(key: string): Promise<string[]> {
   if (process.env.GYM_IA_MODELO) return [process.env.GYM_IA_MODELO];
   if (modelos) return modelos;
-  const r = await fetch(`${BASE}/models?pageSize=200&key=${encodeURIComponent(key)}`, { cache: "no-store" });
+  const t0 = Date.now();
+  const r = await fetch(`${BASE}/models?pageSize=200`, { headers: { "x-goog-api-key": key }, cache: "no-store", signal: AbortSignal.timeout(8000) });
+  console.log("ia: lista de modelos", r.status, Date.now() - t0, "ms");
   if (!r.ok) throw new ErrorIA(r.status === 400 || r.status === 403 ? "La clave de Gemini no es válida o no tiene permiso" : "No se pudo consultar Gemini");
   const j = (await r.json()) as { models?: { name: string; displayName?: string; supportedGenerationMethods?: string[] }[] };
   const fuera = /(embed|tts|image|imagen|veo|live|audio|aqa|robotic|computer|learnlm|gemma|decision|nano|banana|lyria)/i;
@@ -47,6 +49,7 @@ async function candidatos(key: string): Promise<string[]> {
     (/latest/i.test(m.id) ? 5 : 0) +
     version(m.id);
   modelos = lista.sort((a, b) => puntaje(b) - puntaje(a)).map((m) => m.id).slice(0, 4);
+  console.log("ia: candidatos", modelos.join(", "), "de", lista.map((m) => m.id).join(", "));
   if (!modelos.length) modelos = ["gemini-flash-latest"];
   return modelos;
 }
@@ -93,7 +96,7 @@ Extraé una entrada por cada persona. Reglas:
 - Si una misma persona aparece en varias fotos, ponela una sola vez.
 Respondé solo con JSON con la forma {"socios":[{"nombre","apellido","dni","telefono","nacimiento","plan","pago","notas","dudoso"}]}.`;
 
-async function llamar(key: string, modelo: string, imagenes: Imagen[], conEsquema: boolean) {
+async function llamar(key: string, modelo: string, imagenes: Imagen[], conEsquema: boolean, limite: number) {
   const cuerpo = {
     contents: [{ role: "user", parts: [{ text: PROMPT }, ...imagenes.map((i) => ({ inline_data: { mime_type: i.tipo, data: i.datos } }))] }],
     generationConfig: { temperature: 0.1, responseMimeType: "application/json", ...(conEsquema ? { responseJsonSchema: ESQUEMA } : {}) },
@@ -103,6 +106,7 @@ async function llamar(key: string, modelo: string, imagenes: Imagen[], conEsquem
     headers: { "Content-Type": "application/json", "x-goog-api-key": key },
     body: JSON.stringify(cuerpo),
     cache: "no-store",
+    signal: AbortSignal.timeout(Math.max(3000, limite - Date.now())),
   });
 }
 
@@ -113,9 +117,20 @@ export async function leerFotos(gym: string, imagenes: Imagen[]): Promise<{ soci
   if (!key) throw new ErrorIA("La lectura de fotos todavía no está activada", 503);
   await contar(gym);
   let ultimo = "";
+  const limite = Date.now() + 52_000;
   for (const modelo of await candidatos(key)) {
     for (const conEsquema of [true, false]) {
-      const r = await llamar(key, modelo, imagenes, conEsquema);
+      if (Date.now() > limite - 4000) break;
+      const t0 = Date.now();
+      let r: Response;
+      try {
+        r = await llamar(key, modelo, imagenes, conEsquema, Math.min(limite, Date.now() + 40_000));
+      } catch (e) {
+        console.log("ia:", modelo, "sin respuesta", Date.now() - t0, "ms", String(e).slice(0, 120));
+        ultimo = "tiempo agotado";
+        break;
+      }
+      console.log("ia:", modelo, conEsquema ? "con esquema" : "sin esquema", r.status, Date.now() - t0, "ms");
       if (!r.ok) {
         const t = await r.text();
         ultimo = `${r.status} ${t.slice(0, 200)}`;
@@ -153,5 +168,5 @@ export async function leerFotos(gym: string, imagenes: Imagen[]): Promise<{ soci
   }
   console.error("Gemini falló:", ultimo);
   modelos = null;
-  throw new ErrorIA("No se pudieron leer las fotos. Probá de nuevo en un momento.");
+  throw new ErrorIA(ultimo === "tiempo agotado" ? "La lectura tardó demasiado. Probá con menos fotos por vez." : "No se pudieron leer las fotos. Probá de nuevo en un momento.");
 }
