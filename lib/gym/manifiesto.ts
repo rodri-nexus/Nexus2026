@@ -1,10 +1,10 @@
 // Manifiesto para instalar la app en el celular (pantalla completa, ícono propio)
-export function manifiesto(inicio: string, id: string, nombre: string) {
+export function manifiesto(inicio: string, id: string, nombre: string, corto = "Power Gym") {
   return new Response(
     JSON.stringify({
       id,
       name: nombre,
-      short_name: "Power Gym",
+      short_name: corto,
       description: "Socios, cuotas, clases y rutinas de Power Gym.",
       start_url: inicio,
       scope: inicio,
