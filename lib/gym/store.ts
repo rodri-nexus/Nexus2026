@@ -339,6 +339,31 @@ export async function instalarGym(codigo: string, pin: string): Promise<string |
   }
 }
 
+// ——— Leer fotos del cuaderno (IA en el servidor; en la demo devuelve un ejemplo) ———
+export type SocioLeido = { nombre: string; apellido: string; dni: string; telefono: string; nacimiento: string; plan: string; pago: string; notas: string; dudoso: boolean };
+export async function leerFotos(imagenes: { tipo: string; datos: string }[]): Promise<{ socios?: SocioLeido[]; error?: string; ejemplo?: boolean }> {
+  if (modo.tipo !== "real") {
+    await new Promise((r) => setTimeout(r, 2200));
+    const e = (nombre: string, apellido: string, dni: string, telefono: string, plan: string, pago: string, notas = "", dudoso = false): SocioLeido => ({ nombre, apellido, dni, telefono, nacimiento: "", plan, pago, notas, dudoso });
+    return {
+      ejemplo: true,
+      socios: [
+        e("Valentina", "Acosta", "41258963", "3434567812", "3 veces", "dic $26.000"),
+        e("Martín", "Benítez", "38741025", "3435129874", "Pase libre", "dic $32.000"),
+        e("Carolina", "Ruiz", "", "3436025511", "Funcional", "nov", "Rodilla derecha", true),
+        e("Lucas", "Ferreyra", "43002871", "", "2 veces", "dic $22.000"),
+      ],
+    };
+  }
+  try {
+    const r = await pedir("leer-fotos", { cuerpo: { imagenes } });
+    if (!r.ok) return { error: String(r.data.error ?? "No se pudieron leer las fotos") };
+    return { socios: (r.data.socios as SocioLeido[]) ?? [] };
+  } catch {
+    return { error: "Sin conexión o tardó demasiado. Probá con menos fotos." };
+  }
+}
+
 // ——— Consultas ———
 export const nombreCompleto = (s: Socio) => `${s.nombre} ${s.apellido}`;
 export const iniciales = (s: { nombre: string; apellido?: string }) => (s.nombre[0] + (s.apellido?.[0] ?? "")).toUpperCase();

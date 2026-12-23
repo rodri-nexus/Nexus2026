@@ -10,9 +10,11 @@ import {
   GIMNASIOS, existe, leer, cambiosDesde, publico, profe, socio, socioPorDni,
   guardar, instalar, accesos, ahora, ErrorPermiso, type Cambio,
 } from "@/lib/gym/servidor/datos";
+import { leerFotos, ErrorIA, type Imagen } from "@/lib/gym/servidor/ia";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 type Ctx = { params: { gym: string; accion: string } };
 
@@ -195,6 +197,24 @@ async function manejar(req: NextRequest, { params }: Ctx, metodo: "GET" | "POST"
     }
     await ponerClave(gym, quien, pin as string | null);
     return json({ ok: true });
+  }
+
+  // ——— Leer fotos del cuaderno con IA (solo el equipo) ———
+  if (accion === "leer-fotos") {
+    if (ses.tipo !== "staff") return error("No permitido", 403);
+    const lista = Array.isArray(b.imagenes) ? (b.imagenes as Imagen[]) : [];
+    if (!lista.length) return error("Mandá al menos una foto");
+    if (lista.length > 6) return error("Hasta 6 fotos por vez");
+    for (const im of lista) {
+      if (!im || !/^image\/(jpeg|png|webp|heic|heif)$/.test(String(im.tipo)) || typeof im.datos !== "string" || im.datos.length > 1_400_000 || !/^[A-Za-z0-9+/=]+$/.test(im.datos.slice(0, 200)))
+        return error("Alguna foto no es válida o es muy grande");
+    }
+    try {
+      return json(await leerFotos(gym, lista.map((im) => ({ tipo: im.tipo, datos: im.datos }))));
+    } catch (e) {
+      if (e instanceof ErrorIA) return error(e.message, e.status);
+      throw e;
+    }
   }
 
   return error("Acción desconocida", 404);

@@ -1,0 +1,157 @@
+// Lectura de fotos del cuaderno de socios con Gemini (clave GEMINI_API_KEY en el servidor)
+import { sql } from "./db";
+
+const BASE = process.env.GYM_IA_BASE || "https://generativelanguage.googleapis.com/v1beta"; // GYM_IA_BASE solo para pruebas
+const LIMITE_DIARIO = 80; // lecturas por gimnasio por día
+
+export type Imagen = { tipo: string; datos: string }; // datos en base64, sin el prefijo data:
+export type SocioLeido = {
+  nombre: string;
+  apellido: string;
+  dni: string;
+  telefono: string;
+  nacimiento: string;
+  plan: string;
+  pago: string;
+  notas: string;
+  dudoso: boolean;
+};
+
+export class ErrorIA extends Error {
+  constructor(m: string, public status = 502) {
+    super(m);
+  }
+}
+
+export const iaConfigurada = () => !!process.env.GEMINI_API_KEY;
+
+// ——— Elegir modelo ———
+// Se le pregunta a la API qué modelos hay y se elige uno rápido con visión, para no depender de un nombre fijo.
+let modelos: string[] | null = null;
+async function candidatos(key: string): Promise<string[]> {
+  if (process.env.GYM_IA_MODELO) return [process.env.GYM_IA_MODELO];
+  if (modelos) return modelos;
+  const r = await fetch(`${BASE}/models?pageSize=200&key=${encodeURIComponent(key)}`, { cache: "no-store" });
+  if (!r.ok) throw new ErrorIA(r.status === 400 || r.status === 403 ? "La clave de Gemini no es válida o no tiene permiso" : "No se pudo consultar Gemini");
+  const j = (await r.json()) as { models?: { name: string; displayName?: string; supportedGenerationMethods?: string[] }[] };
+  const fuera = /(embed|tts|image|imagen|veo|live|audio|aqa|robotic|computer|learnlm|gemma|decision|nano|banana|lyria)/i;
+  const lista = (j.models ?? [])
+    .filter((m) => m.supportedGenerationMethods?.includes("generateContent"))
+    .map((m) => ({ id: m.name.replace(/^models\//, ""), txt: `${m.name} ${m.displayName ?? ""}` }))
+    .filter((m) => !fuera.test(m.txt));
+  const version = (s: string) => Number(/(\d+(?:\.\d+)?)/.exec(s)?.[1] ?? 0);
+  const puntaje = (m: { id: string; txt: string }) =>
+    (/flash/i.test(m.txt) ? 100 : 0) +
+    (/lite/i.test(m.txt) ? -30 : 0) +
+    (/(preview|exp)/i.test(m.txt) ? -15 : 0) +
+    (/latest/i.test(m.id) ? 5 : 0) +
+    version(m.id);
+  modelos = lista.sort((a, b) => puntaje(b) - puntaje(a)).map((m) => m.id).slice(0, 4);
+  if (!modelos.length) modelos = ["gemini-flash-latest"];
+  return modelos;
+}
+
+// ——— Límite diario ———
+async function contar(gym: string) {
+  const clave = `ia:${gym}:${new Date().toISOString().slice(0, 10)}`;
+  const [f] = await sql()`insert into gym_intentos (clave, fallos, desde) values (${clave}, 1, now())
+    on conflict (clave) do update set fallos = gym_intentos.fallos + 1 returning fallos`;
+  if (Number(f.fallos) > LIMITE_DIARIO) throw new ErrorIA("Llegaste al límite de lecturas de hoy. Probá mañana.", 429);
+}
+
+const ESQUEMA = {
+  type: "object",
+  properties: {
+    socios: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          nombre: { type: "string", description: "Nombre o nombres" },
+          apellido: { type: "string", description: "Apellido. Vacío si no figura" },
+          dni: { type: "string", description: "Solo números, 7 u 8 dígitos. Vacío si no figura o no se lee" },
+          telefono: { type: "string", description: "Teléfono tal como figura, solo números" },
+          nacimiento: { type: "string", description: "Fecha de nacimiento AAAA-MM-DD, o vacío" },
+          plan: { type: "string", description: "Plan, actividad o modalidad tal como está escrita (ej: 3 veces, pase libre, funcional)" },
+          pago: { type: "string", description: "Último pago o meses pagados tal como figuran (ej: 'marzo $15000'), o vacío" },
+          notas: { type: "string", description: "Cualquier otro dato escrito de esa persona (lesiones, observaciones)" },
+          dudoso: { type: "boolean", description: "true si algún dato de esta persona no se lee bien" },
+        },
+        required: ["nombre", "apellido", "dni", "telefono", "nacimiento", "plan", "pago", "notas", "dudoso"],
+      },
+    },
+  },
+  required: ["socios"],
+};
+
+const PROMPT = `Sos asistente de un gimnasio de Argentina. Te paso fotos de hojas de un cuaderno o planilla donde anotan a los socios, muchas veces escritas a mano.
+Extraé una entrada por cada persona. Reglas:
+- Copiá solo lo que está escrito. No inventes ni completes datos: si algo no figura o no se lee, dejalo vacío y marcá "dudoso": true.
+- Ignorá títulos, encabezados, totales, tachones y filas vacías.
+- Si el nombre está como "Apellido, Nombre" o todo junto, separalo en nombre y apellido.
+- El DNI son 7 u 8 dígitos (puede tener puntos: sacáselos). El teléfono suele empezar con 343 o 11, poné solo números.
+- Si una misma persona aparece en varias fotos, ponela una sola vez.
+Respondé solo con JSON con la forma {"socios":[{"nombre","apellido","dni","telefono","nacimiento","plan","pago","notas","dudoso"}]}.`;
+
+async function llamar(key: string, modelo: string, imagenes: Imagen[], conEsquema: boolean) {
+  const cuerpo = {
+    contents: [{ role: "user", parts: [{ text: PROMPT }, ...imagenes.map((i) => ({ inline_data: { mime_type: i.tipo, data: i.datos } }))] }],
+    generationConfig: { temperature: 0.1, responseMimeType: "application/json", ...(conEsquema ? { responseJsonSchema: ESQUEMA } : {}) },
+  };
+  return fetch(`${BASE}/models/${encodeURIComponent(modelo)}:generateContent`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+    body: JSON.stringify(cuerpo),
+    cache: "no-store",
+  });
+}
+
+const txt = (v: unknown, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+
+export async function leerFotos(gym: string, imagenes: Imagen[]): Promise<{ socios: SocioLeido[]; modelo: string }> {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new ErrorIA("La lectura de fotos todavía no está activada", 503);
+  await contar(gym);
+  let ultimo = "";
+  for (const modelo of await candidatos(key)) {
+    for (const conEsquema of [true, false]) {
+      const r = await llamar(key, modelo, imagenes, conEsquema);
+      if (!r.ok) {
+        const t = await r.text();
+        ultimo = `${r.status} ${t.slice(0, 200)}`;
+        if (r.status === 429) throw new ErrorIA("Gemini está ocupado o se llegó al límite gratis. Probá en un rato.", 429);
+        if (r.status === 400 && conEsquema) continue; // probar sin esquema
+        break; // probar otro modelo
+      }
+      const j = (await r.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
+      const texto = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("").replace(/^```(?:json)?|```$/gm, "").trim();
+      let datos: { socios?: unknown[] };
+      try {
+        datos = JSON.parse(texto);
+      } catch {
+        ultimo = "respuesta no es JSON";
+        continue;
+      }
+      const socios = (Array.isArray(datos.socios) ? datos.socios : []).slice(0, 300).map((x) => {
+        const s = (x ?? {}) as Record<string, unknown>;
+        const dni = txt(s.dni).replace(/\D/g, "");
+        const nac = txt(s.nacimiento);
+        return {
+          nombre: txt(s.nombre, 60),
+          apellido: txt(s.apellido, 60),
+          dni: dni.length >= 7 && dni.length <= 8 ? dni : "",
+          telefono: txt(s.telefono, 30).replace(/[^\d+]/g, ""),
+          nacimiento: /^\d{4}-\d{2}-\d{2}$/.test(nac) ? nac : "",
+          plan: txt(s.plan, 60),
+          pago: txt(s.pago, 80),
+          notas: txt(s.notas, 300),
+          dudoso: s.dudoso === true || (dni.length > 0 && (dni.length < 7 || dni.length > 8)),
+        };
+      }).filter((s) => s.nombre || s.apellido);
+      return { socios, modelo };
+    }
+  }
+  console.error("Gemini falló:", ultimo);
+  modelos = null;
+  throw new ErrorIA("No se pudieron leer las fotos. Probá de nuevo en un momento.");
+}
