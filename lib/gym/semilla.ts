@@ -2,10 +2,10 @@
 // Los socios, pagos, asistencias y evaluaciones son inventados (nombres de ejemplo), y se generan
 // en relación a la fecha de hoy para que la demo siempre se vea al día.
 
-import type { Datos, Ejercicio, Plan, Profe, Clase, Socio, Pago, Ingreso, Rutina, Evaluacion, Registro, Reserva, Asignacion, Medio } from "./tipos";
+import type { Datos, Ejercicio, Plan, Profe, Clase, Socio, Pago, Ingreso, Rutina, Evaluacion, Registro, Reserva, Asignacion, Medio, PlanNutricion, Producto, Pedido } from "./tipos";
 import { hoy, sumarDias, periodoDe, sumarMeses, mesesEntre, diaSemana, aTexto } from "./fechas";
 
-export const VERSION = 2;
+export const VERSION = 3;
 
 function azar(semilla: number) {
   let a = semilla >>> 0;
@@ -164,6 +164,48 @@ const NOMBRES_M = ["Juan", "Matías", "Lucas", "Nicolás", "Martín", "Facundo",
 const APELLIDOS = ["Gómez", "Fernández", "Rodríguez", "González", "Martínez", "López", "Díaz", "Pérez", "Romero", "Sánchez", "Álvarez", "Torres", "Ruiz", "Ramírez", "Flores", "Acosta", "Benítez", "Medina", "Herrera", "Suárez", "Aguirre", "Giménez", "Gutiérrez", "Molina", "Silva", "Castro", "Rojas", "Ortiz", "Núñez", "Luna", "Juárez", "Cabrera", "Ríos", "Ferreyra", "Godoy", "Morales", "Domínguez", "Quiroga", "Vera", "Ledesma", "Schneider", "Weiss", "Kloster", "Müller", "Hoffmann"];
 const OBJETIVOS = ["Bajar de peso", "Tonificar", "Ganar masa muscular", "Mejorar la postura", "Salud y bienestar", "Fuerza", "Volver a entrenar después de una lesión", "Resistencia"];
 const SALUD = ["", "", "", "", "", "Dolor lumbar, evitar cargas altas en sentadilla", "Operada de rodilla derecha (2023)", "Hipertensión controlada", "Tendinitis en hombro izquierdo", "Asma leve, tener el inhalador a mano"];
+
+// Planes de alimentación de ejemplo (solo demo)
+const al = (alimento: string, cantidad: string, nota = "") => ({ alimento, cantidad, nota });
+function nutricionDemo(): PlanNutricion[] {
+  const base = { tipo: "general" as const, autor: "leila", creada: sumarDias(hoy(), -40) };
+  return [
+    {
+      ...base, id: "n-descenso", nombre: "Descenso de peso", objetivo: "Bajar de peso cuidando la masa muscular",
+      calorias: 1600, proteinas: 110, carbos: 160, grasas: 55,
+      comidas: [
+        { nombre: "Desayuno", hora: "07:30", items: [al("Yogur natural descremado", "200 g"), al("Avena", "40 g"), al("Fruta de estación", "1 unidad")], opcion: "Infusión con leche descremada y 2 tostadas integrales con queso untable light" },
+        { nombre: "Media mañana", hora: "10:30", items: [al("Fruta", "1 unidad"), al("Almendras o nueces", "15 g")], opcion: "" },
+        { nombre: "Almuerzo", hora: "13:00", items: [al("Pechuga de pollo", "150 g", "a la plancha o al horno"), al("Ensalada de hojas y tomate", "libre"), al("Arroz integral cocido", "120 g")], opcion: "Carne magra o pescado en lugar del pollo" },
+        { nombre: "Merienda", hora: "17:00", items: [al("Tostadas integrales", "2 unidades"), al("Queso untable light", "30 g"), al("Infusión", "1 taza")], opcion: "" },
+        { nombre: "Cena", hora: "21:00", items: [al("Pescado o carne magra", "150 g"), al("Verduras al horno", "250 g"), al("Aceite de oliva", "1 cucharada")], opcion: "Tortilla de 2 huevos con verduras" },
+      ],
+      indicaciones: "Tomá 2 litros de agua por día. Evitá gaseosas y jugos. Si entrenás a la tarde, comé la merienda 1 hora antes.",
+    },
+    {
+      ...base, id: "n-masa", nombre: "Ganancia muscular", objetivo: "Aumentar masa muscular",
+      calorias: 2400, proteinas: 150, carbos: 280, grasas: 75,
+      comidas: [
+        { nombre: "Desayuno", hora: "07:30", items: [al("Huevos", "2 unidades"), al("Pan integral", "2 rebanadas"), al("Banana", "1 unidad"), al("Leche", "250 ml")], opcion: "" },
+        { nombre: "Media mañana", hora: "10:30", items: [al("Yogur con granola", "200 g + 30 g")], opcion: "" },
+        { nombre: "Almuerzo", hora: "13:00", items: [al("Carne vacuna magra", "180 g"), al("Papa o batata", "250 g"), al("Ensalada", "libre")], opcion: "Pollo o pescado en lugar de carne" },
+        { nombre: "Antes de entrenar", hora: "17:00", items: [al("Tostadas con mermelada", "2 unidades"), al("Fruta", "1 unidad")], opcion: "" },
+        { nombre: "Cena", hora: "21:00", items: [al("Pollo", "180 g"), al("Fideos o arroz cocido", "200 g"), al("Verduras", "200 g")], opcion: "" },
+      ],
+      indicaciones: "Repartí las proteínas en todas las comidas. Dormí al menos 7 horas.",
+    },
+  ];
+}
+
+// Productos de ejemplo para la tienda (solo demo: nombres y precios ilustrativos)
+const PRODUCTOS_DEMO: Producto[] = [
+  { id: "pr-lavanda", nombre: "Sahumerios de lavanda", categoria: "Sahumerios", descripcion: "Caja x 8 varitas. Aroma suave y relajante.", precio: 2500, foto: "", stock: 20, activo: true },
+  { id: "pr-palosanto", nombre: "Sahumerios de palo santo", categoria: "Sahumerios", descripcion: "Caja x 8 varitas.", precio: 2500, foto: "", stock: 15, activo: true },
+  { id: "pr-vainilla", nombre: "Sahumerios de vainilla", categoria: "Sahumerios", descripcion: "Caja x 8 varitas.", precio: 2500, foto: "", stock: 4, activo: true },
+  { id: "pr-textil", nombre: "Aromatizante textil", categoria: "Aromatizantes", descripcion: "250 ml. Para ropa, sábanas y cortinas.", precio: 6000, foto: "", stock: 10, activo: true },
+  { id: "pr-difusor", nombre: "Difusor de varillas", categoria: "Aromatizantes", descripcion: "120 ml con varillas de ratán.", precio: 9500, foto: "", stock: 6, activo: true },
+  { id: "pr-ambiente", nombre: "Aromatizante de ambiente", categoria: "Aromatizantes", descripcion: "Spray 360 ml.", precio: 5000, foto: "", stock: null, activo: true },
+];
 
 export function semilla(): Datos {
   const r = azar(20260101);
@@ -340,12 +382,41 @@ export function semilla(): Datos {
     });
   }
 
+  // Alimentación: planes generales asignados a algunos socios y uno personalizado para Sofía
+  const nutricion = nutricionDemo();
+  activos.forEach((s) => {
+    if (r() < 0.4) s.nutricionId = s.objetivo === "Ganar masa muscular" ? "n-masa" : "n-descenso";
+  });
+  const nd: PlanNutricion = { ...structuredClone(nutricion[0]), id: "n-sofia", tipo: "personalizado", socioId: demo.id, baseId: "n-descenso", nombre: "Descenso de peso · Sofía", creada: sumarDias(H, -25), vence: sumarDias(H, 35) };
+  nd.comidas[0].items[1] = { alimento: "Avena", cantidad: "30 g", nota: "sin azúcar" };
+  nutricion.push(nd);
+  demo.nutricionId = nd.id;
+  const evDemo = evaluaciones.filter((e) => e.socioId === demo.id).sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+  if (evDemo.length) demo.meta = { medida: "peso", desde: evDemo[0].peso, objetivo: Math.round(evDemo[0].peso - 5), fecha: sumarDias(H, 60) };
+
+  // Tienda: algunos pedidos y ventas de este mes
+  const pedidos: Pedido[] = [];
+  const venta = (i: number, socioId: string, items: [string, number][], dias: number, estado: Pedido["estado"], medio?: Medio) => {
+    const its = items.map(([pid, cantidad]) => {
+      const p = PRODUCTOS_DEMO.find((x) => x.id === pid)!;
+      return { productoId: pid, nombre: p.nombre, precio: p.precio, cantidad };
+    });
+    pedidos.push({ id: "pd" + i, socioId, fecha: sumarDias(H, -dias), hora: "18:" + String(10 + i * 7).slice(-2), items: its, total: its.reduce((t, x) => t + x.precio * x.cantidad, 0), estado, medio, nota: "", por: estado === "entregado" ? "leila" : undefined });
+  };
+  venta(1, activos[3].id, [["pr-lavanda", 2], ["pr-textil", 1]], 0, "nuevo");
+  venta(2, activos[8].id, [["pr-difusor", 1]], 1, "listo");
+  venta(3, demo.id, [["pr-palosanto", 1]], 6, "entregado", "Efectivo");
+  venta(4, activos[12].id, [["pr-ambiente", 2]], 3, "entregado", "Transferencia");
+  venta(5, "", [["pr-vainilla", 3]], 2, "entregado", "Efectivo");
+  venta(6, activos[20].id, [["pr-textil", 1], ["pr-lavanda", 1]], 9, "entregado", "Mercado Pago");
+
   return {
     version: VERSION,
     ajustes: {
       gimnasio: "Power Gym", ciudad: "Diamante, Entre Ríos", whatsapp: "", alias: "",
       diaLimite: 10, recargo1: { desde: 11, hasta: 15, pct: 10 }, recargo2: { desde: 16, pct: 20 }, diasRiesgo: 14,
     },
+    nutricion, productos: PRODUCTOS_DEMO, pedidos,
     profes: PROFES, planes: PLANES, socios, pagos, ingresos, clases: cl, reservas,
     ejercicios: ejercicios(), rutinas, asignaciones, registros, evaluaciones,
     avisos: [
@@ -368,5 +439,6 @@ export function base(): Datos {
     },
     profes: PROFES, planes: PLANES, socios: [], pagos: [], ingresos: [], clases: clases(), reservas: [],
     ejercicios: ejercicios(), rutinas: rutinasGenerales(), asignaciones: [], registros: [], evaluaciones: [], avisos: [],
+    nutricion: [], productos: [], pedidos: [],
   };
 }

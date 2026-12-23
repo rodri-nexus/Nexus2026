@@ -40,7 +40,10 @@ export type Socio = {
   notas: string;
   salud: string; // lesiones o indicaciones médicas
   baja?: string; // AAAA-MM-DD si se dio de baja
+  nutricionId?: string; // plan de alimentación asignado
+  meta?: Meta;
 };
+export type Meta = { medida: "peso" | "cintura" | "grasa"; desde: number; objetivo: number; fecha?: string };
 
 export type Medio = "Efectivo" | "Transferencia" | "Mercado Pago";
 
@@ -69,7 +72,8 @@ export type Clase = {
   color: "vio" | "lima" | "rosa" | "cian";
 };
 
-export type Reserva = { id: string; claseId: string; socioId: string; fecha: string };
+// Si se anotan más que el cupo, los que siguen quedan en lista de espera (por orden de llegada)
+export type Reserva = { id: string; claseId: string; socioId: string; fecha: string; creado?: string };
 
 export type GrupoMuscular = "Piernas" | "Glúteos" | "Espalda" | "Pecho" | "Hombros" | "Brazos" | "Core" | "Cardio";
 
@@ -155,4 +159,53 @@ export type Datos = {
   registros: Registro[];
   evaluaciones: Evaluacion[];
   avisos: Aviso[];
+  nutricion: PlanNutricion[];
+  productos: Producto[];
+  pedidos: Pedido[];
+};
+
+// ——— Alimentación ———
+export type AlimentoPlan = { alimento: string; cantidad: string; nota: string };
+export type Comida = { nombre: string; hora: string; items: AlimentoPlan[]; opcion: string };
+export type PlanNutricion = {
+  id: string;
+  nombre: string;
+  tipo: "general" | "personalizado";
+  socioId?: string;
+  baseId?: string;
+  objetivo: string;
+  calorias: number | null;
+  proteinas: number | null; // gramos por día
+  carbos: number | null;
+  grasas: number | null;
+  comidas: Comida[];
+  indicaciones: string;
+  creada: string;
+  autor: string;
+  vence?: string;
+};
+
+// ——— Tienda ———
+export type Producto = {
+  id: string;
+  nombre: string;
+  categoria: string;
+  descripcion: string;
+  precio: number;
+  foto: string; // imagen comprimida (data URL) o vacío
+  stock: number | null; // null: no se controla
+  activo: boolean;
+};
+export type ItemPedido = { productoId: string; nombre: string; precio: number; cantidad: number };
+export type Pedido = {
+  id: string;
+  socioId: string; // vacío si fue una venta de mostrador sin socio
+  fecha: string;
+  hora: string;
+  items: ItemPedido[];
+  total: number;
+  estado: "nuevo" | "listo" | "entregado" | "cancelado";
+  medio?: Medio;
+  nota: string;
+  por?: string; // quién registró la venta o la entrega
 };

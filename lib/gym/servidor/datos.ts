@@ -7,6 +7,7 @@ import type { SesionServidor } from "./sesion";
 export const COLECCIONES = [
   "profes", "planes", "socios", "pagos", "ingresos", "clases", "reservas",
   "ejercicios", "rutinas", "asignaciones", "registros", "evaluaciones", "avisos",
+  "nutricion", "productos", "pedidos",
 ] as const;
 export type Coleccion = (typeof COLECCIONES)[number];
 export type Tipo = Coleccion | "ajustes";
@@ -55,8 +56,10 @@ function visible(f: Fila, ses: SesionServidor): Fila | null {
   const yo = ses.ref;
   const d = f.data;
   switch (f.tipo) {
-    case "ajustes": case "profes": case "planes": case "clases": case "ejercicios": case "avisos":
+    case "ajustes": case "profes": case "planes": case "clases": case "ejercicios": case "avisos": case "productos":
       return f;
+    case "nutricion":
+      return d.tipo === "general" || d.socioId === yo ? f : null;
     case "socios":
       return f.id === yo ? f : null;
     case "rutinas":
@@ -127,7 +130,7 @@ export async function socio(gym: string, id: string): Promise<Item | null> {
 
 // ——— Qué puede cambiar cada uno ———
 const SOLO_ADMIN: Tipo[] = ["planes", "ajustes", "profes"];
-const DEL_SOCIO: Tipo[] = ["reservas", "registros", "ingresos"];
+const DEL_SOCIO: Tipo[] = ["reservas", "registros", "ingresos", "pedidos"];
 
 export class ErrorPermiso extends Error {}
 
@@ -147,6 +150,9 @@ export async function guardar(gym: string, ses: SesionServidor, esAdmin: boolean
     if (ses.tipo === "socio") {
       if (!DEL_SOCIO.includes(c.tipo)) throw new ErrorPermiso("No permitido");
       if (c.data !== null && (c.data as Item).socioId !== ses.ref) throw new ErrorPermiso("No permitido");
+      // Un socio solo puede hacer pedidos nuevos o cancelarlos
+      if (c.tipo === "pedidos" && c.data !== null && !["nuevo", "cancelado"].includes(String((c.data as Item).estado))) throw new ErrorPermiso("No permitido");
+      if (c.tipo === "pedidos" && c.data === null) throw new ErrorPermiso("No permitido");
     }
   }
   const s = sql();
@@ -156,6 +162,7 @@ export async function guardar(gym: string, ses: SesionServidor, esAdmin: boolean
       for (const c of cambios) {
         const [prev] = await tx`select data from gym_items where gym = ${gym} and tipo = ${c.tipo} and id = ${c.id}`;
         if (prev && (prev.data as Item).socioId !== ses.ref) throw new ErrorPermiso("No permitido");
+        if (prev && c.tipo === "pedidos" && (prev.data as Item).estado !== "nuevo") throw new ErrorPermiso("Ese pedido ya lo está preparando el gimnasio");
       }
     }
     for (const c of cambios) {

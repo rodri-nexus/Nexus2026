@@ -5,7 +5,7 @@
 //   y cada 15 segundos se traen los cambios que hicieron los demás.
 
 import { useSyncExternalStore } from "react";
-import type { Datos, Socio, Plan, Rutina, Pago } from "./tipos";
+import type { Datos, Socio, Plan, Rutina, Pago, PlanNutricion } from "./tipos";
 import { semilla, VERSION } from "./semilla";
 import { hoy, periodoActual, periodoDe, mesesEntre, sumarMeses, diasEntre } from "./fechas";
 
@@ -125,6 +125,7 @@ export function entrar(s: Sesion | null) {
 const COLECCIONES = [
   "profes", "planes", "socios", "pagos", "ingresos", "clases", "reservas",
   "ejercicios", "rutinas", "asignaciones", "registros", "evaluaciones", "avisos",
+  "nutricion", "productos", "pedidos",
 ] as const;
 type Col = (typeof COLECCIONES)[number];
 type Item = Record<string, unknown>;
@@ -390,6 +391,36 @@ export function rutinaDe(d: Datos, socioId: string): Rutina | undefined {
   const a = [...d.asignaciones].filter((x) => x.socioId === socioId).sort((x, y) => (x.desde < y.desde ? 1 : -1))[0];
   return a ? d.rutinas.find((r) => r.id === a.rutinaId) : undefined;
 }
+export function nutricionDe(d: Datos, socioId: string): PlanNutricion | undefined {
+  const s = d.socios.find((x) => x.id === socioId);
+  if (!s?.nutricionId) return undefined;
+  return d.nutricion.find((n) => n.id === s.nutricionId);
+}
+
+// Reservas de una clase en un día, por orden de llegada: las primeras `cupo` tienen lugar, el resto espera
+export function anotados(d: Datos, claseId: string, fecha: string) {
+  const c = d.clases.find((x) => x.id === claseId);
+  const lista = d.reservas
+    .filter((r) => r.claseId === claseId && r.fecha === fecha)
+    .sort((a, b) => ((a.creado ?? a.id) < (b.creado ?? b.id) ? -1 : 1));
+  const cupo = c?.cupo ?? 0;
+  return { confirmadas: lista.slice(0, cupo), espera: lista.slice(cupo), lista, cupo };
+}
+
+// Cuánto avanzó el socio hacia su meta según la última evaluación (0 a 1)
+export function progresoMeta(d: Datos, s: Socio) {
+  if (!s.meta) return null;
+  const evals = d.evaluaciones.filter((e) => e.socioId === s.id).sort((a, b) => (a.fecha < b.fecha ? -1 : 1));
+  const ult = evals[evals.length - 1];
+  const valor = ult ? (s.meta.medida === "peso" ? ult.peso : s.meta.medida === "cintura" ? ult.cintura : ult.grasa) : null;
+  const actual = valor ?? s.meta.desde;
+  const total = s.meta.objetivo - s.meta.desde;
+  const avance = total === 0 ? 1 : Math.max(0, Math.min(1, (actual - s.meta.desde) / total));
+  const unidad = s.meta.medida === "grasa" ? "%" : s.meta.medida === "peso" ? "kg" : "cm";
+  const nombre = s.meta.medida === "peso" ? "Peso" : s.meta.medida === "cintura" ? "Cintura" : "% de grasa";
+  return { actual, avance, unidad, nombre, falta: Math.round((s.meta.objetivo - actual) * 10) / 10 };
+}
+
 export function racha(d: Datos, socioId: string) {
   // Semanas seguidas (hasta esta) con al menos un ingreso
   const fechas = new Set(d.ingresos.filter((i) => i.socioId === socioId).map((i) => i.fecha));
