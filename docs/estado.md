@@ -181,7 +181,8 @@
 - Demo privada en **nevux.ar/app-gym** (no indexada, sin enlaces). Código: `app/app-gym/` y `lib/gym/`.
 - Modelo: Titan Fit Manager, sin acceso por huella. Panel del equipo (inicio, socios, cobros con recargos del 11 y del 16, ingresos por DNI y modo recepción, clases con cupo, rutinas generales y personalizadas, ejercicios, evaluaciones, reportes, avisos, ajustes) y app del socio (rutina con registro de pesos y cronómetro, reservas, progreso, cuota).
 - Planes, precios, profes y horarios salen de powergym.net.ar. Los socios son de ejemplo. Demo: equipo con PIN 1234, socia de prueba DNI 38456123.
-- Los datos viven en el navegador (localStorage). Para usarla de verdad: conectar `lib/gym/store.ts` a una base de datos, con usuarios y claves reales, e importar el Excel de Leila (ya hay importador CSV).
+- La demo (`/app-gym`) guarda en el navegador. **Versión real (fase 2, 23/12): nevux.ar/app-gym/power-gym**, con base Neon gratis (`powergym`, conexión `GYM_DATABASE_URL`, región Washington), claves propias por persona (equipo desde Ajustes, socios desde su ficha), permisos por rol y sincronización cada 15 s. API en `app/api/gym/[gym]/[accion]`. Variables: `GYM_SESION_SECRETO`, `GYM_CODIGO_INSTALACION`.
+- Falta fase 3: pasarla a powergym.net.ar/app, instalable en el celular, y cargar el Excel real de Leila.
 
 ## Qué está funcionando
 
