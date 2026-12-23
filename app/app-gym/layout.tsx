@@ -21,7 +21,7 @@ export const viewport: Viewport = { themeColor: "#07050c", width: "device-width"
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className={`${anton.variable} ${kaushan.variable} ${inter.variable} pg-raiz min-h-screen bg-pg-bg text-white antialiased`} style={{ fontFamily: "var(--pg-b), system-ui, sans-serif" }}>
-      <style>{`
+      <style dangerouslySetInnerHTML={{ __html: `
         body{background:#07050c}
         .pg-raiz{overflow-x:clip}
         .pg-raiz .grid>*{min-width:0}
@@ -32,7 +32,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         .pg-brillo{background:radial-gradient(60% 50% at 15% 0%,rgba(157,60,255,.28),transparent 70%),radial-gradient(50% 40% at 100% 10%,rgba(166,240,30,.10),transparent 70%)}
         input[type=number]::-webkit-inner-spin-button{opacity:.3}
         select option{background:#0e0a18}
-      `}</style>
+      ` }} />
       {children}
       <div id="pg-capa" />
     </div>

@@ -1,6 +1,8 @@
 "use client";
-// Estado de la app. En la demo se guarda en el navegador (localStorage).
-// Para la versión real, `cargar` y `guardar` pasan a hablar con la base de datos y el resto queda igual.
+// Estado de la app. Dos modos con las mismas pantallas:
+// - demo: los datos de ejemplo se guardan en el navegador (localStorage).
+// - real: los datos viven en la base del gimnasio; cada cambio se manda al servidor
+//   y cada 15 segundos se traen los cambios que hicieron los demás.
 
 import { useSyncExternalStore } from "react";
 import type { Datos, Socio, Plan, Rutina, Pago } from "./tipos";
@@ -10,8 +12,19 @@ import { hoy, periodoActual, periodoDe, mesesEntre, sumarMeses, diasEntre } from
 const CLAVE = "powergym-app-v1";
 const CLAVE_SESION = "powergym-sesion";
 
+type Modo = { tipo: "demo" } | { tipo: "real"; gym: string };
+let modo: Modo = { tipo: "demo" };
+export const esReal = () => modo.tipo === "real";
+
+export type Conexion = "cargando" | "listo" | "sin-instalar" | "sin-base" | "error";
+let conexion: Conexion = "listo";
+let accesos: string[] = [];
 let estado: Datos | null = null;
 const oyentes = new Set<() => void>();
+const avisar = () => oyentes.forEach((f) => f());
+
+let avisoError: (m: string) => void = () => {};
+export const configurarAvisos = (f: (m: string) => void) => (avisoError = f);
 
 function cargar(): Datos {
   try {
@@ -30,18 +43,22 @@ function guardar(d: Datos) {
     localStorage.setItem(CLAVE, JSON.stringify(d));
   } catch {}
 }
-const avisar = () => oyentes.forEach((f) => f());
 
 export function cambiar(fn: (d: Datos) => void) {
   if (!estado) return;
   const d = structuredClone(estado);
   fn(d);
   estado = d;
-  guardar(d);
+  if (modo.tipo === "demo") guardar(d);
+  else {
+    const c = diferencias(d);
+    if (c.length) encolar(c);
+  }
   avisar();
 }
 
 export function reiniciarDemo() {
+  if (modo.tipo !== "demo") return;
   estado = semilla();
   guardar(estado);
   avisar();
@@ -56,12 +73,14 @@ export function useDatos(): Datos | null {
   return useSyncExternalStore(
     suscribir,
     () => {
-      if (!estado && typeof window !== "undefined") estado = cargar();
+      if (!estado && modo.tipo === "demo" && typeof window !== "undefined") estado = cargar();
       return estado;
     },
     () => null,
   );
 }
+export const useConexion = () => useSyncExternalStore(suscribir, () => conexion, () => "cargando" as Conexion);
+export const useAccesos = () => useSyncExternalStore(suscribir, () => accesos, () => accesos);
 
 export const uid = (p = "") => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
@@ -69,6 +88,7 @@ export const uid = (p = "") => p + Date.now().toString(36) + Math.random().toStr
 export type Sesion = { tipo: "staff"; profeId: string } | { tipo: "socio"; socioId: string };
 let sesion: Sesion | null | undefined;
 const oyentesSesion = new Set<() => void>();
+const avisarSesion = () => oyentesSesion.forEach((f) => f());
 export function useSesion(): Sesion | null {
   return useSyncExternalStore(
     (f) => {
@@ -76,7 +96,7 @@ export function useSesion(): Sesion | null {
       return () => oyentesSesion.delete(f);
     },
     () => {
-      if (sesion === undefined) {
+      if (sesion === undefined && modo.tipo === "demo") {
         try {
           sesion = JSON.parse(localStorage.getItem(CLAVE_SESION) || "null");
         } catch {
@@ -89,12 +109,233 @@ export function useSesion(): Sesion | null {
   );
 }
 export function entrar(s: Sesion | null) {
+  if (modo.tipo === "real") {
+    if (s === null) void salirReal();
+    return;
+  }
   sesion = s;
   try {
     if (s) localStorage.setItem(CLAVE_SESION, JSON.stringify(s));
     else localStorage.removeItem(CLAVE_SESION);
   } catch {}
-  oyentesSesion.forEach((f) => f());
+  avisarSesion();
+}
+
+// ——— Versión real: conexión con el servidor ———
+const COLECCIONES = [
+  "profes", "planes", "socios", "pagos", "ingresos", "clases", "reservas",
+  "ejercicios", "rutinas", "asignaciones", "registros", "evaluaciones", "avisos",
+] as const;
+type Col = (typeof COLECCIONES)[number];
+type Item = Record<string, unknown>;
+type Cambio = { tipo: Col | "ajustes"; id: string; data: Item | null };
+const claveDe = (tipo: Col, it: Item) => (tipo === "asignaciones" ? String(it.socioId) : String(it.id));
+
+let desde = "";
+let firmas = new Map<string, Map<string, string>>();
+let pendientes = 0;
+let cola: Promise<void> = Promise.resolve();
+let sondeo: ReturnType<typeof setInterval> | null = null;
+
+const api = (accion: string) => `/api/gym/${modo.tipo === "real" ? modo.gym : ""}/${accion}`;
+
+async function pedir(accion: string, opciones?: { cuerpo?: unknown; query?: string }) {
+  const r = await fetch(api(accion) + (opciones?.query ?? ""), {
+    method: opciones?.cuerpo !== undefined ? "POST" : "GET",
+    headers: opciones?.cuerpo !== undefined ? { "Content-Type": "application/json" } : undefined,
+    body: opciones?.cuerpo !== undefined ? JSON.stringify(opciones.cuerpo) : undefined,
+    cache: "no-store",
+    credentials: "same-origin",
+  });
+  let data: Record<string, unknown> = {};
+  try {
+    data = await r.json();
+  } catch {}
+  return { ok: r.ok, status: r.status, data };
+}
+
+function tomarFirmas(d: Datos) {
+  firmas = new Map([["ajustes", new Map([["gym", JSON.stringify(d.ajustes)]])]]);
+  const r = d as unknown as Record<Col, Item[]>;
+  for (const c of COLECCIONES) {
+    const m = new Map<string, string>();
+    for (const it of r[c]) m.set(claveDe(c, it), JSON.stringify(it));
+    firmas.set(c, m);
+  }
+}
+
+function diferencias(d: Datos): Cambio[] {
+  const out: Cambio[] = [];
+  const aj = JSON.stringify(d.ajustes);
+  if (firmas.get("ajustes")?.get("gym") !== aj) {
+    out.push({ tipo: "ajustes", id: "gym", data: d.ajustes as unknown as Item });
+    firmas.set("ajustes", new Map([["gym", aj]]));
+  }
+  const r = d as unknown as Record<Col, Item[]>;
+  for (const c of COLECCIONES) {
+    const viejo = firmas.get(c) ?? new Map<string, string>();
+    const nuevo = new Map<string, string>();
+    const items = new Map<string, Item>();
+    for (const it of r[c]) {
+      const k = claveDe(c, it);
+      nuevo.set(k, JSON.stringify(it));
+      items.set(k, it);
+    }
+    nuevo.forEach((s, k) => {
+      if (viejo.get(k) !== s) out.push({ tipo: c, id: k, data: items.get(k)! });
+    });
+    viejo.forEach((_, k) => {
+      if (!nuevo.has(k)) out.push({ tipo: c, id: k, data: null });
+    });
+    firmas.set(c, nuevo);
+  }
+  return out;
+}
+
+function encolar(cambios: Cambio[]) {
+  pendientes++;
+  cola = cola.then(async () => {
+    for (let intento = 0; intento < 4; intento++) {
+      try {
+        const r = await pedir("guardar", { cuerpo: { cambios } });
+        if (r.ok) break;
+        if (r.status === 401) {
+          avisoError("Tu sesión terminó. Volvé a entrar.");
+          await recargar();
+          break;
+        }
+        if (r.status < 500) {
+          avisoError(String(r.data.error ?? "No se pudo guardar"));
+          await recargar();
+          break;
+        }
+      } catch {}
+      if (intento === 3) {
+        avisoError("Sin conexión: el último cambio no se guardó.");
+        await recargar();
+        break;
+      }
+      await new Promise((ok) => setTimeout(ok, 1500 * (intento + 1)));
+    }
+    pendientes--;
+  });
+}
+
+export async function recargar() {
+  if (modo.tipo !== "real") return;
+  try {
+    const r = await pedir("estado");
+    if (r.status === 503) conexion = "sin-base";
+    else if (!r.ok) conexion = "error";
+    else if (r.data.instalado === false) conexion = "sin-instalar";
+    else {
+      estado = r.data.datos as Datos;
+      sesion = (r.data.sesion as Sesion | null) ?? null;
+      accesos = (r.data.accesos as string[]) ?? [];
+      desde = String(r.data.desde);
+      tomarFirmas(estado);
+      conexion = "listo";
+    }
+  } catch {
+    conexion = "error";
+  }
+  avisar();
+  avisarSesion();
+}
+
+async function traerCambios() {
+  if (modo.tipo !== "real" || !sesion || !estado || pendientes > 0 || !desde) return;
+  try {
+    const r = await pedir("cambios", { query: `?desde=${encodeURIComponent(desde)}` });
+    if (r.status === 401) return void recargar();
+    if (!r.ok || pendientes > 0 || !estado) return;
+    desde = String(r.data.desde);
+    if (r.data.accesos) accesos = r.data.accesos as string[];
+    const lista = (r.data.cambios as Cambio[]) ?? [];
+    let tocado = false;
+    const d = { ...estado } as unknown as Record<string, unknown>;
+    for (const c of lista) {
+      if (c.tipo === "ajustes") {
+        if (c.data && firmas.get("ajustes")?.get("gym") !== JSON.stringify(c.data)) {
+          d.ajustes = c.data;
+          firmas.set("ajustes", new Map([["gym", JSON.stringify(c.data)]]));
+          tocado = true;
+        }
+        continue;
+      }
+      const f = firmas.get(c.tipo)!;
+      const s = c.data ? JSON.stringify(c.data) : null;
+      if ((f.get(c.id) ?? null) === s) continue;
+      const arr = (d[c.tipo] as Item[]).filter((it) => claveDe(c.tipo as Col, it) !== c.id);
+      if (c.data) {
+        arr.push(c.data);
+        f.set(c.id, s!);
+      } else f.delete(c.id);
+      d[c.tipo] = arr;
+      tocado = true;
+    }
+    if (tocado) estado = d as unknown as Datos;
+    avisar();
+  } catch {}
+}
+
+// Se llama desde la página real: cambia a modo servidor para ese gimnasio
+export function usarServidor(gym: string) {
+  if (typeof window === "undefined" || (modo.tipo === "real" && modo.gym === gym)) return;
+  modo = { tipo: "real", gym };
+  estado = null;
+  sesion = null;
+  accesos = [];
+  conexion = "cargando";
+  void recargar();
+  if (!sondeo) {
+    sondeo = setInterval(() => document.visibilityState === "visible" && void traerCambios(), 15000);
+    document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && void traerCambios());
+  }
+}
+
+export async function entrarReal(datos: { tipo: "staff"; profeId: string; pin: string } | { tipo: "socio"; dni: string; pin: string }): Promise<string | null> {
+  try {
+    const r = await pedir("entrar", { cuerpo: datos });
+    if (!r.ok) return String(r.data.error ?? "No se pudo entrar");
+    await recargar();
+    return null;
+  } catch {
+    return "Sin conexión. Probá de nuevo.";
+  }
+}
+
+async function salirReal() {
+  await cola;
+  try {
+    await pedir("salir", { cuerpo: {} });
+  } catch {}
+  sesion = null;
+  await recargar();
+}
+
+// quien: "staff:<id>" o "socio:<id>". pin null: quitar la clave
+export async function ponerClave(quien: string, pin: string | null, actual?: string): Promise<string | null> {
+  try {
+    const r = await pedir("clave", { cuerpo: { quien, pin, actual } });
+    if (!r.ok) return String(r.data.error ?? "No se pudo guardar la clave");
+    accesos = pin === null ? accesos.filter((q) => q !== quien) : Array.from(new Set([...accesos, quien]));
+    avisar();
+    return null;
+  } catch {
+    return "Sin conexión. Probá de nuevo.";
+  }
+}
+
+export async function instalarGym(codigo: string, pin: string): Promise<string | null> {
+  try {
+    const r = await pedir("instalar", { cuerpo: { codigo, pin } });
+    if (!r.ok) return String(r.data.error ?? "No se pudo instalar");
+    await recargar();
+    return null;
+  } catch {
+    return "Sin conexión. Probá de nuevo.";
+  }
 }
 
 // ——— Consultas ———

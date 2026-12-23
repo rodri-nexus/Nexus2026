@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Dumbbell, ShieldCheck, Delete } from "lucide-react";
 import type { Datos } from "@/lib/gym/tipos";
-import { entrar } from "@/lib/gym/store";
+import { entrar, entrarReal, esReal } from "@/lib/gym/store";
 import { Avatar, Boton, Entrada, cx } from "./ui";
 
 // En la demo el PIN de todo el equipo es 1234. En la versión real cada uno tiene su clave.
@@ -14,18 +14,39 @@ export default function Login({ d }: { d: Datos }) {
   const [profe, setProfe] = useState<string | null>(null);
   const [pin, setPin] = useState("");
   const [error, setError] = useState("");
+  const [clave, setClave] = useState("");
+  const [enviando, setEnviando] = useState(false);
+  const real = esReal();
 
-  const entrarSocio = () => {
+  const entrarSocio = async () => {
+    if (real) {
+      if (!dni.replace(/\D/g, "") || clave.length < 4) return setError("Completá tu DNI y tu clave.");
+      setEnviando(true);
+      const e = await entrarReal({ tipo: "socio", dni: dni.replace(/\D/g, ""), pin: clave });
+      setEnviando(false);
+      if (e) setError(e);
+      return;
+    }
     const s = d.socios.find((x) => x.dni === dni.replace(/\D/g, ""));
     if (!s) return setError("No encontramos ese DNI. Consultá en recepción.");
     if (s.baja) return setError("Tu cuenta está inactiva. Escribinos para volver a activarla.");
     entrar({ tipo: "socio", socioId: s.id });
   };
   const tecla = (k: string) => {
+    if (enviando) return;
     setError("");
     const nuevo = k === "<" ? pin.slice(0, -1) : (pin + k).slice(0, 4);
     setPin(nuevo);
-    if (nuevo.length === 4) {
+    if (nuevo.length === 4 && real && profe) {
+      setEnviando(true);
+      entrarReal({ tipo: "staff", profeId: profe, pin: nuevo }).then((e) => {
+        setEnviando(false);
+        if (e) {
+          setError(e);
+          setTimeout(() => setPin(""), 400);
+        }
+      });
+    } else if (nuevo.length === 4) {
       if (nuevo === PIN_DEMO && profe) entrar({ tipo: "staff", profeId: profe });
       else {
         setError("PIN incorrecto");
@@ -52,7 +73,7 @@ export default function Login({ d }: { d: Datos }) {
         {modo === "socio" ? (
           <div className="rounded-3xl border border-pg-line bg-pg-card p-5">
             <h1 className="font-pgt text-3xl uppercase tracking-wide">Hola 👋</h1>
-            <p className="mt-1 text-sm text-pg-gris">Ingresá con tu DNI para ver tu rutina, tus clases y tu cuota.</p>
+            <p className="mt-1 text-sm text-pg-gris">Ingresá con tu DNI{real ? " y tu clave" : ""} para ver tu rutina, tus clases y tu cuota.</p>
             <form
               className="mt-5 space-y-3"
               onSubmit={(e) => {
@@ -61,14 +82,21 @@ export default function Login({ d }: { d: Datos }) {
               }}
             >
               <Entrada inputMode="numeric" placeholder="Tu DNI, sin puntos" value={dni} onChange={(e) => (setDni(e.target.value), setError(""))} className="h-14 text-center text-lg tracking-[.2em]" autoFocus />
+              {real && (
+                <Entrada type="password" inputMode="numeric" autoComplete="current-password" maxLength={6} placeholder="Tu clave" value={clave} onChange={(e) => (setClave(e.target.value.replace(/\D/g, "")), setError(""))} className="h-14 text-center text-lg tracking-[.3em]" />
+              )}
               {error && <p className="text-center text-sm text-red-300">{error}</p>}
-              <Boton submit className="h-12 w-full">
-                Entrar
+              <Boton submit className="h-12 w-full" disabled={enviando}>
+                {enviando ? "Entrando…" : "Entrar"}
               </Boton>
             </form>
+            {real ? (
+              <p className="mt-4 text-center text-xs text-pg-gris">¿No tenés clave o te la olvidaste? Pedila en recepción.</p>
+            ) : (
             <p className="mt-4 text-center text-xs text-pg-gris">
               Demo: probá con el DNI <button className="font-bold text-pg-lima" onClick={() => setDni("38456123")}>38456123</button>
             </p>
+            )}
           </div>
         ) : !profe ? (
           <div className="rounded-3xl border border-pg-line bg-pg-card p-5">
@@ -90,7 +118,7 @@ export default function Login({ d }: { d: Datos }) {
                 <>
                   <Avatar nombre={p.nombre} foto={p.foto} tam={72} className="mx-auto ring-2 ring-pg-vio" />
                   <h1 className="mt-3 font-pgt text-2xl uppercase tracking-wide">Hola, {p.corto}</h1>
-                  <p className="text-sm text-pg-gris">Ingresá tu PIN</p>
+                  <p className="text-sm text-pg-gris">{enviando ? "Revisando…" : "Ingresá tu clave"}</p>
                 </>
               );
             })()}
@@ -114,7 +142,7 @@ export default function Login({ d }: { d: Datos }) {
             <button onClick={() => (setProfe(null), setPin(""))} className="mt-4 text-sm text-pg-gris hover:text-white">
               ← Cambiar de persona
             </button>
-            <p className="mt-2 text-xs text-pg-gris">Demo: el PIN es 1234</p>
+            {!real && <p className="mt-2 text-xs text-pg-gris">Demo: el PIN es 1234</p>}
           </div>
         )}
       </div>

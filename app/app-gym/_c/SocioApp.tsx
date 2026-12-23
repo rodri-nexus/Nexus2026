@@ -2,9 +2,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Home, Dumbbell, CalendarDays, TrendingUp, CreditCard, LogOut, Flame, Megaphone, Check, PlayCircle, Timer, X, Trophy, MessageCircle, ChevronRight, Pin } from "lucide-react";
 import type { Datos, Serie } from "@/lib/gym/tipos";
-import { entrar, estadoCuota, planDe, rutinaDe, racha, cambiar, uid, linkWhatsapp } from "@/lib/gym/store";
+import { esReal, ponerClave, entrar, estadoCuota, planDe, rutinaDe, racha, cambiar, uid, linkWhatsapp } from "@/lib/gym/store";
 import { hoy, diaSemana, proximoDia, fechaCorta, fechaLarga, nombreMes, pesos, sumarDias, DIAS_C, fechaNum, periodoActual, horaAhora } from "@/lib/gym/fechas";
-import { Avatar, Boton, Etiqueta, EtiquetaCuota, Linea, Progreso, Seccion, Tarjeta, Vacio, cx, toast } from "./ui";
+import { Campo, Entrada, Modal, Avatar, Boton, Etiqueta, EtiquetaCuota, Linea, Progreso, Seccion, Tarjeta, Vacio, cx, toast } from "./ui";
 import { linkVideo } from "./admin/Ejercicios";
 
 type Tab = "inicio" | "rutina" | "clases" | "progreso" | "cuota";
@@ -548,6 +548,44 @@ function Cuota({ d, socioId }: P) {
           {!pagos.length && <p className="py-3 text-center text-sm text-pg-gris">Todavía no hay pagos.</p>}
         </div>
       </Tarjeta>
+      {esReal() && <CambiarClave socioId={socioId} />}
     </div>
+  );
+}
+
+function CambiarClave({ socioId }: { socioId: string }) {
+  const [abierto, setAbierto] = useState(false);
+  const [actual, setActual] = useState("");
+  const [nueva, setNueva] = useState("");
+  const [error, setError] = useState("");
+  const cerrar = () => (setAbierto(false), setActual(""), setNueva(""), setError(""));
+  return (
+    <>
+      <button onClick={() => setAbierto(true)} className="w-full py-2 text-center text-sm text-pg-gris hover:text-white">
+        Cambiar mi clave
+      </button>
+      <Modal abierto={abierto} titulo="Cambiar mi clave" cerrar={cerrar}>
+        <div className="space-y-3">
+          <Campo label="Clave actual">
+            <Entrada type="password" inputMode="numeric" maxLength={6} value={actual} onChange={(e) => setActual(e.target.value.replace(/\D/g, ""))} />
+          </Campo>
+          <Campo label="Clave nueva (4 números)">
+            <Entrada type="password" inputMode="numeric" maxLength={4} value={nueva} onChange={(e) => setNueva(e.target.value.replace(/\D/g, ""))} />
+          </Campo>
+          {error && <p className="text-sm text-red-300">{error}</p>}
+          <Boton
+            className="w-full"
+            onClick={async () => {
+              if (!/^\d{4}$/.test(nueva)) return setError("La clave nueva tiene que tener 4 números.");
+              const e = await ponerClave(`socio:${socioId}`, nueva, actual);
+              if (e) setError(e);
+              else (toast("Listo, tu clave cambió"), cerrar());
+            }}
+          >
+            Guardar
+          </Boton>
+        </div>
+      </Modal>
+    </>
   );
 }
