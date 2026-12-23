@@ -20,9 +20,11 @@ export const viewport: Viewport = { themeColor: "#07050c", width: "device-width"
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className={`${anton.variable} ${kaushan.variable} ${inter.variable} min-h-screen bg-pg-bg text-white antialiased`} style={{ fontFamily: "var(--pg-b), system-ui, sans-serif" }}>
+    <div className={`${anton.variable} ${kaushan.variable} ${inter.variable} pg-raiz min-h-screen bg-pg-bg text-white antialiased`} style={{ fontFamily: "var(--pg-b), system-ui, sans-serif" }}>
       <style>{`
         body{background:#07050c}
+        .pg-raiz{overflow-x:clip}
+        .pg-raiz .grid>*{min-width:0}
         @keyframes pgSube{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
         .pg-sube{animation:pgSube .28s cubic-bezier(.2,.8,.2,1) both}
         @keyframes pgEntra{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}

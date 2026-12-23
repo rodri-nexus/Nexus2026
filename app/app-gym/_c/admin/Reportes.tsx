@@ -101,7 +101,7 @@ export default function Reportes({ d }: PropsVista) {
           <div className="space-y-2">
             {r.porPlan.map(({ p, n }) => (
               <div key={p.id} className="flex items-center gap-3 text-sm">
-                <span className="w-56 shrink-0 truncate text-pg-gris">{p.nombre}</span>
+                <span className="w-32 shrink-0 truncate text-pg-gris sm:w-56">{p.nombre}</span>
                 <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-white/5">
                   <div className="h-full rounded-full bg-pg-vio" style={{ width: `${(n / r.porPlan[0].n) * 100}%` }} />
                 </div>
