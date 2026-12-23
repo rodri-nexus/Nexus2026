@@ -119,13 +119,14 @@ const CONFIGS: Config[] = [
   { esquema: false, pensar: "nivel" },
   { esquema: false, pensar: null },
 ];
-async function llamar(key: string, modelo: string, imagenes: Imagen[], cfg: Config, limite: number) {
+type Parte = { text: string } | { inline_data: { mime_type: string; data: string } };
+async function llamar(key: string, modelo: string, partes: Parte[], esquema: object, temperatura: number, cfg: Config, limite: number) {
   const cuerpo = {
-    contents: [{ role: "user", parts: [{ text: PROMPT }, ...imagenes.map((i) => ({ inline_data: { mime_type: i.tipo, data: i.datos } }))] }],
+    contents: [{ role: "user", parts: partes }],
     generationConfig: {
-      temperature: 0.1,
+      temperature: temperatura,
       responseMimeType: "application/json",
-      ...(cfg.esquema ? { responseJsonSchema: ESQUEMA } : {}),
+      ...(cfg.esquema ? { responseJsonSchema: esquema } : {}),
       ...(cfg.pensar === "nivel" ? { thinkingConfig: { thinkingLevel: "low" } } : cfg.pensar === "presupuesto" ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
     },
   };
@@ -140,9 +141,12 @@ async function llamar(key: string, modelo: string, imagenes: Imagen[], cfg: Conf
 
 const txt = (v: unknown, max = 120) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 
-export async function leerFotos(gym: string, imagenes: Imagen[], forzar?: { modelo: string; pensar?: Config["pensar"] }): Promise<{ socios: SocioLeido[]; modelo: string; intentos: string[] }> {
+type Forzar = { modelo: string; pensar?: Config["pensar"] };
+
+// Pide a Gemini una respuesta JSON: elige modelo, prueba configuraciones más simples si algo no se acepta y pasa al siguiente modelo si uno está saturado
+async function pedirJSON(gym: string, partes: Parte[], esquema: object, temperatura: number, forzar?: Forzar): Promise<{ datos: Record<string, unknown>; modelo: string; intentos: string[] }> {
   const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new ErrorIA("La lectura de fotos todavía no está activada", 503);
+  if (!key) throw new ErrorIA("La inteligencia artificial todavía no está activada", 503);
   await contar(gym);
   let ultimo = "";
   const intentos: string[] = [];
@@ -154,7 +158,7 @@ export async function leerFotos(gym: string, imagenes: Imagen[], forzar?: { mode
       const t0 = Date.now();
       let r: Response;
       try {
-        r = await llamar(key, modelo, imagenes, cfg, Math.min(limite, Date.now() + (/lite/i.test(modelo) ? 45_000 : 90_000)));
+        r = await llamar(key, modelo, partes, esquema, temperatura, cfg, Math.min(limite, Date.now() + (/lite/i.test(modelo) ? 45_000 : 90_000)));
       } catch (e) {
         console.log("ia:", modelo, "sin respuesta", Date.now() - t0, "ms", String(e).slice(0, 120));
         intentos.push(`${modelo} ${JSON.stringify(cfg)} sin respuesta ${Date.now() - t0}ms`);
@@ -176,35 +180,144 @@ export async function leerFotos(gym: string, imagenes: Imagen[], forzar?: { mode
       }
       const j = (await r.json()) as { candidates?: { content?: { parts?: { text?: string }[] } }[] };
       const texto = (j.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("").replace(/^```(?:json)?|```$/gm, "").trim();
-      let datos: { socios?: unknown[] };
       try {
-        datos = JSON.parse(texto);
-      } catch {
-        ultimo = "respuesta no es JSON";
-        continue;
-      }
-      const socios = (Array.isArray(datos.socios) ? datos.socios : []).slice(0, 300).map((x) => {
-        const s = (x ?? {}) as Record<string, unknown>;
-        const dni = txt(s.dni).replace(/\D/g, "");
-        const nac = txt(s.nacimiento);
-        return {
-          nombre: txt(s.nombre, 60),
-          apellido: txt(s.apellido, 60),
-          dni: dni.length >= 7 && dni.length <= 8 ? dni : "",
-          telefono: txt(s.telefono, 30).replace(/[^\d+]/g, ""),
-          nacimiento: /^\d{4}-\d{2}-\d{2}$/.test(nac) ? nac : "",
-          plan: txt(s.plan, 60),
-          pago: txt(s.pago, 80),
-          notas: txt(s.notas, 300),
-          dudoso: s.dudoso === true || (dni.length > 0 && (dni.length < 7 || dni.length > 8)),
-        };
-      }).filter((s) => s.nombre || s.apellido);
-      return { socios, modelo, intentos };
+        const datos = JSON.parse(texto);
+        if (datos && typeof datos === "object") return { datos, modelo, intentos };
+      } catch {}
+      ultimo = "respuesta no es JSON";
     }
   }
   console.error("Gemini falló:", ultimo);
   modelos = null;
-  const err = new ErrorIA(ultimo === "limite" ? "Se llegó al límite gratis de lecturas por ahora. Probá en un rato." : ultimo === "tiempo agotado" ? "La lectura tardó demasiado. Probá con menos fotos por vez." : "No se pudieron leer las fotos. Probá de nuevo en un momento.");
+  const err = new ErrorIA(ultimo === "limite" ? "Se llegó al límite gratis por ahora. Probá en un rato." : ultimo === "tiempo agotado" ? "Tardó demasiado. Probá de nuevo." : "No se pudo completar. Probá de nuevo en un momento.");
   err.intentos = intentos;
   throw err;
+}
+
+export async function leerFotos(gym: string, imagenes: Imagen[], forzar?: Forzar): Promise<{ socios: SocioLeido[]; modelo: string; intentos: string[] }> {
+  const partes: Parte[] = [{ text: PROMPT }, ...imagenes.map((i) => ({ inline_data: { mime_type: i.tipo, data: i.datos } }))];
+  const { datos, modelo, intentos } = await pedirJSON(gym, partes, ESQUEMA, 0.1, forzar);
+  const socios = (Array.isArray(datos.socios) ? datos.socios : []).slice(0, 300).map((x) => {
+    const s = (x ?? {}) as Record<string, unknown>;
+    const dni = txt(s.dni).replace(/\D/g, "");
+    const nac = txt(s.nacimiento);
+    return {
+      nombre: txt(s.nombre, 60),
+      apellido: txt(s.apellido, 60),
+      dni: dni.length >= 7 && dni.length <= 8 ? dni : "",
+      telefono: txt(s.telefono, 30).replace(/[^\d+]/g, ""),
+      nacimiento: /^\d{4}-\d{2}-\d{2}$/.test(nac) ? nac : "",
+      plan: txt(s.plan, 60),
+      pago: txt(s.pago, 80),
+      notas: txt(s.notas, 300),
+      dudoso: s.dudoso === true || (dni.length > 0 && (dni.length < 7 || dni.length > 8)),
+    };
+  }).filter((s) => s.nombre || s.apellido);
+  return { socios, modelo, intentos };
+}
+
+// ——— Rutinas con IA ———
+export type PedidoRutina = {
+  objetivo: string;
+  nivel: "Inicial" | "Intermedio" | "Avanzado";
+  dias: number;
+  minutos: number;
+  lesiones: string;
+  indicaciones: string;
+  persona: string; // edad, sexo, etc. (sin nombre)
+};
+export type EjercicioCatalogo = { id: string; nombre: string; grupo: string; equipo: string };
+export type RutinaIA = {
+  nombre: string;
+  objetivo: string;
+  nivel: PedidoRutina["nivel"];
+  explicacion: string;
+  dias: { nombre: string; items: { ejercicioId: string; series: number; reps: string; descanso: number; carga: string; nota: string }[] }[];
+};
+
+const ESQUEMA_RUTINA = {
+  type: "object",
+  properties: {
+    nombre: { type: "string", description: "Nombre corto de la rutina, ej: 'Full body 3 días'" },
+    explicacion: { type: "string", description: "Dos o tres frases para la profe: por qué está armada así" },
+    dias: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          nombre: { type: "string", description: "Ej: 'Día A · Piernas y glúteos'" },
+          items: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                id: { type: "string", description: "id exacto de un ejercicio del catálogo" },
+                series: { type: "integer" },
+                reps: { type: "string", description: "Ej: '12', '10-12', '30 seg'" },
+                descanso: { type: "integer", description: "Segundos de descanso entre series" },
+                nota: { type: "string", description: "Indicación breve opcional, o vacío" },
+              },
+              required: ["id", "series", "reps", "descanso", "nota"],
+            },
+          },
+        },
+        required: ["nombre", "items"],
+      },
+    },
+  },
+  required: ["nombre", "explicacion", "dias"],
+};
+
+export async function armarRutina(gym: string, pedido: PedidoRutina, catalogo: EjercicioCatalogo[], forzar?: Forzar): Promise<{ rutina: RutinaIA; modelo: string; intentos: string[] }> {
+  const lista = catalogo.map((e) => `${e.id} | ${e.nombre} | ${e.grupo} | ${e.equipo || "-"}`).join("\n");
+  const prompt = `Sos profe de musculación en un gimnasio de Argentina. Armá una rutina semanal para un socio usando SOLO ejercicios de este catálogo (id | nombre | grupo | equipo):
+${lista}
+
+Datos del socio:
+- Objetivo: ${pedido.objetivo || "mejorar su estado físico"}
+- Nivel: ${pedido.nivel}
+- Días por semana: ${pedido.dias}
+- Tiempo por sesión: ${pedido.minutos} minutos
+${pedido.persona ? `- Sobre la persona: ${pedido.persona}\n` : ""}${pedido.lesiones ? `- Lesiones o cuidados: ${pedido.lesiones} (evitá los ejercicios que puedan agravarlas)\n` : ""}${pedido.indicaciones ? `- Pedido de la profe: ${pedido.indicaciones}\n` : ""}
+Reglas:
+- Exactamente ${pedido.dias} días. Usá los id tal cual aparecen en el catálogo, sin inventar ejercicios.
+- Cantidad de ejercicios por día acorde al tiempo (aprox. 1 ejercicio cada 7 a 9 minutos).
+- Nivel inicial: menos series, ejercicios simples y máquinas; avanzado: más volumen.
+- Repartí bien los grupos musculares en la semana y no repitas el mismo ejercicio dos veces en un día.
+- Las notas, cortas y en castellano rioplatense. Respondé solo con JSON.`;
+  const { datos, modelo, intentos } = await pedirJSON(gym, [{ text: prompt }], ESQUEMA_RUTINA, 0.4, forzar);
+  const ids = new Set(catalogo.map((e) => e.id));
+  const num = (v: unknown, min: number, max: number, def: number) => {
+    const n = Math.round(Number(v));
+    return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : def;
+  };
+  const diasIA = Array.isArray(datos.dias) ? datos.dias : [];
+  const dias = diasIA.slice(0, 7).map((x, i) => {
+    const d = (x ?? {}) as Record<string, unknown>;
+    const vistos = new Set<string>();
+    const items = (Array.isArray(d.items) ? d.items : [])
+      .map((y) => (y ?? {}) as Record<string, unknown>)
+      .filter((it) => {
+        const id = txt(it.id ?? it.ejercicioId, 80);
+        if (!ids.has(id) || vistos.has(id)) return false;
+        vistos.add(id);
+        return true;
+      })
+      .slice(0, 14)
+      .map((it) => ({
+        ejercicioId: txt(it.id ?? it.ejercicioId, 80),
+        series: num(it.series, 1, 8, 3),
+        reps: txt(it.reps, 20) || "12",
+        descanso: num(it.descanso, 0, 300, 60),
+        carga: "",
+        nota: txt(it.nota, 140),
+      }));
+    return { nombre: txt(d.nombre, 60) || `Día ${String.fromCharCode(65 + i)}`, items };
+  }).filter((d) => d.items.length);
+  if (!dias.length) throw new ErrorIA("La IA no devolvió una rutina válida. Probá de nuevo.");
+  return {
+    rutina: { nombre: txt(datos.nombre, 60) || `Rutina ${pedido.dias} días`, objetivo: pedido.objetivo, nivel: pedido.nivel, explicacion: txt(datos.explicacion, 500), dias },
+    modelo,
+    intentos,
+  };
 }

@@ -10,7 +10,7 @@ import {
   GIMNASIOS, existe, leer, cambiosDesde, publico, profe, socio, socioPorDni,
   guardar, instalar, accesos, ahora, ErrorPermiso, type Cambio,
 } from "@/lib/gym/servidor/datos";
-import { leerFotos, verModelos, ErrorIA, type Imagen } from "@/lib/gym/servidor/ia";
+import { leerFotos, armarRutina, verModelos, ErrorIA, type Imagen, type EjercicioCatalogo } from "@/lib/gym/servidor/ia";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -205,6 +205,30 @@ async function manejar(req: NextRequest, { params }: Ctx, metodo: "GET" | "POST"
       return json(await verModelos());
     } catch (e) {
       if (e instanceof ErrorIA) return error(e.message, e.status);
+      throw e;
+    }
+  }
+
+  // ——— Armar rutina con IA (solo el equipo) ———
+  if (accion === "armar-rutina") {
+    if (ses.tipo !== "staff") return error("No permitido", 403);
+    const t = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
+    const nivel = ["Inicial", "Intermedio", "Avanzado"].includes(String(b.nivel)) ? (b.nivel as "Inicial") : "Inicial";
+    const dias = Math.max(1, Math.min(6, Math.round(Number(b.dias)) || 3));
+    const minutos = Math.max(20, Math.min(120, Math.round(Number(b.minutos)) || 60));
+    const filas = await sql()`select data from gym_items where gym = ${gym} and tipo = 'ejercicios' and not borrado`;
+    const catalogo: EjercicioCatalogo[] = filas
+      .map((f) => f.data as Record<string, string>)
+      .map((e) => ({ id: String(e.id), nombre: String(e.nombre ?? ""), grupo: String(e.grupo ?? ""), equipo: String(e.equipo ?? "") }))
+      .filter((e) => e.id && e.nombre)
+      .slice(0, 400);
+    if (catalogo.length < 6) return error("Primero cargá ejercicios en la biblioteca");
+    const forzar = admin && typeof b.modelo === "string" && /^[\w.-]{3,60}$/.test(b.modelo) ? { modelo: b.modelo, pensar: "nivel" as const } : undefined;
+    try {
+      const res = await armarRutina(gym, { objetivo: t(b.objetivo, 120), nivel, dias, minutos, lesiones: t(b.lesiones, 300), indicaciones: t(b.indicaciones, 400), persona: t(b.persona, 120) }, catalogo, forzar);
+      return json(admin ? res : { rutina: res.rutina });
+    } catch (e) {
+      if (e instanceof ErrorIA) return json({ error: e.message, ...(admin ? { intentos: e.intentos } : {}) }, e.status);
       throw e;
     }
   }

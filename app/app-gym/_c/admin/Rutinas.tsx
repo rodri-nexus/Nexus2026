@@ -1,16 +1,18 @@
 "use client";
 import { useEffect, useState } from "react";
-import { Plus, ArrowLeft, Trash2, ChevronUp, ChevronDown, Copy, UserPlus, Users, Save, CalendarClock } from "lucide-react";
+import { Plus, ArrowLeft, Trash2, ChevronUp, ChevronDown, Copy, UserPlus, Users, Save, CalendarClock, Sparkles } from "lucide-react";
 import type { PropsVista } from "../Admin";
 import type { Rutina, ItemRutina } from "@/lib/gym/tipos";
 import { cambiar, uid, nombreCompleto } from "@/lib/gym/store";
 import { hoy, sumarDias, fechaNum } from "@/lib/gym/fechas";
+import ModalRutinaIA from "./ModalRutinaIA";
 import { Avatar, Boton, Buscador, Campo, Entrada, Etiqueta, Lista, Modal, Pildoras, Tarjeta, Titulo, Vacio, cx, toast } from "../ui";
 
 export default function Rutinas(props: PropsVista) {
   const { d, ir, param, profeId } = props;
   const [tab, setTab] = useState<"general" | "personalizada">("general");
   const [q, setQ] = useState("");
+  const [ia, setIA] = useState(false);
   if (param) return <Editor {...props} />;
 
   const asignados = (id: string) => d.asignaciones.filter((a) => a.rutinaId === id && !d.socios.find((s) => s.id === a.socioId)?.baja).length;
@@ -27,9 +29,10 @@ export default function Rutinas(props: PropsVista) {
 
   return (
     <div>
-      <Titulo sub="Generales para muchos socios, o personalizadas para cada uno." accion={<Boton onClick={nueva}><Plus size={17} /> <span className="hidden sm:inline">Nueva rutina</span></Boton>}>
+      <Titulo sub="Generales para muchos socios, o personalizadas para cada uno." accion={<div className="flex gap-2"><Boton tipo="linea" onClick={() => setIA(true)}><Sparkles size={17} className="text-pg-lima" /> <span className="hidden sm:inline">Armar con IA</span></Boton><Boton onClick={nueva}><Plus size={17} /> <span className="hidden sm:inline">Nueva rutina</span></Boton></div>}>
         Rutinas
       </Titulo>
+      <ModalRutinaIA d={d} abierto={ia} cerrar={() => setIA(false)} profeId={profeId} abrir={(id) => ir("rutinas/" + id)} />
       {porVencer.length > 0 && (
         <Tarjeta className="mb-4 border-amber-400/40 bg-amber-400/5">
           <div className="mb-2 flex items-center gap-2 text-sm font-bold text-amber-300">

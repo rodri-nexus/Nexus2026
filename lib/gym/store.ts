@@ -5,7 +5,7 @@
 //   y cada 15 segundos se traen los cambios que hicieron los demás.
 
 import { useSyncExternalStore } from "react";
-import type { Datos, Socio, Plan, Rutina, Pago, PlanNutricion } from "./tipos";
+import type { Datos, Socio, Plan, Rutina, Pago, PlanNutricion, GrupoMuscular } from "./tipos";
 import { semilla, VERSION } from "./semilla";
 import { hoy, periodoActual, periodoDe, mesesEntre, sumarMeses, diasEntre } from "./fechas";
 
@@ -361,6 +361,66 @@ export async function leerFotos(imagenes: { tipo: string; datos: string }[]): Pr
     return { socios: (r.data.socios as SocioLeido[]) ?? [] };
   } catch {
     return { error: "Sin conexión o tardó demasiado. Probá con menos fotos." };
+  }
+}
+
+// ——— Rutinas con IA (en el servidor; en la demo se arma con reglas simples) ———
+export type PedidoRutina = { objetivo: string; nivel: Rutina["nivel"]; dias: number; minutos: number; lesiones: string; indicaciones: string; persona: string };
+export type RutinaIA = { nombre: string; objetivo: string; nivel: Rutina["nivel"]; explicacion: string; dias: Rutina["dias"] };
+
+function rutinaDemo(d: Datos, p: PedidoRutina, variante: number): RutinaIA {
+  const evitar: RegExp[] = [];
+  const l = p.lesiones.toLowerCase();
+  if (/rodilla|menisco|ligamento/.test(l)) evitar.push(/sentadilla|estocada|zancada|salto|búlgara|bulgara/i);
+  if (/hombro|manguito/.test(l)) evitar.push(/militar|vuelo|press banca|fondos|dominada/i);
+  if (/lumbar|espalda baja|hernia|columna/.test(l)) evitar.push(/peso muerto|buenos días|remo con barra/i);
+  const ok = d.ejercicios.filter((e) => !evitar.some((r) => r.test(e.nombre)));
+  const SPLITS: Record<number, [string, GrupoMuscular[]][]> = {
+    1: [["Full body", ["Piernas", "Espalda", "Pecho", "Glúteos", "Hombros", "Core"]]],
+    2: [["Día A · Tren inferior y core", ["Piernas", "Glúteos", "Core", "Piernas"]], ["Día B · Tren superior", ["Espalda", "Pecho", "Hombros", "Brazos"]]],
+    3: [["Día A · Piernas y glúteos", ["Piernas", "Glúteos", "Piernas", "Core"]], ["Día B · Espalda y brazos", ["Espalda", "Espalda", "Brazos", "Core"]], ["Día C · Pecho y hombros", ["Pecho", "Hombros", "Pecho", "Brazos", "Cardio"]]],
+    4: [["Día A · Tren inferior", ["Piernas", "Glúteos", "Piernas", "Core"]], ["Día B · Tren superior", ["Espalda", "Pecho", "Hombros", "Brazos"]], ["Día C · Glúteos y core", ["Glúteos", "Piernas", "Core", "Cardio"]], ["Día D · Tren superior", ["Pecho", "Espalda", "Hombros", "Brazos"]]],
+  };
+  const base = SPLITS[Math.min(4, p.dias)] ?? SPLITS[4];
+  const dias = Array.from({ length: p.dias }, (_, i) => base[i % base.length]);
+  const fuerza = /masa|fuerza|músculo|musculo|hipertrofia/i.test(p.objetivo);
+  const bajar = /bajar|grasa|peso|tonific|resistencia/i.test(p.objetivo);
+  const series = p.nivel === "Inicial" ? 3 : p.nivel === "Avanzado" ? 4 : fuerza ? 4 : 3;
+  const reps = fuerza ? "8-10" : bajar ? "12-15" : "10-12";
+  const descanso = fuerza ? 90 : bajar ? 45 : 60;
+  const cant = Math.max(3, Math.min(9, Math.round(p.minutos / 8)));
+  return {
+    nombre: `${p.objetivo ? p.objetivo.split(" ").slice(0, 3).join(" ") : "Rutina"} · ${p.dias} días`,
+    objetivo: p.objetivo,
+    nivel: p.nivel,
+    explicacion: `Rutina de ${p.dias} ${p.dias === 1 ? "día" : "días"} con ${cant} ejercicios por sesión, ${series} series de ${reps} y ${descanso} s de descanso${evitar.length ? ". Se dejaron afuera ejercicios que pueden molestar por la lesión indicada" : ""}.`,
+    dias: dias.map(([nombre, grupos], di) => {
+      const usados = new Set<string>();
+      const items: Rutina["dias"][number]["items"] = [];
+      for (let k = 0; items.length < cant && k < cant * 3; k++) {
+        const g = grupos[k % grupos.length];
+        const del = ok.filter((e) => e.grupo === g && !usados.has(e.id));
+        if (!del.length) continue;
+        const e = del[(k + di + variante * 3) % del.length];
+        usados.add(e.id);
+        items.push({ ejercicioId: e.id, series: g === "Cardio" ? 1 : series, reps: g === "Cardio" ? "10 min" : g === "Core" ? "15" : reps, descanso: g === "Cardio" ? 0 : descanso, carga: "", nota: "" });
+      }
+      return { nombre, items };
+    }),
+  };
+}
+
+export async function armarRutinaIA(d: Datos, p: PedidoRutina, variante = 0): Promise<{ rutina?: RutinaIA; error?: string; ejemplo?: boolean }> {
+  if (modo.tipo !== "real") {
+    await new Promise((r) => setTimeout(r, 1800));
+    return { rutina: rutinaDemo(d, p, variante), ejemplo: true };
+  }
+  try {
+    const r = await pedir("armar-rutina", { cuerpo: p });
+    if (!r.ok) return { error: String(r.data.error ?? "No se pudo armar la rutina") };
+    return { rutina: r.data.rutina as RutinaIA };
+  } catch {
+    return { error: "Sin conexión o tardó demasiado. Probá de nuevo." };
   }
 }
 
