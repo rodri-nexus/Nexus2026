@@ -54,6 +54,17 @@ async function candidatos(key: string): Promise<string[]> {
   return modelos;
 }
 
+// Para diagnóstico (solo administración): qué modelos ve la clave y cuáles se eligen
+export async function verModelos() {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new ErrorIA("Sin clave", 503);
+  modelos = null;
+  const elegidos = await candidatos(key);
+  const r = await fetch(`${BASE}/models?pageSize=200`, { headers: { "x-goog-api-key": key }, cache: "no-store" });
+  const j = (await r.json()) as { models?: { name: string; displayName?: string; supportedGenerationMethods?: string[]; thinking?: boolean }[] };
+  return { elegidos, todos: (j.models ?? []).filter((m) => m.supportedGenerationMethods?.includes("generateContent")).map((m) => `${m.name} | ${m.displayName ?? ""}${m.thinking ? " | piensa" : ""}`) };
+}
+
 // ——— Límite diario ———
 async function contar(gym: string) {
   const clave = `ia:${gym}:${new Date().toISOString().slice(0, 10)}`;
