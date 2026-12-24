@@ -185,6 +185,7 @@
 - Falta fase 3: pasarla a powergym.net.ar/app, instalable en el celular, y cargar el Excel real de Leila.
 - **Sin conexión (24/12):** la app guarda en el celular la última copia de los datos y los cambios sin enviar (`powergym-copia-<gym>` y `powergym-cola-<gym>` en localStorage). Sin internet abre igual (el service worker `public/app-gym/sw.js` guarda páginas y código), muestra un aviso arriba y los cambios se envían solos cuando vuelve la conexión. Hay que abrirla una vez con internet. Iniciar sesión por primera vez sí necesita internet.
 - **Descanso en la rutina (24/12):** al tildar una serie se bloquea la pantalla con el reloj grande en el medio (y lo que sigue). Al terminar vibra, suena y pasa sola a la serie siguiente, que queda marcada con borde lima. Se puede sumar +15 s o saltar el descanso.
+- **Superseries (24/12):** un ejercicio con descanso 0 va pegado al siguiente: la rutina alterna las series (A1 → B1 → descanso → A2 → B2) y el descanso cuenta después del segundo. En el editor de rutinas, "Descanso para toda la rutina" (1, 1,5, 2 o 3 min) cambia todos los descansos menos los que están en 0.
 
 ## Qué está funcionando
 
