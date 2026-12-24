@@ -287,7 +287,17 @@ function Rutina({ d, socioId }: P) {
   const totalSeries = D.items.reduce((t, x) => t + x.series, 0);
   const listas = Object.entries(hechas).filter(([k, v]) => k.startsWith(dia + "-") && v.ok).length;
   // Todas las series del día en orden; la "actual" es la primera sin tildar
-  const orden = D.items.flatMap((it, j) => Array.from({ length: it.series }, (_, k) => `${dia}-${j}-${k}`));
+  // Superseries: un ejercicio con descanso 0 va pegado al siguiente; se alternan las series
+  // (A1 → B1 → descanso → A2 → B2…) y el descanso cuenta después del último del grupo.
+  const orden: string[] = [];
+  for (let j = 0; j < D.items.length; ) {
+    let fin = j;
+    while (fin < D.items.length - 1 && !D.items[fin].descanso) fin++;
+    const grupo = D.items.slice(j, fin + 1);
+    const max = Math.max(...grupo.map((x) => x.series));
+    for (let k = 0; k < max; k++) grupo.forEach((x, g) => k < x.series && orden.push(`${dia}-${j + g}-${k}`));
+    j = fin + 1;
+  }
   const siguienteDe = (marcadas: Record<string, { ok: boolean }>) => orden.find((k) => !marcadas[k]?.ok) ?? null;
   const actual = entrenando && !descanso ? siguienteDe(hechas) : null;
   const nombreSerie = (key: string | null) => {

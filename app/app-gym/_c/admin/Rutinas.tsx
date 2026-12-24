@@ -163,6 +163,26 @@ function Editor({ d, ir, param, profeId }: PropsVista) {
             </Campo>
           </div>
           <div className="md:col-span-3">
+            <Campo label="Descanso para toda la rutina">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {[60, 90, 120, 180].map((seg) => (
+                  <button
+                    key={seg}
+                    type="button"
+                    onClick={() => {
+                      set((x) => x.dias.forEach((dd) => dd.items.forEach((it) => void (it.descanso > 0 && (it.descanso = seg)))));
+                      toast(`Descanso de ${seg >= 60 && seg % 60 === 0 ? seg / 60 + " min" : seg + " s"} en toda la rutina`);
+                    }}
+                    className="h-10 rounded-xl border border-pg-line bg-pg-card px-3.5 text-sm font-bold text-pg-gris hover:border-pg-lima hover:text-white"
+                  >
+                    {seg % 60 === 0 ? `${seg / 60} min` : `${seg} s`}
+                  </button>
+                ))}
+                <span className="text-xs text-pg-gris">Los que están en 0 (primero de una superserie) siguen sin descanso: el descanso cuenta después del segundo.</span>
+              </div>
+            </Campo>
+          </div>
+          <div className="md:col-span-3">
             <Campo label="Indicaciones generales (opcional)">
               <Area rows={2} value={r.indicaciones ?? ""} onChange={(e) => set((x) => void (x.indicaciones = e.target.value))} placeholder="Ej.: superseries sin descanso entre los dos ejercicios; 1 a 2 minutos entre superseries" />
             </Campo>
