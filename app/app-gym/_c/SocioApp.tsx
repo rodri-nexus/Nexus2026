@@ -1,4 +1,5 @@
 "use client";
+import { createPortal } from "react-dom";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Home, Dumbbell, CalendarDays, TrendingUp, CreditCard, LogOut, Flame, Megaphone, Check, PlayCircle, Timer, X, Trophy, MessageCircle, ChevronRight, Pin, Apple, ShoppingBag, Flag, Plus, Minus, Package } from "lucide-react";
 import type { Datos, Serie } from "@/lib/gym/tipos";
@@ -235,21 +236,43 @@ function Rutina({ d, socioId }: P) {
   const [dia, setDia] = useState(sig);
   const [entrenando, setEntrenando] = useState(false);
   const [hechas, setHechas] = useState<Record<string, { kg: string; reps: string; ok: boolean }>>({});
-  const [descanso, setDescanso] = useState<{ fin: number; total: number } | null>(null);
+  // Descanso: pantalla bloqueada con el reloj grande en el medio; al terminar pasa sola a la serie siguiente
+  const [descanso, setDescanso] = useState<{ fin: number; total: number; sig: string | null } | null>(null);
   const [ahora, setAhora] = useState(Date.now());
+  const [foco, setFoco] = useState<string | null>(null);
   const inicio = useRef(0);
+  const irA = (key: string | null) => {
+    setFoco(key);
+    setTimeout(() => {
+      const el = key ? document.querySelector(`[data-serie="${key}"]`) : document.querySelector("[data-terminar]");
+      el?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 120);
+  };
+  const finDescanso = (sig: string | null) => {
+    setDescanso(null);
+    irA(sig);
+    if (!sig) toast("¡Terminaste todas las series! Tocá Terminar entrenamiento 💪");
+  };
   useEffect(() => {
     if (!descanso) return;
+    document.documentElement.style.overflow = "hidden";
     const t = setInterval(() => {
       setAhora(Date.now());
       if (Date.now() >= descanso.fin) {
-        setDescanso(null);
         try {
-          navigator.vibrate?.([200, 100, 200]);
+          navigator.vibrate?.([300, 120, 300]);
+          const Ctx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+          const a = new Ctx(), o = a.createOscillator(), g = a.createGain();
+          o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(0.25, a.currentTime); g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + 0.6);
+          o.start(); o.stop(a.currentTime + 0.6);
         } catch {}
+        finDescanso(descanso.sig);
       }
-    }, 250);
-    return () => clearInterval(t);
+    }, 200);
+    return () => {
+      clearInterval(t);
+      document.documentElement.style.overflow = "";
+    };
   }, [descanso]);
 
   if (!r) return <Vacio icono={<Dumbbell className="text-pg-vio2" />}>Todavía no tenés rutina asignada. Pedísela a tu profe 💪</Vacio>;
@@ -263,6 +286,16 @@ function Rutina({ d, socioId }: P) {
   };
   const totalSeries = D.items.reduce((t, x) => t + x.series, 0);
   const listas = Object.entries(hechas).filter(([k, v]) => k.startsWith(dia + "-") && v.ok).length;
+  // Todas las series del día en orden; la "actual" es la primera sin tildar
+  const orden = D.items.flatMap((it, j) => Array.from({ length: it.series }, (_, k) => `${dia}-${j}-${k}`));
+  const siguienteDe = (marcadas: Record<string, { ok: boolean }>) => orden.find((k) => !marcadas[k]?.ok) ?? null;
+  const actual = entrenando && !descanso ? siguienteDe(hechas) : null;
+  const nombreSerie = (key: string | null) => {
+    if (!key) return null;
+    const [, j, k] = key.split("-").map(Number);
+    const it = D.items[j];
+    return it ? { ej: d.ejercicios.find((x) => x.id === it.ejercicioId)?.nombre ?? "Ejercicio", serie: k + 1, de: it.series, reps: it.reps, carga: it.carga } : null;
+  };
 
   const terminar = () => {
     const series: Serie[] = [];
@@ -349,7 +382,7 @@ function Rutina({ d, socioId }: P) {
                     const h = hechas[key] ?? { kg: ult?.[k]?.kg ? String(ult[k].kg) : "", reps: String(parseInt(it.reps) || ""), ok: false };
                     const set = (v: Partial<typeof h>) => setHechas((x) => ({ ...x, [key]: { ...h, ...v } }));
                     return (
-                      <div key={k} className={cx("flex items-center gap-2 rounded-xl p-1.5 transition", h.ok ? "bg-pg-lima/10" : "bg-pg-card2")}>
+                      <div key={k} data-serie={key} className={cx("flex items-center gap-2 rounded-xl p-1.5 transition", h.ok ? "bg-pg-lima/10" : "bg-pg-card2", key === actual && "ring-2 ring-pg-lima shadow-[0_0_24px_rgba(166,240,30,.25)]", key === foco && key === actual && "pg-sube")}>
                         <span className="w-8 text-center text-xs font-bold text-pg-gris">S{k + 1}</span>
                         {!sinPeso && (
                           <label className="flex flex-1 items-center gap-1 text-xs text-pg-gris">
@@ -364,7 +397,12 @@ function Rutina({ d, socioId }: P) {
                         <button
                           onClick={() => {
                             set({ ok: !h.ok });
-                            if (!h.ok && it.descanso) setDescanso({ fin: Date.now() + it.descanso * 1000, total: it.descanso });
+                            if (h.ok) return;
+                            const sig = siguienteDe({ ...hechas, [key]: { ...h, ok: true } });
+                            // Descanso de pantalla completa; después pasa solo a la serie siguiente
+                            if (it.descanso && sig) setDescanso({ fin: Date.now() + it.descanso * 1000, total: it.descanso, sig });
+                            else irA(sig);
+                            if (!sig) toast("¡Terminaste todas las series! Tocá Terminar entrenamiento 💪");
                           }}
                           className={cx("grid h-10 w-10 shrink-0 place-items-center rounded-lg transition", h.ok ? "bg-pg-lima text-black" : "bg-white/5 text-pg-gris")}
                         >
@@ -386,33 +424,60 @@ function Rutina({ d, socioId }: P) {
           onClick={() => {
             inicio.current = Date.now();
             setEntrenando(true);
+            irA(orden[0] ?? null);
           }}
         >
           <PlayCircle size={20} /> Empezar {D.nombre}
         </Boton>
       ) : (
-        <Boton className="h-14 w-full text-base" onClick={terminar}>
-          <Check size={20} /> Terminar entrenamiento
-        </Boton>
-      )}
-
-      {descanso && (
-        <div className="fixed inset-x-0 bottom-20 z-40 mx-auto max-w-md px-4">
-          <div className="pg-sube flex items-center gap-3 rounded-2xl border border-pg-vio/50 bg-pg-card p-3 shadow-2xl">
-            <Timer className="text-pg-vio2" />
-            <div className="flex-1">
-              <div className="text-xs text-pg-gris">Descanso</div>
-              <div className="font-pgt text-3xl leading-none">{Math.max(0, Math.ceil((descanso.fin - ahora) / 1000))}s</div>
-            </div>
-            <button onClick={() => setDescanso({ ...descanso, fin: descanso.fin + 15000 })} className="h-9 rounded-lg bg-white/5 px-3 text-xs font-bold">
-              +15s
-            </button>
-            <button onClick={() => setDescanso(null)} className="grid h-9 w-9 place-items-center rounded-lg bg-white/5">
-              <X size={16} />
-            </button>
-          </div>
+        <div data-terminar>
+          <Boton className="h-14 w-full text-base" onClick={terminar}>
+            <Check size={20} /> Terminar entrenamiento
+          </Boton>
         </div>
       )}
+
+      {descanso && (() => {
+        const resta = Math.max(0, Math.ceil((descanso.fin - ahora) / 1000));
+        const frac = Math.max(0, Math.min(1, (descanso.fin - ahora) / (descanso.total * 1000)));
+        const R = 118, L = 2 * Math.PI * R;
+        const sig = nombreSerie(descanso.sig);
+        return (
+          createPortal(<div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-pg-bg/95 px-6 text-center backdrop-blur-md" style={{ touchAction: "none" }} role="dialog" aria-label="Descanso">
+            <div className="text-sm font-bold uppercase tracking-[.3em] text-pg-vio2">Descanso</div>
+            <div className="relative mt-6 grid h-[270px] w-[270px] place-items-center">
+              <svg className="absolute inset-0 -rotate-90" viewBox="0 0 270 270">
+                <circle cx="135" cy="135" r={R} fill="none" stroke="rgba(255,255,255,.07)" strokeWidth="14" />
+                <circle cx="135" cy="135" r={R} fill="none" stroke={resta <= 3 ? "#a6f01e" : "#9b5cff"} strokeWidth="14" strokeLinecap="round" strokeDasharray={L} strokeDashoffset={L * (1 - frac)} style={{ transition: "stroke-dashoffset .25s linear, stroke .3s" }} />
+              </svg>
+              <div>
+                <div className={cx("font-pgt leading-none tabular-nums", resta <= 3 ? "text-pg-lima" : "text-white")} style={{ fontSize: 96 }}>
+                  {resta >= 60 ? `${Math.floor(resta / 60)}:${String(resta % 60).padStart(2, "0")}` : resta}
+                </div>
+                <div className="mt-1 text-sm text-pg-gris">{resta >= 60 ? "minutos" : "segundos"}</div>
+              </div>
+            </div>
+            {sig && (
+              <div className="mt-8 w-full max-w-xs rounded-2xl border border-pg-line bg-pg-card p-4">
+                <div className="text-[11px] font-bold uppercase tracking-widest text-pg-gris">Lo que sigue</div>
+                <div className="mt-1 text-lg font-bold">{sig.ej}</div>
+                <div className="text-sm text-pg-lima">
+                  Serie {sig.serie} de {sig.de} · {sig.reps}
+                  {sig.carga ? <span className="text-pg-gris"> · {sig.carga}</span> : null}
+                </div>
+              </div>
+            )}
+            <div className="mt-6 flex items-center gap-3">
+              <button onClick={() => setDescanso({ ...descanso, fin: descanso.fin + 15000, total: descanso.total + 15 })} className="h-11 rounded-xl bg-white/5 px-5 text-sm font-bold">
+                +15 s
+              </button>
+              <button onClick={() => finDescanso(descanso.sig)} className="h-11 rounded-xl px-4 text-sm text-pg-gris underline-offset-4 hover:underline">
+                Saltar descanso
+              </button>
+            </div>
+          </div>, document.body)
+        );
+      })()}
     </div>
   );
 }

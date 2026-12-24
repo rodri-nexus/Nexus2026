@@ -184,6 +184,7 @@
 - La demo (`/app-gym`) guarda en el navegador. **Versión real (fase 2, 23/12): nevux.ar/app-gym/power-gym**, con base Neon gratis (`powergym`, conexión `GYM_DATABASE_URL`, región Washington), claves propias por persona (equipo desde Ajustes, socios desde su ficha), permisos por rol y sincronización cada 15 s. API en `app/api/gym/[gym]/[accion]`. Variables: `GYM_SESION_SECRETO`, `GYM_CODIGO_INSTALACION`.
 - Falta fase 3: pasarla a powergym.net.ar/app, instalable en el celular, y cargar el Excel real de Leila.
 - **Sin conexión (24/12):** la app guarda en el celular la última copia de los datos y los cambios sin enviar (`powergym-copia-<gym>` y `powergym-cola-<gym>` en localStorage). Sin internet abre igual (el service worker `public/app-gym/sw.js` guarda páginas y código), muestra un aviso arriba y los cambios se envían solos cuando vuelve la conexión. Hay que abrirla una vez con internet. Iniciar sesión por primera vez sí necesita internet.
+- **Descanso en la rutina (24/12):** al tildar una serie se bloquea la pantalla con el reloj grande en el medio (y lo que sigue). Al terminar vibra, suena y pasa sola a la serie siguiente, que queda marcada con borde lima. Se puede sumar +15 s o saltar el descanso.
 
 ## Qué está funcionando
 
