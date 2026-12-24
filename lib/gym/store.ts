@@ -53,6 +53,7 @@ export function cambiar(fn: (d: Datos) => void) {
   else {
     const c = diferencias(d);
     if (c.length) encolar(c);
+    guardarCopia();
   }
   avisar();
 }
@@ -134,9 +135,65 @@ const claveDe = (tipo: Col, it: Item) => (tipo === "asignaciones" ? String(it.so
 
 let desde = "";
 let firmas = new Map<string, Map<string, string>>();
-let pendientes = 0;
-let cola: Promise<void> = Promise.resolve();
 let sondeo: ReturnType<typeof setInterval> | null = null;
+
+// ——— Sin conexión ———
+// La última copia de los datos y los cambios sin enviar se guardan en el celular.
+// Sin internet la app sigue andando con esa copia; los cambios se mandan solos cuando vuelve la conexión.
+let enCola: Cambio[] = [];
+let enviando: Promise<void> | null = null;
+export type Red = { sinRed: boolean; pendientes: number };
+let red: Red = { sinRed: false, pendientes: 0 };
+export const useRed = () => useSyncExternalStore(suscribir, () => red, () => red);
+function ponerRed(sinRed: boolean) {
+  if (red.sinRed !== sinRed || red.pendientes !== enCola.length) red = { sinRed, pendientes: enCola.length };
+}
+const claveLocal = (q: string) => `powergym-${q}-${modo.tipo === "real" ? modo.gym : "demo"}`;
+let copiaTimer: ReturnType<typeof setTimeout> | null = null;
+function guardarCopia() {
+  if (modo.tipo !== "real" || copiaTimer) return;
+  copiaTimer = setTimeout(() => {
+    copiaTimer = null;
+    if (!estado) return;
+    try {
+      localStorage.setItem(claveLocal("copia"), JSON.stringify({ datos: estado, sesion, accesos, desde }));
+    } catch {}
+  }, 700);
+}
+function leerCopia(): { datos: Datos; sesion: Sesion | null; accesos: string[]; desde: string } | null {
+  try {
+    return JSON.parse(localStorage.getItem(claveLocal("copia")) || "null");
+  } catch {
+    return null;
+  }
+}
+function guardarCola() {
+  try {
+    if (enCola.length) localStorage.setItem(claveLocal("cola"), JSON.stringify(enCola));
+    else localStorage.removeItem(claveLocal("cola"));
+  } catch {}
+}
+function leerCola(): Cambio[] {
+  try {
+    return JSON.parse(localStorage.getItem(claveLocal("cola")) || "[]");
+  } catch {
+    return [];
+  }
+}
+// Aplica una lista de cambios sobre los datos (sin tocar las firmas)
+function aplicar(base: Datos, lista: Cambio[]): Datos {
+  const d = { ...base } as unknown as Record<string, unknown>;
+  for (const c of lista) {
+    if (c.tipo === "ajustes") {
+      if (c.data) d.ajustes = c.data;
+      continue;
+    }
+    const arr = ((d[c.tipo] as Item[]) ?? []).filter((it) => claveDe(c.tipo as Col, it) !== c.id);
+    if (c.data) arr.push(c.data);
+    d[c.tipo] = arr;
+  }
+  return d as unknown as Datos;
+}
 
 const api = (accion: string) => `/api/gym/${modo.tipo === "real" ? modo.gym : ""}/${accion}`;
 
@@ -194,62 +251,106 @@ function diferencias(d: Datos): Cambio[] {
 }
 
 function encolar(cambios: Cambio[]) {
-  pendientes++;
-  cola = cola.then(async () => {
-    for (let intento = 0; intento < 4; intento++) {
+  // Si un mismo registro cambia dos veces antes de enviarse, queda solo el último cambio
+  const nuevos = new Set(cambios.map((c) => c.tipo + "|" + c.id));
+  enCola = enCola.filter((c) => !nuevos.has(c.tipo + "|" + c.id)).concat(cambios);
+  guardarCola();
+  ponerRed(red.sinRed);
+  void enviar();
+}
+
+function enviar(): Promise<void> {
+  if (enviando) return enviando;
+  enviando = (async () => {
+    while (enCola.length && modo.tipo === "real") {
+      const lote = enCola.slice();
+      let r: Awaited<ReturnType<typeof pedir>>;
       try {
-        const r = await pedir("guardar", { cuerpo: { cambios } });
-        if (r.ok) break;
-        if (r.status === 401) {
-          avisoError("Tu sesión terminó. Volvé a entrar.");
-          await recargar();
-          break;
-        }
-        if (r.status < 500) {
-          avisoError(String(r.data.error ?? "No se pudo guardar"));
-          await recargar();
-          break;
-        }
-      } catch {}
-      if (intento === 3) {
-        avisoError("Sin conexión: el último cambio no se guardó.");
-        await recargar();
+        r = await pedir("guardar", { cuerpo: { cambios: lote } });
+      } catch {
+        ponerRed(true); // sin internet: quedan guardados y se reintenta solo
         break;
       }
-      await new Promise((ok) => setTimeout(ok, 1500 * (intento + 1)));
+      if (r.ok) {
+        enCola = enCola.filter((c) => !lote.includes(c));
+        guardarCola();
+        ponerRed(false);
+        continue;
+      }
+      if (r.status === 401) {
+        avisoError("Tu sesión terminó. Volvé a entrar: tus cambios se envían después.");
+        break;
+      }
+      if (r.status < 500) {
+        enCola = enCola.filter((c) => !lote.includes(c));
+        guardarCola();
+        avisoError(String(r.data.error ?? "No se pudo guardar"));
+        enviando = null;
+        await recargar();
+        return;
+      }
+      ponerRed(false);
+      break; // el servidor falló: se reintenta en el próximo ciclo
     }
-    pendientes--;
+    ponerRed(red.sinRed);
+    avisar();
+  })().finally(() => {
+    enviando = null;
   });
+  return enviando;
 }
 
 export async function recargar() {
   if (modo.tipo !== "real") return;
+  if (!enCola.length) enCola = leerCola();
   try {
     const r = await pedir("estado");
+    ponerRed(false);
     if (r.status === 503) conexion = "sin-base";
     else if (!r.ok) conexion = "error";
     else if (r.data.instalado === false) conexion = "sin-instalar";
     else {
-      estado = r.data.datos as Datos;
+      // Los cambios hechos sin conexión se suman encima de lo que trae el servidor
+      estado = enCola.length ? aplicar(r.data.datos as Datos, enCola) : (r.data.datos as Datos);
       sesion = (r.data.sesion as Sesion | null) ?? null;
       accesos = (r.data.accesos as string[]) ?? [];
       desde = String(r.data.desde);
       tomarFirmas(estado);
       conexion = "listo";
+      guardarCopia();
+      if (enCola.length && sesion) void enviar();
     }
   } catch {
-    conexion = "error";
+    // Sin internet: seguimos con la última copia guardada en el celular
+    ponerRed(true);
+    if (!estado) {
+      const c = leerCopia();
+      if (c?.datos) {
+        estado = enCola.length ? aplicar(c.datos, enCola) : c.datos;
+        sesion = c.sesion ?? null;
+        accesos = c.accesos ?? [];
+        desde = c.desde || "";
+        tomarFirmas(estado);
+        conexion = "listo";
+      } else conexion = "error";
+    }
   }
   avisar();
   avisarSesion();
 }
 
 async function traerCambios() {
-  if (modo.tipo !== "real" || !sesion || !estado || pendientes > 0 || !desde) return;
+  if (modo.tipo !== "real" || !sesion || !estado) return;
+  if (enCola.length) return void enviar();
+  if (!desde) return void recargar();
   try {
     const r = await pedir("cambios", { query: `?desde=${encodeURIComponent(desde)}` });
     if (r.status === 401) return void recargar();
-    if (!r.ok || pendientes > 0 || !estado) return;
+    if (red.sinRed) {
+      ponerRed(false);
+      avisar();
+    }
+    if (!r.ok || enCola.length || enviando || !estado) return;
     desde = String(r.data.desde);
     if (r.data.accesos) accesos = r.data.accesos as string[];
     const lista = (r.data.cambios as Cambio[]) ?? [];
@@ -275,9 +376,17 @@ async function traerCambios() {
       d[c.tipo] = arr;
       tocado = true;
     }
-    if (tocado) estado = d as unknown as Datos;
+    if (tocado) {
+      estado = d as unknown as Datos;
+      guardarCopia();
+    }
     avisar();
-  } catch {}
+  } catch {
+    if (!red.sinRed) {
+      ponerRed(true);
+      avisar();
+    }
+  }
 }
 
 // Se llama desde la página real: cambia a modo servidor para ese gimnasio
@@ -292,6 +401,11 @@ export function usarServidor(gym: string) {
   if (!sondeo) {
     sondeo = setInterval(() => document.visibilityState === "visible" && void traerCambios(), 15000);
     document.addEventListener("visibilitychange", () => document.visibilityState === "visible" && void traerCambios());
+    window.addEventListener("online", () => void (estado ? traerCambios() : recargar()));
+    window.addEventListener("offline", () => {
+      ponerRed(true);
+      avisar();
+    });
   }
 }
 
@@ -307,7 +421,7 @@ export async function entrarReal(datos: { tipo: "staff"; profeId: string; pin: s
 }
 
 async function salirReal() {
-  await cola;
+  await enviar();
   try {
     await pedir("salir", { cuerpo: {} });
   } catch {}
