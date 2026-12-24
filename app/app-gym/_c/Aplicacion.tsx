@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useDatos, useSesion, useConexion, configurarAvisos, recargar, instalarGym, esReal } from "@/lib/gym/store";
+import { useDatos, useSesion, useConexion, useRed, configurarAvisos, recargar, instalarGym, esReal } from "@/lib/gym/store";
+import { WifiOff, RefreshCw } from "lucide-react";
 import Login from "./Login";
 import Admin from "./Admin";
 import SocioApp from "./SocioApp";
@@ -61,6 +62,23 @@ function Instalar() {
   );
 }
 
+// Aviso arriba cuando no hay internet o quedan cambios por enviar
+function AvisoRed() {
+  const r = useRed();
+  if (!esReal() || (!r.sinRed && !r.pendientes)) return null;
+  const n = r.pendientes;
+  return (
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[90] flex justify-center px-3 pt-[max(8px,env(safe-area-inset-top))]">
+      <div className={`flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium shadow-lg backdrop-blur ${r.sinRed ? "bg-amber-400/95 text-black" : "bg-white/10 text-white"}`}>
+        {r.sinRed ? <WifiOff className="h-3.5 w-3.5" /> : <RefreshCw className="h-3.5 w-3.5 animate-spin" />}
+        {r.sinRed
+          ? n ? `Sin conexión · ${n} ${n === 1 ? "cambio guardado" : "cambios guardados"}, se envían solos` : "Sin conexión · podés seguir usando la app"
+          : `Enviando ${n} ${n === 1 ? "cambio" : "cambios"}…`}
+      </div>
+    </div>
+  );
+}
+
 export default function Aplicacion() {
   const d = useDatos();
   const s = useSesion();
@@ -93,6 +111,7 @@ export default function Aplicacion() {
   }
   return (
     <>
+      <AvisoRed />
       {contenido}
       <Toasts />
     </>
