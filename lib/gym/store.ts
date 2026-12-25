@@ -204,6 +204,8 @@ async function pedir(accion: string, opciones?: { cuerpo?: unknown; query?: stri
     body: opciones?.cuerpo !== undefined ? JSON.stringify(opciones.cuerpo) : undefined,
     cache: "no-store",
     credentials: "same-origin",
+    // Con señal débil (gimnasio) no esperar para siempre: si tarda, se usa la copia del celular
+    signal: /^(leer-|armar-)/.test(accion) ? undefined : AbortSignal.timeout(9000),
   });
   let data: Record<string, unknown> = {};
   try {
@@ -303,6 +305,20 @@ function enviar(): Promise<void> {
 export async function recargar() {
   if (modo.tipo !== "real") return;
   if (!enCola.length) enCola = leerCola();
+  // Abrir al instante con la copia del celular; cuando contesta el servidor se reemplaza por lo último
+  if (!estado) {
+    const c = leerCopia();
+    if (c?.datos) {
+      estado = enCola.length ? aplicar(c.datos, enCola) : c.datos;
+      sesion = c.sesion ?? null;
+      accesos = c.accesos ?? [];
+      desde = c.desde || "";
+      tomarFirmas(estado);
+      conexion = "listo";
+      avisar();
+      avisarSesion();
+    }
+  }
   try {
     const r = await pedir("estado");
     ponerRed(false);
