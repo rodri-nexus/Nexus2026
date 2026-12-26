@@ -11,14 +11,14 @@ def placa(nombre, seg):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "30", "-i", os.path.join(H, nombre + ".jpg"), "-t", str(seg),
                     "-vf", "format=yuv420p", "-c:v", "libx264", "-crf", "18", "-r", "30", o], check=True); partes.append(o)
 placa("r27-intro", 3)
-for i in range(1, 6):
+for i in range(1, 7):
     o = os.path.join(tmp, f"t{i}.mp4")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "2", "-i", os.path.join(H, f"r27-t{i}.mp4"), "-t", "5", "-an",
                     "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "18", o], check=True); partes.append(o)
 placa("r27-fin", 4)
 lista = os.path.join(tmp, "l.txt"); open(lista, "w").write("".join(f"file '{p}'\n" for p in partes))
 v = os.path.join(tmp, "v.mp4"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lista, "-c", "copy", v], check=True)
-total = 3 + 25 + 4; mus = os.path.join(tmp, "m.wav"); musica(total, mus)
+total = 3 + 30 + 4; mus = os.path.join(tmp, "m.wav"); musica(total, mus)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", v, "-i", mus, "-filter_complex", f"[1:a]volume=0.8,afade=t=in:d=0.6,afade=t=out:st={total-1.5}:d=1.5[a]",
                 "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-t", str(total), "-movflags", "+faststart", OUT], check=True)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(H, "r27-intro.jpg"), "-q:v", "2", OUT.replace(".mp4", ".jpg")], check=True)

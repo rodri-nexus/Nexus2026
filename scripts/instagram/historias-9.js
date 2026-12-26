@@ -69,6 +69,7 @@ module.exports = {
     { ...N, archivo: "r27-t3", tipo: "foto", clase: "despues", etiqueta: "NAZARENA · TIENDANUBE", titulo: "Accesorios por mayor", img: "../../public/casos/nazarena/recorrido.jpg" },
     { ...N, archivo: "r27-t4", tipo: "foto", clase: "despues", etiqueta: "GEMA SPORT · TIENDANUBE", titulo: "Camisetas importadas", img: "../../public/casos/gema-sport/recorrido.jpg" },
     { ...N, archivo: "r27-t5", tipo: "foto", clase: "despues", etiqueta: "PERFUMEZ · TIENDANUBE", titulo: "Perfumes árabes", img: "../../public/casos/perfumez/recorrido.jpg" },
+    { ...N, archivo: "r27-t6", tipo: "foto", clase: "despues", etiqueta: "VALMONT · TIENDANUBE", titulo: "Relojería", img: "../../public/casos/valmont/recorrido.jpg" },
     { ...N, archivo: "r27-fin", tipo: "cta", eyebrow: "La próxima",
       titulo: '¿Querés que tu tienda <span class="oro">quede así</span>?',
       texto: 'Te hago un análisis gratis.<br><br>Comentá <span class="palabra">TIENDA</span> y te escribo.', pie: "🎄 @nevux.app" },

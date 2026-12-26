@@ -16,6 +16,8 @@ module.exports = {
     trabajo("d3-tiendas-3", "NAZARENA · TIENDANUBE", "Accesorios por mayor", "nazarena"),
     trabajo("d3-tiendas-4", "GEMA SPORT · TIENDANUBE", "Camisetas importadas", "gema-sport"),
     trabajo("d3-tiendas-5", "PERFUMEZ · TIENDANUBE", "Perfumes árabes", "perfumez"),
+    // Valmont (21/12, pedido de Rodrigo): solo el diseño, sin mención ni enlace; las marcas de terceros salen tapadas en el video.
+    { ...trabajo("d3-tiendas-6", "VALMONT · TIENDANUBE", "Relojería", "valmont"), pie: "Diseño Nevux ✨" },
     // ── Webs ──
     { archivo: "d3-webs-0", tipo: "portada", eyebrow: "Páginas web para negocios",
       titulo: 'Páginas propias, <span class="verde">con su marca</span>',
