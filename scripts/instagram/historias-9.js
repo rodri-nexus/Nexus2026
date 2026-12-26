@@ -56,5 +56,9 @@ module.exports = {
       pie: "🎄 Y después, a descansar" },
     { ...N, archivo: "1225-3", tipo: "foto", clase: "despues", etiqueta: "NUEVO REEL 🎄",
       titulo: '4 lecciones <span class="oro">del año</span>', img: "capturas/reel-lecciones.jpg", pie: "Guardalo para enero 📌" },
+    // Sáb 26 · carrusel: checklist de enero. Historias del día: las páginas web (d3-webs-0..2, con mención y enlace)
+    { ...N, archivo: "1226-3", tipo: "cta", eyebrow: "Nuevo post ✅",
+      titulo: 'El checklist para que tu tienda <span class="oro">venda en enero</span>',
+      texto: "5 cosas para tildar antes del 1/1. Guardalo.", boton: "Miralo en el perfil", pie: "Comentá TIENDA 👇" },
   ],
 };
