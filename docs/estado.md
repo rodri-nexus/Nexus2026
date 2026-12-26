@@ -177,6 +177,17 @@
 7. Pendientes técnicos y decisiones de abajo.
 8. Proponerle a Marcelo la Ficha Pro (su plan Básico ya la incluye; hoy tiene la ficha oscura con olas).
 
+## App de gestión para Power Gym (SORPRESA, Leila no sabe nada) (23/12/2026)
+- Demo privada en **nevux.ar/app-gym** (no indexada, sin enlaces). Código: `app/app-gym/` y `lib/gym/`.
+- Modelo: Titan Fit Manager, sin acceso por huella. Panel del equipo (inicio, socios, cobros con recargos del 11 y del 16, ingresos por DNI y modo recepción, clases con cupo, rutinas generales y personalizadas, ejercicios, evaluaciones, reportes, avisos, ajustes) y app del socio (rutina con registro de pesos y cronómetro, reservas, progreso, cuota).
+- Planes, precios, profes y horarios salen de powergym.net.ar. Los socios son de ejemplo. Demo: equipo con PIN 1234, socia de prueba DNI 38456123.
+- La demo (`/app-gym`) guarda en el navegador. **Versión real (fase 2, 23/12): nevux.ar/app-gym/power-gym**, con base Neon gratis (`powergym`, conexión `GYM_DATABASE_URL`, región Washington), claves propias por persona (equipo desde Ajustes, socios desde su ficha), permisos por rol y sincronización cada 15 s. API en `app/api/gym/[gym]/[accion]`. Variables: `GYM_SESION_SECRETO`, `GYM_CODIGO_INSTALACION`.
+- Falta fase 3: pasarla a powergym.net.ar/app, instalable en el celular, y cargar el Excel real de Leila.
+- **Sin conexión (24/12):** la app guarda en el celular la última copia de los datos y los cambios sin enviar (`powergym-copia-<gym>` y `powergym-cola-<gym>` en localStorage). Sin internet abre igual (el service worker `public/app-gym/sw.js` guarda páginas y código), muestra un aviso arriba y los cambios se envían solos cuando vuelve la conexión. Hay que abrirla una vez con internet. Iniciar sesión por primera vez sí necesita internet.
+- **Señal débil (25/12):** si el servidor tarda, la app abre al instante con la copia del celular (el service worker espera 3 s la página y los pedidos al servidor se cortan a los 9 s). Los celulares con el service worker viejo (pg-app-v1) se actualizan solos la primera vez que abren la app con internet.
+- **Descanso en la rutina (24/12):** al tildar una serie se bloquea la pantalla con el reloj grande en el medio (y lo que sigue). Al terminar vibra, suena y pasa sola a la serie siguiente, que queda marcada con borde lima. Se puede sumar +15 s o saltar el descanso.
+- **Superseries (24/12):** un ejercicio con descanso 0 va pegado al siguiente: la rutina alterna las series (A1 → B1 → descanso → A2 → B2) y el descanso cuenta después del segundo. En el editor de rutinas, "Descanso para toda la rutina" (1, 1,5, 2 o 3 min) cambia todos los descansos menos los que están en 0.
+
 ## Qué está funcionando
 
 - **Landing (nevux.ar):** ver `docs/landing.md`.
