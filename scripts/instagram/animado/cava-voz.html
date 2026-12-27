@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: M; src: url(../hd/fuentes/mont900.ttf); } @font-face { font-family: I; src: url(../hd/fuentes/inter800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0705; } svg { display: block; } p { position: absolute; opacity: 0; margin: 0; }
+</style></head><body><p style="font-family:M">a</p><p style="font-family:I">a</p><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="comun.js"></script><script src="voz.js"></script><script>
+// Los dos que cavan, al ritmo de la voz de Rodrigo. G.tipo: "marzo" (28/12) o "pala" (1/1). Ilustración: no promete ventas ni muestra clientes.
+const SUELO = 660, FONDO = 1500, XM = 290, XC = 790, ANCHO = 220;
+const CFG = {
+  marzo: { m: "EL DE MARZO", c: "EL DE ENERO", frase: ["“En enero", "no se vende”"], llega: 46,
+    rangos: { intro: [0, 0], marzo: [0, 0], enero: [0, 6], verano: [6, 28], sigue: [28, 44], llega: [44, 46], mitad: [58, 60], mensaje: [60, 60], cierre: [60, 60] },
+    fecha: (d) => d < 30 ? `${d + 2} ENE` : d < 58 ? `${d - 29} FEB` : `${d - 57} MAR` },
+  pala: { m: "EL DEL PLAN", c: "EL DE LA PALA", llega: 29,
+    rangos: { brindis: [0, 0], plan: [0, 0], pala: [0, 3], logo: [3, 14], sube: [14, 26], termina: [26, 29], mensaje: [29, 29], cierre: [29, 29] },
+    fecha: (d) => `${d + 2} ENE` },
+};
+let K; const marzoV = () => G.tipo === "marzo";
+const llegada = () => G.tipo === "marzo" ? en("llega", "llega") : en("termina", "ya");
+const ventas = () => G.tipo === "marzo" ? [en("llega", "Primera"), en("llega", "otra"), en("llega", "otra", 1)] : [0, .55, 1.1].map((d) => en("termina", "ventas") + d);
+function diaDe(T) {
+  const e = esCena(T), r = K.rangos[e.id]; let fin = e.fin - .3;
+  if (r[1] === K.llega && r[0] !== r[1]) fin = llegada();
+  return { e, dia: r[0] + (r[1] - r[0]) * cl((T - e.ini) / (fin - e.ini)) };
+}
+function fondo(T, noche) {
+  let o = `<defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3222"/><stop offset="1" stop-color="#22150c"/></linearGradient>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${noche ? "#060b1f" : "#0c4a6e"}"/><stop offset="1" stop-color="${noche ? "#1e2a5a" : "#38bdf8"}"/></linearGradient>
+    <filter id="bl"><feGaussianBlur stdDeviation="8"/></filter><filter id="glow"><feGaussianBlur stdDeviation="22"/></filter></defs>
+    <rect width="1080" height="${SUELO}" fill="url(#cielo)"/><rect y="${SUELO}" width="1080" height="${1920 - SUELO}" fill="url(#t)"/>`;
+  if (noche) {
+    for (let i = 0; i < 40; i++) o += `<circle cx="${rng(i) * 1080}" cy="${rng(i + 50) * 600}" r="${1.5 + rng(i + 3) * 2}" fill="#fff" opacity="${.4 + .5 * Math.abs(Math.sin(T * 2 + i))}"/>`;
+    for (let f = 0; f < 5; f++) { const c = ((T * .62 + f * .37) % 1.25), x = [200, 540, 890, 380, 720][f], y = [420, 445, 400, 470, 480][f], col = [C.oro, "#f472b6", C.verde2, C.azul, "#fb923c"][f];
+      if (c < 1) for (let k = 0; k < 14; k++) { const a = k / 14 * 6.283, r = 105 * ease(Math.min(1, c * 1.5)); o += `<line x1="${x + Math.cos(a) * r * .6}" y1="${y + Math.sin(a) * r * .6 + c * 22}" x2="${x + Math.cos(a) * r}" y2="${y + Math.sin(a) * r + c * 22}" stroke="${col}" stroke-width="6" stroke-linecap="round" opacity="${(1 - c).toFixed(2)}"/>`; } }
+  } else o += `<circle cx="1034" cy="430" r="40" fill="#fbbf24"/><circle cx="1034" cy="430" r="62" fill="#fbbf24" opacity=".2"/>`;
+  for (let i = 0; i < 7; i++) o += `<rect y="${SUELO + 60 + i * 125}" width="1080" height="6" fill="#000" opacity=".12"/>`;
+  for (let i = 0; i < 60; i++) o += `<circle cx="${rng(i) * 1080}" cy="${SUELO + 30 + rng(i + 70) * 800}" r="${3 + rng(i + 3) * 7}" fill="#6b4a33" opacity=".5"/>`;
+  o += `<rect y="${FONDO}" width="1080" height="${1920 - FONDO}" fill="#bfe9f5"/>`;
+  for (let i = 0; i < 46; i++) { const x = rng(i + 9) * 1080, y = FONDO + 20 + rng(i + 40) * 360, s = 18 + rng(i + 5) * 16; o += `<path transform="translate(${x.toFixed(0)} ${y.toFixed(0)})" d="M0 ${-s} L${s * .8} ${-s * .2} L0 ${s} L${-s * .8} ${-s * .2}Z" fill="#7dd3fc" stroke="#38bdf8" stroke-width="3"/>`; }
+  return o + `<rect y="${SUELO - 16}" width="1080" height="22" fill="${noche ? "#2f4d14" : "#4d7c0f"}"/>`;
+}
+function pozo(x, p) { const h = p * (FONDO - SUELO); return h < 2 ? "" : `<rect x="${x - ANCHO / 2}" y="${SUELO - 16}" width="${ANCHO}" height="${h + 16}" fill="#0d0805" stroke="#2b1c12" stroke-width="6"/>`; }
+const palaEn = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-4" y="-6" width="8" height="96" fill="#8b5a2b"/><path d="M-38 88 q38 -26 76 0 l-6 6 q-32 -16 -64 0z" fill="#9ca3af"/></g>`;
+function tipo(x, y, col, modo, t) {
+  let o = persona(x, col, 0, { y, esc: 1.3, piel: col === "#22c55e" ? "#d9a37a" : "#f2c9a0" });
+  if (modo === "cava") o += palaEn(x + 34, y - 120, -40 + Math.sin(t * 9) * 60);
+  if (modo === "pala") o += palaEn(x + 48, y - 110, 0);
+  if (modo === "celu") o += `<circle cx="${x + 18}" cy="${y - 150}" r="60" fill="#60a5fa" opacity=".25" filter="url(#glow)"/><rect x="${x + 6}" y="${y - 170}" width="26" height="42" rx="5" fill="#111"/><rect x="${x + 9}" y="${y - 166}" width="20" height="32" rx="3" fill="#60a5fa"/>`;
+  if (modo === "suelta" || modo === "celu") o += `<g transform="translate(${x - 80} ${y - 8}) rotate(-70)"><rect x="-4" y="-70" width="8" height="80" fill="#8b5a2b"/><path d="M-34 -70 q34 -22 68 0 l-6 6 q-28 -14 -56 0z" fill="#9ca3af"/></g>`;
+  if (modo === "cuaderno") o += `<g transform="translate(${x + 26} ${y - 140}) rotate(-8)"><rect x="-34" y="-26" width="76" height="56" rx="6" fill="#fff" stroke="#18181b" stroke-width="3"/><line x1="4" y1="-26" x2="4" y2="30" stroke="#a1a1aa" stroke-width="3"/><path d="M-26 -8 h22 M-26 6 h22 M12 -8 h22" stroke="#60a5fa" stroke-width="4"/><path d="M${20 + Math.sin(t * 8) * 8} 8 l16 -26" stroke="#f59e0b" stroke-width="7" stroke-linecap="round"/></g>`;
+  if (modo === "brinda") { const s = x < 540 ? 1 : -1, b = Math.sin(t * 3) * 6; o += `<g transform="translate(${x + s * 62} ${y - 232 + b}) rotate(${s * 10})"><line x1="${-s * 34}" y1="66" x2="0" y2="22" stroke="${col}" stroke-width="18" stroke-linecap="round"/><path d="M-15 -34 h30 l-5 40 q-10 9 -20 0z" fill="#fde68a" stroke="#fff" stroke-width="3"/><path d="M0 9 v22 M-12 31 h24" stroke="#fff" stroke-width="4"/></g>`; }
+  return o;
+}
+function cartel(x, y, l, a = 1) {
+  if (a <= 0) return ""; const s = 32, w = Math.max(...l.map((t) => ancho(t, s))) + 48, h = l.length * 40 + 30;
+  return `<g transform="translate(${x} ${y}) scale(${pop(a).toFixed(3)})"><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="20" fill="#fff"/><path d="M${-w / 2 + 6} -12 l-28 18 32 8z" fill="#fff"/>${l.map((t, i) => T_(0, -h / 2 + 48 + i * 40, t, s, "#18181b", "M")).join("")}</g>`;
+}
+function tarea(x, y, t, k) { if (k <= 0 || k >= 1) return ""; const w = ancho(t, 32) + 44; return `<g transform="translate(${x} ${y - 330 - k * 50})" opacity="${Math.min(1, (1 - k) * 2.2).toFixed(2)}"><rect x="${-w / 2}" y="-30" width="${w}" height="60" rx="16" fill="#fff"/>${T_(0, 11, t, 32, "#18181b", "M")}</g>`; }
+function tareasDe(T) {
+  if (G.tipo === "marzo") return [[en("enero", "saca"), "chau, Navidad"], [en("enero", "arregla"), "una ficha"], [en("enero", "contesta"), "responde rápido"], ...[..."abcd"].map((_, i) => [en("verano", "todos") + i * .75 - 1.2, ["fotos", "un post", "envío claro", "otra ficha"][i]]), [en("sigue", "tienda"), "tienda lista"], [en("sigue", "sigue"), "y sigue"]];
+  return [[en("sube", "producto"), "un producto"], [en("sube", "foto"), "mejor foto"], [en("sube", "Contesta") + .3, "un mensaje"]];
+}
+function render(T, portada) {
+  const { e, dia } = diaDe(T), marzo = G.tipo === "marzo", noche = e.id === "brindis", sale = marzo && dia >= 58;
+  const pm = sale ? cl((dia - 58) / 60) : 0, pc = cl(dia / K.llega), yM = SUELO + pm * (FONDO - SUELO), yC = SUELO + pc * (FONDO - SUELO), hecho = pc >= .999;
+  let o = fondo(T, noche) + pozo(XM, pm) + pozo(XC, pc);
+  if (marzo ? sale : hecho) { const a = marzo ? cl((T - ini("mitad")) / .5) : cl((T - ini("mensaje")) / .5);
+    o += `<g opacity="${a}"><rect x="${XM - 150}" y="${yM + 8}" width="300" height="${FONDO - yM - 8}" fill="none" stroke="#a3e635" stroke-width="6" stroke-dasharray="14 10"/><rect x="${XM - 150}" y="1290" width="300" height="70" rx="14" fill="#a3e635"/>${T_(XM, 1337, marzo ? "LE FALTA TODO" : "SIN EMPEZAR", 32, "#1a2e05", "M")}</g>`; }
+  let mM = "suelta", mC = "pala";
+  if (marzo) { mM = sale ? (T >= en("mitad", "agarra") ? "cava" : "pala") : e.id === "intro" ? "pala" : "celu"; if (T >= en("enero", "arranca") && !hecho) mC = "cava"; }
+  else { if (noche) mM = mC = "brinda"; else { mM = "cuaderno"; mC = dia > 0 && !hecho ? "cava" : "pala"; } }
+  o += tipo(XM, yM, "#f97316", mM, T) + tipo(XC, yC, "#22c55e", mC, T + .5);
+  for (const [t0, t] of tareasDe(T)) o += tarea(XC, yC, t, (T - t0) / 1.25);
+  for (const [i, t0] of ventas().entries()) { const k = cl((T - t0) / 1.5); if (k > 0 && k < 1) o += `<g transform="translate(${XC + (i - 1) * 60} ${yC - 330 - k * 110 - (marzoV() ? 0 : i * 84)}) scale(${pop(cl(k * 5)).toFixed(2)})" opacity="${Math.min(1, (1 - k) * 2.5).toFixed(2)}"><rect x="-125" y="-36" width="250" height="72" rx="36" fill="#15803d" stroke="#fff" stroke-width="4"/>${T_(0, 13, "+1 venta", 38, "#fff", "M")}</g>`; }
+  // arriba: fecha y nombres
+  o += `<rect y="130" width="1080" height="215" fill="#000" opacity=".3"/>`;
+  const f = noche ? "31 DIC" : K.fecha(Math.round(dia));
+  o += T_(540, 235, f, 92, hecho && !sale ? "#bef264" : sale ? "#fdba74" : "#fff", "M") + T_(XM, 318, K.m, 44, "#fdba74", "M") + T_(XC, 318, K.c, 44, "#86efac", "M");
+  if (marzo && !sale && T >= en("marzo", "dice")) o += cartel(525, 520, K.frase, cl((T - en("marzo", "dice")) / .25));
+  if (!marzo) {
+    if (noche) { const a = cl((T - en("brindis", "este")) / .25); if (a > 0) o += `<g transform="translate(540 565) scale(${pop(a)})"><rect x="-150" y="-42" width="300" height="84" rx="42" fill="#fff"/>${T_(0, 15, "Este año, sí", 40, "#18181b", "M")}</g>`; }
+    else { const L = [[en("plan", "plan"), ["El plan", "perfecto"]], [en("logo", "logo"), ["Logo", "nuevo"]], [en("logo", "curso"), ["Otro", "curso"]], [en("logo", "momento"), ["Todavía", "no…"]], [en("termina", "plan"), ["Un plan", "hermoso"]]]; let c = null; for (const x of L) if (T >= x[0]) c = x; if (c && !["mensaje", "cierre"].includes(e.id)) o += cartel(515, 540, c[1], cl((T - c[0]) / .25)); }
+  }
+  if (e.id === "mensaje" || e.id === "cierre") {
+    const fin = e.id === "cierre", a = fin ? 1 : cl((T - e.ini) / .25);
+    o += `<g transform="translate(540 600) scale(${(.9 + .1 * pop(a)).toFixed(3)}) translate(-540 -600)" opacity="${a}"><rect x="50" y="380" width="980" height="${fin ? 540 : 330}" rx="36" fill="#0b0705" opacity=".93"/>`;
+    if (!fin) o += marzo ? T_(540, 500, "Enero no es un mes perdido.", 56, "#fff", "M") + (T > en("mensaje", "Es", 1) ? T_(540, 610, "Dejá la tienda lista.", 76, "#bef264", "M") : "")
+                         : T_(540, 500, "No te falta un plan mejor.", 60, "#fff", "M") + (T > en("mensaje", "falta", 1) ? T_(540, 600, "Te falta empezar.", 84, "#bef264", "M") : "");
+    else if (marzo) o += T_(540, 490, "¿Sos el de marzo", 78, "#fdba74", "M") + (T > en("cierre", "enero") - .55 ? T_(540, 590, "o el de enero?", 78, "#86efac", "M") : "") + caja(T, en("cierre", "Comentá"), "ENERO", 720, "Comentá MARZO o ENERO");
+    else o += (T < en("cierre", "vos") - .1 ? T_(540, 500, "Año nuevo,", 84, "#fff", "M") + T_(540, 600, "misma pala.", 84, "#bef264", "M") : T_(540, 500, "Mañana…", 70, "#fff", "M") + (T > en("cierre", "planeás") ? T_(330, 600, "¿planeás", 78, "#fdba74", "M") : "") + (T > en("cierre", "cavás") - .25 ? T_(755, 600, "o cavás?", 78, "#86efac", "M") : "")) + caja(T, en("cierre", "Comentá"), "CAVO", 730, "Comentá PLANEO o CAVO");
+    o += `</g>`;
+  }
+  o += T_(540, 1880, "@nevux.app", 34, "#0c4a6e") + (portada ? placaPortada(portada) : subs(T));
+  document.getElementById("s").innerHTML = o;
+}
+function cargar(g) { G = g; K = CFG[g.tipo]; }
+</script></body></html>
