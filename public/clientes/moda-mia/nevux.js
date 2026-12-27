@@ -7515,3 +7515,19 @@
   };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(paso, 300); }); else setTimeout(paso, 300);
 })();
+
+/* Moda Mía · logo sin decoración navideña (pedido de la clienta 27/12). Reemplaza el logo de la cabecera de Tiendanube. */
+(function () {
+  if (window.__mmLogo) return; window.__mmLogo = 1;
+  var LG = 'https://nevux.ar/media/moda-mia/logo-mujer.png';
+  var fix = function () {
+    [].forEach.call(document.querySelectorAll('#logo img, .logo-img-container img, img.logo-img'), function (im) {
+      if (im.getAttribute('src') === LG) return;
+      im.removeAttribute('srcset'); im.removeAttribute('data-srcset'); im.removeAttribute('sizes');
+      im.setAttribute('src', LG); im.style.objectFit = 'contain'; im.style.maxHeight = '52px'; im.style.width = 'auto'; im.style.maxWidth = '210px';
+    });
+  };
+  fix();
+  document.addEventListener('DOMContentLoaded', fix);
+  var n = 0, t = setInterval(function () { fix(); if (++n > 40) clearInterval(t); }, 500);
+})();
