@@ -69,5 +69,40 @@
     "carpeta": "06-checklist",
     "imagenes": 7,
     "caption": "06-checklist/caption.txt"
+  },
+  "2026-12-27": {
+    "tipo": "reel",
+    "nombre": "Así quedaron las tiendas",
+    "video": "reels/tiendas-recorrido.mp4",
+    "portada": "reels/tiendas-recorrido.jpg",
+    "caption": "reels/tiendas-recorrido.txt"
+  },
+  "2026-12-28": {
+    "tipo": "reel",
+    "nombre": "Marzo vs. el 2 de enero",
+    "video": "reels/marzo-voz.mp4",
+    "portada": "reels/marzo-voz.jpg",
+    "caption": "reels/marzo-voz.txt"
+  },
+  "2026-12-30": {
+    "tipo": "reel",
+    "nombre": "Sacá estas 3 cosas",
+    "video": "reels/sacar-voz.mp4",
+    "portada": "reels/sacar-voz.jpg",
+    "caption": "reels/sacar-voz.txt"
+  },
+  "2027-01-01": {
+    "tipo": "reel",
+    "nombre": "Año nuevo, misma pala",
+    "video": "reels/pala-voz.mp4",
+    "portada": "reels/pala-voz.jpg",
+    "caption": "reels/pala-voz.txt"
+  },
+  "2027-01-03": {
+    "tipo": "reel",
+    "nombre": "La ficha de Hogar Digital",
+    "video": "reels/ficha-voz.mp4",
+    "portada": "reels/ficha-voz.jpg",
+    "caption": "reels/ficha-voz.txt"
   }
 }
