@@ -177,6 +177,23 @@ GUIONES = {
       dict(id="mensaje", voz="Bajar el precio no arregla una tienda que no convence. Primero mejorá la tienda."),
       dict(id="cierre", voz="¿Querés saber qué le falta a la tuya? Comentá tienda, y te digo."),
     ]),
+  # Lunes 28/12: sexta parte de los dos que cavan (calendario de 30 días): el que espera a marzo vs. el que arranca el 2 de enero.
+  "marzo": dict(
+    html="cava6.html", piezas=0,
+    portada=["El que espera a marzo", "vs. el del 2 de enero"],
+    cierre=dict(palabra="TIENDA", resto="y te digo por dónde arrancar"),
+    claves=[],
+    escenas=[
+      dict(id="intro", voz="Dos emprendedores tienen su tienda. Llega enero."),
+      dict(id="marzo", voz="El primero dice: en enero no se vende. Arranco en marzo. Y guarda la pala."),
+      dict(id="enero", voz="El segundo arranca el dos de enero: saca la Navidad, arregla una ficha, contesta rápido."),
+      dict(id="verano", voz="Pasa enero. Uno, de vacaciones… el otro, todos los días un poco."),
+      dict(id="sigue", voz="Febrero. El segundo ya tiene la tienda lista. Y sigue."),
+      dict(id="llega", voz="Mediados de febrero: llega. Primera venta… y otra… y otra."),
+      dict(id="mitad", voz="¿Y el de marzo? Recién agarra la pala. Le falta todo lo que el otro hizo en el verano."),
+      dict(id="mensaje", voz="Enero no es un mes perdido. Es el mes para dejar la tienda lista."),
+      dict(id="cierre", voz="¿Querés arrancar el dos de enero? Comentá tienda, y te digo por dónde."),
+    ]),
   # Miércoles 23/12: cuarta parte del formato de los dos que cavan.
   "responde": dict(
     html="cava4.html", piezas=0,
