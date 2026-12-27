@@ -1,0 +1,70 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: M; src: url(../hd/fuentes/mont900.ttf); } @font-face { font-family: I; src: url(../hd/fuentes/inter800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0705; } svg { display: block; } p { position: absolute; opacity: 0; margin: 0; }
+</style></head><body><p style="font-family:M">a</p><p style="font-family:I">a</p><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="comun.js"></script><script src="voz.js"></script><script>
+// "Antes del 1/1, sacá estas 3 cosas de tu tienda" (30/12). Tienda de ejemplo dibujada: no es de ningún cliente.
+const X0 = 250, Y0 = 370, AN = 580, AL = 1130;
+const cae = (s, t0, T, giro) => { const k = (T - t0) / .75; if (k >= 1) return ""; if (k <= 0) return s; return `<g transform="translate(${k * giro * 14} ${k * k * 1300}) rotate(${k * giro} 540 600)" opacity="${(1 - k * .5).toFixed(2)}">${s}</g>`; };
+const hueco = (y, h) => `<rect x="${X0 + 24}" y="${y}" width="${AN - 48}" height="${h}" rx="18" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="4" stroke-dasharray="14 10"/>`;
+const foco = (y, h, T, a, x = X0 + 14, w = AN - 28) => a <= 0 ? "" : `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="24" fill="none" stroke="#e11d48" stroke-width="${9 + 3 * Math.sin(T * 9)}" opacity="${cl(a)}"/>`;
+function pino(x, y, s) { return `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="0" width="16" height="26" fill="#7c4a2a"/><path d="M-50 4 L0 -60 L50 4z M-40 -36 L0 -92 L40 -36z M-28 -72 L0 -118 L28 -72z" fill="#15803d"/><circle cx="-14" cy="-18" r="7" fill="${C.oro}"/><circle cx="16" cy="-40" r="7" fill="${C.oro}"/><circle cx="0" cy="-118" r="9" fill="${C.oro}"/></g>`; }
+function celu(T, t) {
+  const X = 540, prodY = 1010;
+  let o = `<rect x="${X0 - 20}" y="${Y0 - 20}" width="${AN + 40}" height="${AL + 40}" rx="76" fill="#0a0a0a" stroke="#3f3f46" stroke-width="5"/><clipPath id="p"><rect x="${X0}" y="${Y0}" width="${AN}" height="${AL}" rx="58"/></clipPath><g clip-path="url(#p)"><rect x="${X0}" y="${Y0}" width="${AN}" height="${AL}" fill="#fff"/>`;
+  o += T_(X, 445, "TU TIENDA", 40, "#18181b", "M") + `<path d="M${X0 + 36} 420 h36 M${X0 + 36} 432 h36 M${X0 + 36} 444 h36" stroke="#18181b" stroke-width="5"/><circle cx="${X0 + AN - 52}" cy="432" r="16" fill="none" stroke="#18181b" stroke-width="5"/>`;
+  // 1 banner
+  const ver = cl((T - t.verano) / .35);
+  o += hueco(485, 290);
+  if (ver > 0) o += `<g transform="translate(540 630) scale(${(.8 + .2 * pop(ver)).toFixed(3)}) translate(-540 -630)" opacity="${ver}"><clipPath id="bv"><rect x="${X0 + 24}" y="485" width="${AN - 48}" height="290" rx="18"/></clipPath><g clip-path="url(#bv)"><rect x="${X0}" y="485" width="${AN}" height="290" fill="#7dd3fc"/><circle cx="730" cy="565" r="48" fill="#fbbf24"/><path d="M250 700 q70 -34 145 0 t145 0 t145 0 t145 0 v100 h-580z" fill="#0284c7"/><path d="M250 738 q90 -22 580 6 v60 h-580z" fill="#fde68a"/></g>${T_(300, 575, "Llegó", 44, "#0c4a6e", "M", "start")}${T_(300, 640, "el verano", 58, "#0c4a6e", "M", "start")}${T > t.vaca ? `<rect x="296" y="662" width="330" height="54" rx="27" fill="#0c4a6e"/>` + T_(461, 699, "Para tus vacaciones", 28, "#fff") : ""}</g>`;
+  let vuela = "";
+  const pone = (s, t0) => { if (T > t0) vuela += s; else o += s; };
+  if (T < t.saca1 + .75) pone(cae(`<rect x="${X0 + 24}" y="485" width="${AN - 48}" height="290" rx="18" fill="#b91c1c"/>${pino(735, 715, 1.45)}${T_(300, 600, "¡Feliz", 58, "#fff", "M", "start")}${T_(300, 665, "Navidad!", 58, "#fff", "M", "start")}`, t.saca1, T, 16), t.saca1);
+  // 2 cuenta regresiva
+  const env = cl((T - t.cuando) / .35);
+  o += hueco(800, 130);
+  if (env > 0) o += `<g transform="translate(540 865) scale(${(.8 + .2 * pop(env)).toFixed(3)}) translate(-540 -865)" opacity="${env}"><rect x="${X0 + 24}" y="800" width="${AN - 48}" height="130" rx="18" fill="#dcfce7" stroke="#16a34a" stroke-width="4"/>${T_(X, 855, "Comprás hoy", 34, "#166534")}${T_(X, 903, "y te llega el jueves", 42, "#14532d", "M")}</g>`;
+  if (T < t.saca2 + .75) { const bl = Math.floor(T * 2.4) % 2; pone(cae(`<rect x="${X0 + 24}" y="800" width="${AN - 48}" height="130" rx="18" fill="#18181b"/>${T_(X, 845, "Llega antes de Navidad", 30, "#fde68a")}${T_(X, 910, "00 : 00 : 00", 58, bl || T < t.dos ? "#fff" : "#fb7185", "M")}`, t.saca2, T, -14), t.saca2); }
+  // productos y promo
+  [[X0 + 24, "#f97316", 25000], [X0 + 302, "#0ea5e9", 32000]].forEach(([x, c, p], i) => {
+    o += `<rect x="${x}" y="955" width="254" height="270" rx="18" fill="#f4f4f5"/><g transform="translate(${x + 127} ${1085})"><rect x="-55" y="-50" width="110" height="140" rx="12" fill="${c}"/><path d="M-55 -50 l-36 42 24 20 12 -14z M55 -50 l36 42 -24 20 -12 -14z" fill="${c}"/><circle cy="-50" r="21" fill="#f4f4f5"/></g>`;
+    o += T_(x + 6, 1275, "$" + p.toLocaleString("es-AR"), 38, "#18181b", "M", "start") + `<rect x="${x}" y="1300" width="254" height="66" rx="14" fill="#18181b"/>${T_(x + 127, 1344, "Comprar", 30)}`;
+    if (T < t.saca3 + .75) o += cae(`<g transform="translate(${x + 112} 988) rotate(-5)"><rect x="-108" y="-32" width="216" height="64" rx="12" fill="#dc2626"/>${T_(0, 11, "NAVIDAD -20%", 26, "#fff")}</g>`, t.saca3 + i * .12, T, i ? 12 : -12);
+  });
+  o += vuela;
+  const pg = T >= t.pagar && T < t.saca3 ? cl((T - t.pagar) / .3) : 0;
+  if (pg > 0) o += `<rect x="${X0}" y="${Y0}" width="${AN}" height="${AL}" fill="#000" opacity="${.55 * pg}"/><g transform="translate(540 ${1130 + (1 - ease(pg)) * 420})"><rect x="-262" y="-190" width="524" height="380" rx="28" fill="#fff"/>${T_(-222, -120, "Tu compra", 44, "#18181b", "M", "start")}${T_(-222, -55, "Remera", 34, "#3f3f46", "I", "start")}${T_(222, -55, "$25.000", 34, "#18181b", "I", "end")}${T_(-222, 0, "Navidad -20%", 34, "#dc2626", "I", "start")}${T_(222, 0, "no aplica", 34, "#dc2626", "I", "end")}<line x1="-222" y1="28" x2="222" y2="28" stroke="#d4d4d8" stroke-width="3"/>${T_(-222, 86, "Total", 42, "#18181b", "M", "start")}${T_(222, 86, "$25.000", 42, "#18181b", "M", "end")}${T >= t.desc ? `<g transform="translate(0 145) scale(${pop(cl((T - t.desc) / .2))})"><rect x="-222" y="-34" width="444" height="68" rx="34" fill="#dc2626"/>${T_(0, 12, "Mejor lo dejo…", 32)}</g>` : ""}</g>`;
+  o += `</g>`;
+  const e = esCena(T).id;
+  if (e === "uno" && T < t.saca1) o += foco(475, 310, T, (T - t.b1) / .2);
+  if (e === "dos" && T < t.saca2) o += foco(790, 150, T, (T - t.b2) / .2);
+  if (e === "tres" && T < t.pagar) o += foco(945, 110, T, (T - t.b3) / .2);
+  return o;
+}
+function pasos(T, t) {
+  const L = [["Banner", t.uno, t.saca1], ["Cuenta", t.dos, t.saca2], ["Promo", t.tres, t.saca3]]; let o = "";
+  L.forEach(([n, a, b], i) => { const x = 210 + i * 330, act = T >= a && T < b, ok = T >= b;
+    o += `<g transform="translate(${x} 262) scale(${act ? (1.06 + .02 * Math.sin(T * 7)).toFixed(3) : 1})"><rect x="-150" y="-44" width="300" height="88" rx="44" fill="${ok ? "#16a34a" : act ? "#e11d48" : "#ffffff"}" fill-opacity="${ok || act ? 1 : .14}"/><circle cx="-104" r="30" fill="#fff"/>${ok ? `<path d="M-118 0 l10 12 20 -24" fill="none" stroke="#16a34a" stroke-width="8"/>` : T_(-104, 14, String(i + 1), 40, act ? "#e11d48" : "#0f172a", "M")}${T_(32, 14, n, 40, "#fff", "M")}</g>`; });
+  return o;
+}
+let t;
+function render(T, portada) {
+  const e = esCena(T), calor = cl((T - t.verano + .3) / .6), fv = ["vidriera"].includes(e.id);
+  let o = `<defs><filter id="bl"><feGaussianBlur stdDeviation="8"/></filter><linearGradient id="f1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f0d1d"/><stop offset="1" stop-color="#0f172a"/></linearGradient><linearGradient id="f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#075985"/><stop offset="1" stop-color="#0c4a6e"/></linearGradient><linearGradient id="cs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0284c7"/><stop offset="1" stop-color="#bae6fd"/></linearGradient></defs>`;
+  if (fv) {
+    const lt = T - e.ini;
+    o += `<rect width="1080" height="1920" fill="url(#cs)"/><circle cx="930" cy="250" r="80" fill="#fbbf24"/><rect y="${PISO}" width="1080" height="${1920 - PISO}" fill="#64748b"/><rect y="${PISO}" width="1080" height="26" fill="#cbd5e1"/>`;
+    o += tienda(T, 1) + `<g transform="translate(330 975) scale(.9)"><rect x="-120" y="-44" width="320" height="80" rx="14" fill="#b91c1c"/>${T_(40, 10, "¡Feliz Navidad!", 38, "#fff", "M")}</g>`;
+    o += `<g transform="translate(540 330)"><rect x="-350" y="-62" width="700" height="124" rx="28" fill="#0f172a"/>${T_(0, 22, T < en("vidriera", "nadie") - .15 ? "Tu tienda = tu vidriera" : "15 de enero…", 46, "#fff", "M")}</g>`;
+    [[-.2, -120, 1200, C.azul], [.7, 1200, -120, "#ec4899"], [1.5, -120, 1200, "#22c55e"]].forEach(([d, a, b, c], i) => { const k = anda(lt, d, d + 3.4, a, b); if (k.k > 0 && k.k < 1) o += persona(k.x, c, k.paso, { y: PISO + 90 + i * 26, esc: 1.15, flip: b < a, globo: i === 1 && lt > 1.6 ? "¿Sigue abierto?" : null, globoA: cl((lt - 1.6) / .2) }); });
+  } else {
+    o += `<rect width="1080" height="1920" fill="url(#f1)"/><rect width="1080" height="1920" fill="url(#f2)" opacity="${calor}"/>` + (calor < 1 ? `<g opacity="${1 - calor}">${guirnalda(T)}</g>` : "");
+    o += T_(540, 160, calor > .5 ? "Lista para enero" : "Sacá 3 cosas", 72, "#fff", "M") + pasos(T, t) + celu(T, t);
+    if (e.id === "cierre") { const a = cl((T - e.ini) / .3); o += `<rect width="1080" height="1920" fill="#04121d" opacity="${.62 * a}"/><g transform="translate(540 850) scale(${(.9 + .1 * pop(a)).toFixed(3)}) translate(-540 -850)" opacity="${a}"><rect x="50" y="600" width="980" height="520" rx="36" fill="#0b0705" opacity=".95"/>${T_(540, 720, "¿La tuya ya está", 76, "#fff", "M")}${T_(540, 815, "lista para enero?", 76, "#bef264", "M")}${caja(T, en("cierre", "tienda"), "TIENDA", 935, "Y te digo qué cambiar primero")}</g>`; }
+  }
+  o += T_(540, 1880, "@nevux.app", 34, "#fff") + (portada ? placaPortada(portada) : subs(T, 1660));
+  document.getElementById("s").innerHTML = o;
+}
+function cargar(g) { G = g; const f = (id) => G.escenas.find((e) => e.id === id).fin;
+  t = { uno: ini("uno"), b1: en("uno", "banner"), saca1: f("uno") - .75, dos: ini("dos"), b2: en("dos", "cuenta"), saca2: f("dos") - .75, tres: ini("tres"), b3: en("tres", "promo"), pagar: en("tres", "pagar") - .25, desc: en("tres", "desconfía"), saca3: f("tres") - .7, verano: en("cambio", "verano"), vaca: en("cambio", "vacaciones"), cuando: en("cambio", "cuándo") }; }
+</script></body></html>
