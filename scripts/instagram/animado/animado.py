@@ -159,6 +159,74 @@ GUIONES = {
       dict(id="mensaje", voz="No esperes a enero. Arrancá hoy: lo que hagas hoy, en enero ya se nota."),
       dict(id="cierre", voz="¿Querés arrancar con tu tienda? Comentá tienda, y te digo por dónde."),
     ]),
+  # Lunes 21/12: tercera parte del formato de los dos que cavan (el de más alcance: 1.383 y 1.241 reproducciones).
+  "precio": dict(
+    html="cava3.html", piezas=0,
+    portada=["Bajar el precio", "vs. mejorar tu tienda"],
+    cierre=dict(palabra="TIENDA", resto="y te digo qué le falta"),
+    claves=[],
+    escenas=[
+      dict(id="intro", voz="Dos emprendedores venden el mismo producto. Ninguno vende."),
+      dict(id="baja", voz="El primero baja el precio: diez por ciento, envío gratis, veinte, dos por uno."),
+      dict(id="mejora", voz="El segundo deja el precio y mejora la tienda: mejores fotos, cuotas claras, una ficha que explica."),
+      dict(id="ganando", voz="Al principio, el de los descuentos va ganando. Entra gente."),
+      dict(id="margen", voz="Pero cada venta le deja menos. Treinta, cuarenta por ciento… y ya no le queda margen."),
+      dict(id="sigue", voz="El segundo sigue: responde rápido, muestra el envío, contesta las dudas antes de que pregunten."),
+      dict(id="llega", voz="Día noventa: vende. Al mismo precio de siempre… y otra… y otra."),
+      dict(id="plata", voz="¿Y el de los descuentos? Vende, pero trabaja gratis."),
+      dict(id="mensaje", voz="Bajar el precio no arregla una tienda que no convence. Primero mejorá la tienda."),
+      dict(id="cierre", voz="¿Querés saber qué le falta a la tuya? Comentá tienda, y te digo."),
+    ]),
+  # Lunes 28/12: sexta parte de los dos que cavan (calendario de 30 días): el que espera a marzo vs. el que arranca el 2 de enero.
+  "marzo": dict(
+    html="cava6.html", piezas=0,
+    portada=["El que espera a marzo", "vs. el del 2 de enero"],
+    cierre=dict(palabra="TIENDA", resto="y te digo por dónde arrancar"),
+    claves=[],
+    escenas=[
+      dict(id="intro", voz="Dos emprendedores tienen su tienda. Llega enero."),
+      dict(id="marzo", voz="El primero dice: en enero no se vende. Arranco en marzo. Y guarda la pala."),
+      dict(id="enero", voz="El segundo arranca el dos de enero: saca la Navidad, arregla una ficha, contesta rápido."),
+      dict(id="verano", voz="Pasa enero. Uno, de vacaciones… el otro, todos los días un poco."),
+      dict(id="sigue", voz="Febrero. El segundo ya tiene la tienda lista. Y sigue."),
+      dict(id="llega", voz="Mediados de febrero: llega. Primera venta… y otra… y otra."),
+      dict(id="mitad", voz="¿Y el de marzo? Recién agarra la pala. Le falta todo lo que el otro hizo en el verano."),
+      dict(id="mensaje", voz="Enero no es un mes perdido. Es el mes para dejar la tienda lista."),
+      dict(id="cierre", voz="¿Querés arrancar el dos de enero? Comentá tienda, y te digo por dónde."),
+    ]),
+  # Miércoles 23/12: cuarta parte del formato de los dos que cavan.
+  "responde": dict(
+    html="cava4.html", piezas=0,
+    portada=["Contestar mañana", "vs. contestar ya"],
+    cierre=dict(palabra="TIENDA", resto="y te digo cómo"),
+    claves=[],
+    escenas=[
+      dict(id="intro", voz="Dos tiendas venden lo mismo. A las dos les escriben."),
+      dict(id="lenta", voz="La primera contesta cuando puede: a la noche, al otro día… mañana."),
+      dict(id="rapida", voz="La segunda contesta en cinco minutos: sí hay, te llega el lunes, te paso el link."),
+      dict(id="preguntan", voz="Las dos reciben las mismas preguntas: ¿precio? ¿envío? ¿hay talle?"),
+      dict(id="enfria", voz="Pero el cliente de la primera no espera. Le escribe a otra tienda… y compra ahí."),
+      dict(id="sigue", voz="La segunda sigue: contesta rápido, todos los días. Aunque sea con un mensaje guardado."),
+      dict(id="llega", voz="Día noventa: vende. Una… y otra… y otra."),
+      dict(id="fueron", voz="¿Y la primera? Tenía los mismos clientes. Se fueron mientras esperaban."),
+      dict(id="mensaje", voz="El que pregunta, quiere comprar ahora. Contestá rápido: es la venta más fácil."),
+      dict(id="cierre", voz="¿Querés que tu tienda conteste las dudas antes de que pregunten? Comentá tienda, y te digo cómo."),
+    ]),
+  # Viernes 25/12, Navidad: resumen de las 4 lecciones de los reels de los dos que cavan, corto.
+  "lecciones": dict(
+    html="cava5.html", piezas=0,
+    portada=["4 lecciones del año", "¡Feliz Navidad!"],
+    cierre=dict(palabra="2027", resto="y arrancamos juntos"),
+    claves=[],
+    escenas=[
+      dict(id="intro", voz="Este año cavamos juntos. Y aprendimos cuatro cosas."),
+      dict(id="uno", voz="Uno: el constante le gana al motivado. Un poco, todos los días."),
+      dict(id="dos", voz="Dos: no esperes a enero. Lo que hacés hoy, en enero se nota."),
+      dict(id="tres", voz="Tres: mejorá la tienda antes de bajar el precio."),
+      dict(id="cuatro", voz="Cuatro: el que pregunta quiere comprar ahora. Contestá rápido."),
+      dict(id="navidad", voz="Gracias por estar este año. ¡Feliz Navidad!"),
+      dict(id="cierre", voz="¿Arrancamos juntos el próximo año? Comentá dos mil veintisiete, y te escribo."),
+    ]),
   # Miércoles 16/12: el iceberg del emprendedor (emocional y para compartir, como el de más alcance).
   "iceberg": dict(
     html="iceberg.html", piezas=0,

@@ -10,8 +10,8 @@ Archivo de voz para las skills de Instagram (`.claude/skills/ig-*`). Las skills 
 - **Qué hago, en una frase:** Mejoro tiendas Tiendanube para que vendan más (sin apps, en su misma tienda) y armo sitios web para negocios.
 - **A quién le hablo:** emprendedores argentinos con tienda en Tiendanube que tienen visitas o seguidores pero venden poco; y negocios de servicios (estéticas, estudios, comercios de barrio) que viven del WhatsApp y no tienen web.
 - **Qué vendo:**
-  - Tiendanube con Nevux: Básico $49.900/mes · Premium $69.900/mes.
-  - Sitios web: Básico $38.900/mes · Premium $47.900/mes.
+  - Tiendanube con Nevux: Esencial $49.900/mes · Integral $54.000/mes.
+  - Sitios web: Básico $38.900/mes · Premium $50.000/mes.
   - Sin costo de creación. Análisis gratis por WhatsApp.
 
 ## Cómo sueno
