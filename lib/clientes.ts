@@ -598,8 +598,8 @@ export const CLIENTES: Record<string, Cliente> = {
         "cajas": true,
         "cajasColor": "#c8102e",
         "marquesina": [
-          "Especial Navidad",
-          "Pack vestidos 3x2",
+          "Pack vestidos 3x2 · Super oferta",
+          "Looks para recibir el 2027",
           "Pack remerones 4x3",
           "6 cuotas sin interés",
           "15% OFF por transferencia",
@@ -608,7 +608,7 @@ export const CLIENTES: Record<string, Cliente> = {
         ],
         "home": {
           "portada": {
-            "etiqueta": "Navidad 2026 · Talles del S al 10",
+            "etiqueta": "Año Nuevo 2027 · Talles del S al 10",
             "tituloChico": true,
             "titulo": [
               "Este verano",
@@ -671,7 +671,7 @@ export const CLIENTES: Record<string, Cliente> = {
             "cantidad": 16
           },
           "tercera": {
-            "etiqueta": "Para estas fiestas",
+            "etiqueta": "Para recibir el 2027",
             "titulo": "Camisas y vestidos",
             "url": "/vestido/",
             "urls": ["/search/?q=camisa", "/vestido/"],
@@ -682,7 +682,7 @@ export const CLIENTES: Record<string, Cliente> = {
             "video": "https://nevux.ar/media/moda-mia/r2.mp4",
             "poster": "https://nevux.ar/media/moda-mia/r2.jpg",
             "cartel": "Vestidos <em>3x2</em>",
-            "etiqueta": "Promo",
+            "etiqueta": "Super oferta",
             "titulo": "Pack vestidos 3x2",
             "texto": "Elegí 3 vestidos del pack y pagás 2. Combiná modelos y colores como quieras.",
             "boton": "Armá tu pack",
@@ -697,11 +697,12 @@ export const CLIENTES: Record<string, Cliente> = {
             "boton": "Quiero el pack",
             "url": "/productos/pack-3-1-gratis-te-hacen-ver-mejor-al-instante-1stnj/"
           }],
+          // Pedido de la clienta (27/12): sacar Navidad; sección destacada con todos los vestidos del Pack 3x2 (super oferta)
           "segunda": {
-            "etiqueta": "Ofertas de Navidad",
-            "titulo": "Ropa de Navidad",
-            "url": "/ropa-navidad/",
-            "cantidad": 12
+            "etiqueta": "Super oferta",
+            "titulo": "Pack vestidos 3x2",
+            "url": "/pack-vestido-3-x-2-qq6p1/",
+            "cantidad": 16
           },
           "opiniones": {
             "etiqueta": "Clientas felices",
@@ -785,11 +786,11 @@ export const CLIENTES: Record<string, Cliente> = {
             ]
           },
           "whatsapp": {
-            "etiqueta": "Regalos de Navidad",
+            "etiqueta": "Looks de Año Nuevo",
             "titulo": "¿Te ayudamos a elegir?",
             "texto": "Escribinos por WhatsApp y te asesoramos con talles, modelos y envíos.",
             "boton": "Escribinos por WhatsApp",
-            "mensaje": "Hola Moda Mía! Quiero consultar por un regalo de Navidad"
+            "mensaje": "Hola Moda Mía! Quiero consultar por un look para Año Nuevo"
           }
         },
         "ficha": {
