@@ -50,7 +50,6 @@ body a{color:inherit}\
 .head-main,.head-main .head-logo-row,.head-main .nav-desktop{background:rgba(20,16,13,.9)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--g-linea)!important;color:var(--g-crema)!important}\
 .head-main svg,.head-main .btn-utility{color:var(--g-crema)!important;fill:var(--g-crema)}\
 .head-main .js-logo-container{padding-top:6px!important;padding-bottom:10px!important}\
-.g-logo{height:30px;width:auto;display:inline-block;vertical-align:middle}\
 .logo-text{font-size:0!important;line-height:0!important;display:inline-block}\
 .js-cart-widget-amount,.cart-widget-amount{background:var(--g-bronce)!important;color:var(--g-bg)!important;font-weight:800}\
 .modal,.modal-content,.nav-list-panel,.modal-body,.modal-header,.modal-footer{background:var(--g-bg2)!important;color:var(--g-crema)!important;border-color:var(--g-linea)!important}\
@@ -231,7 +230,6 @@ footer.js-footer a{color:var(--g-arena)!important}\
 .g-faq .vm{display:inline-flex;gap:8px;align-items:center;margin-top:20px;color:var(--g-bronce2);font-weight:700}\
 .g-faq .vm svg{width:16px;height:16px}\
 .g-cierre{position:relative;text-align:center;padding:72px 20px;background:radial-gradient(circle at 50% 0,#2e2219,var(--g-bg) 70%)}\
-.g-cierre img{width:180px;margin:0 auto 22px;opacity:.95}\
 .g-cierre .btn{margin-top:22px}\
 .g-firma{display:block;text-align:center;padding:16px 12px 92px;background:#0e0b09;color:rgba(217,198,171,.6);font-size:12px;letter-spacing:.06em;border-top:1px solid var(--g-linea)}\
 .g-firma b{color:var(--g-bronce2);letter-spacing:.2em}\
@@ -263,6 +261,59 @@ footer.js-footer a{color:var(--g-arena)!important}\
 .g-catban .tx{position:absolute;left:18px;bottom:18px;right:30%;z-index:2}\
 .g-catban small{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--g-bronce2);font-weight:700}\
 .g-catban b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin-top:6px;color:var(--g-crema)}\
+/* ---- logo premium ---- */\
+.g-logo{display:inline-block!important;vertical-align:middle;height:30px;width:146px;background:linear-gradient(105deg,#d9c6ab 0%,#f2e8da 30%,#c8975b 42%,#fff6e4 50%,#c8975b 58%,#f2e8da 70%,#d9c6ab 100%);background-size:280% 100%;-webkit-mask:url(" + M + "galpon-logo.png) center/contain no-repeat;mask:url(" + M + "galpon-logo.png) center/contain no-repeat;animation:gbrillo 5.5s cubic-bezier(.4,0,.2,1) infinite;filter:drop-shadow(0 0 10px rgba(227,189,132,.25))}\
+@keyframes gbrillo{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}\
+.g-intro{position:fixed;inset:0;z-index:100001;background:radial-gradient(circle at 50% 45%,#2a1f17,#0c0907 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s ease,visibility .8s}\
+.g-intro.fuera{opacity:0;visibility:hidden}\
+.g-intro .lg{width:min(68vw,380px);aspect-ratio:900/185;background:linear-gradient(105deg,#6b5642 0%,#d9c6ab 35%,#fff6e4 50%,#d9c6ab 65%,#6b5642 100%);background-size:300% 100%;-webkit-mask:url(" + M + "galpon-logo.png) center/contain no-repeat;mask:url(" + M + "galpon-logo.png) center/contain no-repeat;opacity:0;transform:scale(.94);animation:gintro 2.2s cubic-bezier(.2,.8,.2,1) forwards}\
+@keyframes gintro{0%{opacity:0;transform:scale(.94);background-position:100% 0}35%{opacity:1}100%{opacity:1;transform:none;background-position:0 0}}\
+.g-intro .ln{width:0;height:1px;background:linear-gradient(90deg,transparent,#c8975b,transparent);animation:glinea 1.6s .5s ease forwards}\
+@keyframes glinea{to{width:min(50vw,260px)}}\
+.g-intro small{font-family:var(--g-f);font-size:10px;letter-spacing:.5em;text-transform:uppercase;color:#a8957f;opacity:0;animation:gsub .8s 1s forwards}\
+@keyframes gsub{to{opacity:1}}\
+.g-hero .marca{display:block;width:min(52vw,250px);aspect-ratio:900/185;margin-bottom:14px;background:linear-gradient(105deg,#d9c6ab 0%,#f2e8da 30%,#c8975b 42%,#fff6e4 50%,#c8975b 58%,#f2e8da 70%,#d9c6ab 100%);background-size:280% 100%;-webkit-mask:url(" + M + "galpon-logo.png) left center/contain no-repeat;mask:url(" + M + "galpon-logo.png) left center/contain no-repeat;animation:gbrillo 5.5s 1s cubic-bezier(.4,0,.2,1) infinite}\
+.g-cierre .marca{display:block;width:200px;aspect-ratio:900/185;margin:0 auto 22px;background:linear-gradient(105deg,#d9c6ab 0%,#f2e8da 30%,#c8975b 42%,#fff6e4 50%,#c8975b 58%,#f2e8da 70%,#d9c6ab 100%);background-size:280% 100%;-webkit-mask:url(" + M + "galpon-logo.png) center/contain no-repeat;mask:url(" + M + "galpon-logo.png) center/contain no-repeat;animation:gbrillo 5.5s cubic-bezier(.4,0,.2,1) infinite}\
+/* ---- carrito premium ---- */\
+.js-alert-added-to-cart{display:none!important}\
+#modal-cart.modal{background:var(--g-bg)!important;color:var(--g-crema)!important;border-left:1px solid var(--g-linea)!important}\
+#modal-cart .modal-header{background:var(--g-bg2)!important;border-bottom:1px solid var(--g-linea)!important;padding:18px 18px!important;font-size:0!important;color:var(--g-crema)!important}\
+#modal-cart .modal-header .col{padding-left:0!important}\
+#modal-cart .modal-header .col:before{content:'Tu carrito';display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--g-crema)}\
+#modal-cart .modal-header .col:after{content:'Revisado a mano antes de salir';display:block;font-size:12px;letter-spacing:.08em;color:var(--g-gris);margin-top:2px}\
+#modal-cart .modal-close svg{fill:var(--g-crema)!important;color:var(--g-crema)!important;width:22px;height:22px}\
+#modal-cart .modal-body{background:var(--g-bg)!important;padding:16px!important}\
+#modal-cart .cart-item{background:var(--g-bg2);border:1px solid var(--g-linea);border-radius:20px;padding:12px!important;margin-bottom:12px!important;align-items:center}\
+#modal-cart .cart-item img,#modal-cart .cart-item-image{width:72px!important;height:90px!important;max-width:none!important;border-radius:14px!important;object-fit:cover;display:block;position:static!important;transform:none!important;top:auto!important;left:auto!important}#modal-cart .cart-item>div:first-child{position:static!important;height:auto!important;width:auto!important;padding-top:0!important;margin-right:12px}#modal-cart .modal-header .col{text-align:left!important}\
+#modal-cart .cart-item a,#modal-cart .cart-item-name{color:var(--g-crema)!important;font-weight:600;text-decoration:none!important}\
+#modal-cart .cart-item .js-cart-item-subtotal,#modal-cart .cart-item-subtotal{color:var(--g-bronce2)!important;font-weight:800}\
+#modal-cart .cart-item .btn-link,#modal-cart .js-cart-item-delete,#modal-cart .cart-item-delete{color:var(--g-gris)!important;font-size:12px!important}\
+#modal-cart .cart-item svg{fill:var(--g-gris)}\
+#modal-cart .form-quantity,#modal-cart .cart-item .js-quantity{background:var(--g-bg3)!important;border:1px solid var(--g-linea)!important;border-radius:999px!important;color:var(--g-crema)!important}\
+#modal-cart .form-quantity *,#modal-cart .js-quantity *{color:var(--g-crema)!important;fill:var(--g-crema)!important;background:transparent!important;border:0!important}\
+#modal-cart .subtotal-price,#modal-cart .cart-subtotal,#modal-cart .cart-row{color:var(--g-arena)!important;font-family:var(--g-f)!important;font-size:15px!important;letter-spacing:0!important;border-color:var(--g-linea)!important}\
+#modal-cart .cart-totals-container{border-top:1px dashed rgba(242,232,218,.2);padding-top:16px;margin-top:8px}\
+#modal-cart .cart-total,#modal-cart .cart-total *{font-family:var(--g-f)!important;color:var(--g-crema)!important;font-weight:800!important;font-size:24px!important;letter-spacing:-.02em!important}\
+#modal-cart .js-ajax-cart-submit .btn-primary{height:58px!important;font-size:14px!important}\
+#modal-cart a.btn-link,#modal-cart .js-modal-close.btn-link,#modal-cart .text-center a{color:var(--g-arena)!important}\
+#modal-cart .alert-info{background:var(--g-bg2)!important;color:var(--g-arena)!important;border:1px solid var(--g-linea)!important;border-radius:18px!important}\
+#modal-cart .text-accent{color:var(--g-verde)!important}\
+.g-cartx{margin-top:16px;border-radius:20px;border:1px solid var(--g-linea);background:var(--g-bg2);padding:4px 14px}\
+.g-cartx div{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--g-linea);font-size:13px;color:var(--g-arena);font-family:var(--g-f)}\
+.g-cartx div:last-child{border:0}\
+.g-cartx svg{width:20px;height:20px;color:var(--g-bronce);flex:none}\
+.g-cartx b{color:var(--g-crema)}\
+.g-cartwa{display:flex!important;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:13px;font-weight:700;color:var(--g-crema)!important;text-decoration:none!important;font-family:var(--g-f)}\
+.g-cartwa svg{width:18px;height:18px;color:#25d366}\
+.g-flcart{position:fixed;right:16px;bottom:88px;z-index:9999;width:58px;height:58px;border-radius:50%;background:var(--g-crema);color:var(--g-bg);display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.45);border:0;cursor:pointer;transition:transform .3s}\
+.g-flcart svg{width:26px;height:26px}\
+.g-flcart i{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--g-bronce);color:#1a120b;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center;font-family:var(--g-f)}\
+.g-flcart.pop{animation:gpop .6s cubic-bezier(.2,.8,.2,1.4)}\
+@keyframes gpop{40%{transform:scale(1.22)}}\
+.template-product .g-flcart{bottom:158px}\
+.g-toast{position:fixed;left:50%;top:84px;z-index:100000;transform:translate(-50%,-20px);opacity:0;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(28,22,18,.96);border:1px solid rgba(200,151,91,.5);color:var(--g-crema);font-family:var(--g-f);font-size:13px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.5);transition:all .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}\
+.g-toast.on{opacity:1;transform:translate(-50%,0)}\
+.g-toast span{width:26px;height:26px;border-radius:50%;background:var(--g-bronce);color:#1a120b;display:grid;place-items:center;font-weight:900}\
 @media(min-width:900px){.g-cats{grid-template-columns:repeat(4,1fr)}.g-cat.ancha{aspect-ratio:auto}.g-foco .in{grid-template-columns:1fr 1fr;align-items:center}.g-sellos{grid-template-columns:repeat(4,1fr)}.g-pc,.g-sk{width:260px}}\
 @media(prefers-reduced-motion:reduce){.g *{animation:none!important;transition:none!important}.g .rv{opacity:1;transform:none}}";
   var st = document.createElement('style');
@@ -279,7 +330,7 @@ footer.js-footer a{color:var(--g-arena)!important}\
   // ---------- comunes a todas las páginas ----------
   function logo() {
     var a = $('.logo-text');
-    if (a && !$('.g-logo')) a.innerHTML = '<img class="g-logo" src="' + M + 'galpon-logo.png" alt="Galpón Mates">';
+    if (a && !$('.g-logo')) a.innerHTML = '<span class="g-logo" role="img" aria-label="Galpón Mates"></span>';
   }
   function flotante() {
     if ($('.g-wa')) return;
@@ -418,7 +469,7 @@ footer.js-footer a{color:var(--g-arena)!important}\
       '<div class="g-cinta"><div class="tr">' + cintaHtml + '</div></div>' +
       '<section class="g-hero">' + vid('v_imperial', 'autoplay') +
         '<div class="pill"><i></i><b>Galpón Mates</b><em>· Hechos para compartir</em></div>' +
-        '<div class="tx"><span class="eb">Mates · Bombillones · Yerbas</span>' +
+        '<div class="tx"><span class="marca" role="img" aria-label="Galpón Mates"></span><span class="eb">Mates · Bombillones · Yerbas</span>' +
         '<h1><span class="w" style="animation-delay:.15s">Encontrá</span> <span class="w ser" style="animation-delay:.35s">tu mate.</span></h1>' +
         '<p>Elegimos cada calabaza y la revisamos a mano. Alpaca, bronce y cuero, embalado para viajar a todo el país.</p>' +
         '<div class="bt"><a class="btn br" href="/mates/">Ver mates' + ICO.flecha + '</a><a class="btn ln" href="/bombillones/">Bombillones</a></div></div>' +
@@ -467,7 +518,7 @@ footer.js-footer a{color:var(--g-arena)!important}\
         faq('¿Puedo cambiar un producto?', 'Sí, dentro de los 30 días corridos de recibido, sin uso y en su estado original. Te respetamos el precio que pagaste.') +
         faq('¿Qué garantía tienen?', 'Los mates y las bombillas nuevos tienen 6 meses de garantía legal por defectos (Ley 24.240). El traslado corre por nuestra cuenta.') +
         '<a class="vm" href="/preguntas-frecuentes/">Ver todas las preguntas' + ICO.flecha + '</a></div></div></section>' +
-      '<section class="g-cierre"><img src="' + M + 'galpon-logo.png" alt="Galpón"><h2 class="t2" style="font-size:clamp(30px,8vw,54px)">¿Dudás con cuál <span class="ser">elegir?</span></h2><p class="lead" style="margin:12px auto 0">Escribinos y te ayudamos a encontrar tu mate, tu bombilla y tu yerba.</p>' +
+      '<section class="g-cierre"><span class="marca" role="img" aria-label="Galpón Mates"></span><h2 class="t2" style="font-size:clamp(30px,8vw,54px)">¿Dudás con cuál <span class="ser">elegir?</span></h2><p class="lead" style="margin:12px auto 0">Escribinos y te ayudamos a encontrar tu mate, tu bombilla y tu yerba.</p>' +
         '<a class="btn br" href="' + wa('Hola Galpón! Me ayudan a elegir un mate?') + '" target="_blank" rel="noopener">' + ICO.wa + 'Escribinos por WhatsApp</a></section>' +
     '</div>';
     var nodo = h(html);
@@ -535,9 +586,62 @@ footer.js-footer a{color:var(--g-arena)!important}\
     if (pd && 'MutationObserver' in window) new MutationObserver(function () { $('.g-bp', bar).textContent = pd.textContent; }).observe(pd, { childList: true, characterData: true, subtree: true });
   }
 
+
+  // ---------- carrito premium ----------
+  var ICO_CARRITO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>';
+  function abrirCarrito() {
+    var b = $('#ajax-cart a, [data-toggle="#modal-cart"]');
+    if (b) b.click();
+  }
+  function cantidad() {
+    var w = $('.js-cart-widget-amount');
+    return w ? parseInt(w.textContent, 10) || 0 : 0;
+  }
+  function carrito() {
+    var modal = $('#modal-cart');
+    if (!modal || $('.g-flcart')) return;
+    var fl = h('<button class="g-flcart" type="button" aria-label="Ver carrito">' + ICO_CARRITO + '<i>0</i></button>');
+    body.appendChild(fl);
+    fl.onclick = abrirCarrito;
+    var toast = h('<div class="g-toast"><span>✓</span>Agregado a tu carrito</div>');
+    body.appendChild(toast);
+    function pintar() { $('i', fl).textContent = cantidad(); }
+    pintar();
+    var w = $('.js-cart-widget-amount');
+    if (w && 'MutationObserver' in window) {
+      var antes = cantidad();
+      new MutationObserver(function () {
+        var n = cantidad();
+        pintar();
+        if (n > antes) {
+          fl.classList.remove('pop'); void fl.offsetWidth; fl.classList.add('pop');
+          toast.classList.add('on');
+          setTimeout(function () { toast.classList.remove('on'); }, 1800);
+          setTimeout(function () { if (!modal.classList.contains('modal-show')) abrirCarrito(); }, 700);
+        }
+        antes = n;
+      }).observe(w, { childList: true, characterData: true, subtree: true });
+    }
+    var tot = $('.js-ajax-cart-submit', modal);
+    tot = tot ? tot.parentNode : $('.js-cart-total-container', modal);
+    if (tot && !$('.g-cartx', modal)) {
+      tot.parentNode.appendChild(h('<div class="g-cartx">' +
+        '<div>' + ICO.camion + '<span><b>Envío a todo el país</b> con seguimiento</span></div>' +
+        '<div>' + ICO.cambio + '<span><b>Cambios dentro de 30 días</b> sin uso</span></div>' +
+        '<div>' + ICO.escudo + '<span><b>6 meses de garantía</b> en mates y bombillas</span></div></div>'));
+      tot.parentNode.appendChild(h('<a class="g-cartwa" href="' + wa('Hola Galpón! Tengo una consulta antes de terminar mi compra') + '" target="_blank" rel="noopener">' + ICO.wa + '¿Dudas? Escribinos antes de pagar</a>'));
+    }
+  }
+  function intro() {
+    try { if (sessionStorage.getItem('g-intro')) return; sessionStorage.setItem('g-intro', '1'); } catch (e) {}
+    var el = h('<div class="g-intro"><span class="lg"></span><span class="ln"></span><small>Mates · Bombillones · Yerbas</small></div>');
+    body.appendChild(el);
+    setTimeout(function () { el.classList.add('fuera'); setTimeout(function () { el.remove(); }, 900); }, 2500);
+  }
+
   function iniciar() {
-    logo(); flotante(); firma();
-    if (T === 'home') portada();
+    logo(); flotante(); firma(); carrito();
+    if (T === 'home') { intro(); portada(); }
     if (T === 'category') categoria();
     if (T === 'product') ficha();
   }
