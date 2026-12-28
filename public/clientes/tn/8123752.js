@@ -321,7 +321,7 @@ html body .bar-progress-active,html body .js-bar-progress-active,html body .ship
 html body .wbep .bar-progress-active,html body .wbep [class*=bar]{background:var(--w-terra)!important}\
 .nav-hamburger .nav-list-link,.nav-hamburger .nav-item>a,.nav-hamburger .nav-list-panel-link{font-family:var(--w-s)!important;font-size:24px!important;text-transform:none!important;letter-spacing:0!important;color:var(--w-tinta)!important;padding-top:14px!important;padding-bottom:14px!important}\
 .nav-hamburger .nav-item{border-color:var(--w-linea)!important}\
-html body .js-ship-free-rest svg,html body .js-ship-free-rest svg *{color:var(--w-terra)!important;stroke:var(--w-terra)!important}\
+html body .js-ship-free-rest svg,html body .js-ship-free-rest svg *{color:var(--w-terra)!important;stroke:var(--w-terra)!important;fill:var(--w-terra)!important}\
 html body .js-ship-free-rest .progress-bar-title,html body .js-ship-free-rest .progress-bar-title *,html body .js-ship-free-rest .progress-bar-icon,html body .js-ship-free-rest .progress-bar-icon *{color:var(--w-terra)!important}\
 html body .js-ship-free-rest .js-bar-progress-active,html body .js-ship-free-rest .bar-progress-active,html body .js-ship-free-rest [class*=bar-progress-active]{background:var(--w-terra)!important;background-color:var(--w-terra)!important;border-color:var(--w-terra)!important}\
 html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-ship-free-rest [class*=bar-progress-active]::before{background:var(--w-terra)!important;border-color:var(--w-terra)!important}\
