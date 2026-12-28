@@ -252,6 +252,35 @@ html body .adbar-hidden .cs-tag,html body .compress .cs-tag{display:none}\
 .cs-cb span{display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1 var(--k-m);padding:7px 9px;border-radius:7px;background:var(--k-papel);border:1px solid rgba(0,0,0,.12);box-shadow:0 2px 0 #d3cfc5}\
 .cs-cb .ic{width:13px;height:13px}\
 .cs-tip{margin:14px 0 0!important}\
+/* bloque de precio y medios de pago en la ficha */\
+html body.template-product .price-container{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;background:var(--k-papel)!important;border:1px solid rgba(0,0,0,.12);border-radius:16px;padding:18px 16px 16px!important;box-shadow:0 5px 0 #d3cfc5;margin:16px 0 22px!important;text-align:left!important}\
+html body.template-product .price-container .js-price-container{grid-column:1/3;grid-row:1;order:0;margin:0 0 6px!important;padding-bottom:14px;border-bottom:1px dashed rgba(0,0,0,.18)}\
+html body.template-product .price-container #price_display{font:700 30px/1 var(--k-m)!important;letter-spacing:-.03em;color:var(--k-negro)!important}\
+html body.template-product .price-container .js-payment-discount-price-product-container{display:inline-flex!important;align-items:center;gap:5px;margin-top:12px!important;background:var(--k-negro);border-radius:8px;padding:8px 11px;box-shadow:0 3px 0 #000}\
+html body.template-product .price-container .js-payment-discount-price-product-container *{color:var(--k-papel)!important;font:500 12px/1 var(--k-m)!important;opacity:1!important}\
+html body.template-product .price-container .js-payment-discount-price-product{color:var(--k-ap)!important;font-weight:700!important}\
+html body.template-product .price-container .js-product-payments-container{display:contents!important}\
+html body.template-product .price-container .js-product-payments-container>*{grid-column:1/3}\
+html body.template-product .price-container .js-max-installments-container{grid-column:1!important;grid-row:2}\
+html body.template-product .price-container .js-product-discount-container{grid-column:2!important;grid-row:2}\
+html body.template-product .price-container .js-free-shipping-minimum-message{grid-row:3}\
+html body.template-product .price-container #btn-installments{grid-row:4}\
+html body.template-product .price-container .js-max-installments-container,html body.template-product .price-container .js-product-discount-container,html body.template-product .price-container .js-free-shipping-minimum-message{margin:0!important;background:var(--k-hueso);border:1px solid rgba(0,0,0,.1);border-radius:12px;padding:12px!important;font:400 12.5px/1.4 var(--k-f)!important;color:#55524b!important;text-align:left!important}\
+html body.template-product .price-container .js-max-installments-container:before,html body.template-product .price-container .js-product-discount-container:before,html body.template-product .price-container .js-free-shipping-minimum-message:before{display:block;font:500 10px/1 var(--k-m);color:var(--k-gris);margin-bottom:8px}\
+html body.template-product .price-container .js-max-installments-container:before{content:'// cuotas'}\
+html body.template-product .price-container .js-product-discount-container:before{content:'// transferencia'}\
+html body.template-product .price-container .js-free-shipping-minimum-message:before{content:'// envío'}\
+html body.template-product .price-container .js-max-installments{font:400 12.5px/1.4 var(--k-f)!important;color:#55524b!important}\
+html body.template-product .price-container .product-installment-amount{display:inline;font:700 19px/1 var(--k-f)!important;color:var(--k-negro)!important;letter-spacing:-.02em}\
+html body.template-product .price-container .product-installment-value{display:block;font:500 13px/1.2 var(--k-m)!important;color:var(--k-negro)!important;margin-top:5px}\
+html body.template-product .price-container .js-product-discount-container .text-accent{display:block;font:700 19px/1.05 var(--k-f)!important;color:var(--k-negro)!important;letter-spacing:-.02em;margin-bottom:3px}\
+html body.template-product .price-container #btn-installments{grid-column:1/3;order:3;margin-top:2px;display:flex!important;align-items:center;justify-content:center;height:42px;border:1px solid var(--k-negro);border-radius:10px;font:500 11.5px/1 var(--k-m)!important;color:var(--k-negro)!important;text-decoration:none!important;text-transform:lowercase;background:transparent}\
+html body.template-product .price-container .js-free-shipping-minimum-message{grid-column:1/3;order:2;display:flex!important;align-items:baseline;justify-content:space-between}\
+html body.template-product .price-container .js-free-shipping-minimum-message:before{margin:0!important}\
+html body.template-product .text-accent{color:var(--k-negro)!important;font-weight:600!important}\
+html body.template-product .price-container .js-free-shipping-minimum-message .text-accent{font:700 17px/1 var(--k-f)!important;color:var(--k-negro)!important;letter-spacing:-.02em}\
+html body.template-product .js-product-name{text-align:left}\
+html body.template-product [data-store^='page-title']{text-align:left!important}\
 /* ===== tienda completa: tema Morelia con la estética control shîft ===== */\
 html body .js-head-main,html body .head-main{background:rgba(238,235,228,.95)!important;backdrop-filter:blur(10px);border-bottom:1px solid var(--k-linea)!important}\
 html body .section-adbar{background:var(--k-negro)!important}\
