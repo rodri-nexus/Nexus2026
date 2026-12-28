@@ -320,7 +320,13 @@ footer.js-footer a{color:var(--g-arena)!important}\
       var doc = new DOMParser().parseFromString(t, 'text/html');
       return $$('.js-item-product', doc).map(function (it) {
         var a = $('a[title]', it), img = $('img.js-item-image', it), pr = $('.js-price-display', it), sin = $('.js-stock-label', it);
-        var src = img ? (img.getAttribute('src') || img.getAttribute('data-src') || '') : '';
+        var src = '';
+        if (img) {
+          var ss = img.getAttribute('data-srcset') || img.getAttribute('srcset') || '';
+          var m = ss.match(/(\/\/[^\s,]+)/);
+          src = m ? m[1] : (img.getAttribute('data-src') || img.getAttribute('src') || '');
+          if (src.indexOf('data:') === 0) src = '';
+        }
         src = src.replace(/-\d+-0\.webp/, '-640-0.webp');
         if (src.indexOf('//') === 0) src = 'https:' + src;
         var precio = pr ? pr.textContent.trim().replace(/,00$/, '') : '';
