@@ -185,8 +185,6 @@ body{background:var(--w-bg)!important}\
 .w-cont .li a,.w-cont .li span{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid rgba(244,237,228,.14);font-size:14px;color:var(--w-lino)}\
 .w-cont .li svg{width:20px;height:20px;color:var(--w-terra2);flex:none}\
 .w-cont .btn{margin-top:26px}\
-.w-firma{display:block;text-align:center;padding:16px 12px 96px;background:var(--w-tinta);color:rgba(244,237,228,.55);font-family:var(--w-f);font-size:11px;letter-spacing:.14em;border-top:1px solid rgba(244,237,228,.12);text-decoration:none!important}\
-.w-firma b{color:var(--w-lino);letter-spacing:.3em;font-weight:500}\
 .w-wa{position:fixed;right:16px;bottom:18px;z-index:9999;width:56px;height:56px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 28px rgba(35,29,26,.3)}\
 .w-wa svg{width:29px;height:29px}\
 .w-flcart{position:fixed;right:16px;bottom:84px;z-index:9999;width:56px;height:56px;border-radius:50%;background:var(--w-tinta);color:var(--w-bg);display:grid;place-items:center;border:0;cursor:pointer;box-shadow:0 12px 28px rgba(35,29,26,.3)}\
@@ -332,6 +330,33 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
 .w-rev button:not(.swiper-button-prev):not(.swiper-button-next),.w-rev .btn,.w-rev a[class*=btn]{background:transparent!important;color:var(--w-tinta)!important;border:1px solid var(--w-tinta)!important;border-radius:0!important;letter-spacing:.18em;text-transform:uppercase;font-size:10.5px!important;font-weight:500!important}\
 .w-rev [class*=star],.w-rev .fa-star{color:var(--w-terra)!important;fill:var(--w-terra)!important}\
 .js-item-product .btn-primary,.js-item-product .btn-small,.js-item-product input.js-addtocart{background:transparent!important;color:var(--w-tinta)!important;border:1px solid var(--w-tinta)!important;width:100%!important;height:42px!important;font-size:10.5px!important}\
+.btn-whatsapp,.js-btn-fixed-bottom.btn-whatsapp{display:none!important}\
+.template-product .w-wa{bottom:92px}\
+.w-px{background:var(--w-bg);padding:8px 0 10px}\
+.w-px .cab{padding:44px 22px 18px}\
+.w-px .t2{font-size:34px}\
+.w-pxv{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}\
+.w-pxv figure{position:relative;margin:0;aspect-ratio:9/16;overflow:hidden;background:var(--w-lino)}\
+.w-pxv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\
+.w-pxv figcaption{position:absolute;left:0;right:0;bottom:0;padding:30px 12px 12px;background:linear-gradient(transparent,rgba(20,16,14,.7));color:#fff;font-size:10px;letter-spacing:.16em;text-transform:uppercase}\
+.w-pxv figcaption svg{width:10px;height:10px;display:inline-block;vertical-align:-1px;margin-right:4px}\
+.w-pxs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:0 16px;margin-top:10px}\
+.w-pxs img{width:100%;aspect-ratio:1;object-fit:cover;display:block}\
+.w-pxp{padding:0 22px}\
+.w-pxp li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--w-linea);list-style:none}\
+.w-pxp li i{font-family:var(--w-s);font-style:italic;font-size:22px;color:var(--w-terra);line-height:1;min-width:26px}\
+.w-pxp li b{display:block;font-family:var(--w-s);font-size:21px;font-weight:400;line-height:1.15}\
+.w-pxp li span{display:block;font-size:13px;color:var(--w-taupe);line-height:1.5;margin-top:4px}\
+.w-pxp ul{margin:0;padding:0}\
+.w-pxh{position:relative;margin:34px 0 0;min-height:520px;overflow:hidden;color:#fff;display:flex;align-items:flex-end}\
+.w-pxh video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\
+.w-pxh:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,14,.05) 30%,rgba(20,16,14,.78))}\
+.w-pxh .tx{position:relative;z-index:1;padding:28px 22px}\
+.w-pxh .tx small{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.8}\
+.w-pxh .tx b{display:block;font-family:var(--w-s);font-weight:400;font-size:36px;line-height:1.02;margin:8px 0 16px}\
+.w-pxh .tx b em{color:#f1d9cf}\
+.w-pxr{padding:0 16px}\
+.w-pxr .w-mini a{background:#fff}\
 @media(min-width:900px){.w-amb{grid-template-columns:repeat(4,1fr)}.w-amb a.an{aspect-ratio:auto}.w-ben{grid-template-columns:repeat(4,1fr)}.w-ben div{border-bottom:0!important;border-right:1px solid var(--w-linea)!important}.w-pc,.w-sk{width:280px}.w-edit .in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}}\
 @media(prefers-reduced-motion:reduce){.w *{animation:none!important;transition:none!important}.w .rv{opacity:1;transform:none}}";
   var st = document.createElement('style');
@@ -571,20 +596,18 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
     body.appendChild(h('<a class="w-wa" href="' + wa(t) + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + ICO.wa + '</a>'));
   }
   function firma() {
-    var f = $('footer');
-    if (!f || $('.w-firma')) return;
-    f.insertAdjacentElement('afterend', h('<a class="w-firma" href="https://nevux.ar" target="_blank" rel="noopener">Creado y desarrollado por <b>NEVUX</b></a>'));
+    if (window.__nvxFirma || $('script[src*="nevux.ar/firma.js"]')) return;
+    var sc = document.createElement('script'); sc.src = 'https://nevux.ar/firma.js'; sc.defer = true; document.head.appendChild(sc);
   }
   function cantidad() { var w = $('.js-cart-widget-amount'); return w ? parseInt(w.textContent, 10) || 0 : 0; }
   function abrirCarrito() { var b = $('[data-target="#modal-cart"], [data-toggle="#modal-cart"]'); if (b) b.click(); }
   function carrito() {
     var modal = $('#modal-cart');
-    if (!modal || $('.w-flcart')) return;
-    var fl = h('<button class="w w-flcart" type="button" aria-label="Ver carrito">' + ICO.bolsa + '<i>0</i></button>');
-    body.appendChild(fl); fl.onclick = abrirCarrito;
+    if (!modal || $('.w-toast')) return;
+    var fl = h('<i></i>');
     var toast = h('<div class="w w-toast"><i></i>Agregado a tu carrito</div>');
     body.appendChild(toast);
-    function pintar() { $('i', fl).textContent = cantidad(); }
+    function pintar() {}
     pintar();
     var w = $('.js-cart-widget-amount');
     if (w && 'MutationObserver' in window) {
@@ -592,7 +615,6 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
       new MutationObserver(function () {
         var n = cantidad(); pintar();
         if (n > antes) {
-          fl.classList.remove('pop'); void fl.offsetWidth; fl.classList.add('pop');
           toast.classList.add('on'); setTimeout(function () { toast.classList.remove('on'); }, 1800);
         }
         antes = n;
@@ -631,6 +653,67 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
     cont.insertAdjacentElement('afterend', h('<div class="w w-catban"><img src="' + M + b[0] + '.jpg" alt=""><span class="tx"><small>White Brand</small><b>' + b[1] + '</b></span></div>'));
   }
 
+
+  // ---------- material para la ficha: cambia según el ambiente y el producto ----------
+  var MAT = {
+    bano: { v: ['v_r11', 'v_sets', 'v_r10'], f: ['i_bano1', 'i_bano2', 'i_bano3', 'i_bano4'], r: '/bano/', t: 'baño',
+      p: [['Renová sin obra', 'Cortina, toallas y alfombra cambian el baño en un rato.'], ['Combiná colores', 'Elegí tonos que acompañen tus toallas y accesorios.'], ['Para el día a día', 'Piezas pensadas para usar todos los días.']] },
+    dormitorio: { v: ['v_hotel', 'v_sabanas', 'v_r12', 'v_r06'], f: ['i_cama1', 'i_cama2', 'i_cama3', 'i_cama4', 'i_berlin'], r: '/dormitorio/', t: 'dormitorio',
+      p: [['Tu cama, nivel hotel', 'Sábanas, acolchados y mantas para armar una cama que da ganas de usar.'], ['Elegí tu color', 'Combiná tonos y texturas para cambiar la habitación.'], ['Para todo el año', 'Opciones para los días frescos y para el calor.']] },
+    alfombras: { v: ['v_r09', 'v_r10', 'v_r08'], f: ['i_bano3', 'i_cama2', 'i_bano1', 'i_cama4'], r: '/alfombras-para-ambientes/', t: 'casa',
+      p: [['Suavidad en cada paso', 'Una alfombra cambia cómo se siente el ambiente.'], ['Para cada rincón', 'Medidas para baño, dormitorio y living.'], ['Combiná con tu deco', 'Colores neutros que acompañan cualquier estilo.']] },
+    living: { v: ['v_almohadones', 'v_sillas', 'v_r06'], f: ['i_cama2', 'i_club', 'i_fiestas4', 'i_cama1'], r: '/comedor-living-1rz4h/', t: 'living',
+      p: [['Renová sin cambiar los muebles', 'Almohadones y fundas cambian el look en minutos.'], ['Recibí mejor', 'Detalles que hacen que tu casa se sienta lista.'], ['Combiná texturas', 'Mezclá colores y telas para darle calidez.']] },
+    cocina: { v: ['v_r07', 'v_r08', 'v_sets'], f: ['i_envios', 'i_fiestas1', 'i_fiestas2', 'i_sale', 'i_fiestas3'], r: '/cocina/', t: 'mesa',
+      p: [['Una mesa linda', 'Se nota en cada comida y en cada visita.'], ['Para regalar', 'Ideas para fiestas y para darte un gusto.'], ['Todo en un lugar', 'Bazar, vajilla y textiles para la cocina.']] }
+  };
+  function ambienteFicha() {
+    var bc = $$('.breadcrumbs a, .breadcrumb a, .breadcrumbs .breadcrumb-crumb, .breadcrumbs span').map(function (e) { return e.textContent; }).join(' ').toLowerCase();
+    var nm = (($('.js-product-name') || {}).textContent || '').toLowerCase();
+    function de(t) {
+      if (/baño|bano/.test(t)) return 'bano';
+      if (/alfombra/.test(t)) return 'alfombras';
+      if (/dormitorio|sábana|sabana|acolchado|manta|almohada|cubrecama/.test(t)) return 'dormitorio';
+      if (/living|comedor|almohad|silla|funda/.test(t)) return 'living';
+      if (/cocina|bazar|vaso|vajilla|plato|copa|taza|frasco|florero|mantel/.test(t)) return 'cocina';
+      return '';
+    }
+    return de(bc) || de(nm) || 'dormitorio';
+  }
+  function hashTxt(t) { var x = 0; for (var i = 0; i < t.length; i++) x = (x * 31 + t.charCodeAt(i)) >>> 0; return x; }
+  function rotar(a, k) { return a.slice(k % a.length).concat(a.slice(0, k % a.length)); }
+  function fichaExtra(n) {
+    if ($('.w-px')) return;
+    var amb = ambienteFicha(), m = MAT[amb], k = hashTxt(n || location.pathname);
+    var vs = rotar(m.v, k), fs = rotar(m.f, k + 1);
+    var otros = [];
+    Object.keys(MAT).forEach(function (o) { if (o !== amb) otros = otros.concat(MAT[o].v); });
+    var vh = otros.filter(function (v) { return vs.indexOf(v) < 0; });
+    vh = vh[k % vh.length];
+    var sec = h('<section class="w w-px">' +
+      '<div class="cab rv"><p class="num"><b>N°01</b>En casa</p><h2 class="t2">Así queda <span class="it">en tu ' + m.t + '.</span></h2></div>' +
+      '<div class="w-pxv rv">' + vs.slice(0, 2).map(function (v) { return '<figure>' + vid(v) + '<figcaption>' + ICO.play + ' @whitebrand.oficial</figcaption></figure>'; }).join('') + '</div>' +
+      '<div class="w-pxs rv">' + fs.slice(0, 3).map(function (f) { return '<img loading="lazy" src="' + M + f + '.jpg" alt="">'; }).join('') + '</div>' +
+      '<div class="cab rv"><p class="num"><b>N°02</b>Por qué elegirlo</p><h2 class="t2">Pensado para <span class="it">tu casa.</span></h2></div>' +
+      '<div class="w-pxp rv"><ul>' + m.p.map(function (x, i) { return '<li><i>0' + (i + 1) + '</i><div><b>' + x[0] + '</b><span>' + x[1] + '</span></div></li>'; }).join('') + '</ul></div>' +
+      '<div class="cab rv"><p class="num"><b>N°03</b>Completá el ambiente</p><h2 class="t2">Combina <span class="it">con esto.</span></h2></div>' +
+      '<div class="w-pxr rv"><div class="w-mini" data-m="' + m.r + '"></div><a class="btn os" style="display:flex;margin-top:12px;height:50px;align-items:center;justify-content:center;gap:10px" href="' + m.r + '">Ver todo ' + ICO.fl + '</a></div>' +
+      '<div class="w-pxh rv">' + vid(vh) + '<div class="tx"><small>White Brand · Blanquería & Bazar</small><b>Tu casa, <em>nivel hotel.</em></b><a class="btn cl" href="/productos/">Seguir comprando ' + ICO.fl + '</a></div></div>' +
+    '</section>');
+    var rel = $('#ns-section-alternative_products') || $('.section-related-products');
+    if (rel) rel.insertAdjacentElement('beforebegin', sec);
+    else { var pc = $('.product-columns') || $('#product_form'); (pc.closest('section') || pc).insertAdjacentElement('afterend', sec); }
+    var cont = $('.w-mini', sec);
+    traer(m.r).then(function (ps) {
+      var actual = location.pathname.replace(/\/$/, '');
+      ps = ps.filter(function (p) { return p.hay && (p.url || '').replace(/^https?:\/\/[^/]+/, '').replace(/\/$/, '') !== actual; });
+      ps = rotar(ps, k).slice(0, 4);
+      cont.innerHTML = ps.map(function (p) {
+        return '<a href="' + p.url + '"><img loading="lazy" src="' + p.img + '" alt=""><span><b>' + p.nombre + '</b><span>' + p.precioTxt + (off(p) ? '<s>' + p.antesTxt + '</s>' : '') + '</span></span>' + ICO.fl + '</a>';
+      }).join('');
+    });
+    revelar(sec); videosVisibles(sec);
+  }
   // ---------- ficha ----------
   function ficha() {
     var form = $('#product_form');
@@ -646,6 +729,7 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
         '<div>' + ICO.regalo + '<span><b>Sumás puntos con esta compra</b>Canjealos por descuentos en la tienda</span></div>' +
       '</div></div>');
     form.insertAdjacentElement('afterend', conf);
+    fichaExtra(n);
     var img = $('.js-product-images img');
     var src = img ? (img.currentSrc || img.getAttribute('src') || '') : '';
     if (/^data:/.test(src)) { var ss = img.getAttribute('data-srcset') || ''; var m = ss.match(/(\/\/[^\s,]+)/); src = m ? 'https:' + m[1] : ''; }
@@ -660,6 +744,21 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
     }).observe(pd, { childList: true, characterData: true, subtree: true, attributes: true });
   }
 
+  var CSS_REV = ':host{all:initial}*{font-family:Jost,sans-serif!important}' +
+    '[class*=title]:not([class*=item]),h2,h3{font-family:"Cormorant Garamond",serif!important;font-weight:400!important;color:#231d1a!important}' +
+    'button,[class*=btn]{background:transparent!important;color:#231d1a!important;border:1px solid #231d1a!important;border-radius:0!important;letter-spacing:.18em!important;text-transform:uppercase!important;font-size:10.5px!important;font-weight:500!important;box-shadow:none!important}' +
+    '[class*=card],[class*=review-item],[class*=slide]>div{border-radius:0!important;box-shadow:none!important;border-color:#e6dccf!important;background:#fff!important}' +
+    '[class*=star],svg[class*=star] *{color:#a3564a!important;fill:#a3564a!important}' +
+    '[class*=empty],[class*=first]{color:#8c7d70!important}' +
+    '[class*=avatar]{background:#f4ede4!important;color:#a3564a!important}' +
+    '.vrn-root,.vrn-container,[class*=wrap],[class*=inner]{background:transparent!important}';
+  function opiniones() {
+    $$('.vrn-widget-host').forEach(function (hh) {
+      if (!hh.shadowRoot || hh.shadowRoot.querySelector('#w-rev-css')) return;
+      var st = document.createElement('style'); st.id = 'w-rev-css'; st.textContent = CSS_REV; hh.shadowRoot.appendChild(st);
+    });
+  }
+  setInterval(opiniones, 1500);
   function iniciar() {
     logo(); flotantes(); firma(); carrito();
     if (T === 'home') { intro(); portada(); }
