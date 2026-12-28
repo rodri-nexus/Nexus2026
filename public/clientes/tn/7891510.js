@@ -227,6 +227,31 @@ html body h1.cs-h1{position:absolute!important;width:1px;height:1px;overflow:hid
 .cs-tip p{margin:0;font:400 13px/1.5 var(--k-f)}\
 .cs-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:100002;background:var(--k-negro);color:var(--k-papel);padding:13px 18px;border-radius:12px;font:500 12px/1 var(--k-m);transition:.35s;pointer-events:none;box-shadow:0 4px 0 #000}.cs-toast.on{opacity:1;transform:translate(-50%,0)}\
 .cs-toast b{color:var(--k-ap)}\
+/* logo que se escribe */\
+html body #logo img.logo-img{display:none!important}\
+html body #logo a{text-decoration:none!important;display:inline-flex;flex-direction:column;align-items:center}\
+.cs-logo{display:inline-flex;align-items:center;font:300 27px/1 var(--k-f);letter-spacing:-.02em;color:var(--k-negro);white-space:nowrap;min-width:6.4em;justify-content:center}\
+.cs-logo .c{display:inline-block;width:2px;height:.95em;background:var(--k-ap);margin-left:2px;animation:csBl 1s steps(1) infinite}\
+.cs-logo .tx span{display:inline-block;border-radius:4px;white-space:pre}\
+.cs-logo .tx span.k{animation:csTecla .42s cubic-bezier(.3,.7,.3,1)}\
+@keyframes csTecla{0%{transform:translateY(-7px) scale(1.18);background:var(--k-papel);box-shadow:0 0 0 3px var(--k-papel),0 0 0 4px rgba(0,0,0,.22),0 6px 0 4px #b9b5ab}45%{transform:translateY(2px) scale(1.06);background:var(--k-papel);box-shadow:0 0 0 3px var(--k-papel),0 0 0 4px rgba(0,0,0,.22),0 1px 0 4px #b9b5ab}100%{transform:none;background:transparent;box-shadow:0 0 0 3px transparent,0 0 0 4px transparent,0 0 0 4px transparent}}\
+.cs-logo .tx .sel{background:var(--k-ap);color:var(--k-negro)}\
+.cs-tag{display:block;font:400 9.5px/1 var(--k-m);color:var(--k-gris);margin-top:6px;letter-spacing:.02em;min-height:10px;transition:opacity .5s}\
+html body .adbar-hidden .cs-tag,html body .compress .cs-tag{display:none}\
+/* carrito más completo */\
+.cs-cx{margin:16px 0 6px}\
+.cs-cx .tt{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 10px;font:600 15px/1 var(--k-f);letter-spacing:-.01em}\
+.cs-cx .tt small{font:500 10px/1 var(--k-m);color:var(--k-gris)}\
+.cs-cx .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}\
+.cs-cx .gr a{display:block;text-decoration:none;color:var(--k-negro);background:var(--k-papel);border:1px solid rgba(0,0,0,.1);border-radius:10px;overflow:hidden;box-shadow:0 3px 0 #d3cfc5}\
+.cs-cx .gr img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#e3dfd6}\
+.cs-cx .gr span{display:block;padding:7px 8px 8px}\
+.cs-cx .gr b{display:block;font:600 11.5px/1.2 var(--k-f);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}\
+.cs-cx .gr i{display:block;font:500 11px/1 var(--k-m);font-style:normal;margin-top:4px}\
+.cs-cb{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}\
+.cs-cb span{display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1 var(--k-m);padding:7px 9px;border-radius:7px;background:var(--k-papel);border:1px solid rgba(0,0,0,.12);box-shadow:0 2px 0 #d3cfc5}\
+.cs-cb .ic{width:13px;height:13px}\
+.cs-tip{margin:14px 0 0!important}\
 /* ===== tienda completa: tema Morelia con la estética control shîft ===== */\
 html body .js-head-main,html body .head-main{background:rgba(238,235,228,.95)!important;backdrop-filter:blur(10px);border-bottom:1px solid var(--k-linea)!important}\
 html body .section-adbar{background:var(--k-negro)!important}\
@@ -292,6 +317,10 @@ html body.template-home .js-home-sections-container>section{display:none!importa
         var ss = img ? (img.getAttribute('data-srcset') || img.getAttribute('srcset') || img.getAttribute('data-src') || img.getAttribute('src') || '') : '';
         var m = ss.match(/(\/\/[^\s,]+?\.(?:webp|jpg|jpeg|png))/);
         var src = m ? 'https:' + m[1].replace(/-\d+-0\.(webp|jpg|jpeg|png)$/, '-640-0.$1') : '';
+        var pd = $('.js-price-display', it) || $('[data-store^="product-item-price"] .item-price', it) || $('.item-price', it);
+        var pdTxt = pd ? pd.textContent.trim().replace(/,00$/, '') : '';
+        var pdNum = pdTxt ? parseFloat(pdTxt.replace(/[^\d,]/g, '').replace(',', '.')) || 0 : 0;
+        if (!v.price_number && pdNum) { v.price_number = pdNum; v.price_short = pdTxt; }
         var nm = (a && (a.getAttribute('title') || a.getAttribute('aria-label'))) || (($('.js-item-name, .item-name', it) || {}).textContent || '').trim();
         return { url: a ? a.getAttribute('href').split('?')[0] : '#', nombre: nm, img: src, precio: v.price_number || 0, antes: v.compare_at_price_number || 0,
           precioTxt: (v.price_short || '').replace(/,00$/, ''), antesTxt: (v.compare_at_price_short || '').replace(/,00$/, ''), hay: v.available !== false };
@@ -305,7 +334,7 @@ html body.template-home .js-home-sections-container>section{display:none!importa
   function tarjeta(p) {
     var pt = partes(p.nombre);
     return '<a class="cs-pc" href="' + p.url + '"><span class="ft"><img loading="lazy" src="' + p.img + '" alt="">' + (pt[1] ? '<span class="cod">' + pt[1] + '</span>' : '') + '</span>' +
-      '<span class="nm">' + nombreLindo(p.nombre) + '</span><span class="pr"><b>' + p.precioTxt + '</b>' + (off(p) ? '<s>' + p.antesTxt + '</s>' : '') + '</span>' +
+      '<span class="nm">' + nombreLindo(p.nombre) + '</span><span class="pr"><b>' + (p.precioTxt || plata(p.precio)) + '</b>' + (off(p) ? '<s>' + p.antesTxt + '</s>' : '') + '</span>' +
       (p.precio ? '<span class="cu">3 cuotas sin interés de ' + plata(p.precio / 3) + '</span>' : '') + '</a>';
   }
   function llenarRail(rail, ruta) {
@@ -318,7 +347,7 @@ html body.template-home .js-home-sections-container>section{display:none!importa
       if (filtro) ps = ps.filter(function (p) { return filtro.test(p.nombre); }).concat(ps.filter(function (p) { return !filtro.test(p.nombre); }));
       cont.innerHTML = ps.slice(0, n).map(function (p) {
         var pt = partes(p.nombre);
-        return '<a href="' + p.url + '"><img src="' + p.img + '" alt=""><span><b>' + nombreLindo(p.nombre) + (pt[1] ? ' <span class="mono" style="display:inline;font-size:11px;color:#85827a">' + pt[1] + '</span>' : '') + '</b><span>' + p.precioTxt + '</span></span>' + ICO.fl + '</a>';
+        return '<a href="' + p.url + '"><img src="' + p.img + '" alt=""><span><b>' + nombreLindo(p.nombre) + (pt[1] ? ' <span class="mono" style="display:inline;font-size:11px;color:#85827a">' + pt[1] + '</span>' : '') + '</b><span>' + (p.precioTxt || plata(p.precio)) + '</span></span>' + ICO.fl + '</a>';
       }).join('');
     });
   }
@@ -519,15 +548,33 @@ html body.template-home .js-home-sections-container>section{display:none!importa
   function tip() {
     var modal = $('#modal-cart'); if (!modal) return;
     var lista = $('.js-ajax-cart-list', modal), viejo = $('.cs-tip', modal);
-    if (!lista || !cantidad()) { if (viejo) viejo.remove(); return; }
+    if (!lista || !cantidad()) { if (viejo) viejo.remove(); var c0 = $('.cs-cx', modal); if (c0) c0.remove(); return; }
     var txt = lista.textContent, t;
     for (var i = 0; i < TIPS.length; i++) if (TIPS[i][0].test(txt)) { t = TIPS[i][1]; break; }
     if (viejo && viejo.getAttribute('data-t') === t) return;
     if (viejo) viejo.remove();
+    var cx0 = $('.cs-cx', modal); if (cx0) cx0.remove();
     var el = h('<div class="cs cs-tip"><span class="k">tip</span><div><small>// combinalo así</small><p>' + t + '</p></div></div>');
     el.setAttribute('data-t', t);
     lista.insertAdjacentElement('afterend', el);
+    // completá el look: 3 prendas de la categoría que combina con lo que lleva
+    var ruta = '/polos/';
+    for (var j = 0; j < COMP.length; j++) if (COMP[j][0].test(txt)) { ruta = COMP[j][1]; break; }
+    var cx = h('<div class="cs cs-cx"><div class="tt">Completá el look <small>ctrl + c · ctrl + v</small></div><div class="gr"></div></div>');
+    el.insertAdjacentElement('afterend', cx);
+    traer(ruta).then(function (ps) {
+      var txtU = txt.toUpperCase();
+      ps = ps.filter(function (p) { return p.hay && txtU.indexOf(p.nombre.toUpperCase()) < 0; }).slice(0, 3);
+      if (!ps.length) return cx.remove();
+      $('.gr', cx).innerHTML = ps.map(function (p) { return '<a href="' + p.url + '"><img src="' + p.img + '" alt="" loading="lazy"><span><b>' + nombreLindo(p.nombre) + ' ' + partes(p.nombre)[1] + '</b><i>' + (p.precioTxt || plata(p.precio)) + '</i></span></a>'; }).join('');
+    });
+    // beneficios cortos arriba del total
+    if (!$('.cs-cb', modal)) {
+      var tot = $('.cart-totals-container', modal) || $('[data-store="cart-subtotal"]', modal);
+      if (tot) tot.parentNode.insertBefore(h('<div class="cs cs-cb"><span>' + ICO.tarjeta + '3 cuotas sin interés</span><span>' + ICO.banco + '10% OFF transferencia</span><span>' + ICO.cambio + 'Cambios 30 días</span></div>'), tot);
+    }
   }
+  var COMP = [[/polo/i, '/bermudas-y-shorts/'], [/remera/i, '/pantalones/'], [/campera|chaleco/i, '/remeras/'], [/sobrecamisa/i, '/remeras/'], [/bermuda|short/i, '/polos/'], [/jean|pantal/i, '/remeras/'], [/set/i, '/polos/']];
   function carrito() {
     if ($('.cs-toast')) return;
     var toast = h('<div class="cs cs-toast"><b>ctrl + s</b> · agregado al carrito</div>');
@@ -557,6 +604,29 @@ html body.template-home .js-home-sections-container>section{display:none!importa
     setTimeout(function () { escribir($('.t', el), 'control shîft', 55); }, 1000);
     setTimeout(function () { el.classList.add('fuera'); setTimeout(function () { el.remove(); }, 800); }, 2500);
   }
+  function logo() {
+    var a = $('#logo a'); if (!a || $('.cs-logo')) return;
+    var lg = h('<span class="cs-logo"><span class="tx"></span><span class="c"></span></span>'), tag = h('<span class="cs-tag"></span>');
+    a.appendChild(lg); a.appendChild(tag);
+    var tx = $('.tx', lg), NOMBRE = 'control shîft', TAG = 'control your style and shift your day';
+    // cada letra entra como una tecla que se aprieta y se suelta
+    function tecla(ch) { var sp = document.createElement('span'); sp.textContent = ch; if (ch !== ' ') sp.className = 'k'; tx.appendChild(sp); }
+    function tipear(desde, vel, fin) { var i = desde; (function p() { tecla(NOMBRE.charAt(i++)); if (i < NOMBRE.length) setTimeout(p, vel + Math.random() * 70); else if (fin) fin(); })(); }
+    var esperar = T === 'home' && !sessionStorage.getItem('csLogo') ? 2600 : 250;
+    sessionStorage.setItem('csLogo', '1');
+    setTimeout(function () {
+      tipear(0, 110, function () {
+        var j = 0; (function p() { tag.textContent = TAG.slice(0, ++j); if (j < TAG.length) setTimeout(p, 22); })();
+        // cada tanto: selecciona "shîft" y lo vuelve a tipear, como en sus reels
+        setInterval(function () {
+          if (document.hidden) return;
+          var ls = $$('span', tx).slice(8);
+          ls.forEach(function (x) { x.className = 'sel'; });
+          setTimeout(function () { ls.forEach(function (x) { tx.removeChild(x); }); tipear(8, 130); }, 700);
+        }, 14000);
+      });
+    }, esperar);
+  }
   function firma() {
     if (window.__nvxFirma || $('script[src*="nevux.ar/firma.js"]')) return;
     var sc = document.createElement('script'); sc.src = 'https://nevux.ar/firma.js'; sc.defer = true; document.head.appendChild(sc);
@@ -571,7 +641,7 @@ html body.template-home .js-home-sections-container>section{display:none!importa
     if (T === 'home') portada();
     if (T === 'category' || T === 'search') categoria();
     if (T === 'product') ficha();
-    carrito(); waTema(); firma();
+    logo(); carrito(); waTema(); firma();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
