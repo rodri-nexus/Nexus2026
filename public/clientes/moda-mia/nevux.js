@@ -7531,3 +7531,152 @@
   document.addEventListener('DOMContentLoaded', fix);
   var n = 0, t = setInterval(function () { fix(); if (++n > 40) clearInterval(t); }, 500);
 })();
+
+/* Nevux · estilo "calle" · Verano (config.calle.verano, solo entre desde y hasta).
+   Sol que respira, destellos de sol, olas y sellos de temporada en los colores de la marca
+   (negro, crema y camel) con arena y un turquesa suave de pileta. Inicio, ficha y carrito. */
+(function () {
+  var CFG = window.NEVUX_CFG || {}, C = CFG.calle, VR = C && C.verano;
+  if (!VR || window.__nvxCalleVer) return;
+  var now = Date.now();
+  if (VR.desde && now < Date.parse(VR.desde) || VR.hasta && now > Date.parse(VR.hasta)) return;
+  window.__nvxCalleVer = 1;
+  var TPL = (window.LS && LS.template) || (document.body.className.match(/template-(\w+)/) || [])[1];
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var SOL = '#ffcf7a', SOL2 = '#ffe8b8', ARENA = '#ecdcc9', AGUA = '#7fc8c2', AC = C.acento || '#c8a27c';
+  var FRASE = VR.frase || 'Verano', SELLO = VR.sello || 'Verano 2027';
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var css = function (id, t) { if (document.getElementById(id)) return; var s = document.createElement('style'); s.id = id; s.textContent = t; document.head.appendChild(s); };
+  if (!document.getElementById('cl-ver-f')) { var lk = document.createElement('link'); lk.id = 'cl-ver-f'; lk.rel = 'stylesheet'; lk.href = 'https://fonts.googleapis.com/css2?family=Pinyon+Script&display=swap'; document.head.appendChild(lk); }
+  var SCR = '"Pinyon Script",cursive', TIT = 'Archivo,Inter,system-ui,sans-serif';
+  var SOLICO = '<svg class="cv-solico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6" fill="currentColor"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 1.8v2.6M12 19.6v2.6M1.8 12h2.6M19.6 12h2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/></g></svg>';
+  var OLAS = function (col, op) {
+    return '<svg class="cv-olas" viewBox="0 0 1200 60" preserveAspectRatio="none"><g fill="' + col + '">' +
+      '<path opacity="' + (op * .5) + '" d="M0 30 Q 75 10 150 30 T 300 30 T 450 30 T 600 30 T 750 30 T 900 30 T 1050 30 T 1200 30 T 1350 30 T 1500 30 V60 H0z"/>' +
+      '<path opacity="' + op + '" d="M0 40 Q 75 24 150 40 T 300 40 T 450 40 T 600 40 T 750 40 T 900 40 T 1050 40 T 1200 40 T 1350 40 T 1500 40 V60 H0z"/></g></svg>';
+  };
+  // Destellos de sol que suben lento (como reflejos en el agua). Se frenan si no se ven.
+  var reflejos = function (cont, cant, fijo) {
+    if (reduce || !cont) return;
+    var cv = document.createElement('canvas'); cv.className = 'cv-ref' + (fijo ? ' fijo' : ''); (fijo ? document.body : cont).appendChild(cv);
+    var cx = cv.getContext('2d'), W, H, dpr = Math.min(2, devicePixelRatio || 1), P = [], vis = true;
+    var med = function () { W = fijo ? innerWidth : cont.clientWidth; H = fijo ? innerHeight : cont.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+    med(); addEventListener('resize', med); if (!fijo && 'ResizeObserver' in window) new ResizeObserver(med).observe(cont);
+    for (var i = 0; i < cant; i++) P.push({ x: Math.random() * W, y: Math.random() * H, r: 1 + Math.random() * 2.6, v: .15 + Math.random() * .35, o: Math.random() * 6.28, a: .35 + Math.random() * .5 });
+    if (!fijo && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { vis = es[0].isIntersecting; }).observe(cont);
+    (function loop(t) {
+      requestAnimationFrame(loop); if (!vis || document.hidden) return;
+      cx.clearRect(0, 0, W, H);
+      P.forEach(function (p) {
+        p.y -= p.v; p.x += Math.sin(t / 1800 + p.o) * .25; if (p.y < -8) { p.y = H + 8; p.x = Math.random() * W; }
+        var a = p.a * (.45 + .55 * Math.sin(t / 520 + p.o * 3));
+        var g = cx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3.2);
+        g.addColorStop(0, 'rgba(255,244,214,' + a + ')'); g.addColorStop(.4, 'rgba(255,207,122,' + a * .55 + ')'); g.addColorStop(1, 'rgba(255,207,122,0)');
+        cx.fillStyle = g; cx.beginPath(); cx.arc(p.x, p.y, p.r * 3.2, 0, 6.283); cx.fill();
+      });
+    })(0);
+  };
+  var rayito = function (x, y) {
+    if (reduce) return;
+    for (var i = 0; i < 14; i++) {
+      var e = document.createElement('i'), a = Math.random() * 6.283, d = 40 + Math.random() * 80;
+      e.className = 'cv-chis'; e.style.cssText = 'left:' + x + 'px;top:' + y + 'px;--x:' + (Math.cos(a) * d).toFixed(0) + 'px;--y:' + (Math.sin(a) * d - 20).toFixed(0) + 'px;animation-delay:' + (Math.random() * .12).toFixed(2) + 's;background:' + (Math.random() < .5 ? SOL : SOL2);
+      document.body.appendChild(e); setTimeout(function (el) { el.remove(); }.bind(null, e), 1300);
+    }
+  };
+
+  css('cv-base',
+    '.cv-ref{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.cv-ref.fijo{position:fixed;z-index:40}' +
+    '.cv-solico{width:13px;height:13px;vertical-align:-2px;margin-right:6px;color:' + AC + ';animation:cvGira 14s linear infinite}' +
+    '@keyframes cvGira{to{transform:rotate(360deg)}}' +
+    '.cv-olas{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:34px;z-index:4;pointer-events:none}' +
+    '.cv-olas g{animation:cvOla 9s linear infinite}@keyframes cvOla{to{transform:translateX(-300px)}}' +
+    '.cv-chis{position:fixed;z-index:99999;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;box-shadow:0 0 10px 2px rgba(255,207,122,.7);animation:cvChis 1.1s cubic-bezier(.2,.7,.3,1) both}' +
+    '@keyframes cvChis{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}' +
+    '.cv-sello{position:absolute;z-index:6;pointer-events:none;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 10px;border-radius:999px;background:rgba(17,17,17,.82);color:' + SOL2 + ';font:600 10px/1 ' + TIT + ';letter-spacing:.18em;text-transform:uppercase;backdrop-filter:blur(4px)}' +
+    '.cv-sello .cv-solico{color:' + SOL + ';margin:0;width:14px;height:14px}' +
+    '@media(prefers-reduced-motion:reduce){.cv-solico,.cv-olas g,.cv-sol{animation:none!important}}'
+  );
+
+  if (TPL === 'home') home();
+  if (TPL === 'product') ficha();
+  if (TPL === 'category' || TPL === 'search') lista();
+  carrito();
+
+  // ======================= INICIO: "Sol de verano" =======================
+  function home() {
+    var w = document.querySelector('.cl-w'); if (!w) { setTimeout(home, 400); return; }
+    if (w.querySelector('.cv-sol')) return;
+    var hero = w.querySelector('.cl-hero');
+    css('cv-home',
+      '.cv-sol{position:absolute;right:-18%;top:-14%;width:78vw;max-width:520px;aspect-ratio:1;border-radius:50%;z-index:1;pointer-events:none;background:radial-gradient(circle,rgba(255,232,184,.55) 0,rgba(255,207,122,.32) 28%,rgba(255,180,90,.12) 50%,transparent 70%);mix-blend-mode:screen;animation:cvResp 6s ease-in-out infinite}' +
+      '.cv-sol:before{content:"";position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg,rgba(255,232,184,.14) 0 4deg,transparent 4deg 18deg);border-radius:50%;-webkit-mask:radial-gradient(circle,#000 20%,transparent 68%);mask:radial-gradient(circle,#000 20%,transparent 68%);animation:cvGira 60s linear infinite}' +
+      '@keyframes cvResp{0%,100%{transform:scale(.94);opacity:.85}50%{transform:scale(1.05);opacity:1}}' +
+      '.cv-fr{display:block;font:400 clamp(44px,13vw,70px)/1 ' + SCR + ';color:' + SOL2 + ';text-shadow:0 2px 18px rgba(0,0,0,.4);margin:0 0 4px -2px;clip-path:inset(0 100% 0 0);transition:clip-path 2s cubic-bezier(.6,0,.2,1) .4s}' +
+      '.cl-hero.cl-in .cv-fr,.cv-fr.on{clip-path:inset(0 -10% 0 0)}' +
+      '.cl-wm .cv-fr2{display:block;font:400 clamp(34px,10vw,54px)/1 ' + SCR + ';color:' + AC + ';margin-bottom:6px}' +
+      '.cv-onda{position:relative;overflow:hidden}' +
+      // La caja de WhatsApp tenía el regalo navideño (verde con cinta roja): pasa a atardecer de playa
+      '.cl-wa .cj{background:radial-gradient(120% 90% at 50% 0%,#f6cf8c,#d9a86a 38%,#8a5a34 75%,#3b2616)!important;box-shadow:0 0 0 1.5px #ffe8b8 inset,0 20px 50px -20px rgba(0,0,0,.7)!important}' +
+      '.cl-wa .rb{display:none!important}.cl-wa .in:before{background:rgba(20,12,6,.55)!important}'
+    );
+    if (hero) {
+      if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';
+      hero.insertAdjacentHTML('afterbegin', '<span class="cv-sol"></span>');
+      hero.insertAdjacentHTML('beforeend', OLAS('#ffffff', .9));
+      reflejos(hero, 34);
+      var eb = hero.querySelector('.cl-eb');
+      if (eb) { eb.insertAdjacentHTML('beforebegin', '<span class="cv-fr">' + esc(FRASE) + '</span>'); eb.insertAdjacentHTML('afterbegin', SOLICO); }
+      setTimeout(function () { var f = hero.querySelector('.cv-fr'); if (f) f.classList.add('on'); }, 900);
+    }
+    // Sol en las etiquetas de cada sección
+    [].forEach.call(w.querySelectorAll('.cl-hd .cl-eb'), function (e) { if (e.textContent.trim() && !e.querySelector('.cv-solico')) e.insertAdjacentHTML('afterbegin', SOLICO); });
+    // Reflejos en los bloques oscuros (packs, WhatsApp, marca)
+    [].forEach.call(w.querySelectorAll('.cl-wa .cj, .cl-wm'), function (b) { if (getComputedStyle(b).position === 'static') b.style.position = 'relative'; reflejos(b, 22); });
+    var wm = w.querySelector('.cl-wm'); if (wm && !wm.querySelector('.cv-fr2')) wm.insertAdjacentHTML('afterbegin', '<span class="cv-fr2">' + esc(FRASE) + '</span>');
+    // Sello de temporada sobre las fotos de las tarjetas que vayan llegando
+    var sellar = function () {
+      [].forEach.call(w.querySelectorAll('.cl-pc .f:not(.cv-ok)'), function (f, i) {
+        f.classList.add('cv-ok'); if (i % 3) return;
+        if (getComputedStyle(f).position === 'static') f.style.position = 'relative';
+        f.insertAdjacentHTML('beforeend', '<span class="cv-sello" style="left:8px;bottom:8px;padding:5px 9px 5px 7px;font-size:8.5px">' + SOLICO + esc(SELLO) + '</span>');
+      });
+    };
+    sellar(); setInterval(sellar, 1500);
+  }
+
+  // ======================= LISTAS: olas bajo el título =======================
+  function lista() {
+    var h = document.querySelector('h1'); if (!h || h.querySelector('.cv-solico')) return;
+    h.insertAdjacentHTML('afterbegin', SOLICO.replace('class="cv-solico"', 'class="cv-solico" style="width:22px;height:22px;margin-right:10px;vertical-align:-1px"'));
+  }
+
+  // ======================= FICHA: sello y reflejos =======================
+  function ficha() {
+    var gal = document.querySelector('[data-store^="product-image"]');
+    if (gal && !gal.querySelector('.cv-sello')) {
+      if (getComputedStyle(gal).position === 'static') gal.style.position = 'relative';
+      gal.insertAdjacentHTML('beforeend', '<span class="cv-sello" style="left:12px;top:12px">' + SOLICO + esc(SELLO) + '</span>');
+    }
+    var bt = document.querySelector('.js-addtocart');
+    if (bt && !bt.__cv) { bt.__cv = 1; bt.addEventListener('click', function (e) { var r = bt.getBoundingClientRect(); rayito(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2); }); }
+  }
+
+  // ======================= CARRITO: "Tu bolsa de verano" =======================
+  function carrito() {
+    var m = document.querySelector('#modal-cart'); if (!m) return;
+    css('cv-cart',
+      '#modal-cart .cv-ch{display:block;font:400 30px/1 ' + SCR + ';color:' + AC + ';margin:0 0 2px}' +
+      '#modal-cart .cv-cb{position:relative;display:flex;align-items:center;gap:10px;margin:10px 0;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,' + ARENA + ',#fff7ea);color:#111;font:500 13px/1.4 Inter,system-ui,sans-serif;overflow:hidden}' +
+      '#modal-cart .cv-cb .cv-solico{width:22px;height:22px;margin:0;color:#e0a04a}' +
+      '#modal-cart .cv-cb b{font-weight:700}'
+    );
+    var poner = function () {
+      var hd = m.querySelector('.modal-header .text-center') || m.querySelector('.modal-header');
+      if (hd && !m.querySelector('.cv-ch')) hd.insertAdjacentHTML('afterbegin', '<span class="cv-ch">' + esc(FRASE) + '</span>');
+      var tc = m.querySelector('.js-cart-total-container');
+      if (tc && VR.carrito !== false && !m.querySelector('.cv-cb')) tc.insertAdjacentHTML('beforebegin', '<div class="cv-cb">' + SOLICO + '<span>' + (VR.carritoTexto || '<b>Tu look de verano</b> sale con envío a todo el país') + '</span></div>');
+    };
+    poner(); setInterval(poner, 1500);
+  }
+})();

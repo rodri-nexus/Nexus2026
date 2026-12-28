@@ -599,7 +599,7 @@ export const CLIENTES: Record<string, Cliente> = {
         "cajasColor": "#c8102e",
         "marquesina": [
           "Pack vestidos 3x2 · Super oferta",
-          "Looks para recibir el 2027",
+          "Temporada de verano ☀",
           "Pack remerones 4x3",
           "6 cuotas sin interés",
           "15% OFF por transferencia",
@@ -608,7 +608,7 @@ export const CLIENTES: Record<string, Cliente> = {
         ],
         "home": {
           "portada": {
-            "etiqueta": "Año Nuevo 2027 · Talles del S al 10",
+            "etiqueta": "Verano 2027 · Talles del S al 10",
             "tituloChico": true,
             "titulo": [
               "Este verano",
@@ -671,7 +671,7 @@ export const CLIENTES: Record<string, Cliente> = {
             "cantidad": 16
           },
           "tercera": {
-            "etiqueta": "Para recibir el 2027",
+            "etiqueta": "Frescos para el verano",
             "titulo": "Camisas y vestidos",
             "url": "/vestido/",
             "urls": ["/search/?q=camisa", "/vestido/"],
@@ -786,11 +786,11 @@ export const CLIENTES: Record<string, Cliente> = {
             ]
           },
           "whatsapp": {
-            "etiqueta": "Looks de Año Nuevo",
+            "etiqueta": "Looks de verano",
             "titulo": "¿Te ayudamos a elegir?",
             "texto": "Escribinos por WhatsApp y te asesoramos con talles, modelos y envíos.",
             "boton": "Escribinos por WhatsApp",
-            "mensaje": "Hola Moda Mía! Quiero consultar por un look para Año Nuevo"
+            "mensaje": "Hola Moda Mía! Quiero consultar por un look de verano"
           }
         },
         "ficha": {
@@ -830,6 +830,13 @@ export const CLIENTES: Record<string, Cliente> = {
           "fin": "2026-12-24T00:00:00-03:00",
           "sello": "Especial Navidad"
           // Sacó la sección de cuenta regresiva (19/12): las clientas tenían que bajar mucho para ver productos
+        },
+        // Pedido de la clienta (28/12): "más verano" en la tienda. Sol, reflejos, olas y sello de temporada.
+        "verano": {
+          "desde": "2026-12-26T00:00:00-03:00",
+          "hasta": "2027-03-21T00:00:00-03:00",
+          "frase": "Verano",
+          "sello": "Verano 2027"
         }
       }
     },
