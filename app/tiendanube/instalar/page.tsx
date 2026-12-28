@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { CheckCircle2, MessageCircle, Sparkles, Smartphone, ShoppingBag, Wrench } from "lucide-react";
 import NevuxLogo from "@/app/components/landing/NevuxLogo";
+import { guardarTienda } from "@/lib/tiendanube/tiendas";
 
 // Página a la que vuelve la tienda después de instalar la app Nevux desde la Tienda de aplicaciones de Tiendanube
 // (la app tiene cargadas https://nevux.ar/api/auth/install y /api/auth/callback, que redirigen acá con el mismo ?code).
 // Tiendanube manda ?code=...; si están cargadas TN_CLIENT_ID y TN_CLIENT_SECRET en Vercel, se canjea por el ID de la
 // tienda y se busca su nombre, para que el aviso por WhatsApp llegue con los datos. Cada instalación queda en los logs
-// de Vercel con la línea "[instalacion]". Si algo falla, la página se muestra igual.
+// de Vercel con la línea "[instalacion]" y el acceso se guarda en la base (tabla tn_tiendas) para el puente /api/tn. Si algo falla, la página se muestra igual.
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +28,8 @@ async function leerTienda(code?: string): Promise<Tienda> {
     return {};
   }
   const t: Tienda = {};
+  let tok = "";
+  let scope: string | undefined;
   try {
     const r = await fetch("https://www.tiendanube.com/apps/authorize/token", {
       method: "POST",
@@ -41,6 +44,8 @@ async function leerTienda(code?: string): Promise<Tienda> {
       return {};
     }
     t.id = String(j.user_id);
+    tok = String(j.access_token);
+    scope = j.scope ? String(j.scope) : undefined;
     try {
       const s = await fetch(`https://api.tiendanube.com/v1/${t.id}/store`, {
         headers: { Authentication: `bearer ${j.access_token}`, "User-Agent": "Nevux (soportenevux@gmail.com)" },
@@ -60,6 +65,11 @@ async function leerTienda(code?: string): Promise<Tienda> {
   } catch {
     console.log("[instalacion] error al canjear el código");
     return t;
+  }
+  try {
+    await guardarTienda({ tienda: t.id!, token: tok, permisos: scope, nombre: t.nombre, url: t.url });
+  } catch {
+    console.log(`[instalacion] no se pudo guardar el acceso de la tienda ${t.id}`);
   }
   console.log(`[instalacion] tienda=${t.id} nombre=${t.nombre || "-"} url=${t.url || "-"}`);
   return t;
