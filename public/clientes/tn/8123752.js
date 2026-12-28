@@ -357,6 +357,28 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
 .w-pxh .tx b em{color:#f1d9cf}\
 .w-pxr{padding:0 16px}\
 .w-pxr .w-mini a{background:#fff}\
+.w-crec{margin:6px 0 14px;padding:18px 0 16px;border-top:1px solid var(--w-linea);border-bottom:1px solid var(--w-linea);background:var(--w-lino)}\
+.w-crec .hd{padding:0 16px}\
+.w-crec .hd small{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--w-taupe)}\
+.w-crec .hd b{display:block;font-family:var(--w-s);font-weight:400;font-size:26px;line-height:1.05;margin-top:4px;color:var(--w-tinta)}\
+.w-crec .hd em{color:var(--w-terra)}\
+.w-crec .tip{display:flex;gap:12px;align-items:flex-start;margin:14px 16px 4px;padding:12px 14px;background:var(--w-bg);border:1px solid var(--w-linea)}\
+.w-crec .tip svg{width:20px;height:20px;flex:none;color:var(--w-terra);margin-top:2px}\
+.w-crec .tip span{font-size:12.5px;line-height:1.5;color:var(--w-taupe)}\
+.w-crec .tip b{display:block;color:var(--w-tinta);font-weight:500;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:2px}\
+.w-crec .rl{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 16px 2px;scrollbar-width:none}\
+.w-crec .rl::-webkit-scrollbar{display:none}\
+.w-crec .cc{flex:0 0 138px;scroll-snap-align:start;display:flex;flex-direction:column;background:var(--w-bg);border:1px solid var(--w-linea)}\
+.w-crec .ft{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:#fff}\
+.w-crec .ft img{width:100%;height:100%;object-fit:cover}\
+.w-crec .ft i{position:absolute;left:6px;top:6px;background:var(--w-terra);color:#fff;font-style:normal;font-size:9px;letter-spacing:.14em;padding:3px 6px}\
+.w-crec .nm{padding:8px 9px 0;font-size:11.5px;line-height:1.3;color:var(--w-tinta);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:30px}\
+.w-crec .pr{padding:4px 9px 0;font-size:13px}\
+.w-crec .pr b{font-weight:500;color:var(--w-tinta)}\
+.w-crec .pr s{margin-left:5px;font-size:10.5px;color:var(--w-taupe)}\
+.w-crec button{margin:8px 9px 9px;height:34px;border:1px solid var(--w-tinta);background:transparent;color:var(--w-tinta);font-family:var(--w-f);font-size:10px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}\
+.w-crec button.cargando{opacity:.6}\
+.w-crec button.listo{background:var(--w-tinta);color:var(--w-bg)}\
 @media(min-width:900px){.w-amb{grid-template-columns:repeat(4,1fr)}.w-amb a.an{aspect-ratio:auto}.w-ben{grid-template-columns:repeat(4,1fr)}.w-ben div{border-bottom:0!important;border-right:1px solid var(--w-linea)!important}.w-pc,.w-sk{width:280px}.w-edit .in{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}}\
 @media(prefers-reduced-motion:reduce){.w *{animation:none!important;transition:none!important}.w .rv{opacity:1;transform:none}}";
   var st = document.createElement('style');
@@ -391,7 +413,7 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
       var doc = new DOMParser().parseFromString(t, 'text/html');
       return $$('.js-item-product', doc).map(function (it) {
         var a = $('a[title]', it), img = $('img', it), v = {};
-        try { v = JSON.parse(it.getAttribute('data-variants') || '[]')[0] || {}; } catch (e) {}
+        try { var vv = JSON.parse(it.getAttribute('data-variants') || '[]'); v = vv.filter(function (x) { return x.available; })[0] || vv[0] || {}; } catch (e) {}
         var ss = img ? (img.getAttribute('data-srcset') || img.getAttribute('srcset') || '') : '';
         var m = ss.match(/(\/\/[^\s,]+)/);
         var src = m ? 'https:' + m[1].replace(/-\d+-0\.(webp|jpg|png)/, '-640-0.$1') : '';
@@ -403,7 +425,9 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
           antes: v.compare_at_price_number || 0,
           precioTxt: (v.price_short || '').replace(/,00$/, ''),
           antesTxt: (v.compare_at_price_short || '').replace(/,00$/, ''),
-          hay: v.available !== false
+          hay: v.available !== false,
+          pid: v.product_id || it.getAttribute('data-product-id'),
+          ops: [v.option0, v.option1, v.option2].filter(function (o) { return o != null; })
         };
       }).filter(function (p) { return p.img; });
     }).catch(function () { return []; });
@@ -618,6 +642,7 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
           toast.classList.add('on'); setTimeout(function () { toast.classList.remove('on'); }, 1800);
         }
         antes = n;
+        setTimeout(function () { cartRec(true); }, 700);
       }).observe(w, { childList: true, characterData: true, subtree: true });
     }
     var sub = $('.js-ajax-cart-submit', modal) || $('[type=submit]', modal);
@@ -626,6 +651,68 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
       ref.parentNode.appendChild(h('<div class="w-cartx"><div>' + ICO.tarjeta + '<span><b>3 cuotas sin interés</b> sin mínimo de compra</span></div><div>' + ICO.camion + '<span><b>Envío gratis</b> desde $150.000</span></div><div>' + ICO.regalo + '<span><b>Sumás puntos</b> con esta compra</span></div></div>'));
       ref.parentNode.appendChild(h('<a class="w-cartwa" href="' + wa('Hola White Brand! Tengo una consulta antes de terminar mi compra') + '" target="_blank" rel="noopener">' + ICO.wa + '¿Dudas? Escribinos</a>'));
     }
+  }
+
+  // ---------- carrito: complementos e ideas ----------
+  var COMP = {
+    bano: { r: ['/bano/', '/alfombras-para-ambientes/'], tip: 'Combiná la cortina con toallas y alfombra en el mismo tono: el baño se ve más ordenado y más grande.' },
+    alfombras: { r: ['/alfombras-para-ambientes/', '/bano/'], tip: 'Una alfombra chica al lado de la cama o la ducha suma calidez sin cambiar nada más.' },
+    dormitorio: { r: ['/dormitorio/', '/comedor-living-1rz4h/'], tip: 'Para una cama nivel hotel: sábanas lisas, un acolchado neutro y almohadones que repitan un color.' },
+    living: { r: ['/comedor-living-1rz4h/', '/dormitorio/'], tip: 'Mezclá dos texturas en los almohadones y repetí un color de la alfombra o las cortinas.' },
+    cocina: { r: ['/cocina/', '/bazar/'], tip: 'Una mesa linda se arma con tres cosas: mantel, vajilla del mismo tono y un detalle que destaque.' }
+  };
+  function ambienteDe(t) {
+    t = (t || '').toLowerCase();
+    if (/baño|bano|toalla|cortina/.test(t)) return 'bano';
+    if (/alfombra/.test(t)) return 'alfombras';
+    if (/sábana|sabana|acolchado|manta|almohada|cubrecama|frazada/.test(t)) return 'dormitorio';
+    if (/almohad|silla|funda|living|cortina/.test(t)) return 'living';
+    if (/vaso|vajilla|plato|copa|taza|frasco|florero|mantel|cocina|bazar|organizador|escurridor/.test(t)) return 'cocina';
+    return 'dormitorio';
+  }
+  function agregarRapido(p, btn) {
+    var f = document.createElement('form'); f.method = 'post'; f.action = '/comprar/'; f.style.display = 'none';
+    var html = '<input type="hidden" name="add_to_cart" value="' + p.pid + '"><input type="hidden" name="quantity" value="1">';
+    p.ops.forEach(function (o, i) { html += '<input type="hidden" name="variation[' + i + ']" value="' + String(o).replace(/"/g, '&quot;') + '">'; });
+    f.innerHTML = html + '<input type="submit" class="js-addtocart">'; body.appendChild(f);
+    btn.classList.add('cargando'); btn.textContent = 'Agregando…';
+    function ok() { btn.classList.remove('cargando'); btn.classList.add('listo'); btn.textContent = 'Agregado ✓'; f.remove(); setTimeout(function () { cartRec(true); }, 900); }
+    function mal() { btn.classList.remove('cargando'); btn.textContent = 'Ver producto'; f.remove(); location.href = p.url; }
+    if (window.LS && LS.addToCartEnhanced) {
+      try { LS.addToCartEnhanced(f, 'Agregado', 'Agregando…', 'Sin stock', true, ok, mal); return; } catch (e) {}
+    }
+    fetch('/comprar/', { method: 'POST', body: new FormData(f), credentials: 'same-origin' }).then(function () { location.reload(); }).catch(mal);
+  }
+  var recPintando = false;
+  function cartRec(forzar) {
+    var modal = $('#modal-cart'), lista = modal && $('.js-ajax-cart-list', modal);
+    if (!lista || recPintando) return;
+    var txt = lista.textContent || '';
+    var viejo = $('.w-crec', modal);
+    if (!cantidad()) { if (viejo) viejo.remove(); return; }
+    if (viejo && !forzar && viejo.getAttribute('data-t') === txt.length + '') return;
+    var amb = ambienteDe(txt), c = COMP[amb];
+    recPintando = true;
+    Promise.all(c.r.map(traer)).then(function (rs) {
+      var vistos = {}, ps = [];
+      rs.forEach(function (l) { l.forEach(function (p) { if (!vistos[p.url] && p.hay && p.pid && txt.indexOf(p.nombre.slice(0, 22)) < 0) { vistos[p.url] = 1; ps.push(p); } }); });
+      ps.sort(function (a, b) { return a.precio - b.precio; });
+      ps = ps.slice(0, 8);
+      var el = h('<div class="w w-crec" data-t="' + txt.length + '">' +
+        '<div class="hd"><small>Ideas para tu pedido</small><b>Sumale <em>el toque final.</em></b></div>' +
+        '<div class="tip">' + ICO.etiqueta + '<span><b>Tip de deco</b>' + c.tip + '</span></div>' +
+        (ps.length ? '<div class="rl">' + ps.map(function (p, i) {
+          var o = off(p);
+          return '<div class="cc"><a href="' + p.url + '" class="ft"><img src="' + p.img + '" alt="">' + (o ? '<i>' + o + '% OFF</i>' : '') + '</a>' +
+            '<span class="nm">' + p.nombre + '</span><span class="pr"><b>' + p.precioTxt + '</b>' + (o ? '<s>' + p.antesTxt + '</s>' : '') + '</span>' +
+            '<button type="button" data-i="' + i + '">+ Agregar</button></div>';
+        }).join('') + '</div>' : '') +
+      '</div>');
+      $$('button[data-i]', el).forEach(function (b) { b.onclick = function () { agregarRapido(ps[+b.getAttribute('data-i')], b); }; });
+      var v2 = $('.w-crec', modal); if (v2) v2.remove();
+      lista.insertAdjacentElement('afterend', el);
+      recPintando = false;
+    }).catch(function () { recPintando = false; });
   }
   function intro() {
     try { if (sessionStorage.getItem('w-intro')) return; sessionStorage.setItem('w-intro', '1'); } catch (e) {}
@@ -759,6 +846,7 @@ html body .js-ship-free-rest [class*=bar-progress-active]::after,html body .js-s
     });
   }
   setInterval(opiniones, 1500);
+  setInterval(function () { var m = $('#modal-cart'); if (m && (m.classList.contains('modal-show') || m.classList.contains('modal-visible') || m.offsetWidth)) cartRec(false); }, 1200);
   function iniciar() {
     logo(); flotantes(); firma(); carrito();
     if (T === 'home') { intro(); portada(); }
