@@ -1,11 +1,11 @@
-/* Nevux · Firma del pie: "Diseño y desarrollo · Nevux" pegada al final del footer.
+/* Nevux · Firma del pie: "Creado y desarrollado por NEVUX" pegada al final del footer.
    Sirve en tiendas (la carga nevux.js) y en sitios web: <script src="https://nevux.ar/firma.js" defer></script>
    Opcional en el script: data-texto="Diseño y desarrollo" data-tema="oscuro|claro" data-ref="id-del-cliente" */
 (function () {
   if (window.__nvxFirma) return; window.__nvxFirma = 1;
   var S = document.currentScript || document.querySelector('script[src*="nevux.ar/firma.js"]') || {};
   var ds = (S && S.dataset) || {}, O = window.NEVUX_FIRMA || {};
-  var TEXTO = O.texto || ds.texto || 'Diseño y desarrollo', REF = O.ref || ds.ref || location.hostname.replace(/^www\./, '');
+  var TEXTO = O.texto || ds.texto || 'Creado y desarrollado por', REF = O.ref || ds.ref || location.hostname.replace(/^www\./, '');
 
   function luz(c) { var m = (c || '').match(/\d+(\.\d+)?/g); if (!m || m.length < 3) return 1; if (m.length > 3 && +m[3] === 0) return -1; return (0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]) / 255; }
   function fondoDe(el) { while (el && el !== document.documentElement) { var l = luz(getComputedStyle(el).backgroundColor); if (l >= 0) return l; el = el.parentElement; } return luz(getComputedStyle(document.body).backgroundColor) < 0 ? 1 : luz(getComputedStyle(document.body).backgroundColor); }
@@ -35,7 +35,7 @@
       document.head.appendChild(st);
     }
     var d = document.createElement('div'); d.className = 'nvx-fm' + (tema === 'claro' ? ' cl' : '');
-    d.innerHTML = '<a class="nvx-fm-a" href="https://nevux.ar/?ref=' + encodeURIComponent(REF) + '" target="_blank" rel="noopener" aria-label="' + TEXTO + ' por Nevux">' +
+    d.innerHTML = '<a class="nvx-fm-a" href="https://nevux.ar/?ref=' + encodeURIComponent(REF) + '" target="_blank" rel="noopener" aria-label="' + TEXTO + ' · Nevux">' +
       '<span class="nvx-fm-i"><img src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2040%2040%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22nvxFmN%22%20x1%3D%2213.5%22%20y1%3D%2211.5%22%20x2%3D%2228.5%22%20y2%3D%2230.5%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.9%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2220%22%20fill%3D%22%230b0c0f%22%2F%3E%3Crect%20x%3D%2213.5%22%20y%3D%2211.5%22%20width%3D%223.5%22%20height%3D%2217%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2211.5%22%20width%3D%223.5%22%20height%3D%229%22%20fill%3D%22%23fff%22%2F%3E%3Cpolygon%20points%3D%2213.5%2C11.5%2017%2C11.5%2028.5%2C30.5%2025%2C30.5%22%20fill%3D%22url%28%23nvxFmN%29%22%2F%3E%3C%2Fsvg%3E" alt="" width="30" height="30"></span>' +
       '<span class="nvx-fm-x"><small>' + TEXTO + '</small><b>NEVUX</b></span><span class="nvx-fm-f" aria-hidden="true">→</span></a>';
     host.appendChild(d);

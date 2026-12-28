@@ -231,8 +231,6 @@ footer.js-footer a{color:var(--g-arena)!important}\
 .g-faq .vm svg{width:16px;height:16px}\
 .g-cierre{position:relative;text-align:center;padding:72px 20px;background:radial-gradient(circle at 50% 0,#2e2219,var(--g-bg) 70%)}\
 .g-cierre .btn{margin-top:22px}\
-.g-firma{display:block;text-align:center;padding:16px 12px 92px;background:#0e0b09;color:rgba(217,198,171,.6);font-size:12px;letter-spacing:.06em;border-top:1px solid var(--g-linea)}\
-.g-firma b{color:var(--g-bronce2);letter-spacing:.2em}\
 .g-wa{position:fixed;right:16px;bottom:18px;z-index:9999;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 12px 30px rgba(0,0,0,.4);transition:transform .3s}\
 .g-wa svg{width:30px;height:30px}\
 .g-wa:after{content:'';position:absolute;inset:0;border-radius:50%;border:2px solid #25d366;animation:gwa 2.4s infinite}\
@@ -338,10 +336,8 @@ footer.js-footer a{color:var(--g-arena)!important}\
     body.appendChild(h('<a class="g-wa" href="' + wa(txt) + '" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">' + ICO.wa + '</a>'));
   }
   function firma() {
-    var f = $('footer.js-footer');
-    if (!f || $('.g-firma')) return;
-    f.style.paddingBottom = '0';
-    f.insertAdjacentHTML('afterend', '<a class="g-firma" href="https://nevux.ar" target="_blank" rel="noopener">Creado y desarrollado por <b>NEVUX</b></a>');
+    if (window.__nvxFirma || document.querySelector('script[src*="nevux.ar/firma.js"]')) return;
+    var sc = document.createElement('script'); sc.src = 'https://nevux.ar/firma.js'; sc.defer = true; document.head.appendChild(sc);
   }
   function revelar(root) {
     var els = $$('.rv', root);
