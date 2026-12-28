@@ -46,7 +46,7 @@ html body{background:var(--s-papel)!important}\
 .sb .fh{width:56px;height:38px;color:var(--s-terra)}\
 .sb-mono{width:100%;height:100%}\
 /* intro: monograma a lápiz */\
-.sb-intro{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .9s,visibility .9s}\
+.sb-intro{position:fixed;inset:0;z-index:100000;background-color:var(--s-hoja);background-image:radial-gradient(rgba(47,46,44,.16) 1px,transparent 1.3px);background-size:18px 18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .9s,visibility .9s}\
 .sb-intro.fuera{opacity:0;visibility:hidden}\
 .sb-intro .m{width:120px;height:176px;color:var(--s-grafito)}\
 .sb-intro path{stroke-dasharray:1;stroke-dashoffset:1;animation:sbTrazo 1.1s cubic-bezier(.6,.1,.3,1) forwards}\
