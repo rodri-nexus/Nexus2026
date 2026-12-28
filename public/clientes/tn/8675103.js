@@ -330,7 +330,7 @@ footer.js-footer a{color:var(--g-arena)!important}\
     return cache[ruta];
   }
   function tarjeta(p) {
-    return '<a class="g-pc" href="' + p.url + '"><span class="ft"><img loading="lazy" src="' + p.img + '" alt="' + p.nombre + '">' +
+    return '<a class="g-pc" href="' + p.url + '"><span class="ft"><img decoding="async" src="' + p.img + '" alt="' + p.nombre + '">' +
       (p.sin ? '<span class="tag sin">Sin stock</span>' : '') + '<span class="mas">' + ICO.flecha + '</span></span>' +
       '<span class="nm">' + p.nombre + '</span><span class="pr">' + p.precio + '</span></a>';
   }
@@ -340,7 +340,7 @@ footer.js-footer a{color:var(--g-arena)!important}\
       ps = ps.filter(function (p) { return p.img; });
       ps.sort(function (a, b) { return a.sin - b.sin; });
       rail.innerHTML = ps.length ? ps.map(tarjeta).join('') : '<a class="g-pc" href="' + ruta + '"><span class="nm">Ver productos</span></a>';
-      rail.scrollLeft = 0;
+      rail.scrollLeft = 0; $$('img', rail).slice(0, 4).forEach(function (i) { i.fetchPriority = 'high'; });
     });
   }
 
@@ -370,12 +370,13 @@ footer.js-footer a{color:var(--g-arena)!important}\
   var sv, svI = 0, svJ = 0, svT;
   function abrirHistoria(i) {
     if (!sv) {
-      sv = h('<div class="g-sv"><div class="md"></div><div class="bars"></div><div class="hd"><span class="av"></span><b>galpon_mates</b><small></small><button class="x" aria-label="Cerrar">' + ICO.x + '</button></div><span class="tap l"></span><span class="tap r"></span><div class="pie"></div></div>');
+      sv = h('<div class="g g-sv"><div class="md"></div><div class="bars"></div><div class="hd"><span class="av"></span><b>galpon_mates</b><small></small><button class="x" aria-label="Cerrar">' + ICO.x + '</button></div><span class="tap l"></span><span class="tap r"></span><div class="pie"></div></div>');
       body.appendChild(sv);
       $('.x', sv).onclick = cerrarHistoria;
       $('.tap.l', sv).onclick = function () { paso(-1); };
       $('.tap.r', sv).onclick = function () { paso(1); };
     }
+    HISTORIAS[i].s.forEach(function (x) { if (x.img) { var im = new Image(); im.src = x.img; } });
     svI = i; svJ = 0; sv.classList.add('on'); document.documentElement.style.overflow = 'hidden'; mostrar();
   }
   function cerrarHistoria() { clearTimeout(svT); sv.classList.remove('on'); $('.md', sv).innerHTML = ''; document.documentElement.style.overflow = ''; }
