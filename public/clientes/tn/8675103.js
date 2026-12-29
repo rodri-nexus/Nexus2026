@@ -308,7 +308,7 @@ footer.js-footer a{color:var(--g-arena)!important}\
 .g-flcart i{position:absolute;top:-2px;right:-2px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--g-bronce);color:#1a120b;font-style:normal;font-size:12px;font-weight:800;display:grid;place-items:center;font-family:var(--g-f)}\
 .g-flcart.pop{animation:gpop .6s cubic-bezier(.2,.8,.2,1.4)}\
 @keyframes gpop{40%{transform:scale(1.22)}}\
-.template-product .g-flcart{bottom:158px}\
+.template-product .g-flcart{bottom:240px}\
 .g-toast{position:fixed;left:50%;top:84px;z-index:100000;transform:translate(-50%,-20px);opacity:0;display:flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(28,22,18,.96);border:1px solid rgba(200,151,91,.5);color:var(--g-crema);font-family:var(--g-f);font-size:13px;font-weight:600;box-shadow:0 16px 40px rgba(0,0,0,.5);transition:all .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}\
 .g-toast.on{opacity:1;transform:translate(-50%,0)}\
 .g-toast span{width:26px;height:26px;border-radius:50%;background:var(--g-bronce);color:#1a120b;display:grid;place-items:center;font-weight:900}\
