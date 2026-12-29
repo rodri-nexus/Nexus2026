@@ -3,9 +3,9 @@
    Creado y desarrollado por NEVUX · nevux.ar */
 (function () {
   'use strict';
-  // Interruptor: apagado hasta que Bruno pague (29/12: "mañana te paso la plata"). Al pagar, ACTIVO = true.
+  // Interruptor: Bruno pagó el 29/12 ($75.000 por transferencia), diseño activo.
   // Para verlo igual mientras está apagado: agregar ?nvxver=1 a la dirección.
-  var ACTIVO = false;
+  var ACTIVO = true;
   if (!ACTIVO && !/[?&]nvxver=1/.test(location.search)) return;
   if (window.__galponNevux) return;
   window.__galponNevux = true;
