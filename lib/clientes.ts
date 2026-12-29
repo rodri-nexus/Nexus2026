@@ -3127,8 +3127,8 @@ export const CLIENTES: Record<string, Cliente> = {
     nombre: "Galpón Mates (Bruno)",
     activo: true,
     // Tiendanube 8675103 (galponmates2.mitiendanube.com). Diseño propio: nevux.ar/clientes/tn/8675103.js (pegado en Sellos personalizados).
-    // Link de pago: nevux.ar/pagar/galpon, $75.000 por transferencia al alias nevux.ar. Sin pagadoHasta = todavía no pagó.
-    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 75000, gracia: 3 },
+    // Link de pago: nevux.ar/pagar/galpon, $75.000 por transferencia al alias nevux.ar. Pagó el primer mes el 29/12 ($75.000) → pagadoHasta 29/01
+    cobro: { tipo: "transferencia", alias: "nevux.ar", precio: 75000, pagadoHasta: "2027-01-29", gracia: 3 },
     dominios: ["galponmates2.mitiendanube.com"],
     plan: "premium",
     motor: "https://nevux.ar/clientes/tn/8675103.js",
