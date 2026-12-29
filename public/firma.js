@@ -18,7 +18,7 @@
     if (!document.getElementById('nvx-fm-css')) {
       var st = document.createElement('style'); st.id = 'nvx-fm-css';
       st.textContent =
-        '.nvx-fm{--t:#fff;--m:rgba(255,255,255,.55);--l:rgba(255,255,255,.1);--b:rgba(255,255,255,.04);position:relative;clear:both;display:block;width:100%;margin:0;padding:0;border-top:1px solid var(--l);background:var(--b);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;box-sizing:border-box}' +
+        '.nvx-fm{--t:#fff;--m:rgba(255,255,255,.55);--l:rgba(255,255,255,.1);--b:#0f1115;position:relative;clear:both;display:block;width:100%;margin:0;padding:0;border-top:1px solid var(--l);background:var(--b)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;box-sizing:border-box}' +
         '.nvx-fm.cl{--t:#0f1115;--m:rgba(15,17,21,.55);--l:rgba(15,17,21,.1);--b:rgba(15,17,21,.03)}' +
         '.nvx-fm:before{content:"";position:absolute;left:50%;top:-1px;width:min(320px,70%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#34d399,#38bdf8,#fbbf24,transparent);background-size:200% 100%;animation:nvxFmL 6s linear infinite}' +
         '.nvx-fm a.nvx-fm-a{display:inline-flex;align-items:center;gap:11px;padding:16px 18px calc(16px + env(safe-area-inset-bottom));color:var(--t)!important;text-decoration:none!important;-webkit-tap-highlight-color:transparent}' +
@@ -34,7 +34,7 @@
         '@media(prefers-reduced-motion:reduce){.nvx-fm *,.nvx-fm:before{animation:none!important}}';
       document.head.appendChild(st);
     }
-    var d = document.createElement('div'); d.className = 'nvx-fm' + (tema === 'claro' ? ' cl' : '');
+    var d = document.createElement('div'); d.className = 'nvx-fm'; // mismo color en todas las tiendas, sin importar el pie
     d.innerHTML = '<a class="nvx-fm-a" href="https://nevux.ar/?ref=' + encodeURIComponent(REF) + '" target="_blank" rel="noopener" aria-label="' + TEXTO + ' · Nevux">' +
       '<span class="nvx-fm-i"><img src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2040%2040%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22nvxFmN%22%20x1%3D%2213.5%22%20y1%3D%2211.5%22%20x2%3D%2228.5%22%20y2%3D%2230.5%22%20gradientUnits%3D%22userSpaceOnUse%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23fff%22%2F%3E%3Cstop%20offset%3D%22.5%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%22.9%22%2F%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23fff%22%20stop-opacity%3D%220%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2220%22%20r%3D%2220%22%20fill%3D%22%230b0c0f%22%2F%3E%3Crect%20x%3D%2213.5%22%20y%3D%2211.5%22%20width%3D%223.5%22%20height%3D%2217%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2223%22%20y%3D%2211.5%22%20width%3D%223.5%22%20height%3D%229%22%20fill%3D%22%23fff%22%2F%3E%3Cpolygon%20points%3D%2213.5%2C11.5%2017%2C11.5%2028.5%2C30.5%2025%2C30.5%22%20fill%3D%22url%28%23nvxFmN%29%22%2F%3E%3C%2Fsvg%3E" alt="" width="30" height="30"></span>' +
       '<span class="nvx-fm-x"><small>' + TEXTO + '</small><b>NEVUX</b></span><span class="nvx-fm-f" aria-hidden="true">→</span></a>';
