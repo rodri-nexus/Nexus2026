@@ -435,7 +435,7 @@ body.ng-dsok .product-description-mobile,body.ng-dsok .product-description-deskt
   function categoria() {
     var h1 = $('.span8.offset2 h1') || $('#container h1'); if (!h1 || $('.ng-cat')) return;
     var ruta = location.pathname.split('/').filter(Boolean).join('/');
-    var box = h1.closest('.span8') || h1.parentNode, wrap = box.closest('.container') || box.closest('.row-fluid') || box;
+    var box = h1.closest('.span8') || h1.parentNode, wrap = box.closest('.container-xs') || box;
     var p = $('p', box), txt = p ? p.textContent.trim() : '';
     var b = h('<div class="ng ng-cat"><div class="in"><span class="et">NEGROtm</span><h1>' + esc(h1.textContent.trim().toLowerCase()) + '</h1>' + (txt ? '<p>' + esc(txt) + '</p>' : '<p>3 o 6 cuotas sin interés y 10% off por transferencia.</p>') +
       '<div class="ch">' + CATS.map(function (c) { return '<a href="/' + c[0] + '/"' + (c[0] === ruta ? ' class="on"' : '') + '>' + c[1] + '</a>'; }).join('') + '</div>' + barraHL(true) + '</div></div>');
