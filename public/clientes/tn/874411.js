@@ -384,7 +384,7 @@ html body.template-home .js-home-sections-container>*:not(.ky-home){display:none
       var o = esc(l).replace(/\u0001\s*\u0002/g, ''), n = 0;
       o = o.replace(/[\u0001\u0002]/g, function (c) { if (c === '\u0001') { n++; return n === 1 ? '<b>' : ''; } if (n > 0) { n = 0; return '</b>'; } return ''; });
       if (n > 0) o += '</b>';
-      return o.replace(/\s+<\/b>/g, '</b> ').replace(/<b>\s+/g, ' <b>').replace(/\s+([,.:)])/g, '$1').replace(/\s+(<\/b>)([,.:)])/g, '$1$2').replace(/\(\s+/g, '(').replace(/<b>\s*<\/b>/g, '').replace(/\s{2,}/g, ' ').trim();
+      return o.replace(/\s+<\/b>/g, '</b> ').replace(/<b>\s+/g, ' <b>').replace(/\s+([,.:)])/g, '$1').replace(/\s+(<\/b>)([,.:)])/g, '$1$2').replace(/\(\s+/g, '(').replace(/<b>\s*<\/b>/g, '').replace(/\s*<b>([.,:;])<\/b>/g, '$1').replace(/\s{2,}/g, ' ').trim();
     }
     var lineas = x.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l.replace(/[\u0001\u0002\s.]/g, '').length > 1; });
     var html = '', lead = [], nb = 0, enLista = false;
