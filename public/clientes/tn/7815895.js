@@ -599,6 +599,7 @@ body.template-home .js-home-sections-container{display:none!important}\
     if (T === 'category' || T === 'search') categoria();
     if (T === 'product') ficha();
     carrito(); firma();
+    try { document.dispatchEvent(new Event('nvx-listo')); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
