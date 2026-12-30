@@ -213,8 +213,8 @@
 .oc-cb .ch a{flex:none;font:500 10.5px/1 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;padding:10px 12px;border:1px solid rgba(237,237,234,.3);color:#EDEDEA!important;text-decoration:none!important}\
 .oc-cb .ch a.on{background:#EDEDEA;color:#0A0A0A!important}\
 .oc-fx{margin:14px 0 8px;clear:both}\
-.oc-fx .wab{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;background:transparent;color:#0A0A0A!important;box-shadow:inset 0 0 0 1.2px #0A0A0A;font:600 12.5px/1 'Archivo',sans-serif;font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;text-decoration:none!important}\
-.oc-fx .ms{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;border:1px solid #e2e2df;background:#fff}\
+.oc-fx .wab{margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:52px;background:transparent;color:#0A0A0A!important;box-shadow:inset 0 0 0 1.2px #0A0A0A;font:600 12.5px/1 'Archivo',sans-serif;font-stretch:112%;letter-spacing:.14em;text-transform:uppercase;text-decoration:none!important}\
+.oc-fx .ms{display:grid;grid-template-columns:repeat(3,1fr);margin-top:0;border:1px solid #e2e2df;background:#fff}\
 .oc-fx .ms div{padding:12px 10px;border-right:1px solid #e2e2df}\
 .oc-fx .ms div:last-child{border-right:0}\
 .oc-fx .ms b{display:block;font:700 18px/1 'Archivo',sans-serif;font-stretch:118%;color:#0A0A0A}\
@@ -540,7 +540,8 @@ body.template-home .js-home-sections-container{display:none!important}\
     var nombre = nm.textContent.trim(), k = deRuta(location.pathname), set = setDeRuta(location.pathname);
     var ms = k && P[k].s ? P[k].s : k === 'one' ? [['40 mm', 'caja'], ['zafiro', 'cristal'], ['5 ATM', 'resistencia']] : set ? [[String(set.i.length), 'piezas'], ['20%', 'off en set'], ['316L', 'acero']] : null;
     if (!$('.oc-fx')) {
-      form.insertAdjacentElement('afterend', h('<div class="oc oc-fx"><a class="wab" href="' + wa('Hola OCCO! Quería consultar por este producto: ' + nombre + '\n' + location.origin + location.pathname) + '" target="_blank" rel="noopener">' + ICO.wa + ' consultar por whatsapp</a>' +
+      var pd = $('#price_display') || $('.js-price-display'), sinPrecio = !pd || !/\d/.test(pd.textContent);
+      form.insertAdjacentElement('afterend', h('<div class="oc oc-fx">' + (sinPrecio ? '<a class="wab" href="' + wa('Hola OCCO! Quería consultar el precio de este producto: ' + nombre + '\n' + location.origin + location.pathname) + '" target="_blank" rel="noopener">' + ICO.wa + ' consultar precio por whatsapp</a>' : '') +
         (ms ? '<div class="ms">' + ms.map(function (s) { return '<div><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>' : '') +
         '<div class="gr">' + ICO.escudo + (k === 'one' ? 'Garantía de 2 años contra defectos de fabricación.' : 'Garantía de por vida contra oxidación y decoloración.') + '</div></div>'));
     }

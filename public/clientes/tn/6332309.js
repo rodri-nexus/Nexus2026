@@ -237,7 +237,8 @@
 .au-cb .ch a{flex:none;font:500 12px/1 'Geist',sans-serif;padding:9px 13px;border-radius:999px;border:1px solid rgba(42,33,27,.15);color:#2A211B!important;text-decoration:none!important;background:#fff}\
 .au-fx{margin:16px 0 10px;clear:both}\
 .au-fx .wab{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border-radius:999px;background:#1f7a4d;color:#fff!important;font:600 14px/1 'Geist',sans-serif;text-decoration:none!important;text-transform:lowercase}\
-.au-fx .fo{margin-top:12px;border-radius:20px;padding:18px 16px;background:var(--bg,#2A211B);color:var(--fg,#F4F0E9)}\
+.au-fx .wab{margin-bottom:12px}\
+.au-fx .fo{margin-top:0;border-radius:20px;padding:18px 16px;background:var(--bg,#2A211B);color:var(--fg,#F4F0E9)}\
 .au-fx .fo small{font:500 10.5px/1 'Geist',sans-serif;letter-spacing:.2em;opacity:.75}\
 .au-fx .fo .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}\
 .au-fx .fo .nums div{border-top:1px solid currentColor;padding-top:8px}\
@@ -499,9 +500,10 @@ html body.au-catok .ap-page .ap-hero{display:none!important}\
     var nombre = nm.textContent.trim(), L = lineaDeRuta(location.pathname);
     var sabor = ''; if (L) L.v.forEach(function (v) { if (location.pathname.indexOf(v[0]) === 0) sabor = v[1]; });
     var form = $('#product_form');
+    var pd = $('#price_display') || $('.js-price-display'), sinPrecio = !pd || !/\d/.test(pd.textContent);
     if (!$('.au-fx')) {
       form.insertAdjacentElement('afterend', h('<div class="au au-fx" style="--bg:' + (L ? L.c : '#2A211B') + ';--fg:' + (L ? L.t : '#F4F0E9') + '">' +
-        '<a class="wab" href="' + wa('Hola aurum! Quería consultar por este producto: ' + nombre + (sabor ? ' (' + sabor + ')' : '') + '\n' + location.origin + location.pathname) + '" target="_blank" rel="noopener">' + ICO.wa + ' consultar por whatsapp</a>' +
+        (sinPrecio ? '<a class="wab" href="' + wa('Hola aurum! Quería consultar el precio de este producto: ' + nombre + (sabor ? ' (' + sabor + ')' : '') + '\n' + location.origin + location.pathname) + '" target="_blank" rel="noopener">' + ICO.wa + ' consultar precio por whatsapp</a>' : '') +
         (L ? '<div class="fo"><small>la fórmula</small><div class="nums">' + L.s.map(function (s) { return '<div><b>' + s[0] + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>' +
           '<ul>' + L.b.map(function (x) { return '<li>' + ICO.ok + x + '</li>'; }).join('') + '</ul></div>' : '') + '</div>'));
     }
