@@ -111,6 +111,9 @@ export async function GET(_req: Request, { params }: { params: { archivo: string
     obs.observe(document.documentElement, { childList: true, subtree: true });
   };
   
+  /* Los diseños a medida avisan con un evento cuando terminaron de armar la página */
+  document.addEventListener('nvx-listo', function () { clearTimeout(timeout); requestAnimationFrame(function () { requestAnimationFrame(marcarListo); }); });
+
   /* Inicia el observer cuando el DOM esté listo */
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', iniciarObserver);

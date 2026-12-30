@@ -3123,6 +3123,16 @@ export const CLIENTES: Record<string, Cliente> = {
     servicio: "sitio",
     config: {}
   },
+  "occo": {
+    nombre: "OCCO",
+    activo: true,
+    // Tiendanube 7815895 (occo.com.ar). Diseño propio: nevux.ar/clientes/tn/7815895.js (pegado en Sellos personalizados).
+    // Prendida a mano mientras lo prueba. Cuando confirme, cargar el cobro por transferencia. Para apagarlo: activo: false.
+    cobro: { tipo: "manual" },
+    dominios: ["occo.com.ar", "occo4.mitiendanube.com"],
+    motor: "https://nevux.ar/clientes/tn/7815895.js",
+    config: {}
+  },
   "galpon": {
     nombre: "Galpón Mates (Bruno)",
     activo: true,
