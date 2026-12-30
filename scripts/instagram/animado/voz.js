@@ -19,4 +19,4 @@ function caja(T, t0, palabra, y, resto) {
     <text x="-350" y="16" font-family="I" font-size="${l ? 44 : 38}" fill="${l ? "#18181b" : "#71717a"}">${l || "Dejá un comentario…"}${l && Math.floor(T * 3) % 2 ? "|" : ""}</text>
     <rect x="140" y="-38" width="230" height="76" rx="38" fill="${ok ? "#0077cc" : "#b2dffc"}"/>${T_(255, 13, "Publicar", 34, ok ? "#fff" : "#33566e")}</g>` + (resto ? T_(540, y + 108, resto, 36, "#e4e4e7") : "");
 }
-const placaPortada = (p) => `<g transform="translate(540 1290)"><rect x="-490" y="-140" width="980" height="280" rx="36" fill="#18181b" stroke="${C.oro}" stroke-width="4"/>${T_(0, -22, p[0], Math.min(76, 76 * 900 / ancho(p[0], 76)), "#fff", "M")}${T_(0, 82, p[1], Math.min(76, 76 * 900 / ancho(p[1], 76)), C.oro, "M")}</g>`;
+const placaPortada = (p) => `<g transform="translate(540 ${G.portadaY || 1290})"><rect x="-490" y="-140" width="980" height="280" rx="36" fill="#18181b" stroke="${C.oro}" stroke-width="4"/>${T_(0, -22, p[0], Math.min(76, 76 * 900 / ancho(p[0], 76)), "#fff", "M")}${T_(0, 82, p[1], Math.min(76, 76 * 900 / ancho(p[1], 76)), C.oro, "M")}</g>`;
