@@ -186,6 +186,26 @@
 .kr-px .sim img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:8px;background:var(--k-piel)}\
 .kr-px .sim b{display:block;font:400 14px/1.15 var(--k-d);margin-top:6px}\
 .kr-px .sim i{display:block;font:700 12px/1 var(--k-s);font-style:normal;margin-top:3px}\
+.kr-ds{text-align:left;margin:6px 0 22px;background:var(--k-arena);border:1.5px dashed var(--k-cuero);border-radius:6px;padding:18px 16px;position:relative}\
+.kr-ds .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--k-linea);padding-bottom:10px;margin-bottom:14px}\
+.kr-ds .hd span{font:700 10.5px/1 var(--k-s);letter-spacing:.28em;text-transform:uppercase;color:var(--k-cuero)}\
+.kr-ds .hd i{font:italic 400 13px/1 var(--k-t);color:var(--k-piedra)}\
+.kr-ds .lead{font:400 19px/1.35 var(--k-d);margin:0 0 14px;color:var(--k-carbon)}\
+.kr-ds .ch{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}\
+.kr-ds .ch span{font:700 10px/1 var(--k-s);letter-spacing:.14em;text-transform:uppercase;padding:8px 10px;border-radius:3px;background:var(--k-cuero);color:var(--k-arena)}\
+.kr-ds .ch span+span{background:var(--k-piel);color:var(--k-carbon)}\
+.kr-ds dl{margin:0}\
+.kr-ds dl div{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:11px 0;border-top:1px solid var(--k-linea)}\
+.kr-ds dt{font:700 10px/1.5 var(--k-s);letter-spacing:.18em;text-transform:uppercase;color:var(--k-tierra)}\
+.kr-ds dd{margin:0;font:400 14px/1.55 var(--k-s);color:#4a4038}\
+.kr-ds .md{margin-top:14px;background:var(--k-cuero);color:var(--k-arena);border-radius:4px;padding:16px 14px;outline:1.5px dashed rgba(241,233,222,.55);outline-offset:-6px}\
+.kr-ds .md .tt{font:700 10px/1 var(--k-s);letter-spacing:.26em;text-transform:uppercase;opacity:.85;margin-bottom:12px;text-align:center}\
+.kr-ds .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}\
+.kr-ds .nums b{font:400 34px/1 var(--k-d)}.kr-ds .nums small{font:600 11px/1 var(--k-s);margin-left:2px}\
+.kr-ds .nums span{display:block;font:600 10px/1 var(--k-s);letter-spacing:.16em;text-transform:uppercase;margin-top:6px;opacity:.85}\
+body.kr-dsok [data-store^='product-description'] .user-content{display:none!important}\
+body.kr-p #product_form .js-addtocart:not(.js-addtocart-placeholder){background:#7A4A2E!important;border:0!important;color:#F1E9DE!important;border-radius:3px!important;font-family:'Manrope',sans-serif!important;font-weight:700!important;letter-spacing:.2em!important;text-transform:uppercase!important;font-size:12.5px!important;min-height:56px!important;outline:1.5px dashed rgba(241,233,222,.6)!important;outline-offset:-6px!important;box-shadow:0 10px 22px -12px rgba(31,26,22,.6)!important}\
+body.kr-p #product_form .js-addtocart.nostock{background:#8B8072!important}\
 .kr-wab{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;margin-top:12px;border-radius:3px;border:1px solid var(--k-cuero);font:700 11.5px/1 var(--k-s);letter-spacing:.14em;text-transform:uppercase;color:var(--k-cuero)!important;text-decoration:none!important}\
 .kr-nota{margin-top:12px;padding:14px 16px;border-radius:8px;border:1px dashed rgba(31,26,22,.28);background:var(--k-arena);font:400 13px/1.5 var(--k-s);color:#4a4038}\
 .kr-nota b{display:block;font:italic 400 16px/1.2 var(--k-t);color:var(--k-cuero);margin-bottom:4px}\
@@ -417,17 +437,56 @@ html body a.btn-whatsapp{background:#7A4A2E!important;box-shadow:0 0 0 2px #F1E9
     [/origen|toffee|black|cartera/i, ['v06', 'v09'], ['f07', 'f09', 'f03'], 'Una pieza', 'de autor.', false, /cartera/i],
     [/./, ['v05', 'v12'], ['f01', 'f06', 'f20'], 'Hecha', 'en el taller.', false, /./]
   ];
+
+  // ---------- descripción: ficha de taller ----------
+  var RASGOS = [[/d[ií]a como de noche|pensada/i, 'Para usar'], [/bolsillo/i, 'Bolsillos'], [/interior|forrad/i, 'Interior'], [/correa/i, 'Correa'], [/cierre|broche|im[aá]n/i, 'Cierre'], [/kit|termo|stanley|standley|yerbero/i, 'Qué lleva'], [/d[ií]a como de noche|funcional|elegante/i, 'Para usar']];
+  function descripcion() {
+    var uc = $('[data-store^="product-description"] .user-content'); if (!uc || $('.kr-ds')) return;
+    var ps = $$('p', uc).map(function (e) { return e.textContent.replace(/\s+/g, ' ').trim(); }).filter(function (x) { return x; });
+    if (!ps.length) return;
+    var med = [], resto = [], capsula = '';
+    ps.forEach(function (x) {
+      var m = x.match(/^(largo|ancho|prof(?:undidad)?\.?|alto)\s*:?\s*([\d.,]+)\s*cm/i);
+      if (m) med.push([/^prof/i.test(m[1]) ? 'Profundidad' : m[1], m[2]]);
+      else if (/^medidas\s*:?$/i.test(x)) return;
+      else if (/^c[aá]psula/i.test(x)) capsula = x.replace(/\.$/, '');
+      else resto.push(x);
+    });
+    var lead = resto.shift() || '', filas = [];
+    resto.forEach(function (x) {
+      x.split(/\.\s+(?=[A-ZÁÉÍÓÚ])/).forEach(function (fr) {
+        fr = fr.trim(); if (!fr) return; if (!/\.$/.test(fr)) fr += '.';
+        var tag = 'Detalle'; for (var i = 0; i < RASGOS.length; i++) if (RASGOS[i][0].test(fr)) { tag = RASGOS[i][1]; break; }
+        filas.push([tag, fr]);
+      });
+    });
+    var mat = (lead.match(/de (cuero [a-záéíóúñ]+|gamuza(?: [a-záéíóúñ]+)?)/i) || [])[1] || '';
+    var color = (lead.match(/color ([a-záéíóúñ]+(?: de [a-záéíóúñ]+| (?!y\b|con\b|de\b)[a-záéíóúñ]+)?)/i) || [])[1] || '';
+    lead = lead.replace(/^([A-ZÁÉÍÓÚÑ]{3,})\b/, function (w) { return w.charAt(0) + w.slice(1).toLowerCase(); });
+    var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+    var html = '<div class="kr kr-ds"><div class="hd"><span>Ficha de taller</span><i>hecho a mano</i></div>' +
+      '<p class="lead">' + esc(lead) + '</p>' +
+      ((mat || color || capsula) ? '<div class="ch">' + (mat ? '<span>' + esc(cap(mat)) + '</span>' : '') + (color ? '<span>Color ' + esc(color) + '</span>' : '') + (capsula ? '<span>' + esc(capsula) + '</span>' : '') + '</div>' : '') +
+      (filas.length ? '<dl>' + filas.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>' : '') +
+      (med.length ? '<div class="md"><div class="tt">Medidas</div><div class="nums">' + med.map(function (m) { return '<div><b>' + m[1] + '</b><small>cm</small><span>' + cap(m[0].toLowerCase()) + '</span></div>'; }).join('') + '</div></div>' : '') +
+      '</div>';
+    uc.parentNode.insertBefore(h(html), uc);
+    body.classList.add('kr-dsok');
+  }
   function ficha() {
     var nm = $('.js-product-name') || $('h1');
     if (!nm || $('.kr-px')) return;
     var nombre = nm.textContent.trim(), m;
     for (var i = 0; i < MAT.length; i++) if (MAT[i][0].test(nombre)) { m = MAT[i]; break; }
     var add = $('#product_form .js-addtocart') || $('.js-addtocart');
-    if (add && !$('.kr-wab')) {
+    var pd = $('#price_display') || $('.js-price-display'), sinPrecio = !pd || !/\d/.test(pd.textContent);
+    if (add && !$('.kr-nota')) {
+      body.classList.add('kr-p');
       var pie = add.closest('form') || add.parentNode;
-      pie.insertAdjacentElement('afterend', h('<div class="kr"><a class="kr-wab" href="' + wa('Hola Sol! Quería consultar por la ' + nombre + '.') + '" target="_blank" rel="noopener">' + ICO.wa + ' ¿Dudas? Consultale a Sol</a>' +
+      pie.insertAdjacentElement('afterend', h('<div class="kr">' + (sinPrecio ? '<a class="kr-wab" href="' + wa('Hola Sol! Quería consultar el precio de la ' + nombre + '.') + '" target="_blank" rel="noopener">' + ICO.wa + ' consultar precio por whatsapp</a>' : '') +
         '<div class="kr-nota"><b>Del taller de Krudo</b>Pieza hecha a mano en cuero argentino, en producciones chicas y con stock limitado.</div></div>'));
     }
+    descripcion();
     var bloque = h('<section class="kr kr-px"><div class="kr-in">' +
       '<span class="et rv">Krudo · Piezas de autor</span><h2 class="rv">' + m[3] + '<br><em>' + m[4] + '</em></h2>' +
       '<div class="vv rv">' + m[1].map(function (v) { return '<figure>' + vid(v) + '</figure>'; }).join('') + '</div>' +
@@ -454,7 +513,7 @@ html body a.btn-whatsapp{background:#7A4A2E!important;box-shadow:0 0 0 2px #F1E9
   var TIPS = [
     [/matera/i, 'Tu matera lleva el kit completo: termo de hasta 1,2 L, yerbero, mate y bombilla. Y para salir de noche, una cartera de edición limitada.', /cartera/i],
     [/cartera/i, 'Las carteras son de producciones chicas: cuando se terminan, no vuelven igual. Para el mate, mirá las materas.', /matera/i],
-    [/./, '¿Dudas con algún detalle? Escribile a Sol por WhatsApp antes de pagar.', /./]
+    [/./, 'Cada pieza sale del taller de Sol, hecha a mano en cuero argentino y en producciones chicas.', /./]
   ];
   function cantidad() { var w = $('.js-cart-widget-amount'); return w ? parseInt(w.textContent, 10) || 0 : 0; }
   function tip() {
