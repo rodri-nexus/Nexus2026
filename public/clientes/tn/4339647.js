@@ -205,7 +205,7 @@ body.ks-dsok [data-store^='product-description'] .user-content,body.ks-dsok [dat
 .ks-ds .mt{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 14px}\
 .ks-ds .mt span{font:500 12px/1 var(--fb);padding:8px 11px;border-radius:999px;background:var(--l)}\
 .ks-ds .en{background:var(--l);padding:14px;border-top:1px solid #e3ddd3}\
-.ks-ds .en b{display:flex;align-items:center;gap:8px;font:600 14px/1.2 var(--fb);margin-bottom:10px}.ks-ds .en b svg{color:var(--r)}\
+.ks-ds .en>b{display:flex;align-items:center;gap:8px;font:600 14px/1.2 var(--fb);margin-bottom:10px}.ks-ds .en>b svg{color:var(--r)}\
 .ks-ds .en .ip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}\
 .ks-ds .en label{background:#fff;border-radius:3px;padding:7px 8px;display:flex;flex-direction:column;gap:3px}\
 .ks-ds .en label small{font:500 9.5px/1 var(--fm);letter-spacing:.14em;text-transform:uppercase;color:var(--m)}\
