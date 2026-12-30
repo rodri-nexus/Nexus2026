@@ -187,6 +187,28 @@
 .ky-intro small{display:block;margin-top:10px;font:600 10px/1 'Inter Tight',sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#75AADB;opacity:0;animation:kyF .6s 1.3s forwards}\
 @keyframes kyDr{to{stroke-dashoffset:0}}\
 @keyframes kyF{to{opacity:1}}\
+.ky-ds{margin:18px 0 6px;clear:both;float:left;width:100%;background:#0B0B0C;color:#F4F4F2;padding:26px 18px 22px}\
+.ky-ds .sb{font-size:10px}\
+.ky-ds h3{font:900 40px/.92 'Big Shoulders Display',sans-serif;text-transform:uppercase;margin:10px 0 0;color:#F4F4F2}\
+.ky-ds .ld{font:400 15px/1.6 'Inter Tight',sans-serif;color:#cfd1d6;margin:14px 0 0}\
+.ky-ds .ld b,.ky-ds li b,.ky-ds .pt b{color:#fff;font-weight:600}\
+.ky-ds .hh{display:flex;align-items:center;gap:10px;font:800 19px/1 'Big Shoulders Display',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#75AADB;margin:26px 0 10px}\
+.ky-ds .hh:after{content:'';flex:1;height:1px;background:rgba(255,255,255,.12)}\
+.ky-ds .pt{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1);font:400 14px/1.6 'Inter Tight',sans-serif;color:#c3c6cc}\
+.ky-ds .pt i{font:900 24px/1 'Big Shoulders Display',sans-serif;font-style:normal;color:#75AADB}\
+.ky-ds ul{list-style:none;margin:0;padding:0}\
+.ky-ds li{position:relative;padding:9px 0 9px 20px;font:400 14px/1.55 'Inter Tight',sans-serif;color:#c3c6cc;border-top:1px solid rgba(255,255,255,.07)}\
+.ky-ds li:before{content:'';position:absolute;left:2px;top:15px;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid #75AADB}\
+.ky-ds .cu{position:relative;max-height:620px;overflow:hidden;transition:max-height .8s ease}\
+.ky-ds .cu.ab{max-height:9000px}\
+.ky-ds .cu:not(.ab):after{content:'';position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(transparent,#0B0B0C)}\
+.ky-ds .mas{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin-top:14px;background:transparent;border:0;box-shadow:inset 0 0 0 1.5px #F4F4F2;color:#F4F4F2;font:700 11px/1 'Inter Tight',sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}\
+body.ky-dsok .product-description{display:none!important}\
+body .btn-primary.js-addtocart,body .js-addtocart.btn-primary,body #related-products-notification .btn-primary,body .js-ajax-cart-submit .btn-primary,body .js-ajax-cart-submit input,body .js-ajax-cart-submit .btn{background:#75AADB!important;color:#0B0B0C!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-family:'Inter Tight',sans-serif!important;font-weight:700!important;letter-spacing:.16em!important;text-transform:uppercase!important;transition:background .25s,color .25s!important}\
+body .btn-primary.js-addtocart:hover,body #related-products-notification .btn-primary:hover{background:#0B0B0C!important;color:#fff!important}\
+body #product_form .js-addtocart{height:56px!important;font-size:13px!important;line-height:56px!important;padding:0 18px!important}\
+body .js-item-product .js-addtocart{height:40px!important;font-size:10.5px!important;line-height:40px!important;letter-spacing:.14em!important;padding:0 8px!important}\
+body .js-addtocart .transition-container,body .js-addtocart span{color:inherit!important}\
 @media(min-width:900px){\
 .ky-home{margin:0}\
 .ky-home section{padding:110px 48px}\
@@ -348,6 +370,48 @@ html body.template-home .js-home-sections-container>*:not(.ky-home){display:none
     videosVisibles(b);
   }
 
+  // ---------- descripción ----------
+  function descripcion(nombre, club) {
+    if ($('.ky-ds')) return;
+    var src = null;
+    $$('.product-description').forEach(function (d) { if (!src && d.textContent.trim().length > 30) src = d; });
+    if (!src) return;
+    var x = src.innerHTML.replace(/<\s*(strong|b)(\s[^>]*)?>/gi, '\u0001').replace(/<\s*\/\s*(strong|b)\s*>/gi, '\u0002')
+      .replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|li|h\d)>/gi, '\n').replace(/<li[^>]*>/gi, '\n• ').replace(/<[^>]+>/g, '');
+    var ta = document.createElement('textarea'); ta.innerHTML = x; x = ta.value;
+    x = x.replace(/[\u200B-\u200D\u2060\uFE0F\uFE0E\u00AD]/g, '').replace(/\p{Extended_Pictographic}/gu, '').replace(/[ \t\u00A0]+/g, ' ');
+    function fmt(l) {
+      var o = esc(l).replace(/\u0001\s*\u0002/g, ''), n = 0;
+      o = o.replace(/[\u0001\u0002]/g, function (c) { if (c === '\u0001') { n++; return n === 1 ? '<b>' : ''; } if (n > 0) { n = 0; return '</b>'; } return ''; });
+      if (n > 0) o += '</b>';
+      return o.replace(/\s+<\/b>/g, '</b> ').replace(/<b>\s+/g, ' <b>').replace(/\s+([,.:)])/g, '$1').replace(/\s+(<\/b>)([,.:)])/g, '$1$2').replace(/\(\s+/g, '(').replace(/<b>\s*<\/b>/g, '').replace(/\s{2,}/g, ' ').trim();
+    }
+    var lineas = x.split('\n').map(function (l) { return l.trim(); }).filter(function (l) { return l.replace(/[\u0001\u0002\s.]/g, '').length > 1; });
+    var html = '', lead = [], nb = 0, enLista = false;
+    function cerrar() { if (enLista) { html += '</ul>'; enLista = false; } }
+    lineas.forEach(function (l) {
+      var pl = l.replace(/[\u0001\u0002]/g, '').trim();
+      var esTit = /^\|+.*\|+$/.test(pl) || /^¿.{3,60}\?$/.test(pl) || (/^[•\-]?\s*[A-ZÁÉÍÓÚÑ0-9 ,&\/]{3,40}:?$/.test(pl) && pl.length < 42);
+      if (esTit) { cerrar(); html += '<div class="hh">' + esc(pl.replace(/^[•\-|¿\s]+/, '').replace(/[|:?\s]+$/, '')) + '</div>'; return; }
+      if (/^•/.test(pl)) { cerrar(); nb++; html += '<div class="pt"><i>' + String(nb).padStart(2, '0') + '</i><span>' + fmt(l.replace(/^[\u0001\u0002\s]*•\s*/, '')) + '</span></div>'; return; }
+      if (/^[-–]/.test(pl)) { if (!enLista) { html += '<ul>'; enLista = true; } html += '<li>' + fmt(l.replace(/^[\u0001\u0002\s]*[-–]\s*/, '')) + '</li>'; return; }
+      cerrar();
+      if (!html) lead.push(fmt(l)); else html += '<p class="ld">' + fmt(l) + '</p>';
+    });
+    cerrar();
+    var corto = nombre.split(' - ')[0];
+    var largo = (lead.join(' ') + html).replace(/<[^>]+>/g, '').length > 1100;
+    var b = h('<div class="ky ky-ds"><span class="sb">' + (club ? 'Producto oficial · ' + club.n : 'Descripción') + '</span><h3>' + esc(lindo(corto)) + '</h3>' +
+      '<div class="cu' + (largo ? '' : ' ab') + '">' + lead.map(function (q) { return '<p class="ld">' + q + '</p>'; }).join('') + html + '</div>' +
+      (largo ? '<button type="button" class="mas">Ver descripción completa</button>' : '') + '</div>');
+    var ref = $('.ky-fx') || $('#product_form');
+    if (!ref) return;
+    ref.insertAdjacentElement('afterend', b);
+    var mas = $('.mas', b);
+    if (mas) mas.addEventListener('click', function () { $('.cu', b).classList.add('ab'); mas.style.display = 'none'; });
+    body.classList.add('ky-dsok');
+  }
+
   // ---------- ficha ----------
   function ficha() {
     var nm = $('#product-name') || $('.js-product-name') || $('h1');
@@ -357,9 +421,10 @@ html body.template-home .js-home-sections-container>*:not(.ky-home){display:none
     [['AFA', 0], ['BOCA', 1], ['XENEIZE', 1], ['RIVER', 2], ['MILLONARI', 2], ['VELEZ', 3], ['VÉLEZ', 3], ['FORTINER', 3], ['NEWELL', 4], ['LEPROS', 4], ['CENTRAL', 5], ['CANALLA', 5], ['INDEPENDIENTE', 6], ['RACING', 7], ['SAN LORENZO', 8], ['PLATENSE', 9]].forEach(function (k) { if (!club && N.indexOf(k[0]) >= 0) club = CLUBES[k[1]]; });
     var form = $('#product_form');
     if (form && !$('.ky-fx')) {
-      form.insertAdjacentElement('afterend', h('<div class="ky ky-fx"><a class="wab" href="' + wa('Hola KYMA! Quería consultar por ' + lindo(nombre) + '.') + '" target="_blank" rel="noopener">' + ICO.wa + ' Consultar por WhatsApp</a>' +
+      form.insertAdjacentElement('afterend', h('<div class="ky ky-fx"><a class="wab" href="' + wa('Hola KYMA! Quería consultar por este producto: ' + lindo(nombre) + '\n' + location.origin + location.pathname) + '" target="_blank" rel="noopener">' + ICO.wa + ' Consultar por WhatsApp</a>' +
         '<div class="of">' + ICO.escudo + '<div><b>' + (club ? 'Producto oficial · ' + club.n : 'Calidad KYMA') + '</b>Hasta 6 cuotas sin interés, envío gratis en compras mayores a $130.000 y compra segura con Mercado Pago.</div></div></div>'));
     }
+    descripcion(nombre, club);
     var vids = club && club.v ? [club.v, club.v === 'v09' ? 'v02' : 'v09'] : /billetera|tarjetero/i.test(nombre) ? ['v07', 'v06'] : /matera|mochila/i.test(nombre) ? ['v04', 'v08'] : /termo|mate|vaso/i.test(nombre) ? ['v10', 'v11'] : ['v08', 'v04'];
     if (club && club.v === 'v02') vids = ['v02', 'v09'];
     var bloque = h('<section class="ky ky-px"><div class="ky-in">' +
