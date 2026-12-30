@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: M; src: url(../hd/fuentes/mont900.ttf); } @font-face { font-family: I; src: url(../hd/fuentes/inter800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0b0705; } svg { display: block; } p { position: absolute; opacity: 0; margin: 0; }
+</style></head><body><p style="font-family:M">a</p><p style="font-family:I">a</p><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+<script src="comun.js"></script><script src="voz.js"></script><script>
+// "Diez pozos" (3/1): uno cambia de rubro y abre diez pozos de 1 m; el otro cava uno solo de 10 m. Ilustración: no promete ventas.
+const SUELO = 660, FONDO = 1500, M = (FONDO - SUELO) / 10, XD = 872, AD = 190, X1 = 52, PASO = 65, AH = 52;
+const RUB = ["👕", "🧴", "📱", "🕯️", "🧉", "👟", "🧸", "💍", "🎧", "🪴"], xh = (i) => X1 + i * PASO;
+let POZ = [], TI = {};
+const palaEn = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-4" y="-6" width="8" height="96" fill="#8b5a2b"/><path d="M-38 88 q38 -26 76 0 l-6 6 q-32 -16 -64 0z" fill="#9ca3af"/></g>`;
+function hombre(x, y, col, piel, modo, t, esc1, paso = 0, flip = false) {
+  let o = persona(x, col, paso, { y, esc: esc1, piel, flip });
+  if (modo === "cava") o += palaEn(x + 30, y - 105 * esc1 / 1.15, -40 + Math.sin(t * 10) * 60); else if (modo === "lleva") o += palaEn(x + 34, y - 105, -120);
+  return o;
+}
+// metros del que cambia: suma de pozos; el otro cava parejo
+function mIzq(T) { let s = 0; for (const [a, b] of POZ) s += cl((T - a) / (b - a)); return s; }
+function mDer(T) { const p = [[TI.uno, 0], [TI.dos, 1], [TI.tres, 2], [TI.cinco, 5.6], [TI.fijo, 7.2], [TI.fijoF, 9.4], [TI.fijoF + .35, 10]]; for (let i = 1; i < p.length; i++) if (T < p[i][0]) { const k = cl((T - p[i - 1][0]) / (p[i][0] - p[i - 1][0])); return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * k; } return 10; }
+function render(T, portada) {
+  const e = esCena(T), gan = e.id === "gancho" || !!portada, ml = gan ? 10 : mIzq(T), md = gan ? 9.3 : mDer(T), llego = !gan && T >= TI.llego, lt = T - e.ini;
+  let o = `<defs><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3222"/><stop offset="1" stop-color="#22150c"/></linearGradient><linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c4a6e"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><filter id="bl"><feGaussianBlur stdDeviation="8"/></filter></defs>
+    <rect width="1080" height="${SUELO}" fill="url(#cielo)"/><rect y="${SUELO}" width="1080" height="${1920 - SUELO}" fill="url(#t)"/><circle cx="1030" cy="430" r="36" fill="#fbbf24"/><circle cx="1030" cy="430" r="58" fill="#fbbf24" opacity=".2"/>`;
+  for (let i = 0; i < 7; i++) o += `<rect y="${SUELO + 60 + i * 125}" width="1080" height="6" fill="#000" opacity=".12"/>`;
+  for (let i = 0; i < 60; i++) o += `<circle cx="${rng(i) * 1080}" cy="${SUELO + 30 + rng(i + 70) * 800}" r="${3 + rng(i + 3) * 7}" fill="#6b4a33" opacity=".5"/>`;
+  o += `<rect y="${FONDO}" width="1080" height="${1920 - FONDO}" fill="#bfe9f5"/>`;
+  for (let i = 0; i < 46; i++) { const x = rng(i + 9) * 1080, y = FONDO + 20 + rng(i + 40) * 360, s = 18 + rng(i + 5) * 16, b = llego && Math.abs(x - XD) < 230 ? 1 + .25 * Math.abs(Math.sin(T * 6 + i)) : 1; o += `<path transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${b.toFixed(2)})" d="M0 ${-s} L${s * .8} ${-s * .2} L0 ${s} L${-s * .8} ${-s * .2}Z" fill="#7dd3fc" stroke="#38bdf8" stroke-width="3"/>`; }
+  o += `<rect y="${SUELO - 16}" width="1080" height="22" fill="#4d7c0f"/>`;
+  // pozos
+  const act = gan ? 9 : Math.max(0, POZ.findLastIndex(([a]) => T >= a - .22));
+  RUB.forEach((r, i) => { const p = gan ? 1 : POZ[i] ? cl((T - POZ[i][0]) / (POZ[i][1] - POZ[i][0])) : 0; if (p <= 0) return;
+    o += `<rect x="${xh(i) - AH / 2}" y="${SUELO - 16}" width="${AH}" height="${p * M + 16}" fill="#0d0805" stroke="#2b1c12" stroke-width="4"/>`;
+    const viejo = gan ? i < 9 : i < act; if (viejo) o += `<g transform="translate(${xh(i)} ${SUELO + M + 44})"><circle r="25" fill="#fff" opacity=".95"/><text y="11" text-anchor="middle" font-size="30">${r}</text><path d="M-19 -19 L19 19 M19 -19 L-19 19" stroke="${C.rojo}" stroke-width="6" stroke-linecap="round"/></g>`; });
+  o += `<rect x="${XD - AD / 2}" y="${SUELO - 16}" width="${AD}" height="${md * M + 16}" fill="#0d0805" stroke="#2b1c12" stroke-width="6"/>`;
+  if (llego) for (let k = 0; k < 12; k++) { const a = k / 12 * 6.283, q = ((T - TI.llego) * 1.1 + k * .07) % 1, r = 60 + q * 150; o += `<path transform="translate(${XD + Math.cos(a) * r} ${FONDO - 90 + Math.sin(a) * r * .8}) scale(${(1 - q).toFixed(2)})" d="M0 -26 L20 -5 L0 26 L-20 -5Z" fill="#bae6fd" stroke="#fff" stroke-width="3"/>`; }
+  // personas
+  let xi, yi, modo = "nada", paso = 0, flip = false;
+  if (gan) { xi = xh(9); yi = SUELO + M; } else if (["siempre", "manda"].includes(e.id)) { const k = cl((T - ini("siempre")) / 2.1); xi = xh(9) + (330 - xh(9)) * ease(k); yi = SUELO - 14; modo = k < 1 ? "lleva" : "nada"; paso = k < 1 ? T * 11 : 0; flip = true; }
+  else { const [a, b] = POZ[act], p = cl((T - a) / (b - a)), s = act ? cl((T - (a - .22)) / .22) : 1; xi = xh(Math.max(0, act - 1)) + (xh(act) - xh(Math.max(0, act - 1))) * s; yi = SUELO + (s < 1 ? M * (1 - s) - 50 * Math.sin(Math.PI * s) : p * M); modo = s >= 1 && p < 1 && T >= a ? "cava" : "nada"; }
+  o += hombre(xi, yi, "#f97316", "#f2c9a0", modo, T, 1.05, paso, flip) + hombre(XD, SUELO + md * M, "#22c55e", "#d9a37a", !gan && !llego && T > TI.uno ? "cava" : "nada", T + .4, 1.2);
+  // cartel del rubro actual y sello
+  if (!gan) { const L = [["ropa", "vende", "ROPA"], ["perfumes", "perfumes", "PERFUMES"], ["otros", "Fundas", "FUNDAS"], ["otros", "velas", "VELAS"], ["otros", "termos", "TERMOS"], ["otros", "otro", "OTRO"], ["otros", "otro", "Y OTRO", 1], ["otros", "otro", "Y OTRO…", 2]]; let c = null; for (const x of L) if (T >= en(x[0], x[1], x[3] || 0) - .05) c = [en(x[0], x[1], x[3] || 0) - .05, x[2]];
+    if (c && ["ropa", "perfumes", "otros"].includes(e.id)) { const w = ancho(c[1], 46) + 60; o += `<g transform="translate(${Math.min(xi + 62 + w / 2, 1040 - w / 2)} 432) scale(${pop(cl((T - c[0]) / .18)).toFixed(3)})"><rect x="${-w / 2}" y="-42" width="${w}" height="76" rx="18" fill="#fff"/>${T_(0, 13, c[1], 46, "#18181b", "M")}</g>`; }
+    for (const id of ["ropa", "perfumes"]) { const a = en(id, "sale"), b = e.id === id ? cl((T - a) / .15) : 0; if (b > 0) o += `<g transform="translate(${Math.max(420, xi + 250)} 545) rotate(-7) scale(${pop(b).toFixed(3)})"><rect x="-150" y="-44" width="300" height="88" rx="16" fill="${C.rojo}"/>${T_(0, 16, T >= en(id, "Cambia") ? "¡CAMBIA!" : "NO SALE", 46, "#fff", "M")}</g>`; }
+    if (["siempre", "manda"].includes(e.id) && T > en("siempre", "empieza")) { const q = cl((T - en("siempre", "empieza")) / .25); o += `<g transform="translate(560 500) scale(${pop(q).toFixed(3)})"><rect x="-190" y="-64" width="330" height="116" rx="26" fill="#fff"/><path d="M-180 10 l-34 28 48 2z" fill="#fff"/>${T_(-25, -14, "¿Y si vendo", 42, "#18181b", "M")}${T_(-25, 34, "tazas?", 42, "#18181b", "M")}</g>`; }
+  }
+  // arriba: contadores
+  const cero = ["siempre", "manda"].includes(e.id) && T > en("siempre", "cero"), n = gan ? 10 : Math.min(10, act + 1), ig = e.id === "igual", late = ig ? 1 + .08 * Math.abs(Math.sin(lt * 6)) : 1;
+  const mt = (v) => v >= 9.95 ? "10 m" : v.toFixed(1).replace(".", ",") + " m";
+  o += `<rect y="130" width="1080" height="225" fill="#000" opacity=".34"/>` + T_(320, 205, cero ? "POZO 11" : n + (n === 1 ? " POZO" : " POZOS"), 62, "#fdba74", "M") + T_(XD, 205, "1 POZO", 62, "#86efac", "M");
+  o += `<g transform="translate(320 300) scale(${late})">${T_(0, 20, cero ? "0 m" : mt(ml), 82, cero ? "#fda4af" : "#fff", "M")}</g><g transform="translate(${XD} 300) scale(${late})">${T_(0, 20, mt(md), 82, llego ? "#bef264" : "#fff", "M")}</g>`;
+  if (ig) o += T_(596, 318, "=", 90, "#fde047", "M");
+  if (llego) { const q = cl((T - TI.llego) / .3); o += `<g transform="translate(${XD - 330} 1290) scale(${pop(q).toFixed(3)})"><rect x="-200" y="-56" width="400" height="112" rx="56" fill="#15803d" stroke="#fff" stroke-width="5"/>${T_(0, 21, "¡LLEGÓ!", 62, "#fff", "M")}</g>`; }
+  if (e.id === "manda") { const q = cl(lt / .3); o += `<g transform="translate(330 1000) scale(${pop(q).toFixed(3)})"><rect x="-280" y="-120" width="560" height="240" rx="36" fill="#0b0705" opacity=".95" stroke="#fde047" stroke-width="4"/><g transform="translate(-195 -10) rotate(${(-8 + 6 * Math.sin(T * 5)).toFixed(1)})"><path d="M-52 -4 L58 -48 L26 52 L4 14 Z M4 14 L58 -48" fill="none" stroke="#fde047" stroke-width="10" stroke-linejoin="round"/></g>${T_(55, -12, "Mandáselo", 58, "#fff", "M")}${T_(55, 56, "a ese amigo 😅", 40, "#fde047", "M")}</g>`; }
+  o += T_(540, 1880, "@nevux.app", 34, "#0c4a6e") + (portada ? placaPortada(portada) : subs(T));
+  document.getElementById("s").innerHTML = o;
+}
+function cargar(g) { G = g;
+  const o0 = en("otros", "Fundas"), fin = G.escenas.find((x) => x.id === "fijo").fin;
+  POZ = [[en("ropa", "El"), en("ropa", "sale")], [en("ropa", "Cambia") + .2, en("perfumes", "sale")], [en("perfumes", "Cambia") + .2, en("otros", "velas") - .22], [en("otros", "velas"), en("otros", "termos") - .22], [en("otros", "termos"), en("otros", "otro") - .3], [en("otros", "otro"), en("otros", "otro", 1) - .3], [en("otros", "otro", 1), en("otros", "otro", 2) - .3], [en("otros", "otro", 2), ini("fijo") + .1], [ini("fijo") + .5, ini("fijo") + 2], [ini("fijo") + 2.4, fin - .2]];
+  TI = { uno: ini("ropa"), dos: en("ropa", "Cambia"), tres: en("perfumes", "Cambia"), cinco: en("otros", "otro"), fijo: ini("fijo"), fijoF: fin, llego: en("igual", "llegó") }; }
+</script></body></html>

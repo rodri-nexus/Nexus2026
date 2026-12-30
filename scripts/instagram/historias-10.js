@@ -30,8 +30,8 @@ module.exports = { historias: [
   { ...N, archivo: "0102-1", tipo: "cta", eyebrow: "¿Las viste?", titulo: 'Las tiendas que rediseñé <span class="verde">están en mi perfil</span>', texto: "Son tiendas reales, grabadas desde el celular. Buscalas en las historias destacadas." },
   { ...N, archivo: "0102-2", tipo: "foto", clase: "despues", etiqueta: "TIENDA REAL · TIENDANUBE", titulo: "Perfumes árabes", img: "../../public/casos/perfumez/recorrido.jpg" },
   { ...N, archivo: "0102-3", tipo: "cta", eyebrow: "La próxima", titulo: '¿Querés saber <span class="verde">qué le falta</span> a la tuya?', texto: 'Respondé esta historia con <span class="palabra">TIENDA</span> y te hago un análisis gratis.' },
-  // Dom 3 · reel: caso Hogar Digital
-  { ...N, archivo: "0103-1", tipo: "portada", eyebrow: "Pregunta rápida", titulo: '¿Qué es lo que <span class="verde">más te preguntan</span> por mensaje?', sub: op("El precio", "El envío", "Si hay stock") + pide("Respondeme con A, B o C 💬") },
-  { ...N, archivo: "0103-2", tipo: "punto", num: "GUARDALO 📌", titulo: 'Tu ficha tiene que <span class="verde">contestar esto sola</span>', lista: ["Cuánto sale, y cuánto por transferencia", "Qué día llega", "Qué trae y qué medidas tiene", "Si tiene cambio o garantía"], pie: "Hoy 19:30, un caso real" },
-  reel("0103-3", "ficha-voz.jpg", 'Una ficha que <span class="verde">contesta sola</span>', "Está en el perfil 👆"),
+  // Dom 3 · reel: diez pozos (el caso Hogar Digital pasó al martes 5; sus historias son 0105-1 a 3)
+  { ...N, archivo: "0103-1", tipo: "portada", eyebrow: "Sé sincero", titulo: '¿Cuántas veces <span class="verde">cambiaste de rubro?</span>', sub: op("Nunca", "Una o dos", "Perdí la cuenta 😅") + pide("Respondeme con A, B o C 💬") },
+  { ...N, archivo: "0103-2", tipo: "punto", num: "ANTES DE CAMBIAR DE PRODUCTO", titulo: 'Fijate si <span class="verde">probaste esto</span>', lista: ["Mejorar las fotos y la ficha", "Mostrar el precio y el envío", "Publicar seguido, al menos un mes"], pie: "Hoy 19:30, el reel" },
+  reel("0103-3", "pozos-voz.jpg", '¿10 pozos <span class="verde">o uno solo?</span>', "Mandáselo a un amigo 📤"),
 ] };
