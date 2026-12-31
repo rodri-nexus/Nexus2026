@@ -548,9 +548,10 @@ body.vm-dsok [data-store^=product-description] .user-content,body.vm-dsok [data-
       cx = h('<div class="vm-cx"><div class="tt"><span>Completá tu día de playa</span><i>VM</i></div><div class="br"><span></span><div class="bar"><i></i></div></div><div class="tf">' + ICO.efe + '<span></span></div><div class="gr"></div></div>');
       lista.insertAdjacentElement('afterend', cx);
       var txt = lista.textContent.toLowerCase();
-      Promise.all([traer('/accesorios/ojotas/'), traer('/accesorios/pareos/'), traer('/accesorios/sombreros/')]).then(function (Ls) {
-        var out = [];
-        Ls.forEach(function (L) { var x = L.filter(function (y) { return y.hay && y.img && txt.indexOf(y.linea.toLowerCase() + ' - ' + y.pieza) < 0; })[0]; if (x) out.push(x); });
+      Promise.all([traer('/accesorios/ojotas/'), traer('/accesorios/pareos/'), traer('/accesorios/sombreros/'), traer('/accesorios/bolsos/'), traer('/accesorios/vestidos/')]).then(function (Ls) {
+        var out = [], vistos = {};
+        Ls = Ls.map(function (L) { return L.filter(function (y) { return y.hay && y.img && txt.indexOf(y.linea.toLowerCase() + ' - ' + y.pieza) < 0; }); });
+        for (var r = 0; r < 3 && out.length < 3; r++) Ls.forEach(function (L) { var x = L[r]; if (x && out.length < 3 && !vistos[x.u]) { vistos[x.u] = 1; out.push(x); } });
         $('.gr', cx).innerHTML = out.map(function (x) { return '<a class="it" href="' + x.u + '"><img src="' + x.img + '" alt="" loading="lazy"><b>' + esc(x.linea) + ' · ' + esc(x.pieza) + '</b><em>' + plata(x.precio) + '</em></a>'; }).join('');
         if (!out.length) quitar($('.gr', cx));
       });
