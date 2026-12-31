@@ -63,19 +63,15 @@ body.ch-on .js-home-sections-container>section:not([data-store=home-newsletter])
 .ch-sv .tx .bt{background:var(--cr);color:var(--bo)}\
 .ch-sv .tp{position:absolute;top:70px;bottom:140px;width:40%;z-index:2;background:none;border:0;cursor:pointer}.ch-sv .tp.iz{left:0}.ch-sv .tp.de{right:0}\
 /* tapa */\
-.ch-tapa{position:relative;height:calc(100svh - 150px);min-height:600px;max-height:920px;background:var(--bo2);overflow:hidden;color:var(--cr)}\
+.ch-tapa{position:relative;height:calc(100svh - 290px);min-height:500px;max-height:900px;background:var(--bo2);overflow:hidden;color:var(--cr)}\
 .ch-tapa video{position:absolute;inset:0}\
 .ch-tapa:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(62,8,18,.55),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(40,5,12,.82))}\
 .ch-tapa .mh{position:absolute;top:14px;left:0;right:0;z-index:2;text-align:center}\
 .ch-tapa .mh b{display:block;font:400 clamp(96px,30vw,230px)/.8 var(--fd);letter-spacing:-.03em}\
 .ch-tapa .mh span{display:flex;justify-content:space-between;max-width:360px;margin:8px auto 0;padding:0 20px;font:500 9.5px/1 var(--fb);letter-spacing:.24em;text-transform:uppercase}\
-.ch-tapa .cl{position:absolute;z-index:2;left:20px;top:44%;font:italic 400 17px/1.2 var(--fd);max-width:42%}\
-.ch-tapa .cl small{display:block;font:500 9.5px/1 var(--fb);letter-spacing:.22em;text-transform:uppercase;color:var(--ch);margin-bottom:6px;font-style:normal}\
-.ch-tapa .cr{position:absolute;z-index:2;right:20px;top:56%;text-align:right;font:italic 400 17px/1.2 var(--fd);max-width:40%}\
-.ch-tapa .cr small{display:block;font:500 9.5px/1 var(--fb);letter-spacing:.22em;text-transform:uppercase;color:var(--ch);margin-bottom:6px;font-style:normal}\
-.ch-tapa .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 20px 26px;text-align:center}\
-.ch-tapa h1{font:italic 400 clamp(38px,11vw,80px)/1 var(--fd);margin:0 0 16px}\
-.ch-tapa .cta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}\
+.ch-tapa .in{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 20px 22px;text-align:center}.ch-tapa .in small{display:block;font:500 9.5px/1 var(--fb);letter-spacing:.26em;text-transform:uppercase;color:var(--ch);margin-bottom:10px}\
+.ch-tapa h1{font:italic 400 clamp(34px,9.6vw,76px)/1 var(--fd);margin:0 0 16px;white-space:nowrap}\
+.ch-tapa .cta{display:flex;gap:8px;justify-content:center}.ch-tapa .cta .bt{white-space:nowrap;padding:15px 18px;font-size:11px;letter-spacing:.18em}\
 .ch-tapa .bt.ln{color:var(--cr);border-color:var(--cr)}\
 /* cinta */\
 .ch-tk{background:var(--bo);color:var(--cr);overflow:hidden;white-space:nowrap;border-top:1px solid rgba(198,163,111,.4)}\
@@ -215,7 +211,6 @@ body.ch-dsok .product-description{display:none!important}\
 .ch-st .lay{grid-template-columns:1fr 1fr;align-items:center;gap:40px}\
 .ch-be .g{grid-template-columns:repeat(4,1fr)}\
 .ch-px .vv{grid-template-columns:repeat(4,1fr)}.ch-px .ch-be{margin:28px 0 0}\
-.ch-tapa .cl,.ch-tapa .cr{font-size:22px}\
 }";
   var st = document.createElement('style'); st.id = 'ch-css'; st.textContent = css; document.head.appendChild(st);
 
@@ -390,9 +385,7 @@ body.ch-dsok .product-description{display:none!important}\
     var home = h('<div class="ch ch-home">' + barraHL() +
       '<section class="ch-tapa">' + vid('c01', 'autoplay') +
         '<div class="mh"><b>CH.</b><span><em>Charo Store</em><em>New Year 2027</em></span></div>' +
-        '<div class="cl rv"><small>En esta edición</small>Looks para año nuevo según cada plan</div>' +
-        '<div class="cr rv"><small>Además</small>Team blanco o team color</div>' +
-        '<div class="in"><h1>La vida de una musa</h1><div class="cta"><a class="bt cl" href="/new-in-f-w-2020/">ver new in ' + ICO.fl + '</a><a class="bt ln" href="#ch-planes">según tu plan</a></div></div></section>' +
+                '<div class="in"><small>En esta edición · looks para año nuevo</small><h1>La vida de una musa</h1><div class="cta"><a class="bt cl" href="/new-in-f-w-2020/">ver new in ' + ICO.fl + '</a><a class="bt ln" href="#ch-planes">según tu plan</a></div></div></section>' +
       '<div class="ch-tk"><div>' + tkh + '</div></div>' +
 
       '<section class="ch-pl" id="ch-planes"><div class="ch-in"><span class="ki rv">Capítulo I <i>· looks</i></span><h2 class="rv">Según cada <em>plan</em></h2><p class="sb rv">Elegí a dónde vas y te armamos la vidriera.</p>' +
