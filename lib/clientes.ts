@@ -456,6 +456,18 @@ export const CLIENTES: Record<string, Cliente> = {
             "url": "/bijouterie-y-accesorios/lo-mas-vendido/",
             "datos": "Compra mínima $20.000 · Envío gratis a sucursal desde $80.000"
           }
+        },
+        // Pedido de Nicol (30/12): diseño de Año Nuevo. Fuegos en la portada, brindis con cuenta regresiva a las 00 y saludo en el pie.
+        "anioNuevo": {
+          "desde": "2026-12-30T00:00:00-03:00",
+          "hasta": "2027-01-06T23:59:59-03:00",
+          "fecha": "2027-01-01T00:00:00-03:00",
+          "anio": "2027",
+          "sello": "Edición Año Nuevo 2027",
+          "firma": "Gracias por emprender con nosotras este año.",
+          "url": "/bijouterie-y-accesorios/lo-mas-vendido/",
+          "boton": "Ver lo más vendido",
+          "datos": "Compra mínima $20.000 · Envío gratis a sucursal desde $80.000"
         }
       }
     },
