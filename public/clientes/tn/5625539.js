@@ -613,11 +613,77 @@ body.bf-p .js-addtocart.btn-add-to-cart:hover{background:#F6C400!important;color
     if (window.__nvxFirma || $('script[src*="nevux.ar/firma.js"]')) return;
     var sc = document.createElement('script'); sc.src = 'https://nevux.ar/firma.js'; sc.defer = true; document.head.appendChild(sc);
   }
+
+  // ---------- movimiento: galpón ----------
+  function movimiento() {
+    var c = "\
+.bf-intro{position:fixed;inset:0;z-index:2147483600;pointer-events:auto}\
+.bf-intro .pu{position:absolute;left:0;right:0;height:50.5%;background:#0B0B0B;transition:transform .8s cubic-bezier(.8,0,.2,1)}\
+.bf-intro .pu.a{top:0}.bf-intro .pu.b{bottom:0}\
+.bf-intro .fr{position:absolute;left:-10%;right:-10%;top:50%;height:46px;margin-top:-23px;background:repeating-linear-gradient(-45deg,#F6C400 0 22px,#0B0B0B 22px 44px);transform:translateX(-110%);animation:bfFr .55s .1s cubic-bezier(.7,0,.2,1) forwards;transition:opacity .2s}\
+.bf-intro b{position:absolute;left:0;right:0;top:50%;text-align:center;font:400 30vw/1 'Anton',Impact,sans-serif;color:#F6C400;transform:translateY(-50%) scale(2.6);opacity:0;animation:bfSl .45s .55s cubic-bezier(.3,1.4,.5,1) forwards;letter-spacing:.02em}\
+.bf-intro b i{font-style:normal;color:#fff}\
+.bf-intro.va{animation:bfSh .3s 1s}\
+.bf-intro.ab .pu.a{transform:translateY(-101%)}.bf-intro.ab .pu.b{transform:translateY(101%)}.bf-intro.ab b,.bf-intro.ab .fr{opacity:0;transition:opacity .2s}\
+@keyframes bfFr{to{transform:none}}@keyframes bfSl{to{opacity:1;transform:translateY(-50%) scale(1)}}\
+@keyframes bfSh{0%,100%{transform:none}25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-4px)}75%{transform:translate(-3px,2px)}}\
+.bf-pr{position:fixed;left:0;top:0;height:4px;width:100%;background:#F6C400;transform-origin:0 50%;transform:scaleX(0);z-index:2147483500}\
+.bf-tapa h1 .ln{display:block;overflow:hidden}.bf-tapa h1 .ln>span{display:inline-block;transform:translateY(110%) skewY(8deg);transition:transform .8s cubic-bezier(.2,.9,.2,1)}\
+.bf-tapa.ya h1 .ln>span{transform:none}\
+.bf-tapa .se{transform:scale(0) rotate(-180deg);transition:transform .9s .5s cubic-bezier(.3,1.5,.5,1)}.bf-tapa.ya .se{transform:none}\
+.bf-tapa small,.bf-tapa .cta{opacity:0;transform:translateY(20px);transition:all .7s .45s}.bf-tapa.ya small,.bf-tapa.ya .cta{opacity:1;transform:none}\
+.bf-tapa video{filter:grayscale(1) contrast(1.2);transition:filter 1.6s .3s}.bf-tapa.ya video{filter:none}\
+.bfx h2.rv{opacity:1;transform:none;position:relative;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.8,0,.2,1)}\
+.bfx h2.rv.in{clip-path:inset(0 -5% 0 0)}\
+.bfx h2.rv:after{content:'';position:absolute;top:0;bottom:0;left:0;width:100%;background:#F6C400;transform:scaleX(0);transform-origin:0 50%}\
+.bfx h2.rv.in:after{animation:bfBa .9s cubic-bezier(.8,0,.2,1)}\
+@keyframes bfBa{0%{transform:scaleX(0);transform-origin:0 50%}50%{transform:scaleX(1);transform-origin:0 50%}50.1%{transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}\
+.bf-up{opacity:0;transform:translateY(50px) scale(.96);transition:opacity .5s,transform .7s cubic-bezier(.2,.9,.2,1)}\
+.bf-up.in{opacity:1;transform:none}\
+.bf-wp{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.8,0,.2,1)}.bf-wp.in{clip-path:inset(0 0 0 0)}\
+.bfx .cinta{background-size:40px 40px;animation:bfCi 1.2s linear infinite}@keyframes bfCi{to{background-position:40px 0}}\
+.bf-fx .rw{opacity:0;transform:translateX(40px);animation:bfEn .55s cubic-bezier(.2,.9,.2,1) forwards}@keyframes bfEn{to{opacity:1;transform:none}}\
+body.bf-p .js-addtocart.btn-add-to-cart{animation:bfPu 2.8s 2s infinite}\
+@keyframes bfPu{0%,100%{box-shadow:0 0 0 0 rgba(246,196,0,.0)}50%{box-shadow:0 0 0 8px rgba(246,196,0,.45)}}\
+.bf-ar .rs .to b.gol{animation:bfGo .4s}@keyframes bfGo{50%{transform:scale(1.15)}}\
+.bfx .bt{transition:transform .2s}.bfx .bt:active{transform:scale(.95) translateY(2px)}\
+";
+    var st2 = document.createElement('style'); st2.textContent = c; document.head.appendChild(st2);
+    var pr = h('<div class="bf-pr"></div>'); body.appendChild(pr);
+    addEventListener('scroll', function () { var m = document.documentElement.scrollHeight - innerHeight; pr.style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')'; }, { passive: true });
+    var tapa = $('.bf-tapa');
+    if (tapa) {
+      var h1 = $('h1', tapa);
+      if (h1 && !$('.ln', h1)) h1.innerHTML = h1.innerHTML.split(/<br\s*\/?>/i).map(function (l, i) { return '<span class="ln"><span style="transition-delay:' + (0.1 + i * 0.14) + 's">' + l + '</span></span>'; }).join('');
+      var soltar = function () { tapa.classList.add('ya'); };
+      if (!sessionStorage.getItem('bf-intro')) {
+        sessionStorage.setItem('bf-intro', '1');
+        var it = h('<div class="bf-intro"><div class="pu a"></div><div class="pu b"></div><div class="fr"></div><b>BOSS<i>.</i></b></div>');
+        body.appendChild(it);
+        setTimeout(function () { it.classList.add('va'); }, 0);
+        var fin = function () { it.classList.add('ab'); setTimeout(soltar, 200); setTimeout(function () { quitar(it); }, 900); };
+        var tt = setTimeout(fin, 1500);
+        it.addEventListener('click', function () { clearTimeout(tt); fin(); });
+      } else setTimeout(soltar, 120);
+    }
+    function subir() {
+      var els = $$('.bf-pc:not(.bf-up), .js-item-product:not(.bf-up), .bf-ar .op button:not(.bf-up), .bf-be .g div:not(.bf-up), .bf-ej figure:not(.bf-up)');
+      var fotos = $$('.bf-cats a:not(.bf-wp), .bf-cm .gr a:not(.bf-wp), .bf-sh .vv figure:not(.bf-wp), .bf-px .vv figure:not(.bf-wp), .bf-ps .vd:not(.bf-wp)');
+      if (!els.length && !fotos.length) return;
+      var io = new IntersectionObserver(function (en) { var n = 0; en.forEach(function (e) { if (e.isIntersecting) { e.target.style.transitionDelay = (n++ % 4) * 0.08 + 's'; e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -5% 0px' });
+      els.forEach(function (e) { e.classList.add('bf-up'); io.observe(e); });
+      fotos.forEach(function (e) { e.classList.add('bf-wp'); io.observe(e); });
+    }
+    subir(); setInterval(subir, 1000);
+    $$('.bf-fx .rw').forEach(function (r, i) { r.style.animationDelay = 0.15 + i * 0.1 + 's'; });
+    var tot = $('.bf-ar .rs .to b');
+    if (tot) { var prev = tot.textContent; new MutationObserver(function () { if (tot.textContent !== prev) { prev = tot.textContent; tot.classList.remove('gol'); void tot.offsetWidth; tot.classList.add('gol'); } }).observe(tot, { childList: true, characterData: true, subtree: true }); }
+  }
   function iniciar() {
     if (T === 'home') portada();
     if (T === 'category' || T === 'search') categoria();
     if (T === 'product') ficha();
-    carrito(); firma();
+    carrito(); firma(); try { movimiento(); } catch (e) {}
     try { document.dispatchEvent(new Event('nvx-listo')); } catch (e) {}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
