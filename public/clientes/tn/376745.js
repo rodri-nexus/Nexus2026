@@ -39,6 +39,7 @@
 .vmx .bt.ch{background:var(--ch);color:var(--cr)}.vmx .bt.ln{background:transparent;color:var(--ch);border:1.5px solid var(--ch)}.vmx .bt.cr{background:var(--cr);color:var(--ch)}\
 .vmx .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}.vmx .rv.in{opacity:1;transform:none}\
 .vmx .ola{display:block;width:100%;height:26px;color:var(--ar)}\
+#_wpn_chat_container{display:none!important}\
 body.vm-on .js-home-sections-container>section,body.vm-on [data-store^=home-]:not([data-store=home-newsletter]){display:none!important}\
 .vm-home{background:var(--cr);overflow:hidden}\
 /* destacadas */\
