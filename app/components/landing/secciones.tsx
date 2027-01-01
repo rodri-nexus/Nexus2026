@@ -24,7 +24,7 @@ const MARCELO = {
 // Capturas de la home Premium armada sobre su tienda real (public/casos/hogar-digital/)
 const CASO_HD = [
   { foto: "/casos/hogar-digital/ficha.jpg", titulo: "Ficha que vende", texto: "Precio con transferencia, entrega y medios de pago" },
-  { foto: "/casos/hogar-digital/navidad.jpg", titulo: "Modo Navidad", texto: "Cuenta regresiva real a Nochebuena" },
+  { foto: "/casos/hogar-digital/navidad.jpg", titulo: "Fechas especiales", texto: "Cuenta regresiva real para cada fecha" },
   { foto: "/casos/hogar-digital/solucion.jpg", titulo: "Problema y solución", texto: "Por qué este combo le resuelve la vida" },
   { foto: "/casos/hogar-digital/detalle.jpg", titulo: "Cada pieza, en detalle", texto: "Pestañas con fotos de cada parte" },
   { foto: "/casos/hogar-digital/comparativa.jpg", titulo: "Comparativa", texto: "El combo contra armarlo por separado" },
