@@ -7,7 +7,7 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import NevuxLogo from "@/app/components/landing/NevuxLogo";
 import { LazyVideo } from "@/app/components/landing/fx";
 import { trackWhatsApp } from "@/app/components/landing/cta";
-import { Guirnalda } from "@/app/components/navidad/piezas";
+import { LineaDorada } from "@/app/components/anionuevo/piezas";
 
 const WA = "5493434163999";
 export const waLink = (texto: string) => `https://wa.me/${WA}?text=${encodeURIComponent(texto)}`;
@@ -73,7 +73,7 @@ export function BotonWA({ href, origen, children, className = "", variante = "ve
   );
 }
 
-export function Cabecera({ activa, navidad = false }: { activa?: "inicio" | "web"; navidad?: boolean }) {
+export function Cabecera({ activa, anio = false }: { activa?: "inicio" | "web"; anio?: boolean }) {
   const links: [string, string, string][] = [
     ["/tiendanube", "Tiendanube", ""],
     ["/sitios-web", "Sitios web", "web"],
@@ -81,8 +81,8 @@ export function Cabecera({ activa, navidad = false }: { activa?: "inicio" | "web
     ["/#como", "Cómo trabajo", ""],
   ];
   return (
-    <header className={`nvx-headerline sticky top-0 z-50 backdrop-blur-xl ${navidad ? "bg-[#070b18]/90" : "bg-[#07080a]/90"}`}>
-      {navidad && <Guirnalda />}
+    <header className={`nvx-headerline sticky top-0 z-50 backdrop-blur-xl ${anio ? "bg-[#06060a]/90" : "bg-[#07080a]/90"}`}>
+      {anio && <LineaDorada />}
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
         <a href="/" aria-label="Nevux, ir al inicio">
           <NevuxLogo size="medium" textColor="#ffffff" />

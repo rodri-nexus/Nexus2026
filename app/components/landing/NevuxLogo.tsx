@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FIN_NAVIDAD } from "@/app/components/navidad/piezas";
 
 export default function NevuxLogo({
   size = "medium",
@@ -16,7 +15,8 @@ export default function NevuxLogo({
   gorro?: boolean;
 }) {
   const [enFecha, setEnFecha] = useState(false);
-  useEffect(() => setEnFecha(Date.now() < FIN_NAVIDAD), []);
+  // Navidad terminada: el gorro ya no se pone solo (se puede forzar con gorro)
+  useEffect(() => setEnFecha(false), []);
   const conGorro = gorro ?? enFecha;
   const sizes = {
     small: { icon: 24, text: "1.1rem", gap: "0.4rem" },
